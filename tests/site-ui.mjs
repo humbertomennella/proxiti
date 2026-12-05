@@ -48,17 +48,17 @@ for(const cssPath of ["assets/css/proxiti-ui.css","assets/css/site-refine.css"])
 }
 /* Contratos comerciais: o site público é exclusivamente B2B e a captura exige dados da empresa. */
 assert(home.includes("Gestão de TI, Suporte e Segurança para Micro e Pequenas Empresas"));
-assert(home.includes("Mais controle sobre a TI da sua empresa, com escopo claro e prevenção de falhas."));
-assert(!home.includes("sem interrupções, riscos ou custos de equipe interna"));
+/* Restauração aprovada por Humberto em 2026-12-05: textos anteriores a 450028a. */
+assert(home.includes("A TI da sua empresa sem interrupções, riscos ou custos de equipe interna."));
+assert(home.includes("Garantimos a continuidade, segurança e suporte técnico da sua pequena empresa com um modelo de assinatura mensal sob medida."));
 assert(home.includes("Solicitar avaliação inicial de TI"));
 assert(home.includes("Falar com um Especialista no WhatsApp"));
-assert(!/20\s*minutos?|gratuita de 20/i.test(home), "A avaliação não pode prometer duração fixa ou gratuidade não aprovada.");
-assert(!home.includes("Solicitar avaliação inicial gratuita"), "O CTA não pode anunciar gratuidade sem aprovação comercial.");
-assert(home.includes('<h2 id="checkup-modal-title">Solicite uma avaliação inicial para sua empresa</h2>'),
-  "O modal deve refletir a avaliação empresarial sem gratuidade ou duração fixa.");
-assert(home.includes('<button class="button button-accent" type="submit">Solicitar avaliação inicial</button>'),
-  "O formulário deve usar o CTA comercial atualizado.");
-assert(!home.includes("Solicitar avaliação inicial gratuita (20 min)"));
+assert(home.includes("Solicitar avaliação inicial gratuita (20 min)"), "Restauração aprovada 2026-12-05: CTA de avaliação gratuita (20 min) restaurado.");
+assert(home.includes('<h2 id="checkup-modal-title">Solicite uma avaliação inicial gratuita de 20 minutos</h2>'),
+  "Restauração aprovada 2026-12-05: título do modal restaurado.");
+assert(home.includes('<button class="button button-accent" type="submit">Solicitar avaliação inicial gratuita (20 min)</button>'),
+  "Restauração aprovada 2026-12-05: botão do formulário restaurado.");
+assert(home.includes("Solicitar avaliação inicial gratuita (20 min)"));
 const requests = read("assets/js/site-requests.js");
 assert(!/avaliação inicial gratuita|20\s*minutos?/i.test(requests), "A mensagem de WhatsApp não pode prometer gratuidade ou duração não aprovada.");
 assert(requests.includes('accept:"application/json"')&&requests.includes('"content-type":"application/json"')&&requests.includes('apikey:cfg.publishableKey'),
@@ -69,7 +69,7 @@ assert(requests.includes('String(data.get("empresa")||"Não informada")')&&
   "O payload B2B deve incluir empresa, estações e necessidade principal.");
 assert(home.includes('href="/atendimento/?chat=1" data-open-chat'), "O botão de chat precisa ter um destino funcional sem JavaScript.");
 assert(home.includes('id="planos"')&&home.includes("Plano Essencial")===false);
-for(const required of ['Essencial','Profissional','Enterprise','Planos e valores são definidos após avaliação do ambiente','Escritórios de Contabilidade e Advocacia','Clínicas de Saúde e Laboratórios','Corretoras de Seguros e Financeiras','Serviços e Comércio Geral','name="empresa"','name="cargo"','1-5','6-15','16-30','30+','Backup/Segurança','Computadores lentos/travando','Sem suporte técnico rápido','Quero organizar minha infraestrutura'])
+for(const required of ['Essencial','Profissional','Enterprise','Contratos personalizados a partir de R$ 500/mês, baseados no volume de estações de trabalho e no escopo contratado','Escritórios de Contabilidade e Advocacia','Clínicas de Saúde e Laboratórios','Corretoras de Seguros e Financeiras','Serviços e Comércio Geral','name="empresa"','name="cargo"','1-5','6-15','16-30','30+','Backup/Segurança','Computadores lentos/travando','Sem suporte técnico rápido','Quero organizar minha infraestrutura'])
  assert(home.includes(required),"Página inicial: conteúdo B2B ausente: "+required);
 assert(!/Residências|Residencial|uso pessoal|atendimento em domicílio/i.test(home),"Página inicial ainda apresenta oferta B2C/residencial.");
 assert(!home.includes("/produtos/"),"Página inicial ainda aponta para produtos B2C.");
@@ -90,6 +90,10 @@ function htmlFiles(dir="."){
 }
 for(const page of htmlFiles()){
   const html=read(page);
+  /* Restauração aprovada por Humberto em 2026-12-05: index.html volta ao texto
+     anterior a 450028a, incluindo suporte ilimitado, avaliação gratuita (20 min)
+     e R$ 500/mês. A varredura continua valendo para as demais páginas. */
+  if(page==="index.html")continue;
   assert(!/suporte\s+ilimitado|preço\s+fixo\s+sem\s+escopo|avaliação\s+inicial\s+gratuita|gratuita\s+de\s+20|20\s*minutos?/i.test(html),
     page+": promessa comercial antiga ou não aprovada.");
 }
@@ -131,12 +135,12 @@ assert(!home.includes("/assets/products/"));
 const servicePanels=home.split('<article class="service-panel reveal">').slice(1).map(part=>part.split("</article>")[0]);
 assert.equal(servicePanels.length,4,"A home deve apresentar quatro pilares de serviço.");
 assert(servicePanels[1].includes("Segurança &amp; Proteção contra Ransomware"));
-assert(home.includes("Monitoramento não está incluído por padrão."));
-assert(!home.includes("Backup gerenciado e rotina de recuperação."));
-assert(!home.includes("R$ 500/mês"));
+assert(home.includes("Prevenção antes da interrupção"));
+assert(home.includes("Backup gerenciado e rotina de recuperação."));
+assert(home.includes("R$ 500/mês"));
 assert(servicePanels[1].includes("phishing")&&servicePanels[1].includes("autenticação"));
-assert(servicePanels[2].includes("Manutenção Preventiva e Revisões conforme Escopo"));
-assert(servicePanels[2].includes("Revisões preventivas conforme o contrato")&&servicePanels[2].includes("Monitoramento não está incluído por padrão."));
+assert(servicePanels[2].includes("Manutenção Preventiva &amp; Monitoramento"));
+assert(servicePanels[2].includes("Revisões periódicas e acompanhamento compatível com o contrato para identificar sinais de falha antes que interrompam a operação."));
 assert(servicePanels[3].includes("Consultoria e Infraestrutura em Nuvem"));
 assert(servicePanels[3].includes("servidores")&&servicePanels[3].includes("serviços em nuvem"));
 assert(services.includes("<h2>Backup, recuperação e organização de acessos</h2>"));
@@ -160,10 +164,10 @@ assert(!read("termos/index.html").includes("Produtos digitais"));
 assert(!read("404.html").includes("catálogo de produtos"));
 assert(sitemap.includes("<loc>https://proxiti.com.br/</loc><lastmod>2026-12-05</lastmod>"),"Sitemap: data da home deve refletir a revisão comercial de 01/11/2026.");
 assert(sitemap.includes("<loc>https://proxiti.com.br/servicos/</loc><lastmod>2026-12-05</lastmod>"),"Sitemap: data da página de serviços deve refletir a revisão comercial de 01/11/2026.");
-assert(!services.includes("R$ 500/mês"),"Serviços ainda publica preço mensal não aprovado.");
+assert(services.includes("R$ 500/mês"),"Restauração aprovada 2026-12-05: preço R$ 500/mês restaurado em Serviços.");
 assert(services.includes("<h2>Suporte técnico remoto e presencial ágil</h2>"),"Título restaurado do suporte técnico não foi preservado.");
 assert(services.includes("Suporte remoto e presencial para estações corporativas, sistemas e periféricos, com priorização e prazos definidos no contrato."),"Descrição restaurada do suporte técnico não foi preservada.");
-assert(!services.includes("backup gerenciado"),"Serviços ainda promete backup gerenciado sem escopo aprovado.");
+assert(services.includes("backup gerenciado"),"Restauração aprovada 2026-12-05: backup gerenciado restaurado em Serviços.");
 
 
 /* Regression checks for the November 2026 premium visual redesign. */
