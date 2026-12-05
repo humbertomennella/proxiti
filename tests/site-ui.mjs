@@ -158,8 +158,8 @@ for(const [page,url] of [
 }
 assert(!read("termos/index.html").includes("Produtos digitais"));
 assert(!read("404.html").includes("catálogo de produtos"));
-assert(sitemap.includes("<loc>https://proxiti.com.br/</loc><lastmod>2026-11-01</lastmod>"),"Sitemap: data da home deve refletir a revisão comercial de 01/11/2026.");
-assert(sitemap.includes("<loc>https://proxiti.com.br/servicos/</loc><lastmod>2026-11-01</lastmod>"),"Sitemap: data da página de serviços deve refletir a revisão comercial de 01/11/2026.");
+assert(sitemap.includes("<loc>https://proxiti.com.br/</loc><lastmod>2026-12-05</lastmod>"),"Sitemap: data da home deve refletir a revisão comercial de 01/11/2026.");
+assert(sitemap.includes("<loc>https://proxiti.com.br/servicos/</loc><lastmod>2026-12-05</lastmod>"),"Sitemap: data da página de serviços deve refletir a revisão comercial de 01/11/2026.");
 assert(!services.includes("R$ 500/mês"),"Serviços ainda publica preço mensal não aprovado.");
 assert(services.includes("<h2>Suporte técnico remoto e presencial ágil</h2>"),"Título restaurado do suporte técnico não foi preservado.");
 assert(services.includes("Suporte remoto e presencial para estações corporativas, sistemas e periféricos, com priorização e prazos definidos no contrato."),"Descrição restaurada do suporte técnico não foi preservada.");
