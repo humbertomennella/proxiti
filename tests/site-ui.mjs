@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync,existsSync,readdirSync,statSync} from "node:fs";
 import {Script} from "node:vm";
 const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
-const pages=["404.html","index.html","servicos/index.html","seja-parceiro/index.html","trabalhe-conosco/index.html","atendimento/index.html",
+const pages=["404.html","index.html","servicos/index.html","atendimento/index.html",
  "privacidade/index.html","termos/index.html","contato-seguranca/index.html"];
 for(const page of pages)assert(read(page).includes("/assets/css/proxiti-ui.css"),
   page+" não carrega o framework compartilhado");
@@ -20,67 +20,23 @@ for(const name of ["parcerias-rede.svg","parcerias-modelo.svg","parcerias-capaci
  assert(!art.includes("M0 110H1100M0 220H1100"),name+" ainda tem grade decorativa");
 }
 
-/* Contratos editoriais: ingresso inclusivo, marca UNIPROXITI e transparência de etapas. */
-const partner=read("seja-parceiro/index.html");
-const legacy=read("trabalhe-conosco/index.html");
+/* As páginas de recrutamento/parceria foram retiradas do site público. */
 const sitemap=read("sitemap.xml");
-for(const required of [
-  "Seja Parceiro",
-  "Perto de quem precisa.",
-  "Ao lado de quem resolve.",
-  "não exigimos CNPJ para receber seu primeiro contato",
-  "quem atua como pessoa física",
-  "Estou começando em TI. Posso me apresentar?",
-  "UNIPROXITI",
-  "Projeto pessoal também é experiência",
-  "Quem dá suporte também merece suporte.",
-  "Consultar é melhor do que chutar",
-  "Parceria sem adivinhação",
-  "Um atendimento claro para o cliente. Um combinado claro para você.",
-  "Vamos conversar?",
-  "A PROXITI recebe a solicitação",
-  "As condições de cada eventual serviço são definidas antes de começar",
-  "O contato não garante credenciamento, remuneração ou oferta de serviços",
-  "mailto:contato.proxiti@gmail.com?subject=Quero%20ser%20parceiro%20PROXITI"
-])assert(partner.includes(required),"Seja Parceiro: informação ausente: "+required);
-assert(!/(?:UniProxiti|uniProxiti)/.test(partner)&&
-  !/técnico parceiro PJ|CNPJ ativo|parceria PJ|prestação de serviços entre pessoas jurídicas/i.test(partner),
-  "Seja Parceiro: comunicação incorretamente restritiva ou grafia antiga.");
-assert(partner.includes('data-proxiti-content="partner.panel.intro.v5"')&&
-  !partner.includes('data-proxiti-content="partner.panel.intro.v4"'),
-  "Conteúdo antigo do CMS poderia substituir a redação inclusiva.");
-assert(partner.includes('href="https://proxiti.com.br/seja-parceiro/"')&&
-  partner.includes('content="https://proxiti.com.br/seja-parceiro/"'),
-  "Seja Parceiro: URLs canônicas ou sociais inconsistentes.");
-assert(legacy.includes('http-equiv="refresh" content="0; url=/seja-parceiro/"')&&
-  legacy.includes('content="noindex, follow"')&&
-  legacy.includes('href="/seja-parceiro/"'),
-  "Rota anterior não direciona para Seja Parceiro.");
-assert(sitemap.includes("https://proxiti.com.br/seja-parceiro/")&&
+assert(!existsSync(new URL("../seja-parceiro/index.html",import.meta.url)),
+  "A página pública Seja Parceiro não deve existir.");
+assert(!existsSync(new URL("../trabalhe-conosco/index.html",import.meta.url)),
+  "A rota Trabalhe Conosco não deve existir.");
+assert(!sitemap.includes("https://proxiti.com.br/seja-parceiro/") &&
   !sitemap.includes("https://proxiti.com.br/trabalhe-conosco/"),
-  "Sitemap não acompanha a nova rota.");
+  "Sitemap não pode indexar páginas removidas.");
 for(const page of ["index.html","servicos/index.html","privacidade/index.html",
-  "termos/index.html","contato-seguranca/index.html","seja-parceiro/index.html"]){
+  "termos/index.html","contato-seguranca/index.html"]){
   const html=read(page);
-  assert(html.includes('href="/seja-parceiro/"')&&
-    !html.includes('href="/trabalhe-conosco/"')&&
-    !html.includes("Trabalhe Conosco"),
-    page+": rodapé ainda contém a rota ou o rótulo anterior.");
-}
-for(const match of partner.matchAll(/href="#([a-z][a-z0-9-]+)"/g))
- assert(partner.includes('id="'+match[1]+'"'),
-   "Seja Parceiro: âncora sem destino: "+match[1]);
-for(const match of partner.matchAll(/src="\/(assets\/illustrations\/[^"]+)"/g))
- assert(existsSync(new URL("../"+match[1],import.meta.url)),
-   "Seja Parceiro: ilustração inexistente: "+match[1]);
-for(const required of ["modelo-de-parceria","apoio-ao-tecnico","painel-de-atendimento",
-  "ingresso-parceiros","duvidas-parceria","contato-profissional"])
- assert(partner.includes('id="'+required+'"'),
-   "Seja Parceiro: seção ausente: "+required);
-for(const tag of ["main","section","article","details"]){
- assert.equal((partner.match(new RegExp("<"+tag+"\\b","g"))||[]).length,
-  (partner.match(new RegExp("</"+tag+">","g"))||[]).length,
-  "Seja Parceiro: elementos incompletos: "+tag);
+  assert(!html.includes('href="/seja-parceiro/"') &&
+    !html.includes('href="/trabalhe-conosco/"') &&
+    !html.includes("Trabalhe Conosco") &&
+    !html.includes("Seja Parceiro"),
+    page+": ainda contém link ou rótulo de recrutamento/parceria.");
 }
 assert(read("assets/css/style.css").includes('[data-theme="dark"]'));
 assert(read("assets/js/main.js").includes("proxiti-theme-v3"));
@@ -156,7 +112,7 @@ assert(services.includes("<h2>Redes e conectividade empresarial</h2>"));
 assert(services.includes("<h2>Consultoria, infraestrutura em nuvem e segurança preventiva</h2>"));
 
 /* Limpeza das rotas B2C em páginas institucionais. */
-for(const page of ["404.html","privacidade/index.html","termos/index.html","contato-seguranca/index.html","seja-parceiro/index.html"]){
+for(const page of ["404.html","privacidade/index.html","termos/index.html","contato-seguranca/index.html"]){
  const html=read(page);
  assert(!html.includes('href="/produtos/"'),page+": link para catálogo B2C removido do site público.");
 }
