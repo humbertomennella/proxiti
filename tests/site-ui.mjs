@@ -140,7 +140,7 @@ assert(servicePanels[2].includes("Revisões preventivas conforme o contrato")&&s
 assert(servicePanels[3].includes("Consultoria e Infraestrutura em Nuvem"));
 assert(servicePanels[3].includes("servidores")&&servicePanels[3].includes("serviços em nuvem"));
 assert(services.includes("<h2>Backup, recuperação e organização de acessos</h2>"));
-assert(services.includes("Avaliação e organização de cópias de segurança, possibilidades de recuperação e acessos essenciais"));
+assert(services.includes("Planejamento e organização de cópias de segurança, recuperação de dados e acessos essenciais para reduzir a dependência de um único dispositivo ou conta."));
 assert(!services.includes("<li>Quedas de conexão, lentidão ou cobertura inadequada no ambiente empresarial.</li><li>Quedas, oscilação ou dispositivos que perdem conexão.</li>"));
 assert(!read("404.html").includes("catálogo de produtos"));
 
@@ -161,7 +161,8 @@ assert(!read("404.html").includes("catálogo de produtos"));
 assert(sitemap.includes("<loc>https://proxiti.com.br/</loc><lastmod>2026-11-01</lastmod>"),"Sitemap: data da home deve refletir a revisão comercial de 01/11/2026.");
 assert(sitemap.includes("<loc>https://proxiti.com.br/servicos/</loc><lastmod>2026-11-01</lastmod>"),"Sitemap: data da página de serviços deve refletir a revisão comercial de 01/11/2026.");
 assert(!services.includes("R$ 500/mês"),"Serviços ainda publica preço mensal não aprovado.");
-assert(!services.includes("suporte remoto e presencial ágil"),"Serviços ainda promete agilidade sem prazo ou capacidade aprovados.");
+assert(services.includes("<h2>Suporte técnico remoto e presencial ágil</h2>"),"Título restaurado do suporte técnico não foi preservado.");
+assert(services.includes("Suporte remoto e presencial para estações corporativas, sistemas e periféricos, com priorização e prazos definidos no contrato."),"Descrição restaurada do suporte técnico não foi preservada.");
 assert(!services.includes("backup gerenciado"),"Serviços ainda promete backup gerenciado sem escopo aprovado.");
 
 
