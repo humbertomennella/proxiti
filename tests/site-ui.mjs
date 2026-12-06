@@ -7,10 +7,20 @@ const pages=["404.html","index.html","servicos/index.html","atendimento/index.ht
 for(const page of pages)assert(read(page).includes("/assets/css/proxiti-ui.css"),
   page+" não carrega o framework compartilhado");
 for(const path of ["assets/css/style.css","assets/css/proxiti-ui.css","assets/css/site-refine.css",
-  "assets/illustrations/hero-operations.svg"])
+  "assets/css/redesign-2026.css",
+  "assets/photos/hero-canva.svg","assets/photos/cenario-diagnostico-canva.svg",
+  "assets/photos/cenario-wifi-canva.svg","assets/photos/cenario-seguranca-canva.svg",
+  "assets/photos/em-casa-canva.svg"])
  assert(existsSync(new URL("../"+path,import.meta.url)),path+" ausente");
+for(const photo of ["assets/photos/hero-canva.svg","assets/photos/cenario-diagnostico-canva.svg",
+  "assets/photos/cenario-wifi-canva.svg","assets/photos/cenario-seguranca-canva.svg",
+  "assets/photos/em-casa-canva.svg"]){
+  const svg=read(photo);
+  assert(svg.includes("<image")&&svg.includes("data:image/jpeg;base64,"),
+    photo+" deve embutir a foto do Canva em JPEG.");
+}
 const home=read("index.html");
-assert(home.includes("/assets/illustrations/hero-operations.svg"));
+assert(home.includes("/assets/photos/hero-canva.svg"), "Redesign 2026-12-06: home deve usar a foto do hero gerada no Canva.");
 assert(!home.includes("/assets/illustrations/diagnostico-proxiti.svg"));
 assert(!home.includes('class="hero-note"'));
 assert.equal((home.match(/class="entry-card reveal px-card"/g)||[]).length,3);
@@ -187,12 +197,38 @@ assert(services.includes("backup gerenciado"),"Restauração aprovada 2026-12-05
 const visualCss=read("assets/css/visual-consistency.css");
 assert(home.includes('href="/assets/css/visual-consistency.css"'),
   "Homepage must load the premium visual stylesheet.");
+assert(home.includes('href="/assets/css/redesign-2026.css"'),
+  "Redesign 2026-12-06: home deve carregar a camada visual redesign-2026.css.");
+assert(services.includes('href="/assets/css/redesign-2026.css"'),
+  "Redesign 2026-12-06: serviços deve carregar a camada visual redesign-2026.css.");
+assert(home.includes('class="hero-badge"'),
+  "Redesign 2026-12-06: hero deve ter o selo com a voz PROXITI.");
+assert(home.includes('class="hero-voice"'),
+  "Redesign 2026-12-06: hero deve ter a linha de voz PROXITI.");
+assert(home.includes("/assets/photos/cenario-diagnostico-canva.svg") &&
+  home.includes("/assets/photos/cenario-wifi-canva.svg") &&
+  home.includes("/assets/photos/cenario-seguranca-canva.svg") &&
+  home.includes("/assets/photos/em-casa-canva.svg"),
+  "Redesign 2026-12-06: carrossel e seção Em casa devem usar as fotos do Canva.");
 assert(home.includes('fonts.googleapis.com/css2?family=Inter')&&home.includes('family=Manrope'),
   "Homepage must load the new Inter + Manrope typography.");
 assert.equal((visualCss.match(/{/g)||[]).length,(visualCss.match(/}/g)||[]).length,
   "Premium visual stylesheet has unbalanced CSS blocks.");
+const redesignCss=read("assets/css/redesign-2026.css");
+assert.equal((redesignCss.match(/{/g)||[]).length,(redesignCss.match(/}/g)||[]).length,
+  "Redesign stylesheet has unbalanced CSS blocks.");
 for(const required of [
-  '--px-font-display:"Manrope"',
+  "@media (max-width:390px)",
+  "min-height:48px",
+  "overflow-x:clip",
+  "aspect-ratio:4/3",
+  "prefers-reduced-motion:reduce",
+  ".hero-badge",
+  ".hero-voice",
+]) assert(redesignCss.includes(required),
+  "Redesign stylesheet is missing a required mobile-first rule: "+required);
+for(const required of [
+  '--px-font-display:"Manrope"', 
   '.site-header{height:82px',
   '.hero{padding-top:calc(var(--header-h) + clamp(76px',
   '.scenario-card{grid-template-columns:minmax(0,1fr) minmax(0,.92fr)',
