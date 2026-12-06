@@ -46,7 +46,7 @@ for(const cssPath of ["assets/css/proxiti-ui.css","assets/css/site-refine.css"])
  const css=read(cssPath);
  assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length,cssPath+" possui CSS incompleto");
 }
-/* Contratos comerciais: o site público é exclusivamente B2B e a captura exige dados da empresa. */
+/* Escopo aprovado por Humberto em 2026-12-05: empresas e usuários domésticos. A captura exige dados da empresa só no caminho Empresa; o caminho Casa usa campos simples. O bloqueio antigo a oferta residencial não vale mais — o que continua bloqueado é o antigo catálogo B2C (/produtos/). */
 assert(home.includes("Gestão de TI, Suporte e Segurança para Micro e Pequenas Empresas"));
 /* Restauração aprovada por Humberto em 2026-12-05: textos anteriores a 450028a. */
 assert(home.includes("A TI da sua empresa sem interrupções, riscos ou custos de equipe interna."));
@@ -74,6 +74,19 @@ for(const required of ['Essencial','Profissional','Enterprise','Contratos person
 assert(!/Residências|Residencial|uso pessoal|atendimento em domicílio/i.test(home),"Página inicial ainda apresenta oferta B2C/residencial.");
 assert(!home.includes("/produtos/"),"Página inicial ainda aponta para produtos B2C.");
 assert(!sitemap.includes("/produtos/"),"Sitemap ainda indexa páginas B2C.");
+/* Oferta doméstica aprovada por Humberto em 2026-12-05: seção "PROXITI em casa", sem preço inventado. */
+assert(!home.includes("exclusivamente B2B"),"Página inicial ainda afirma atendimento exclusivamente B2B.");
+for(const required of ["Suporte de TI para micro e pequenas empresas — e também para o seu computador em casa.",
+  "PROXITI em casa","Suporte remoto para o seu computador","Wi-Fi e internet em casa",
+  "Backup de fotos e documentos","Segurança para a família",
+  "Computador novo ou formatado, pronto para usar","Aula prática, no seu ritmo",
+  "Atendimento doméstico com orçamento sob medida",
+  "Vocês atendem pessoa física, em casa?","Quanto custa o atendimento em casa?",
+  "Preciso assinar contrato mensal?",'name="publico"','value="casa"'])
+ assert(home.includes(required),"Página inicial: oferta doméstica ausente: "+required);
+assert(read("servicos/index.html").includes("PROXITI em casa"),"Serviços: entrada doméstica ausente.");
+assert(requests.includes("Usuário doméstico")&&requests.includes("Checkup em casa:"),
+  "O formulário deve rotular o chamado doméstico como casa.");
 new Script(requests,{filename:"site-requests.js"});
 assert(requests.includes('String(data.get("empresa")||"Não informada")'));
 assert(requests.includes('String(data.get("cargo")||"Não informado")'));
@@ -97,7 +110,7 @@ for(const page of htmlFiles()){
   assert(!/suporte\s+ilimitado|preço\s+fixo\s+sem\s+escopo|avaliação\s+inicial\s+gratuita|gratuita\s+de\s+20|20\s*minutos?/i.test(html),
     page+": promessa comercial antiga ou não aprovada.");
 }
-console.log("PROXITI: temas, scripts, formulário B2B, planos, SEO e remoção de rotas B2C validados.");
+console.log("PROXITI: temas, scripts, formulário Empresa/Casa, planos, SEO, oferta doméstica e remoção de rotas B2C validados.");
 
 
 /* Checkup B2B: CTA abre modal real e o formulário mantém confirmação honesta de agenda. */
