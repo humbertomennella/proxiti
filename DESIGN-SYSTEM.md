@@ -104,6 +104,26 @@ Quando um produto real já existir, **preferir prévias reais do próprio materi
 
 Para serviços, fotografias próprias de equipamentos ou ambientes podem ser adicionadas no futuro quando houver material real e autorização adequada. Não usar stock photo apenas para preencher espaço.
 
+## V4 — Redesign 2026-12-06
+
+Evolução da V3, não troca de marca: mesma paleta (grafite, azul, laranja),
+mesmas fontes (Inter + Manrope) e mesma honestidade comercial. O que muda:
+
+- **Imagens reais do tema:** fotos geradas no Canva substituem as ilustrações
+  SVG do hero, do carrossel de cenários e da seção "PROXITI em casa".
+  As fotos vivem em `assets/photos/*-canva.svg` (SVG que embute o JPEG
+  otimizado), porque o fluxo de publicação via API não aceita binário.
+  Logo oficial continua intacto (`assets/og-proxiti.jpg` / `favicon.svg`).
+- **Personalidade no texto:** hero, cenários, entrada, contato e rodapé falam
+  direto com a pessoa ("você"), sem jargão e sem vergonha de perguntar,
+  conforme o documento de identidade do Instagram. Preços e promessas
+  não mudam: R$ 500/mês só para empresas, avaliação gratuita de 20 min,
+  doméstico com orçamento sob medida.
+- **Camada visual nova:** `assets/css/redesign-2026.css`, mobile-first —
+  base no celular (botões mín. 48px, fonte 16px sem zoom, imagens com
+  `aspect-ratio` e `object-fit: cover`), breakpoints em 390px / 660px / 861px,
+  sem overflow horizontal, `prefers-reduced-motion` respeitado.
+
 ## Acessibilidade
 
 - contraste AA como mínimo;
