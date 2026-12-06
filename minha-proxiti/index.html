@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
 <link rel="stylesheet" href="/assets/css/minha-proxiti.css?v=20260928-1">
-<link rel="stylesheet" href="/assets/css/minha-proxiti-redesign.css?v=20260929-1">
+<link rel="stylesheet" href="/assets/css/minha-proxiti-redesign.css?v=20261206-1">
 <link rel="stylesheet" href="/assets/css/minha-proxiti-central-login.css?v=20260929-2">
 <link rel="stylesheet" href="/assets/css/minha-proxiti-portal.css?v=20260929-3">
 <link rel="stylesheet" href="/assets/css/minha-proxiti-chat.css?v=20260929-6">
@@ -122,7 +122,7 @@
 </section></div>
 </section>
 <section data-customer-panel="tickets" hidden aria-labelledby="customer-tickets-title">
-<div class="section-head"><div><span class="eyebrow">ACOMPANHAMENTO</span><h1 id="customer-tickets-title">Meus atendimentos</h1><p>Histórico e conversas dos chamados vinculados à sua conta, em qualquer dispositivo após entrar.</p></div><button class="primary" data-open-customer-request type="button">Novo pedido de suporte</button></div>
+<div class="section-head"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2 id="customer-tickets-title">Meus atendimentos</h2><p>Histórico e conversas dos chamados vinculados à sua conta, em qualquer dispositivo após entrar.</p></div><button class="primary" data-open-customer-request type="button">Novo pedido de suporte</button></div>
 <section class="customer-card"><h2>Trazer uma conversa antiga</h2><p>Se abriu atendimento pelo chat sem login, use a chave guardada neste navegador. Só vinculamos conversas quando você possui a chave privada do chamado e o endereço do atendimento corresponde ao da sua conta.</p><form id="customer-link-ticket-form" class="customer-form inline-form"><label>Conversa salva neste navegador<select id="customer-link-ticket" required><option value="">Selecione um chamado salvo</option></select></label><button class="secondary" type="submit">Vincular à minha conta</button></form><small>Se a conversa está em outro dispositivo, use aquele navegador para vinculá-la à conta.</small></section>
 <div id="customer-ticket-list" class="customer-card-grid"></div>
 <section id="customer-ticket-detail" class="customer-card" hidden aria-labelledby="customer-ticket-detail-title"><div class="section-head"><h2 id="customer-ticket-detail-title">Atendimento</h2><button id="customer-close-ticket" class="secondary">Voltar aos atendimentos</button></div>
@@ -131,7 +131,7 @@
 <div id="customer-detail-quotes" class="customer-quotes"></div>
 </section>
 </section>
-<section data-customer-panel="equipment" hidden aria-labelledby="customer-equipment-title"><div class="section-head"><div><span class="eyebrow">ORGANIZAÇÃO</span><h1 id="customer-equipment-title">Meus equipamentos</h1><p>Organize seus dispositivos sem guardar senhas, números de documentos ou outros dados desnecessários.</p></div></div>
+<section data-customer-panel="equipment" hidden aria-labelledby="customer-equipment-title"><div class="section-head"><div><span class="eyebrow">ORGANIZAÇÃO</span><h2 id="customer-equipment-title">Meus equipamentos</h2><p>Organize seus dispositivos sem guardar senhas, números de documentos ou outros dados desnecessários.</p></div></div>
 <div class="two-col"><section class="customer-card"><h2>Adicionar equipamento</h2><form id="customer-device-form" class="customer-form">
 <input id="customer-device-id" type="hidden"><label>Apelido do equipamento<input id="customer-device-label" minlength="2" maxlength="90" required placeholder="Ex.: Notebook de trabalho"></label>
 <label>Categoria<select id="customer-device-category"><option value="notebook">Notebook</option><option value="desktop">Desktop</option><option value="router">Roteador</option><option value="network">Equipamento de rede</option><option value="printer">Impressora</option><option value="phone">Celular</option><option value="other">Outro</option></select></label>
@@ -139,14 +139,14 @@
 <label>Observações úteis (opcional)<textarea id="customer-device-notes" maxlength="500" rows="2" placeholder="Ex.: sistema operacional e sintoma recorrente."></textarea></label>
 <button type="submit" class="primary">Salvar equipamento</button><button id="customer-device-clear" type="button" class="text-button">Limpar formulário</button></form></section>
 <section class="customer-card"><h2>Seus dispositivos</h2><div id="customer-device-list"></div></section></div></section>
-<section data-customer-panel="schedule" hidden aria-labelledby="customer-schedule-title"><div class="section-head"><div><span class="eyebrow">COMBINANDO O MELHOR HORÁRIO</span><h1 id="customer-schedule-title">Agendamentos</h1><p>Solicite um horário para um chamado aberto. O agendamento só estará confirmado depois da resposta da equipe.</p></div></div>
+<section data-customer-panel="schedule" hidden aria-labelledby="customer-schedule-title"><div class="section-head"><div><span class="eyebrow">COMBINANDO O MELHOR HORÁRIO</span><h2 id="customer-schedule-title">Agendamentos</h2><p>Solicite um horário para um chamado aberto. O agendamento só estará confirmado depois da resposta da equipe.</p></div></div>
 <div class="two-col"><section class="customer-card"><h2>Solicitar horário</h2><form id="customer-schedule-form" class="customer-form"><label>Chamado<select id="customer-schedule-ticket" required></select></label>
 <label>Modalidade<select id="customer-schedule-modality"><option value="remote">Remoto</option><option value="on_site">Presencial</option></select></label>
 <label>Data e horário de preferência<input id="customer-schedule-date" type="datetime-local" required></label>
 <label>Observação (opcional)<textarea id="customer-schedule-note" maxlength="500" rows="2" placeholder="Ex.: tenho disponibilidade à tarde."></textarea></label>
 <button type="submit" class="primary">Enviar pedido de horário</button></form></section>
 <section class="customer-card"><h2>Solicitações enviadas</h2><div id="customer-schedule-list"></div></section></div></section>
-<section data-customer-panel="professionals" hidden aria-labelledby="customer-professionals-title"><div class="section-head"><div><span class="eyebrow">GENTE QUE CONHECE SUA HISTÓRIA</span><h1 id="customer-professionals-title">Meus profissionais</h1><p>Se gostou de um atendimento, pode indicar aquele profissional como preferência. A PROXITI confirma disponibilidade e autorização antes de atribuir o chamado.</p></div></div>
+<section data-customer-panel="professionals" hidden aria-labelledby="customer-professionals-title"><div class="section-head"><div><span class="eyebrow">GENTE QUE CONHECE SUA HISTÓRIA</span><h2 id="customer-professionals-title">Meus profissionais</h2><p>Se gostou de um atendimento, pode indicar aquele profissional como preferência. A PROXITI confirma disponibilidade e autorização antes de atribuir o chamado.</p></div></div>
 <div class="two-col"><section class="customer-card"><h2>Preferência para um atendimento</h2><form id="customer-preference-form" class="customer-form">
 <label>Chamado<select id="customer-preference-ticket" required></select></label>
 <label>Profissional de preferência<select id="customer-preference-partner"><option value="">Sem preferência · a equipe escolhe</option></select></label>
@@ -157,7 +157,7 @@
 <label>Conte sua experiência (opcional)<textarea id="customer-rating-comment" rows="3" maxlength="500" placeholder="Sua avaliação ajuda a PROXITI a melhorar."></textarea></label>
 <button type="submit" class="primary">Enviar avaliação</button></form></section></div>
 <section class="customer-card"><h2>Profissionais disponíveis na rede</h2><div id="customer-partner-directory" class="customer-card-grid"></div></section></section>
-<section data-customer-panel="profile" hidden aria-labelledby="customer-profile-title"><div class="section-head"><div><span class="eyebrow">SUA CONTA</span><h1 id="customer-profile-title">Meu perfil</h1><p>Mantenha apenas as informações necessárias para o seu atendimento.</p></div></div>
+<section data-customer-panel="profile" hidden aria-labelledby="customer-profile-title"><div class="section-head"><div><span class="eyebrow">SUA CONTA</span><h2 id="customer-profile-title">Meu perfil</h2><p>Mantenha apenas as informações necessárias para o seu atendimento.</p></div></div>
 <div class="customer-profile-layout">
 <section class="customer-card customer-profile-card" aria-labelledby="customer-profile-details-title"><h2 id="customer-profile-details-title">Suas informações</h2>
 <form id="customer-profile-form" class="customer-form"><div class="customer-profile-fields">
