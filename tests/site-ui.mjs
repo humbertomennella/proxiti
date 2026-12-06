@@ -250,3 +250,18 @@ for(const [path,alt] of [
   assert(art.includes('viewBox="0 0 920 620"'),
     path+" must use the updated carousel artwork dimensions.");
 }
+
+/* Telefone PROXITI — correção 2026-12-06 (Humberto): o número é (41) 8823-5598.
+   Os links tel:/wa.me/ e o vCard usam +554188235598, que é exatamente esse número
+   (55 + 41 + 88235598). Nunca exibir "88235-5598" — foi o erro da PR #68. */
+for(const page of ["index.html","servicos/index.html","atendimento/index.html",
+  "privacidade/index.html","termos/index.html","contato-seguranca/index.html",
+  "cartao/index.html"]){
+  const html=read(page);
+  assert(!html.includes("88235-5598"),
+    page+": texto exibido com o número errado 88235-5598 (o correto é 8823-5598).");
+  assert(html.includes("(41) 8823-5598") || html.includes("+55 41 8823-5598"),
+    page+": deve exibir o telefone (41) 8823-5598.");
+}
+assert(home.includes('"telephone":"+55 41 8823-5598"'),
+  "JSON-LD da home deve declarar o telefone +55 41 8823-5598.");
