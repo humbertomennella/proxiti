@@ -48,6 +48,15 @@ for(const page of ["index.html","servicos/index.html","privacidade/index.html",
     !html.includes("Seja Parceiro"),
     page+": ainda contém link ou rótulo de recrutamento/parceria.");
 }
+/* Privacidade §10 sobre parcerias técnicas removida em 2026-12-06 (páginas de
+   parceria/carreira não existem mais): nenhuma menção a parceria pode voltar. */
+{
+  const priv=read("privacidade/index.html");
+  assert(!/parceri/i.test(priv),
+    "privacidade/index.html: ainda menciona parceria técnica.");
+  assert(priv.includes("<h2>10. Atualizações</h2>"),
+    "privacidade/index.html: seção 10 deve ser Atualizações após a remoção.");
+}
 assert(read("assets/css/style.css").includes('[data-theme="dark"]'));
 assert(read("assets/js/main.js").includes("proxiti-theme-v3"));
 for(const name of ["main.js","chat-widget.js","site-requests.js","support-thread.js"])
