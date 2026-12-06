@@ -13,7 +13,7 @@
      computadores continua visível para Casa, como "Quantos computadores em casa"). */
   function updatePublico(){
     const casa=form.querySelector('input[name="publico"]:checked')?.value==="casa";
-    form.querySelectorAll('[data-publico="empresa"]').forEach(el=>{el.hidden=casa;});
+    form.querySelectorAll('[data-publico="empresa"]').forEach(el=>{el.hidden=casa;el.classList.toggle("field-hidden",casa);});
     form.querySelectorAll("[data-label-empresa]").forEach(el=>{el.textContent=casa?el.dataset.labelCasa:el.dataset.labelEmpresa;});
     form.querySelectorAll("[data-placeholder-empresa]").forEach(el=>{el.placeholder=casa?el.dataset.placeholderCasa:el.dataset.placeholderEmpresa;});
     for(const id of ["empresa","cargo"]){

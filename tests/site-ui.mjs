@@ -101,6 +101,21 @@ assert(home.includes("Wi-Fi caindo / sinal fraco"),"Página inicial: opção de 
 for(const label of ['data-label-casa="Seu nome"','data-label-casa="E-mail"','data-label-casa="Telefone"','data-label-casa="Quantos computadores em casa"','data-label-casa="O que está acontecendo"','data-label-casa="O quanto isso atrapalha"','data-label-casa="Contexto"'])
   assert(home.includes(label),"Página inicial: rótulo de casa ausente: "+label);
 assert(!home.includes('<div class="field" data-publico="empresa"><label for="equipamento"'),"Página inicial: campo de computadores não pode ficar oculto para Casa.");
+/* Correção 2026-12-06 (teste interativo): campos [data-publico="empresa"]
+   (Cargo e Nome da empresa) continuavam visíveis para Casa porque
+   .field{display:grid} sobrepõe o [hidden] do navegador. A correção usa
+   regra CSS com !important + classe field-hidden no JS. */
+const styleCss=read("assets/css/style.css");
+assert(styleCss.includes("[hidden]{display:none!important}"),
+  "style.css deve forçar [hidden] com display:none!important.");
+assert(styleCss.includes(".field.field-hidden{display:none!important}"),
+  "style.css deve esconder .field.field-hidden.");
+assert(requests.includes('el.classList.toggle("field-hidden",casa)'),
+  "site-requests.js deve alternar a classe field-hidden conforme Empresa/Casa.");
+assert(home.includes('site-requests.js?v=20261206-5'),
+  "Home deve carregar site-requests.js com cache-busting (evita JS antigo em cache).");
+assert(home.includes('data-release="2026-12-06.5"'),
+  "Home deve declarar data-release 2026-12-06.5.");
 assert(requests.includes("dataset.labelCasa")&&requests.includes("data-label-empresa"),
   "site-requests.js deve trocar os rótulos conforme Empresa/Casa.");
 assert(requests.includes("Computadores em casa:"),"O chamado doméstico deve incluir a quantidade de computadores em casa.");
