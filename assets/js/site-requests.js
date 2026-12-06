@@ -6,6 +6,19 @@
   const cfg=window.PROXITI_SUPPORT;
   const endpoint=cfg?.url+"/functions/v1/proxiti-support";
   const tell=(msg)=>{if(status)status.textContent=msg;};
+  const perfilInput=form.querySelector('input[name="perfil"]');
+  /* Seletor Empresa/Casa: em casa, os campos da empresa somem e deixam de ser obrigatórios. */
+  function updatePublico(){
+    const casa=form.querySelector('input[name="publico"]:checked')?.value==="casa";
+    form.querySelectorAll('[data-publico="empresa"]').forEach(el=>{el.hidden=casa;});
+    for(const id of ["empresa","cargo","equipamento"]){
+      const field=form.querySelector("#"+id);
+      if(field)field.required=!casa;
+    }
+    if(perfilInput)perfilInput.value=casa?"Usuário doméstico":"Micro ou pequeno negócio";
+  }
+  form.querySelectorAll('input[name="publico"]').forEach(r=>r.addEventListener("change",updatePublico));
+  updatePublico();
   function storage(){
     for(const getStorage of [()=>window.localStorage,()=>window.sessionStorage]){
       try{const item=getStorage();item.setItem("__proxiti_storage_check","1");item.removeItem("__proxiti_storage_check");return item;}
@@ -19,13 +32,16 @@
     const stash=storage();
     const data=new FormData(form),send=form.querySelector('button[type="submit"]');
     if(!cfg?.url||!cfg?.publishableKey){tell("Sistema temporariamente indisponível. Entre em contato por e-mail.");return;}
+    const isCasa=String(data.get("publico")||"empresa")==="casa";
     const body={
       action:"create",source:"form",
       name:String(data.get("nome")||"").trim(),email:String(data.get("email")||"").trim(),
       phone:String(data.get("telefone")||"").trim(),company_website:String(data.get("company_website")||""),
-      customer_type:"Micro ou pequeno negócio",service_type:String(data.get("area")||""),
-      impact:String(data.get("impacto")||""),subject:"Checkup B2B: "+String(data.get("empresa")||"Empresa")+" — "+String(data.get("area")||"Gestão de TI"),
-      description:"Perfil: Micro ou pequeno negócio\nEmpresa: "+String(data.get("empresa")||"Não informada")+"\nCargo: "+String(data.get("cargo")||"Não informado")+"\nEstações de trabalho: "+String(data.get("equipamento")||"Não informado")+"\nImpacto: "+String(data.get("impacto")||"")+"\n\nContexto:\n"+String(data.get("sintoma")||"").trim(),
+      customer_type:isCasa?"Usuário doméstico":"Micro ou pequeno negócio",service_type:String(data.get("area")||""),
+      impact:String(data.get("impacto")||""),subject:isCasa?"Checkup em casa: "+String(data.get("area")||"Gestão de TI"):"Checkup B2B: "+String(data.get("empresa")||"Empresa")+" — "+String(data.get("area")||"Gestão de TI"),
+      description:isCasa
+        ?"Perfil: Usuário doméstico\nPrincipal necessidade: "+String(data.get("area")||"")+"\nImpacto: "+String(data.get("impacto")||"")+"\n\nContexto:\n"+String(data.get("sintoma")||"").trim()
+        :"Perfil: Micro ou pequeno negócio\nEmpresa: "+String(data.get("empresa")||"Não informada")+"\nCargo: "+String(data.get("cargo")||"Não informado")+"\nEstações de trabalho: "+String(data.get("equipamento")||"Não informado")+"\nImpacto: "+String(data.get("impacto")||"")+"\n\nContexto:\n"+String(data.get("sintoma")||"").trim(),
       privacy_accepted:data.get("privacidade")==="on"
     };
     send.disabled=true;tell("Registrando sua solicitação com segurança…");
@@ -50,8 +66,13 @@
         try{stash.setItem("proxiti_ticket_"+result.id,JSON.stringify({token:result.access_token,savedAt:Date.now()}));}
         catch{ /* O registro remoto não deve falhar por restrições de armazenamento local. */ }
       }
-      tell("Solicitação comercial #"+result.reference+" registrada. Abrindo o WhatsApp para combinar a avaliação inicial…");
-      const commercialMessage=[
+      tell("Solicitação "+(isCasa?"para casa":"comercial")+" #"+result.reference+" registrada. Abrindo o WhatsApp para combinar a avaliação inicial…");
+      const commercialMessage=isCasa?[
+        "Olá! Solicitei uma avaliação inicial de TI da Proxiti para minha casa.",
+        "Responsável: "+String(data.get("nome")||""),
+        "Principal necessidade: "+String(data.get("area")||""),
+        "Referência da solicitação: "+String(result.reference||"")
+      ].join("\n"):[
         "Olá! Solicitei uma avaliação inicial de TI da Proxiti.",
         "Empresa: "+String(data.get("empresa")||""),
         "Responsável: "+String(data.get("nome")||"")+" ("+String(data.get("cargo")||"")+")",

@@ -1,5 +1,5 @@
 # Matriz comercial e de preços PROXITI
-**Status: NÃO APROVADA.** Instrumento interno de decisão; não usar como tabela comercial final. O preço anunciado no site não comprova viabilidade financeira.
+**Status: PARCIALMENTE APROVADA em 2026-12-05.** Decisão registrada por Humberto: o valor empresarial publicado no site — contratos personalizados a partir de R$ 500/mês, com avaliação inicial de 20 minutos — fica aprovado como preço de partida para micro e pequenas empresas. Os demais campos desta matriz (custos, escopo detalhado, SLA, ferramentas) continuam pendentes e não autorizam venda fora do que está publicado. Para usuários domésticos não há preço aprovado: atendimento com orçamento sob medida, após avaliação.
 
 ## Regras
 1. Cada serviço precisa de custo, escopo, limites, capacidade e responsável.
@@ -37,10 +37,10 @@
 ## Cálculo e aprovação
 Calcular horas × custo/hora, ferramentas, licenças, armazenamento, fornecedores, deslocamento, materiais, taxas, impostos conforme orientação contábil, contingência e margem. Registrar aprovador, versão, data e revisão contábil/fiscal.
 
-O site público não deve anunciar um preço fixo enquanto escopo, custos, limites e margem não estiverem aprovados. Qualquer material antigo que cite R$ 500/mês deve ser considerado obsoleto e não aprovado.
+O site público anuncia, para empresas, contratos personalizados a partir de R$ 500/mês — valor aprovado em 2026-12-05. Nenhum outro preço fixo deve ser anunciado enquanto escopo, custos, limites e margem não estiverem aprovados. Para uso doméstico, nenhum preço fixo foi aprovado: orçamento sob medida, após avaliação.
 
 - Responsável pelo cálculo: [PENDENTE]
-- Aprovador comercial: [PENDENTE]
+- Aprovador comercial: Humberto Mennella (aprovação do valor empresarial de partida em 2026-12-05)
 - Revisão contábil/fiscal: [PENDENTE]
 - Versão/data aprovada: [PENDENTE]
 
