@@ -243,6 +243,11 @@ p:last-child{margin-bottom:0}
 .privacy-note svg{width:17px;height:17px;flex:0 0 auto;margin-top:2px;color:#67a2ff}
 .triage-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .field{display:grid;gap:7px}
+/* Correção 2026-12-06: o [hidden] do navegador perde para display:grid do autor
+   (.field), por isso Cargo/Nome da empresa continuavam visíveis para Casa.
+   Regra global com !important garante que qualquer elemento [hidden] suma. */
+[hidden]{display:none!important}
+.field.field-hidden{display:none!important}
 .field-full{grid-column:1/-1}
 .field label{color:#d7dfeb;font-size:.74rem;font-weight:750}
 .field input,.field select,.field textarea{width:100%;border:1px solid #34445c;border-radius:10px;background:#0d1625;color:#fff;padding:12px 13px;outline:none}
