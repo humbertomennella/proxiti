@@ -7,11 +7,16 @@
   const endpoint=cfg?.url+"/functions/v1/proxiti-support";
   const tell=(msg)=>{if(status)status.textContent=msg;};
   const perfilInput=form.querySelector('input[name="perfil"]');
-  /* Seletor Empresa/Casa: em casa, os campos da empresa somem e deixam de ser obrigatórios. */
+  /* Seletor Empresa/Casa: em casa, os campos da empresa somem e deixam de ser
+     obrigatórios, e os rótulos/placeholders dos campos compartilhados passam a
+     falar de casa (aprovado por Humberto em 2026-12-06, opção A: o campo de
+     computadores continua visível para Casa, como "Quantos computadores em casa"). */
   function updatePublico(){
     const casa=form.querySelector('input[name="publico"]:checked')?.value==="casa";
     form.querySelectorAll('[data-publico="empresa"]').forEach(el=>{el.hidden=casa;});
-    for(const id of ["empresa","cargo","equipamento"]){
+    form.querySelectorAll("[data-label-empresa]").forEach(el=>{el.textContent=casa?el.dataset.labelCasa:el.dataset.labelEmpresa;});
+    form.querySelectorAll("[data-placeholder-empresa]").forEach(el=>{el.placeholder=casa?el.dataset.placeholderCasa:el.dataset.placeholderEmpresa;});
+    for(const id of ["empresa","cargo"]){
       const field=form.querySelector("#"+id);
       if(field)field.required=!casa;
     }
@@ -40,7 +45,7 @@
       customer_type:isCasa?"Usuário doméstico":"Micro ou pequeno negócio",service_type:String(data.get("area")||""),
       impact:String(data.get("impacto")||""),subject:isCasa?"Checkup em casa: "+String(data.get("area")||"Gestão de TI"):"Checkup B2B: "+String(data.get("empresa")||"Empresa")+" — "+String(data.get("area")||"Gestão de TI"),
       description:isCasa
-        ?"Perfil: Usuário doméstico\nPrincipal necessidade: "+String(data.get("area")||"")+"\nImpacto: "+String(data.get("impacto")||"")+"\n\nContexto:\n"+String(data.get("sintoma")||"").trim()
+        ?"Perfil: Usuário doméstico\nPrincipal necessidade: "+String(data.get("area")||"")+"\nComputadores em casa: "+String(data.get("equipamento")||"Não informado")+"\nImpacto: "+String(data.get("impacto")||"")+"\n\nContexto:\n"+String(data.get("sintoma")||"").trim()
         :"Perfil: Micro ou pequeno negócio\nEmpresa: "+String(data.get("empresa")||"Não informada")+"\nCargo: "+String(data.get("cargo")||"Não informado")+"\nEstações de trabalho: "+String(data.get("equipamento")||"Não informado")+"\nImpacto: "+String(data.get("impacto")||"")+"\n\nContexto:\n"+String(data.get("sintoma")||"").trim(),
       privacy_accepted:data.get("privacidade")==="on"
     };
