@@ -95,6 +95,15 @@ for(const required of ["Suporte de TI para micro e pequenas empresas — e tamb�
   "Preciso assinar contrato mensal?",'name="publico"','value="casa"'])
  assert(home.includes(required),"Página inicial: oferta doméstica ausente: "+required);
 assert(read("servicos/index.html").includes("PROXITI em casa"),"Serviços: entrada doméstica ausente.");
+/* Formulário Empresa/Casa aprovado por Humberto em 2026-12-06 (opção A): rótulos
+   de casa, campo de computadores visível para Casa, opção de Wi-Fi. */
+assert(home.includes("Wi-Fi caindo / sinal fraco"),"Página inicial: opção de Wi-Fi ausente no campo de necessidade principal.");
+for(const label of ['data-label-casa="Seu nome"','data-label-casa="E-mail"','data-label-casa="Telefone"','data-label-casa="Quantos computadores em casa"','data-label-casa="O que está acontecendo"','data-label-casa="O quanto isso atrapalha"','data-label-casa="Contexto"'])
+  assert(home.includes(label),"Página inicial: rótulo de casa ausente: "+label);
+assert(!home.includes('<div class="field" data-publico="empresa"><label for="equipamento"'),"Página inicial: campo de computadores não pode ficar oculto para Casa.");
+assert(requests.includes("dataset.labelCasa")&&requests.includes("data-label-empresa"),
+  "site-requests.js deve trocar os rótulos conforme Empresa/Casa.");
+assert(requests.includes("Computadores em casa:"),"O chamado doméstico deve incluir a quantidade de computadores em casa.");
 assert(requests.includes("Usuário doméstico")&&requests.includes("Checkup em casa:"),
   "O formulário deve rotular o chamado doméstico como casa.");
 new Script(requests,{filename:"site-requests.js"});
