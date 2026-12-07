@@ -125,8 +125,8 @@ assert(requests.includes('el.classList.toggle("field-hidden",casa)'),
   "site-requests.js deve alternar a classe field-hidden conforme Empresa/Casa.");
 assert(home.includes('site-requests.js?v=20261206-5'),
   "Home deve carregar site-requests.js com cache-busting (evita JS antigo em cache).");
-assert(home.includes('data-release="2026-12-06.6"'),
-  "Home deve declarar data-release 2026-12-06.6.");
+assert(home.includes('data-release="2026-12-06.7"'),
+  "Home deve declarar data-release 2026-12-06.7.");
 assert(requests.includes("dataset.labelCasa")&&requests.includes("data-label-empresa"),
   "site-requests.js deve trocar os rótulos conforme Empresa/Casa.");
 assert(requests.includes("Computadores em casa:"),"O chamado doméstico deve incluir a quantidade de computadores em casa.");
@@ -347,3 +347,72 @@ assert(services.includes("R$ 2.500–4.000")&&services.includes("R$ 590–990/m�
   "Serviços: tabela de preços de IA/automação ausente.");
 assert(services.includes("R$ 2.900")&&services.includes("R$ 4.500")&&services.includes("R$ 1.900"),
   "Serviços: exemplos por segmento ausentes.");
+
+/* Reformulação 2026-12-06 (páginas restantes): atendimento, privacidade, termos,
+   contato-seguranca, cartão e 404 no posicionamento de IA/automação. Home e
+   /servicos/ já estavam no novo posicionamento (PR #73); aqui só o data-release
+   avança para 2026-12-06.7. Nada pode prometer plantão 24h, SLA fora do horário
+   comercial ou resultado garantido; o telefone (41) 8823-5598 nunca muda. */
+const atendimento=read("atendimento/index.html");
+for(const required of [
+  "Atendimento com IA e humano",
+  "Pergunta simples, resposta na hora.",
+  "O QUE O AGENTE RESPONDE",
+  "HORÁRIO DE ATENDIMENTO",
+  "próximo dia útil",
+  "horário comercial combinado",
+  "Não há plantão 24h",
+  "wa.me/554188235598"])
+ assert(atendimento.includes(required),"Reformulação 2026-12-06: atendimento sem o posicionamento IA+humano: "+required);
+assert(atendimento.includes('id="support-start"')&&atendimento.includes('id="support-conversation"')&&atendimento.includes('id="customer-reply"'),
+  "Reformulação 2026-12-06: atendimento não pode quebrar o formulário e o chat.");
+assert(atendimento.includes("/assets/js/support-thread.js"),
+  "Reformulação 2026-12-06: atendimento deve carregar o script do chat.");
+const priv2=read("privacidade/index.html");
+for(const required of [
+  "<h2>11. WhatsApp</h2>",
+  "<h2>12. IA e automação</h2>",
+  "não vende dados",
+  "Configurar e operar agentes de atendimento e automações autorizadas pelo cliente.",
+  "Você pode pedir atendimento humano a qualquer momento."])
+ assert(priv2.includes(required),"Reformulação 2026-12-06: privacidade sem a cobertura de IA/WhatsApp: "+required);
+const termos=read("termos/index.html");
+for(const required of [
+  "<h2>10. Atendimento com IA</h2>",
+  "<h2>11. IA e automação contratadas</h2>",
+  "<h2>12. Horário de atendimento</h2>",
+  "não promete resultado",
+  "Não há plantão 24h",
+  "O primeiro mês inclui ajuste sem custo"])
+ assert(termos.includes(required),"Reformulação 2026-12-06: termos sem as seções de IA/automação: "+required);
+const contatoSeg=read("contato-seguranca/index.html");
+for(const required of [
+  "<h2>Golpes usando o nome da PROXITI</h2>",
+  "nunca pede senha",
+  "Mensagens automáticas, agentes ou perfis que se apresentem como PROXITI sem serem da PROXITI."])
+ assert(contatoSeg.includes(required),"Reformulação 2026-12-06: contato-seguranca sem a cobertura de golpes/IA: "+required);
+for(const required of [
+  "Tempo devolvido, dinheiro economizado.",
+  "Agente de IA no WhatsApp",
+  "Preço publicado antes da conversa"])
+ assert(card.includes(required),"Reformulação 2026-12-06: cartão sem o novo posicionamento: "+required);
+assert(read("404.html").includes("serviços de IA e automação"),
+  "Reformulação 2026-12-06: 404 sem o novo posicionamento.");
+assert(sitemap.includes("<loc>https://proxiti.com.br/privacidade/</loc><lastmod>2026-12-06</lastmod>")&&
+  sitemap.includes("<loc>https://proxiti.com.br/termos/</loc><lastmod>2026-12-06</lastmod>")&&
+  sitemap.includes("<loc>https://proxiti.com.br/contato-seguranca/</loc><lastmod>2026-12-06</lastmod>"),
+  "Sitemap: lastmod das páginas reformuladas deve ser 2026-12-06.");
+assert(services.includes('data-release="2026-12-06.7"'),
+  "Serviços deve declarar data-release 2026-12-06.7.");
+/* Varredura final: número errado e promessas proibidas não podem existir em nenhuma página pública. */
+for(const page of ["index.html","servicos/index.html","atendimento/index.html",
+  "privacidade/index.html","termos/index.html","contato-seguranca/index.html",
+  "cartao/index.html","404.html"]){
+  const html=read(page);
+  assert(!html.includes("88235-5598"),page+": número errado 88235-5598.");
+  assert(!/suporte 24\/7|SLA de minutos/i.test(html),
+    page+": promessa de plantão/SLA proibida.");
+  assert(!/garantimos (economia|resultado|retorno)|dobrar suas vendas|zero faltas/i.test(html),
+    page+": promessa de resultado proibida.");
+}
+console.log("PROXITI: páginas restantes reformuladas para IA/automação (2026-12-06.7).");
