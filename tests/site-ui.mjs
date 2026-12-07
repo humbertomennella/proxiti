@@ -28,10 +28,12 @@ for(const photo of ["assets/photos/hero-canva.svg","assets/photos/cenario-diagno
     photo+" deve embutir a foto em JPEG.");
 }
 const home=read("index.html");
-assert(home.includes("/assets/photos/hero-canva.svg"), "Redesign 2026-12-06: home deve usar a foto do hero gerada no Canva.");
+assert(!home.includes("/assets/photos/hero-canva.svg"), "Reformulação total Parte 02: a imagem de suporte saiu do hero.");
+assert(home.includes("/assets/photos/banana-02-agente-ia.svg"), "Reformulação total Parte 02: o hero usa a foto do agente de IA.");
 assert(!home.includes("/assets/illustrations/diagnostico-proxiti.svg"));
 assert(!home.includes('class="hero-note"'));
-assert.equal((home.match(/class="entry-card plan-card/g)||[]).length,6,"A home deve listar os seis planos de preço.");
+assert(home.includes('<table class="pricing-table"'), "Reformulação total Parte 02: preços em uma só tabela, não em cartões.");
+assert.equal((home.match(/<tr><td>/g)||[]).length,6,"A tabela de preços deve listar os seis serviços.");
 assert(home.includes('class="hero-actions px-cluster"'));
 for(const name of ["parcerias-rede.svg","parcerias-modelo.svg","parcerias-capacitacao.svg","parcerias-ingresso.svg"]){
  const art=read("assets/illustrations/"+name);
@@ -98,17 +100,14 @@ assert(requests.includes('String(data.get("empresa")||"Não informada")')&&
   "O payload B2B deve incluir empresa, estações e necessidade principal.");
 assert(home.includes('href="/atendimento/?chat=1" data-open-chat'), "O botão de chat precisa ter um destino funcional sem JavaScript.");
 assert(home.includes('id="precos"')&&home.includes("Plano Essencial")===false);
-for(const required of ['Escritórios de Contabilidade e Advocacia','Clínicas de Saúde e Laboratórios','Corretoras de Seguros e Financeiras','Serviços e Comércio Geral','name="empresa"','name="cargo"','1-5','6-15','16-30','30+','Backup/Segurança','Computadores lentos/travando','Sem suporte técnico rápido','Quero organizar minha infraestrutura'])
+for(const required of ['name="empresa"','name="cargo"','1-5','6-15','16-30','30+','Backup/Segurança','Computadores lentos/travando','Sem suporte técnico rápido','Quero organizar minha infraestrutura'])
  assert(home.includes(required),"Página inicial: conteúdo B2B ausente: "+required);
 assert(!/Residências|Residencial|uso pessoal|atendimento em domicílio/i.test(home),"Página inicial ainda apresenta oferta B2C/residencial.");
 assert(!home.includes("/produtos/"),"Página inicial ainda aponta para produtos B2C.");
 assert(!sitemap.includes("/produtos/"),"Sitemap ainda indexa páginas B2C.");
 /* Oferta doméstica aprovada por Humberto em 2026-12-05: seção "PROXITI em casa", sem preço inventado. */
 assert(!home.includes("exclusivamente B2B"),"Página inicial ainda afirma atendimento exclusivamente B2B.");
-for(const required of ["Suporte de TI para micro e pequenas empresas — e também para o seu computador em casa.",
-  "PROXITI em casa","Suporte remoto para o seu computador","Wi-Fi e internet em casa",
-  "Backup de fotos e documentos","Segurança para a família",
-  "Computador novo ou formatado, pronto para usar","Aula prática, no seu ritmo",
+for(const required of ["PROXITI em casa","Computador e Wi-Fi","Fotos e backup","Segurança e aula",
   "Atendimento doméstico com orçamento sob medida",
   'name="publico"','value="casa"'])
  assert(home.includes(required),"Página inicial: oferta doméstica ausente: "+required);
@@ -140,8 +139,12 @@ assert(requests.includes('el.classList.toggle("field-hidden",casa)'),
   "site-requests.js deve alternar a classe field-hidden conforme Empresa/Casa.");
 assert(home.includes('site-requests.js?v=20261206-5'),
   "Home deve carregar site-requests.js com cache-busting (evita JS antigo em cache).");
-assert(home.includes('data-release="2026-12-06.9"'),
-  "Home deve declarar data-release 2026-12-06.9.");
+assert(home.includes('data-release="2026-12-07.1"'),
+  "Home deve declarar data-release 2026-12-07.1.");
+assert(!home.includes("Suporte de TI para micro e pequenas empresas"),
+  "Reformulação total Parte 02: a linha de suporte do hero saiu.");
+assert(!home.includes('class="para-quem'),
+  "Reformulação total Parte 02: o bloco Para quem saiu da home.");
 assert(requests.includes("dataset.labelCasa")&&requests.includes("data-label-empresa"),
   "site-requests.js deve trocar os rótulos conforme Empresa/Casa.");
 assert(requests.includes("Computadores em casa:"),"O chamado doméstico deve incluir a quantidade de computadores em casa.");
@@ -205,20 +208,19 @@ assert(!read("assets/css/style.css").includes("pc-mini-gallery"));
 assert(!home.includes("/assets/products/"));
 
 /* Consistência dos serviços de IA: títulos e descrições não podem divergir.
-   Reformulação 2026-12-06: os quatro painéis da home são os serviços de IA/automação
-   (o suporte de TI vira porta de entrada e base; a margem é IA/automação). */
+   Reformulação total Parte 02: três painéis de IA/automação; a TI gerenciada
+   vira bloco curto de base no fim da seção, não um 4º serviço. */
 const servicePanels=home.split('<article class="service-panel reveal">').slice(1).map(part=>part.split("</article>")[0]);
-assert.equal(servicePanels.length,4,"A home deve apresentar quatro serviços de IA/automação.");
+assert.equal(servicePanels.length,3,"A home deve apresentar três serviços de IA/automação.");
 assert(servicePanels[0].includes("Agente de IA no WhatsApp"));
 assert(servicePanels[0].includes("R$ 2.500–4.000")&&servicePanels[0].includes("R$ 590–990/mês"));
 assert(servicePanels[1].includes("Automação simples"));
 assert(servicePanels[1].includes("R$ 1.500–2.500")&&servicePanels[1].includes("R$ 300–500/mês"));
 assert(servicePanels[2].includes("Automação de processo médio"));
 assert(servicePanels[2].includes("R$ 4.000–8.000")&&servicePanels[2].includes("R$ 990–1.500/mês"));
-assert(servicePanels[3].includes("TI gerenciada + IA"));
-assert(servicePanels[3].includes("R$ 500/mês"));
+assert(home.includes('<div class="service-base reveal">')&&home.includes("A base:")&&home.includes("a partir de R$ 500/mês"),
+  "Reformulação total Parte 02: TI gerenciada vira bloco curto de base, não 4º serviço.");
 assert(home.includes("Prevenção antes da interrupção"));
-assert(home.includes("Backup gerenciado e rotina de recuperação."));
 assert(home.includes("R$ 500/mês"));
 assert(services.includes("<h2>Backup, recuperação e organização de acessos</h2>"));
 assert(services.includes("Planejamento e organização de cópias de segurança, recuperação de dados e acessos essenciais para reduzir a dependência de um único dispositivo ou conta."));
@@ -239,7 +241,7 @@ for(const [page,url] of [
 }
 assert(!read("termos/index.html").includes("Produtos digitais"));
 assert(!read("404.html").includes("catálogo de produtos"));
-assert(sitemap.includes("<loc>https://proxiti.com.br/</loc><lastmod>2026-12-06</lastmod>"),"Sitemap: data da home deve refletir a última revisão de conteúdo.");
+assert(sitemap.includes("<loc>https://proxiti.com.br/</loc><lastmod>2026-12-07</lastmod>"),"Sitemap: data da home deve refletir a última revisão de conteúdo.");
 assert(sitemap.includes("<loc>https://proxiti.com.br/servicos/</loc><lastmod>2026-12-06</lastmod>"),"Sitemap: data da página de serviços deve refletir a última revisão de conteúdo.");
 assert(services.includes("R$ 500/mês"),"Restauração aprovada 2026-12-05: preço R$ 500/mês restaurado em Serviços.");
 assert(services.includes("<h2>Suporte técnico remoto e presencial ágil</h2>"),"Título restaurado do suporte técnico não foi preservado.");
@@ -372,6 +374,25 @@ assert(!home.includes('id="dor"')&&!home.includes('id="cenarios"')&&!home.includ
   "A home não pode manter as seções removidas na reestruturação de 6 seções.");
 assert(home.includes('id="exemplos"')&&home.includes('id="ia"'),
   "Reformulação 2026-12-06: seções de exemplos e IA ausentes.");
+/* Reformulação total Parte 02 (2026-12-07.1, aprovada por Humberto em
+   2026-12-07): posicionamento novo no hero, 4 passos como linha curta,
+   exemplos com "o que o dono percebe no 1º mês" e contato reescrito. */
+assert(home.includes("IA e automação para pequenas empresas de Curitiba"),
+  "Reformulação total Parte 02: kicker do hero com o posicionamento novo.");
+assert(home.includes("A PROXITI coloca um agente de IA no seu WhatsApp e automatiza o processo repetitivo"),
+  "Reformulação total Parte 02: texto do hero com o posicionamento novo.");
+assert(home.includes("Diagnóstico gratuito (20 min) → Teste de 7 dias → No ar em 1 a 3 semanas → 30 dias de ajuste incluído."),
+  "Reformulação total Parte 02: 4 passos como linha curta no hero.");
+assert(home.includes('id="como-funciona"'),
+  "Reformulação total Parte 02: a linha de passos mantém o id como-funciona (links de navegação das demais páginas).");
+for(const required of ["No 1º mês, o dono percebe: menos ligação de confirmação e menos falta.",
+  "No 1º mês, o dono percebe: menos telefone perguntando “e o meu documento?”.",
+  "No 1º mês, o dono percebe: menos erro de pedido e menos produto faltando na prateleira."])
+ assert(home.includes(required),"Reformulação total Parte 02: exemplo sem a linha do 1º mês: "+required);
+assert(home.includes('<h2 id="contato-title">Fale com a PROXITI.</h2>'),
+  "Reformulação total Parte 02: título da seção de contato.");
+assert(home.includes("Você conta onde perde tempo; a gente mapeia 1 processo e diz o que automatizar primeiro"),
+  "Reformulação total Parte 02: texto da seção de contato.");
 assert(!/suporte 24\/7|SLA de minutos|plantão 24 horas/i.test(home),
   "Reformulação 2026-12-06: a home não pode prometer plantão 24h ou SLA fora do horário comercial.");
 /* Serviços: mesma tabela de preços e exemplos, coerente com a home. */
@@ -453,4 +474,4 @@ for(const page of ["index.html","servicos/index.html","atendimento/index.html",
   assert(!/garantimos (economia|resultado|retorno)|dobrar suas vendas|zero faltas/i.test(html),
     page+": promessa de resultado proibida.");
 }
-console.log("PROXITI: home em 6 seções, dúvidas e simulador (2026-12-06.9).");
+console.log("PROXITI: home em 6 seções, dúvidas e simulador (2026-12-07.1).");
