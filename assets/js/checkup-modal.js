@@ -2,8 +2,8 @@
   "use strict";
   const dialog = document.querySelector("#checkup-modal");
   const content = document.querySelector("#checkup-modal-content");
-  const triage = document.querySelector("#pre-diagnostico .triage-wrap");
-  const section = document.querySelector("#pre-diagnostico .container");
+  const triage = document.querySelector("#contato .triage-wrap");
+  const section = document.querySelector("#contato .container");
   if (!dialog || !content || !triage || !section || typeof dialog.showModal !== "function") return;
 
   const originalNextSibling = triage.nextSibling;
