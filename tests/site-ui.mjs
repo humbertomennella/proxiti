@@ -66,11 +66,13 @@ for(const cssPath of ["assets/css/proxiti-ui.css","assets/css/site-refine.css"])
  assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length,cssPath+" possui CSS incompleto");
 }
 /* Escopo aprovado por Humberto em 2026-12-05: empresas e usuários domésticos. A captura exige dados da empresa só no caminho Empresa; o caminho Casa usa campos simples. O bloqueio antigo a oferta residencial não vale mais — o que continua bloqueado é o antigo catálogo B2C (/produtos/). */
-assert(home.includes("Gestão de TI, Suporte e Segurança para Micro e Pequenas Empresas"));
-/* Restauração aprovada por Humberto em 2026-12-05: textos anteriores a 450028a. */
-assert(home.includes("A TI da sua empresa sem interrupções, riscos ou custos de equipe interna."));
-assert(home.includes("Garantimos a continuidade, segurança e suporte técnico da sua pequena empresa com um modelo de assinatura mensal sob medida."));
-assert(home.includes("Solicitar avaliação inicial de TI"));
+/* Reformulação 2026-12-06 (posicionamento IA/automação): hero, serviços, preços e FAQ
+   mudaram para o novo posicionamento; o que permanece da restauração de 2026-12-05 é
+   o formulário Empresa/Casa, o modal de checkup, a avaliação gratuita (20 min),
+   o telefone (41) 8823-5598 e a oferta doméstica. */
+assert(home.includes("PROXITI | IA e automação para PMEs de Curitiba — tempo devolvido, dinheiro economizado"));
+assert(home.includes("Menos tempo perdido no WhatsApp. Mais dinheiro no fim do mês."));
+assert(home.includes("Agendar diagnóstico gratuito (20 min)"));
 assert(home.includes("Falar com um Especialista no WhatsApp"));
 assert(home.includes("Solicitar avaliação inicial gratuita (20 min)"), "Restauração aprovada 2026-12-05: CTA de avaliação gratuita (20 min) restaurado.");
 assert(home.includes('<h2 id="checkup-modal-title">Solicite uma avaliação inicial gratuita de 20 minutos</h2>'),
@@ -87,8 +89,8 @@ assert(requests.includes('String(data.get("empresa")||"Não informada")')&&
   requests.includes('String(data.get("area")||"")'),
   "O payload B2B deve incluir empresa, estações e necessidade principal.");
 assert(home.includes('href="/atendimento/?chat=1" data-open-chat'), "O botão de chat precisa ter um destino funcional sem JavaScript.");
-assert(home.includes('id="planos"')&&home.includes("Plano Essencial")===false);
-for(const required of ['Essencial','Profissional','Enterprise','Contratos personalizados a partir de R$ 500/mês, baseados no volume de estações de trabalho e no escopo contratado','Escritórios de Contabilidade e Advocacia','Clínicas de Saúde e Laboratórios','Corretoras de Seguros e Financeiras','Serviços e Comércio Geral','name="empresa"','name="cargo"','1-5','6-15','16-30','30+','Backup/Segurança','Computadores lentos/travando','Sem suporte técnico rápido','Quero organizar minha infraestrutura'])
+assert(home.includes('id="precos"')&&home.includes("Plano Essencial")===false);
+for(const required of ['Escritórios de Contabilidade e Advocacia','Clínicas de Saúde e Laboratórios','Corretoras de Seguros e Financeiras','Serviços e Comércio Geral','name="empresa"','name="cargo"','1-5','6-15','16-30','30+','Backup/Segurança','Computadores lentos/travando','Sem suporte técnico rápido','Quero organizar minha infraestrutura'])
  assert(home.includes(required),"Página inicial: conteúdo B2B ausente: "+required);
 assert(!/Residências|Residencial|uso pessoal|atendimento em domicílio/i.test(home),"Página inicial ainda apresenta oferta B2C/residencial.");
 assert(!home.includes("/produtos/"),"Página inicial ainda aponta para produtos B2C.");
@@ -123,8 +125,8 @@ assert(requests.includes('el.classList.toggle("field-hidden",casa)'),
   "site-requests.js deve alternar a classe field-hidden conforme Empresa/Casa.");
 assert(home.includes('site-requests.js?v=20261206-5'),
   "Home deve carregar site-requests.js com cache-busting (evita JS antigo em cache).");
-assert(home.includes('data-release="2026-12-06.5"'),
-  "Home deve declarar data-release 2026-12-06.5.");
+assert(home.includes('data-release="2026-12-06.6"'),
+  "Home deve declarar data-release 2026-12-06.6.");
 assert(requests.includes("dataset.labelCasa")&&requests.includes("data-label-empresa"),
   "site-requests.js deve trocar os rótulos conforme Empresa/Casa.");
 assert(requests.includes("Computadores em casa:"),"O chamado doméstico deve incluir a quantidade de computadores em casa.");
@@ -187,18 +189,22 @@ assert(!read("assets/js/main.js").includes("data-checkout"));
 assert(!read("assets/css/style.css").includes("pc-mini-gallery"));
 assert(!home.includes("/assets/products/"));
 
-/* Consistência dos pilares comerciais: títulos e descrições não podem divergir. */
+/* Consistência dos serviços de IA: títulos e descrições não podem divergir.
+   Reformulação 2026-12-06: os quatro painéis da home são os serviços de IA/automação
+   (o suporte de TI vira porta de entrada e base; a margem é IA/automação). */
 const servicePanels=home.split('<article class="service-panel reveal">').slice(1).map(part=>part.split("</article>")[0]);
-assert.equal(servicePanels.length,4,"A home deve apresentar quatro pilares de serviço.");
-assert(servicePanels[1].includes("Segurança &amp; Proteção contra Ransomware"));
+assert.equal(servicePanels.length,4,"A home deve apresentar quatro serviços de IA/automação.");
+assert(servicePanels[0].includes("Agente de IA no WhatsApp"));
+assert(servicePanels[0].includes("R$ 2.500–4.000")&&servicePanels[0].includes("R$ 590–990/mês"));
+assert(servicePanels[1].includes("Automação simples"));
+assert(servicePanels[1].includes("R$ 1.500–2.500")&&servicePanels[1].includes("R$ 300–500/mês"));
+assert(servicePanels[2].includes("Automação de processo médio"));
+assert(servicePanels[2].includes("R$ 4.000–8.000")&&servicePanels[2].includes("R$ 990–1.500/mês"));
+assert(servicePanels[3].includes("TI gerenciada + IA"));
+assert(servicePanels[3].includes("R$ 500/mês"));
 assert(home.includes("Prevenção antes da interrupção"));
 assert(home.includes("Backup gerenciado e rotina de recuperação."));
 assert(home.includes("R$ 500/mês"));
-assert(servicePanels[1].includes("phishing")&&servicePanels[1].includes("autenticação"));
-assert(servicePanels[2].includes("Manutenção Preventiva &amp; Monitoramento"));
-assert(servicePanels[2].includes("Revisões periódicas e acompanhamento compatível com o contrato para identificar sinais de falha antes que interrompam a operação."));
-assert(servicePanels[3].includes("Consultoria e Infraestrutura em Nuvem"));
-assert(servicePanels[3].includes("servidores")&&servicePanels[3].includes("serviços em nuvem"));
 assert(services.includes("<h2>Backup, recuperação e organização de acessos</h2>"));
 assert(services.includes("Planejamento e organização de cópias de segurança, recuperação de dados e acessos essenciais para reduzir a dependência de um único dispositivo ou conta."));
 assert(!services.includes("<li>Quedas de conexão, lentidão ou cobertura inadequada no ambiente empresarial.</li><li>Quedas, oscilação ou dispositivos que perdem conexão.</li>"));
@@ -298,3 +304,46 @@ for(const page of ["index.html","servicos/index.html","atendimento/index.html",
 }
 assert(home.includes('"telephone":"+55 41 8823-5598"'),
   "JSON-LD da home deve declarar o telefone +55 41 8823-5598.");
+
+/* Reformulação IA/automação 2026-12-06: preços publicados, exemplos por segmento,
+   simulador de economia, FAQ de objeções e CTA de diagnóstico gratuito.
+   Números da seção 1.4/1.5/3.6 do documento de reformulação; o exemplo da clínica
+   é marcado como exemplo/estimativa, nunca como resultado garantido. */
+for(const required of [
+  "Diagnóstico de automação","Automação simples","Agente de IA no WhatsApp",
+  "Automação de processo médio","TI gerenciada + IA","Workshop",
+  "R$ 1.500–2.500","R$ 300–500/mês","R$ 2.500–4.000","R$ 590–990/mês",
+  "R$ 4.000–8.000","R$ 990–1.500/mês","R$ 1.500–3.000","R$ 150–200/h",
+  "A partir de R$ 500/mês"])
+ assert(home.includes(required),"Reformulação 2026-12-06: preço publicado ausente na home: "+required);
+for(const required of [
+  "Clínica odontológica","Escritório de contabilidade","Minimercado",
+  "R$ 2.900","R$ 690/mês","R$ 4.500","R$ 990/mês","R$ 1.900","R$ 390/mês"])
+ assert(home.includes(required),"Reformulação 2026-12-06: exemplo por segmento ausente na home: "+required);
+assert(home.includes('id="simulador"')&&home.includes("2,2 meses")&&home.includes("R$ 12.652"),
+  "Reformulação 2026-12-06: simulador com o exemplo da clínica ausente.");
+assert(home.includes("Exemplo com valores estimados, não resultado garantido"),
+  "Reformulação 2026-12-06: o exemplo do simulador deve ser marcado como estimativa.");
+assert(!/garantimos (economia|resultado|retorno)/i.test(home),
+  "Reformulação 2026-12-06: a home não pode prometer economia ou resultado garantido.");
+for(const required of [
+  "IA é coisa de empresa grande?","E se a IA responder errado?",
+  "E se parar de funcionar?","Meus dados vão para onde?"])
+ assert(home.includes(required),"Reformulação 2026-12-06: objeção de IA ausente no FAQ: "+required);
+assert(home.includes("wa.me/554188235598"),
+  "Reformulação 2026-12-06: link de WhatsApp wa.me/554188235598 ausente.");
+assert(home.includes('id="dor"')&&home.includes("Onde o tempo da sua empresa está indo embora."),
+  "Reformulação 2026-12-06: seção de dor ausente.");
+assert(home.includes('id="exemplos"')&&home.includes('id="ia"'),
+  "Reformulação 2026-12-06: seções de exemplos e IA ausentes.");
+assert(!/suporte 24\/7|SLA de minutos|plantão 24 horas/i.test(home),
+  "Reformulação 2026-12-06: a home não pode prometer plantão 24h ou SLA fora do horário comercial.");
+/* Serviços: mesma tabela de preços e exemplos, coerente com a home. */
+assert(services.includes("Agente de IA no WhatsApp")&&services.includes("Automação de processos repetitivos"),
+  "Serviços: seção de IA/automação ausente.");
+assert(services.includes("R$ 2.500–4.000")&&services.includes("R$ 590–990/mês")&&
+  services.includes("R$ 1.500–2.500")&&services.includes("R$ 300–500/mês")&&
+  services.includes("R$ 4.000–8.000")&&services.includes("R$ 990–1.500/mês"),
+  "Serviços: tabela de preços de IA/automação ausente.");
+assert(services.includes("R$ 2.900")&&services.includes("R$ 4.500")&&services.includes("R$ 1.900"),
+  "Serviços: exemplos por segmento ausentes.");
