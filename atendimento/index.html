@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-release="2026-12-07.2">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0e1725">
-<meta name="description" content="Atendimento da PROXITI com IA e humano: o agente responde dúvidas simples na hora e passa para a equipe o que precisa de uma pessoa. Curitiba/PR.">
+<meta name="description" content="Atendimento PROXITI em 3 entradas: teste o agente de IA, abra um chamado de suporte se já é cliente, ou acompanhe tudo no portal Minha PROXITI. Curitiba/PR.">
 <script>if(new URLSearchParams(location.search).get("embed")==="1"){document.documentElement.classList.add("embedded");document.documentElement.dataset.theme=new URLSearchParams(location.search).get("theme")==="dark"?"dark":"light"}</script>
-<title>Atendimento com IA e humano | PROXITI</title>
+<title>Atendimento: agente de IA, suporte ou portal | PROXITI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -14,19 +14,71 @@
 <link rel="stylesheet" href="/assets/css/proxiti-ui.css">
 <link rel="stylesheet" href="/assets/css/support-embed-theme.css?v=20260929-1">
 <link rel="stylesheet" href="/assets/css/support-composer.css?v=20260929-4">
+<link rel="stylesheet" href="/assets/css/efeitos-ia.css">
+<style>
+/* Atendimento em 3 entradas — 2026-12-07.2 (reformulação total).
+   Paleta V3 do site; nada aqui altera CSS compartilhado. */
+.caminhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin:0 0 23px}
+.caminho-card{padding:22px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(140deg,#172a40,#101e30)}
+.caminho-card .support-kicker{display:block;margin-bottom:10px}
+.caminho-card h2{margin:0 0 10px;font-size:1.25rem;letter-spacing:-.03em;line-height:1.25}
+.caminho-card p{margin:0 0 16px;color:var(--muted);font-size:.83rem;line-height:1.6}
+.caminho-cta{display:inline-block;padding:11px 16px;border-radius:10px;background:#89bdff;color:#06182a;font-weight:800;font-size:.84rem;text-decoration:none}
+.caminho-cta:hover{background:#b9daff}
+.caminho-cta--ghost{background:transparent;color:#acd9ff;border:1px solid #4c6580}
+.caminho-cta--ghost:hover{background:#172e47}
+.caminho-note{margin:12px 0 0;color:#859fba;font-size:.75rem;line-height:1.5}
+.caminho-note a{color:#acd9ff}
+.chat-context{margin:0 0 18px;padding:12px 15px;border:1px solid #42617e;border-radius:10px;background:#122c47;color:#c7def1;font-size:.82rem;line-height:1.6}
+@media(max-width:870px){.caminhos{grid-template-columns:1fr}}
+html.embedded .caminhos,html.embedded .chat-context,html.embedded .agente-demo-secao{display:none!important}
+</style>
 <script src="/assets/js/support-config.js" defer></script>
 <script src="/assets/js/support-thread.js?v=20260929-4" defer></script>
 <script src="/assets/js/support-embed-theme.js?v=20260929-1" defer></script>
+<script src="/assets/js/agente-demo.js" defer></script>
+<script src="/assets/js/efeitos-ia.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#principal">Ir para o conteúdo</a>
 <div class="support-shell">
 <header class="support-head"><a class="support-brand" href="/" aria-label="PROXITI: página inicial"><span class="brand-mark" aria-hidden="true"><span>P</span></span><span class="brand-name"><span>PROXI</span><span class="brand-ti">TI</span></span></a><nav class="support-account-links" aria-label="Outras formas de atendimento"><a href="/minha-proxiti/">Minha PROXITI · entrar</a><a class="support-back" href="/">← Voltar ao site</a></nav></header>
 <main id="principal">
-<div class="support-intro"><div class="support-intro-copy"><span class="support-kicker">PROXITI / CENTRAL TÉCNICA</span><h1>Pergunta simples, resposta na hora.<br><span>O resto, com a equipe.</span></h1><p>Aqui o atendimento começa com o agente da PROXITI: ele responde na hora dúvidas simples — serviços, preços publicados, agendamento do diagnóstico e andamento do seu chamado — e passa para a equipe tudo o que precisa de uma pessoa. O histórico deste atendimento ficará disponível neste navegador. Não compartilhe senhas, códigos de acesso ou documentos sigilosos.</p></div><figure class="support-illustration"><img src="/assets/photos/banana-01-atendimento.svg" width="1200" height="669" alt="Técnico da PROXITI em atendimento remoto: suporte técnico no notebook, em Curitiba." decoding="async"></figure></div>
-<p class="support-account-invite">Já tem conta? <a href="/minha-proxiti/">Entre na Minha PROXITI</a> para acompanhar seus chamados em qualquer dispositivo. O chat continua disponível sem cadastro.</p>
+<div class="support-intro"><div class="support-intro-copy"><span class="support-kicker">PROXITI / ATENDIMENTO</span><h1>Produto ou suporte?<br><span>Aqui você escolhe.</span></h1><p>Três entradas, sem mistura: teste o agente de IA da PROXITI, abra um chamado de suporte se já é cliente, ou acompanhe tudo no portal Minha PROXITI. Em 5 segundos você sabe se está falando com o produto ou com a equipe.</p></div><figure class="support-illustration"><img src="/assets/photos/banana-01-atendimento.svg" width="1200" height="669" alt="Técnico da PROXITI em atendimento remoto: suporte técnico no notebook, em Curitiba." decoding="async"></figure></div>
+<section class="caminhos" aria-label="Escolha por onde começar">
+<article class="caminho-card">
+<span class="support-kicker">PRODUTO · DEMONSTRAÇÃO</span>
+<h2>Testar o agente de IA</h2>
+<p>Converse com o agente da PROXITI e veja o produto funcionando: pergunte sobre serviços, preços publicados e o diagnóstico gratuito. O agente responde na hora o que está na base dele — e não inventa resposta.</p>
+<a class="caminho-cta" href="#atendimento-chat" data-caminho="demo">Testar o agente agora</a>
+<p class="caminho-note">Sem cadastro. O histórico fica neste navegador. Não compartilhe senhas nem códigos de acesso.</p>
+</article>
+<article class="caminho-card">
+<span class="support-kicker">SUPORTE · SÓ PARA CLIENTES</span>
+<h2>Abrir chamado de suporte</h2>
+<p>Computador, Wi-Fi, backup ou acesso com problema? O chamado é para quem já é cliente PROXITI. O agente registra e a equipe assume com o histórico junto — sem você recomeçar do zero.</p>
+<a class="caminho-cta" href="#atendimento-chat" data-caminho="suporte">Abrir chamado</a>
+<p class="caminho-note">Ainda não é cliente? Comece pelo <a href="/#contato">diagnóstico gratuito</a>.</p>
+</article>
+<article class="caminho-card">
+<span class="support-kicker">PORTAL · ACOMPANHAMENTO</span>
+<h2>Minha PROXITI</h2>
+<p>Acompanhe seus chamados e o andamento em qualquer dispositivo. O portal é onde o cliente vê o que está acontecendo — sem precisar recomeçar a conversa.</p>
+<a class="caminho-cta caminho-cta--ghost" href="/minha-proxiti/">Entrar no portal</a>
+<p class="caminho-note">Precisa de conta? Você cria uma no portal. O chat continua disponível sem cadastro.</p>
+</article>
+</section>
+
+<!-- DEMO DO AGENTE — início -->
+<section class="agente-demo-secao" aria-label="Demonstração do agente de IA">
+  <div id="agente-demo" data-agente-demo></div>
+  <noscript><p>O demo interativo do agente precisa de JavaScript ativado para funcionar.</p></noscript>
+</section>
+<!-- DEMO DO AGENTE — fim -->
+
 <div class="support-layout">
-<section class="support-card" aria-label="Solicitação ou conversa">
+<section class="support-card" id="atendimento-chat" aria-label="Solicitação ou conversa">
+<p class="chat-context" id="chat-context">Você está no atendimento da PROXITI. Escolha acima se quer testar o agente ou abrir um chamado — ou escreva direto: o agente responde primeiro e passa para a equipe o que precisar de uma pessoa.</p>
 <div id="online-status" class="availability" role="status">Verificando a disponibilidade da equipe…</div>
 <form id="support-start" novalidate>
 <h2>Vamos começar seu atendimento.</h2><p>Descreva o problema. O agente responde o que for simples na hora; o resto fica na fila para a equipe, com o histórico junto.</p>
@@ -72,4 +124,22 @@
 </div></main>
 <footer class="support-footer"><span>© PROXITI · Curitiba/PR</span><a href="/privacidade/">Privacidade e dados</a></footer>
 </div>
+<script>
+/* Entradas do atendimento: o botão escolhido rotula o chat e o assunto
+   antes do envio. Não toca em support-thread.js nem em nenhum id usado por ele. */
+(function(){
+  var ctx=document.getElementById("chat-context"),subj=document.getElementById("support-subject");
+  var textos={
+    demo:{ctx:"Demonstração do produto — você está testando o agente de IA da PROXITI. Pergunte sobre serviços, preços publicados e o diagnóstico gratuito.",subj:"Demonstração do agente de IA"},
+    suporte:{ctx:"Chamado de suporte — para quem já é cliente PROXITI. Descreva o problema; o agente registra e a equipe assume com o histórico junto.",subj:"Chamado de suporte — cliente"}
+  };
+  document.querySelectorAll("[data-caminho]").forEach(function(a){
+    a.addEventListener("click",function(){
+      var t=textos[a.getAttribute("data-caminho")];if(!t)return;
+      if(ctx)ctx.textContent=t.ctx;
+      if(subj)subj.value=t.subj;
+    });
+  });
+})();
+</script>
 </body></html>

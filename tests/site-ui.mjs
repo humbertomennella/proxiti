@@ -120,6 +120,13 @@ for(const required of ["Vocês atendem pessoa física, em casa?","Quanto custa o
   "Preciso assinar contrato mensal?","IA é coisa de empresa grande?","E se a IA responder errado?",
   "E se parar de funcionar?","Meus dados vão para onde?"])
  assert(duvidas.includes(required),"Dúvidas: pergunta ausente: "+required);
+/* Reestruturação total 2026-12-07.2: dúvidas separadas — compra (IA) antes,
+   atendimento e casa depois; nenhuma pergunta de suporte antes das de compra. */
+assert(duvidas.indexOf('id="faq-ia"')!==-1&&duvidas.indexOf('id="faq-suporte"')!==-1&&
+  duvidas.indexOf('id="faq-ia"')<duvidas.indexOf('id="faq-suporte"'),
+  "Dúvidas: bloco de compra (IA) deve vir antes do bloco de atendimento.");
+assert(duvidas.includes('data-release="2026-12-07.2"'),
+  "Dúvidas deve declarar data-release 2026-12-07.2.");
 /* Formulário Empresa/Casa aprovado por Humberto em 2026-12-06 (opção A): rótulos
    de casa, campo de computadores visível para Casa, opção de Wi-Fi. */
 assert(home.includes("Wi-Fi caindo / sinal fraco"),"Página inicial: opção de Wi-Fi ausente no campo de necessidade principal.");
@@ -139,8 +146,8 @@ assert(requests.includes('el.classList.toggle("field-hidden",casa)'),
   "site-requests.js deve alternar a classe field-hidden conforme Empresa/Casa.");
 assert(home.includes('site-requests.js?v=20261206-5'),
   "Home deve carregar site-requests.js com cache-busting (evita JS antigo em cache).");
-assert(home.includes('data-release="2026-12-07.1"'),
-  "Home deve declarar data-release 2026-12-07.1.");
+assert(home.includes('data-release="2026-12-07.2"'),
+  "Home deve declarar data-release 2026-12-07.2 (demo do agente inserido).");
 assert(!home.includes("Suporte de TI para micro e pequenas empresas"),
   "Reformulação total Parte 02: a linha de suporte do hero saiu.");
 assert(!home.includes('class="para-quem'),
@@ -188,8 +195,11 @@ assert(!requests.includes('if(!stash){tell('), "A falta de armazenamento local n
 assert(requests.includes("if(stash){") && requests.includes("O registro remoto não deve falhar por restrições de armazenamento local."), "Falha ao salvar localmente não deve cancelar uma solicitação registrada.");
 assert(checkupScript.includes("showModal()")&&checkupScript.includes("close()"));
 const services=read("servicos/index.html");
-assert(services.includes("<h2>Redes e conectividade empresarial</h2>"));
-assert(services.includes("<h2>Consultoria, infraestrutura em nuvem e segurança preventiva</h2>"));
+/* Reestruturação total 2026-12-07.2: IA primeiro — os 4 blocos longos de suporte
+   saíram do topo e viraram o bloco curto "A base" no fim da página. */
+assert(services.includes("IA e automação primeiro"));
+assert(services.includes('<h2 id="como-comeca-title">Do diagnóstico ao ar em 1 a 3 semanas.</h2>'));
+assert(services.includes("A base: suporte, monitoramento e backup"));
 
 /* Limpeza das rotas B2C em páginas institucionais. */
 for(const page of ["404.html","privacidade/index.html","termos/index.html","contato-seguranca/index.html"]){
@@ -198,7 +208,7 @@ for(const page of ["404.html","privacidade/index.html","termos/index.html","cont
 }
 assert(!read("README.md").includes("`/produtos/` — catálogo de produtos digitais."));
 const card=read("cartao/index.html");
-assert(card.includes("Gestão de TI para pequenas empresas"));
+assert(card.includes("IA e automação para pequenas empresas"));
 assert(card.includes("Atendimento para micro e pequenas empresas."));
 assert(!/residências|em casa ou no seu negócio|atendimento para residências/i.test(card), "Cartão público ainda comunica oferta B2C.");
 
@@ -222,9 +232,8 @@ assert(home.includes('<div class="service-base reveal">')&&home.includes("A base
   "Reformulação total Parte 02: TI gerenciada vira bloco curto de base, não 4º serviço.");
 assert(home.includes("Prevenção antes da interrupção"));
 assert(home.includes("R$ 500/mês"));
-assert(services.includes("<h2>Backup, recuperação e organização de acessos</h2>"));
-assert(services.includes("Planejamento e organização de cópias de segurança, recuperação de dados e acessos essenciais para reduzir a dependência de um único dispositivo ou conta."));
-assert(!services.includes("<li>Quedas de conexão, lentidão ou cobertura inadequada no ambiente empresarial.</li><li>Quedas, oscilação ou dispositivos que perdem conexão.</li>"));
+assert(services.includes("backup com recuperação testada")||services.includes("backup, segurança preventiva"),
+  "Serviços: a base deve mencionar backup e segurança preventiva.");
 assert(!read("404.html").includes("catálogo de produtos"));
 
 /* SEO institucional e remoção de textos B2C históricos. */
@@ -242,11 +251,9 @@ for(const [page,url] of [
 assert(!read("termos/index.html").includes("Produtos digitais"));
 assert(!read("404.html").includes("catálogo de produtos"));
 assert(sitemap.includes("<loc>https://proxiti.com.br/</loc><lastmod>2026-12-07</lastmod>"),"Sitemap: data da home deve refletir a última revisão de conteúdo.");
-assert(sitemap.includes("<loc>https://proxiti.com.br/servicos/</loc><lastmod>2026-12-06</lastmod>"),"Sitemap: data da página de serviços deve refletir a última revisão de conteúdo.");
+assert(sitemap.includes("<loc>https://proxiti.com.br/servicos/</loc><lastmod>2026-12-07</lastmod>"),"Sitemap: data da página de serviços deve refletir a última revisão de conteúdo.");
 assert(services.includes("R$ 500/mês"),"Restauração aprovada 2026-12-05: preço R$ 500/mês restaurado em Serviços.");
-assert(services.includes("<h2>Suporte técnico remoto e presencial ágil</h2>"),"Título restaurado do suporte técnico não foi preservado.");
-assert(services.includes("Suporte remoto e presencial para estações corporativas, sistemas e periféricos, com priorização e prazos definidos no contrato."),"Descrição restaurada do suporte técnico não foi preservada.");
-assert(services.includes("backup gerenciado"),"Restauração aprovada 2026-12-05: backup gerenciado restaurado em Serviços.");
+assert(services.includes("a partir de R$ 500/mês"),"Serviços: a base deve declarar o preço a partir de R$ 500/mês.");
 
 
 /* Regression checks for the November 2026 premium visual redesign. */
@@ -356,7 +363,7 @@ for(const required of [
 const simulador=read("simulador/index.html");
 assert(simulador.includes('id="simulador"')&&simulador.includes("2,2 meses")&&simulador.includes("R$ 12.652"),
   "Simulador: exemplo da clínica ausente.");
-assert(simulador.includes("Exemplo com valores estimados, não resultado garantido"),
+assert(simulador.includes("Exemplo — não é promessa de resultado."),
   "Simulador: o exemplo deve ser marcado como estimativa.");
 assert(!/garantimos (economia|resultado|retorno)/i.test(home),
   "Reformulação 2026-12-06: a home não pode prometer economia ou resultado garantido.");
@@ -412,8 +419,10 @@ assert(services.includes("R$ 2.900")&&services.includes("R$ 4.500")&&services.in
    comercial ou resultado garantido; o telefone (41) 8823-5598 nunca muda. */
 const atendimento=read("atendimento/index.html");
 for(const required of [
-  "Atendimento com IA e humano",
-  "Pergunta simples, resposta na hora.",
+  "Produto ou suporte?",
+  "Testar o agente de IA",
+  "Abrir chamado de suporte",
+  "Minha PROXITI",
   "O QUE O AGENTE RESPONDE",
   "HORÁRIO DE ATENDIMENTO",
   "próximo dia útil",
@@ -440,8 +449,10 @@ for(const required of [
   "<h2>12. Horário de atendimento</h2>",
   "não promete resultado",
   "Não há plantão 24h",
-  "O primeiro mês inclui ajuste sem custo"])
+  "Os primeiros 30 dias após a entrega incluem ajuste sem custo"])
  assert(termos.includes(required),"Reformulação 2026-12-06: termos sem as seções de IA/automação: "+required);
+assert(termos.includes("teste de 7 dias")&&termos.includes("A proposta vale por 7 dias"),
+  "Reestruturação total 2026-12-07.2: termos devem declarar teste de 7 dias e proposta válida por 7 dias.");
 const contatoSeg=read("contato-seguranca/index.html");
 for(const required of [
   "<h2>Golpes usando o nome da PROXITI</h2>",
@@ -455,14 +466,14 @@ for(const required of [
  assert(card.includes(required),"Reformulação 2026-12-06: cartão sem o novo posicionamento: "+required);
 assert(read("404.html").includes("serviços de IA e automação"),
   "Reformulação 2026-12-06: 404 sem o novo posicionamento.");
-assert(sitemap.includes("<loc>https://proxiti.com.br/duvidas/</loc><lastmod>2026-12-06</lastmod>")&&
-  sitemap.includes("<loc>https://proxiti.com.br/simulador/</loc><lastmod>2026-12-06</lastmod>")&&
-  sitemap.includes("<loc>https://proxiti.com.br/privacidade/</loc><lastmod>2026-12-06</lastmod>")&&
-  sitemap.includes("<loc>https://proxiti.com.br/termos/</loc><lastmod>2026-12-06</lastmod>")&&
-  sitemap.includes("<loc>https://proxiti.com.br/contato-seguranca/</loc><lastmod>2026-12-06</lastmod>"),
-  "Sitemap: lastmod das páginas reformuladas deve ser 2026-12-06.");
-assert(services.includes('data-release="2026-12-06.8"'),
-  "Serviços deve declarar data-release 2026-12-06.8.");
+assert(sitemap.includes("<loc>https://proxiti.com.br/duvidas/</loc><lastmod>2026-12-07</lastmod>")&&
+  sitemap.includes("<loc>https://proxiti.com.br/simulador/</loc><lastmod>2026-12-07</lastmod>")&&
+  sitemap.includes("<loc>https://proxiti.com.br/privacidade/</loc><lastmod>2026-12-07</lastmod>")&&
+  sitemap.includes("<loc>https://proxiti.com.br/termos/</loc><lastmod>2026-12-07</lastmod>")&&
+  sitemap.includes("<loc>https://proxiti.com.br/contato-seguranca/</loc><lastmod>2026-12-07</lastmod>"),
+  "Sitemap: lastmod das páginas reestruturadas deve ser 2026-12-07.");
+assert(services.includes('data-release="2026-12-07.2"'),
+  "Serviços deve declarar data-release 2026-12-07.2.");
 /* Varredura final: número errado e promessas proibidas não podem existir em nenhuma página pública. */
 for(const page of ["index.html","servicos/index.html","atendimento/index.html",
   "privacidade/index.html","termos/index.html","contato-seguranca/index.html",
@@ -475,3 +486,12 @@ for(const page of ["index.html","servicos/index.html","atendimento/index.html",
     page+": promessa de resultado proibida.");
 }
 console.log("PROXITI: home em 6 seções, dúvidas e simulador (2026-12-07.1).");
+/* Demo interativo do agente (reestruturação total 2026-12-07.2): o visitante
+   testa o agente da Clínica Sorriso no hero da home e em /atendimento/. */
+assert(home.includes('/assets/css/efeitos-ia.css')&&home.includes('data-agente-demo')&&
+  home.includes('/assets/js/agente-demo.js')&&home.includes('/assets/js/efeitos-ia.js'),
+  "Demo: home deve montar o agente no hero.");
+assert(atendimento.includes('/assets/css/efeitos-ia.css')&&atendimento.includes('data-agente-demo')&&
+  atendimento.includes('/assets/js/agente-demo.js'),
+  "Demo: /atendimento/ deve montar o agente acima do chat.");
+console.log("PROXITI: reestruturação total 2026-12-07.2 — site inteiro + demo do agente.");
