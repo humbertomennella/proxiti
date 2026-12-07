@@ -1,0 +1,20 @@
+/* Home em 6 seções — 2026-12-06.9.
+   Imagens contidas e proporcionais: nada de foto gigante dominando a seção.
+   Carrega depois de redesign-2026.css e sobrepõe só o necessário. */
+.hero-visual{max-width:600px}
+.servicos-visual{max-width:520px;margin:0 auto 2rem}
+.servicos-visual img{width:100%;height:auto;border-radius:18px;display:block}
+.scenario-visual img{max-height:200px;width:100%;object-fit:cover;aspect-ratio:auto}
+.em-casa-galeria{display:grid;gap:1.25rem}
+.em-casa-visual{max-width:720px;margin-inline:auto}
+.em-casa-visual img{max-height:360px;width:100%;object-fit:cover;aspect-ratio:auto}
+.para-quem{margin-top:2.5rem}
+.para-quem-list{list-style:none;padding:0;display:grid;gap:1rem}
+.passos{margin-top:2.5rem}
+.passos-list{list-style:none;padding:0;display:grid;gap:1rem}
+.servicos-garantia{margin-top:2rem;font-weight:600}
+@media(min-width:861px){
+  .em-casa-galeria{grid-template-columns:1fr 1fr}
+  .para-quem-list{grid-template-columns:1fr 1fr}
+  .passos-list{grid-template-columns:repeat(4,1fr)}
+}
