@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-07.1">
+<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-07.2">
 <head>
   <!-- PROXITI publication refresh 2026-12-05 -->
   <!-- PROXITI production sync 2026-11-01.2: B2B hero, checkup modal and form CTA verified against main. -->
@@ -61,6 +61,7 @@
   <link rel="stylesheet" href="/assets/css/visual-consistency.css">
   <link rel="stylesheet" href="/assets/css/redesign-2026.css">
   <link rel="stylesheet" href="/assets/css/home-6-secoes.css">
+  <link rel="stylesheet" href="/assets/css/efeitos-ia.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
@@ -135,6 +136,11 @@
         <div class="hero-visual reveal">
           <img src="/assets/photos/banana-02-agente-ia.svg" width="1200" height="896" fetchpriority="high" decoding="async" alt="Atendente da PROXITI com o celular na mão: o agente de IA responde no WhatsApp e a equipe assume quando precisa.">
           <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span><span><strong>WhatsApp cheio de pergunta repetida?</strong>Respira — a gente automatiza isso, e explica o que mudou.</span></div>
+
+  <!-- DEMO DO AGENTE — início -->
+  <div id="agente-demo" data-agente-demo></div>
+  <noscript><p>O demo interativo do agente precisa de JavaScript ativado para funcionar.</p></noscript>
+  <!-- DEMO DO AGENTE — fim -->
         </div>
       </div>
     </section>
@@ -447,5 +453,7 @@
   <script src="/assets/js/site-requests.js?v=20261206-5" defer></script>
   <script src="/assets/js/checkup-modal.js" defer></script>
   <script src="/assets/js/chat-widget.js" defer></script>
+  <script src="/assets/js/agente-demo.js" defer></script>
+  <script src="/assets/js/efeitos-ia.js" defer></script>
 </body>
 </html>

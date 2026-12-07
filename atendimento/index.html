@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="/assets/css/proxiti-ui.css">
 <link rel="stylesheet" href="/assets/css/support-embed-theme.css?v=20260929-1">
 <link rel="stylesheet" href="/assets/css/support-composer.css?v=20260929-4">
+<link rel="stylesheet" href="/assets/css/efeitos-ia.css">
 <style>
 /* Atendimento em 3 entradas — 2026-12-07.2 (reformulação total).
    Paleta V3 do site; nada aqui altera CSS compartilhado. */
@@ -30,11 +31,13 @@
 .caminho-note a{color:#acd9ff}
 .chat-context{margin:0 0 18px;padding:12px 15px;border:1px solid #42617e;border-radius:10px;background:#122c47;color:#c7def1;font-size:.82rem;line-height:1.6}
 @media(max-width:870px){.caminhos{grid-template-columns:1fr}}
-html.embedded .caminhos,html.embedded .chat-context{display:none!important}
+html.embedded .caminhos,html.embedded .chat-context,html.embedded .agente-demo-secao{display:none!important}
 </style>
 <script src="/assets/js/support-config.js" defer></script>
 <script src="/assets/js/support-thread.js?v=20260929-4" defer></script>
 <script src="/assets/js/support-embed-theme.js?v=20260929-1" defer></script>
+<script src="/assets/js/agente-demo.js" defer></script>
+<script src="/assets/js/efeitos-ia.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#principal">Ir para o conteúdo</a>
@@ -55,7 +58,7 @@ html.embedded .caminhos,html.embedded .chat-context{display:none!important}
 <h2>Abrir chamado de suporte</h2>
 <p>Computador, Wi-Fi, backup ou acesso com problema? O chamado é para quem já é cliente PROXITI. O agente registra e a equipe assume com o histórico junto — sem você recomeçar do zero.</p>
 <a class="caminho-cta" href="#atendimento-chat" data-caminho="suporte">Abrir chamado</a>
-<p class="caminho-note">Ainda não é cliente? Comece pelo <a href="/#contato">diagnóstico gratuito de 20 minutos</a>.</p>
+<p class="caminho-note">Ainda não é cliente? Comece pelo <a href="/#contato">diagnóstico gratuito</a>.</p>
 </article>
 <article class="caminho-card">
 <span class="support-kicker">PORTAL · ACOMPANHAMENTO</span>
@@ -65,6 +68,14 @@ html.embedded .caminhos,html.embedded .chat-context{display:none!important}
 <p class="caminho-note">Precisa de conta? Você cria uma no portal. O chat continua disponível sem cadastro.</p>
 </article>
 </section>
+
+<!-- DEMO DO AGENTE — início -->
+<section class="agente-demo-secao" aria-label="Demonstração do agente de IA">
+  <div id="agente-demo" data-agente-demo></div>
+  <noscript><p>O demo interativo do agente precisa de JavaScript ativado para funcionar.</p></noscript>
+</section>
+<!-- DEMO DO AGENTE — fim -->
+
 <div class="support-layout">
 <section class="support-card" id="atendimento-chat" aria-label="Solicitação ou conversa">
 <p class="chat-context" id="chat-context">Você está no atendimento da PROXITI. Escolha acima se quer testar o agente ou abrir um chamado — ou escreva direto: o agente responde primeiro e passa para a equipe o que precisar de uma pessoa.</p>
