@@ -1,4 +1,4 @@
-/* Home em 6 seções — 2026-12-06.9.
+/* Home em 6 seções — 2026-12-07.1 (reformulação total, Parte 01).
    Imagens contidas e proporcionais: nada de foto gigante dominando a seção.
    Carrega depois de redesign-2026.css e sobrepõe só o necessário. */
 .hero-visual{max-width:600px}
@@ -18,3 +18,10 @@
   .para-quem-list{grid-template-columns:1fr 1fr}
   .passos-list{grid-template-columns:repeat(4,1fr)}
 }
+
+.hero-passos{margin-top:1.5rem;font-weight:600}
+.service-base{margin-top:2rem;padding:1rem 1.25rem;border:1px solid var(--hatch-widget-border,#dfe3e8);border-radius:14px}
+.pricing-wrap{overflow-x:auto}
+.pricing-table{width:100%;border-collapse:collapse}
+.pricing-table th,.pricing-table td{padding:.75rem .9rem;border-bottom:1px solid var(--hatch-widget-border,#dfe3e8);text-align:left;vertical-align:top}
+.pricing-table thead th{font-weight:700}
