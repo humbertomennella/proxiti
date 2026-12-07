@@ -10,14 +10,21 @@ for(const path of ["assets/css/style.css","assets/css/proxiti-ui.css","assets/cs
   "assets/css/redesign-2026.css",
   "assets/photos/hero-canva.svg","assets/photos/cenario-diagnostico-canva.svg",
   "assets/photos/cenario-wifi-canva.svg","assets/photos/cenario-seguranca-canva.svg",
-  "assets/photos/em-casa-canva.svg"])
+  "assets/photos/em-casa-canva.svg",
+  "assets/photos/banana-01-atendimento.svg","assets/photos/banana-02-agente-ia.svg",
+  "assets/photos/banana-03-clinica.svg","assets/photos/banana-04-contabilidade.svg",
+  "assets/photos/banana-05-minimercado.svg","assets/photos/banana-09-backup-casa.svg",
+  "assets/photos/banana-10-pme-dashboard.svg"])
  assert(existsSync(new URL("../"+path,import.meta.url)),path+" ausente");
 for(const photo of ["assets/photos/hero-canva.svg","assets/photos/cenario-diagnostico-canva.svg",
   "assets/photos/cenario-wifi-canva.svg","assets/photos/cenario-seguranca-canva.svg",
-  "assets/photos/em-casa-canva.svg"]){
+  "assets/photos/em-casa-canva.svg","assets/photos/banana-01-atendimento.svg",
+  "assets/photos/banana-02-agente-ia.svg","assets/photos/banana-03-clinica.svg",
+  "assets/photos/banana-04-contabilidade.svg","assets/photos/banana-05-minimercado.svg",
+  "assets/photos/banana-09-backup-casa.svg","assets/photos/banana-10-pme-dashboard.svg"]){
   const svg=read(photo);
   assert(svg.includes("<image")&&svg.includes("data:image/jpeg;base64,"),
-    photo+" deve embutir a foto do Canva em JPEG.");
+    photo+" deve embutir a foto em JPEG.");
 }
 const home=read("index.html");
 assert(home.includes("/assets/photos/hero-canva.svg"), "Redesign 2026-12-06: home deve usar a foto do hero gerada no Canva.");
@@ -125,8 +132,8 @@ assert(requests.includes('el.classList.toggle("field-hidden",casa)'),
   "site-requests.js deve alternar a classe field-hidden conforme Empresa/Casa.");
 assert(home.includes('site-requests.js?v=20261206-5'),
   "Home deve carregar site-requests.js com cache-busting (evita JS antigo em cache).");
-assert(home.includes('data-release="2026-12-06.7"'),
-  "Home deve declarar data-release 2026-12-06.7.");
+assert(home.includes('data-release="2026-12-06.8"'),
+  "Home deve declarar data-release 2026-12-06.8.");
 assert(requests.includes("dataset.labelCasa")&&requests.includes("data-label-empresa"),
   "site-requests.js deve trocar os rótulos conforme Empresa/Casa.");
 assert(requests.includes("Computadores em casa:"),"O chamado doméstico deve incluir a quantidade de computadores em casa.");
@@ -244,6 +251,19 @@ assert(home.includes('class="hero-badge"'),
   "Redesign 2026-12-06: hero deve ter o selo com a voz PROXITI.");
 assert(home.includes('class="hero-voice"'),
   "Redesign 2026-12-06: hero deve ter a linha de voz PROXITI.");
+/* Imagens Banana 2026-12-06 (Gemini + Banana, geradas por Humberto): home usa as
+   fotos do agente de IA, dos 3 segmentos, do backup em casa e do painel PME. */
+assert(home.includes("/assets/photos/banana-02-agente-ia.svg") &&
+  home.includes("/assets/photos/banana-03-clinica.svg") &&
+  home.includes("/assets/photos/banana-04-contabilidade.svg") &&
+  home.includes("/assets/photos/banana-05-minimercado.svg") &&
+  home.includes("/assets/photos/banana-09-backup-casa.svg") &&
+  home.includes("/assets/photos/banana-10-pme-dashboard.svg"),
+  "Imagens Banana 2026-12-06: home deve usar as fotos do agente, segmentos, backup e PME.");
+assert(read("atendimento/index.html").includes("/assets/photos/banana-01-atendimento.svg"),
+  "Imagens Banana 2026-12-06: atendimento deve usar a foto de suporte remoto.");
+assert(services.includes("/assets/photos/banana-02-agente-ia.svg"),
+  "Imagens Banana 2026-12-06: servicos deve usar a foto do agente de IA.");
 assert(home.includes("/assets/photos/cenario-diagnostico-canva.svg") &&
   home.includes("/assets/photos/cenario-wifi-canva.svg") &&
   home.includes("/assets/photos/cenario-seguranca-canva.svg") &&
@@ -402,8 +422,8 @@ assert(sitemap.includes("<loc>https://proxiti.com.br/privacidade/</loc><lastmod>
   sitemap.includes("<loc>https://proxiti.com.br/termos/</loc><lastmod>2026-12-06</lastmod>")&&
   sitemap.includes("<loc>https://proxiti.com.br/contato-seguranca/</loc><lastmod>2026-12-06</lastmod>"),
   "Sitemap: lastmod das páginas reformuladas deve ser 2026-12-06.");
-assert(services.includes('data-release="2026-12-06.7"'),
-  "Serviços deve declarar data-release 2026-12-06.7.");
+assert(services.includes('data-release="2026-12-06.8"'),
+  "Serviços deve declarar data-release 2026-12-06.8.");
 /* Varredura final: número errado e promessas proibidas não podem existir em nenhuma página pública. */
 for(const page of ["index.html","servicos/index.html","atendimento/index.html",
   "privacidade/index.html","termos/index.html","contato-seguranca/index.html",
@@ -415,4 +435,4 @@ for(const page of ["index.html","servicos/index.html","atendimento/index.html",
   assert(!/garantimos (economia|resultado|retorno)|dobrar suas vendas|zero faltas/i.test(html),
     page+": promessa de resultado proibida.");
 }
-console.log("PROXITI: páginas restantes reformuladas para IA/automação (2026-12-06.7).");
+console.log("PROXITI: páginas restantes reformuladas para IA/automação (2026-12-06.8).");
