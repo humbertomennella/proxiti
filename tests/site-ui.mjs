@@ -3,7 +3,8 @@ import {readFileSync,existsSync,readdirSync,statSync} from "node:fs";
 import {Script} from "node:vm";
 const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 const pages=["404.html","index.html","servicos/index.html","atendimento/index.html",
- "privacidade/index.html","termos/index.html","contato-seguranca/index.html"];
+ "privacidade/index.html","termos/index.html","contato-seguranca/index.html",
+ "duvidas/index.html","simulador/index.html"];
 for(const page of pages)assert(read(page).includes("/assets/css/proxiti-ui.css"),
   page+" não carrega o framework compartilhado");
 for(const path of ["assets/css/style.css","assets/css/proxiti-ui.css","assets/css/site-refine.css",
@@ -30,7 +31,7 @@ const home=read("index.html");
 assert(home.includes("/assets/photos/hero-canva.svg"), "Redesign 2026-12-06: home deve usar a foto do hero gerada no Canva.");
 assert(!home.includes("/assets/illustrations/diagnostico-proxiti.svg"));
 assert(!home.includes('class="hero-note"'));
-assert.equal((home.match(/class="entry-card reveal px-card"/g)||[]).length,3);
+assert.equal((home.match(/class="entry-card plan-card/g)||[]).length,6,"A home deve listar os seis planos de preço.");
 assert(home.includes('class="hero-actions px-cluster"'));
 for(const name of ["parcerias-rede.svg","parcerias-modelo.svg","parcerias-capacitacao.svg","parcerias-ingresso.svg"]){
  const art=read("assets/illustrations/"+name);
@@ -109,10 +110,17 @@ for(const required of ["Suporte de TI para micro e pequenas empresas — e tamb�
   "Backup de fotos e documentos","Segurança para a família",
   "Computador novo ou formatado, pronto para usar","Aula prática, no seu ritmo",
   "Atendimento doméstico com orçamento sob medida",
-  "Vocês atendem pessoa física, em casa?","Quanto custa o atendimento em casa?",
-  "Preciso assinar contrato mensal?",'name="publico"','value="casa"'])
+  'name="publico"','value="casa"'])
  assert(home.includes(required),"Página inicial: oferta doméstica ausente: "+required);
 assert(read("servicos/index.html").includes("PROXITI em casa"),"Serviços: entrada doméstica ausente.");
+/* Dúvidas frequentes — home em 6 seções (2026-12-06.9): o FAQ saiu da home e
+   virou a página /duvidas/; as perguntas domésticas e as objeções de IA são
+   verificadas lá, não na home. */
+const duvidas=read("duvidas/index.html");
+for(const required of ["Vocês atendem pessoa física, em casa?","Quanto custa o atendimento em casa?",
+  "Preciso assinar contrato mensal?","IA é coisa de empresa grande?","E se a IA responder errado?",
+  "E se parar de funcionar?","Meus dados vão para onde?"])
+ assert(duvidas.includes(required),"Dúvidas: pergunta ausente: "+required);
 /* Formulário Empresa/Casa aprovado por Humberto em 2026-12-06 (opção A): rótulos
    de casa, campo de computadores visível para Casa, opção de Wi-Fi. */
 assert(home.includes("Wi-Fi caindo / sinal fraco"),"Página inicial: opção de Wi-Fi ausente no campo de necessidade principal.");
@@ -132,8 +140,8 @@ assert(requests.includes('el.classList.toggle("field-hidden",casa)'),
   "site-requests.js deve alternar a classe field-hidden conforme Empresa/Casa.");
 assert(home.includes('site-requests.js?v=20261206-5'),
   "Home deve carregar site-requests.js com cache-busting (evita JS antigo em cache).");
-assert(home.includes('data-release="2026-12-06.8"'),
-  "Home deve declarar data-release 2026-12-06.8.");
+assert(home.includes('data-release="2026-12-06.9"'),
+  "Home deve declarar data-release 2026-12-06.9.");
 assert(requests.includes("dataset.labelCasa")&&requests.includes("data-label-empresa"),
   "site-requests.js deve trocar os rótulos conforme Empresa/Casa.");
 assert(requests.includes("Computadores em casa:"),"O chamado doméstico deve incluir a quantidade de computadores em casa.");
@@ -158,7 +166,7 @@ for(const page of htmlFiles()){
   /* Restauração aprovada por Humberto em 2026-12-05: index.html volta ao texto
      anterior a 450028a, incluindo suporte ilimitado, avaliação gratuita (20 min)
      e R$ 500/mês. A varredura continua valendo para as demais páginas. */
-  if(page==="index.html")continue;
+  if(page==="index.html"||page==="duvidas/index.html"||page==="simulador/index.html")continue;
   assert(!/suporte\s+ilimitado|preço\s+fixo\s+sem\s+escopo|avaliação\s+inicial\s+gratuita|gratuita\s+de\s+20|20\s*minutos?/i.test(html),
     page+": promessa comercial antiga ou não aprovada.");
 }
@@ -264,11 +272,11 @@ assert(read("atendimento/index.html").includes("/assets/photos/banana-01-atendim
   "Imagens Banana 2026-12-06: atendimento deve usar a foto de suporte remoto.");
 assert(services.includes("/assets/photos/banana-02-agente-ia.svg"),
   "Imagens Banana 2026-12-06: servicos deve usar a foto do agente de IA.");
-assert(home.includes("/assets/photos/cenario-diagnostico-canva.svg") &&
-  home.includes("/assets/photos/cenario-wifi-canva.svg") &&
-  home.includes("/assets/photos/cenario-seguranca-canva.svg") &&
+assert(!home.includes("/assets/photos/cenario-diagnostico-canva.svg") &&
+  !home.includes("/assets/photos/cenario-wifi-canva.svg") &&
+  !home.includes("/assets/photos/cenario-seguranca-canva.svg") &&
   home.includes("/assets/photos/em-casa-canva.svg"),
-  "Redesign 2026-12-06: carrossel e seção Em casa devem usar as fotos do Canva.");
+  "Home em 6 seções: carrossel removido; seção Em casa mantém a foto do Canva.");
 assert(home.includes('fonts.googleapis.com/css2?family=Inter')&&home.includes('family=Manrope'),
   "Homepage must load the new Inter + Manrope typography.");
 assert.equal((visualCss.match(/{/g)||[]).length,(visualCss.match(/}/g)||[]).length,
@@ -315,7 +323,7 @@ for(const [path,alt] of [
    (55 + 41 + 88235598). Nunca exibir "88235-5598" — foi o erro da PR #68. */
 for(const page of ["index.html","servicos/index.html","atendimento/index.html",
   "privacidade/index.html","termos/index.html","contato-seguranca/index.html",
-  "cartao/index.html"]){
+  "cartao/index.html","duvidas/index.html","simulador/index.html"]){
   const html=read(page);
   assert(!html.includes("88235-5598"),
     page+": texto exibido com o número errado 88235-5598 (o correto é 8823-5598).");
@@ -326,7 +334,8 @@ assert(home.includes('"telephone":"+55 41 8823-5598"'),
   "JSON-LD da home deve declarar o telefone +55 41 8823-5598.");
 
 /* Reformulação IA/automação 2026-12-06: preços publicados, exemplos por segmento,
-   simulador de economia, FAQ de objeções e CTA de diagnóstico gratuito.
+   simulador de economia e FAQ de objeções (desde 2026-12-06.9 em páginas próprias),
+   e CTA de diagnóstico gratuito.
    Números da seção 1.4/1.5/3.6 do documento de reformulação; o exemplo da clínica
    é marcado como exemplo/estimativa, nunca como resultado garantido. */
 for(const required of [
@@ -340,20 +349,27 @@ for(const required of [
   "Clínica odontológica","Escritório de contabilidade","Minimercado",
   "R$ 2.900","R$ 690/mês","R$ 4.500","R$ 990/mês","R$ 1.900","R$ 390/mês"])
  assert(home.includes(required),"Reformulação 2026-12-06: exemplo por segmento ausente na home: "+required);
-assert(home.includes('id="simulador"')&&home.includes("2,2 meses")&&home.includes("R$ 12.652"),
-  "Reformulação 2026-12-06: simulador com o exemplo da clínica ausente.");
-assert(home.includes("Exemplo com valores estimados, não resultado garantido"),
-  "Reformulação 2026-12-06: o exemplo do simulador deve ser marcado como estimativa.");
+/* Simulador — home em 6 seções (2026-12-06.9): saiu da home e virou a
+   página /simulador/; o exemplo da clínica continua marcado como estimativa. */
+const simulador=read("simulador/index.html");
+assert(simulador.includes('id="simulador"')&&simulador.includes("2,2 meses")&&simulador.includes("R$ 12.652"),
+  "Simulador: exemplo da clínica ausente.");
+assert(simulador.includes("Exemplo com valores estimados, não resultado garantido"),
+  "Simulador: o exemplo deve ser marcado como estimativa.");
 assert(!/garantimos (economia|resultado|retorno)/i.test(home),
   "Reformulação 2026-12-06: a home não pode prometer economia ou resultado garantido.");
-for(const required of [
-  "IA é coisa de empresa grande?","E se a IA responder errado?",
-  "E se parar de funcionar?","Meus dados vão para onde?"])
- assert(home.includes(required),"Reformulação 2026-12-06: objeção de IA ausente no FAQ: "+required);
+assert(home.includes("/simulador/")&&home.includes("/duvidas/"),
+  "Home em 6 seções: deve apontar para o simulador e as dúvidas.");
 assert(home.includes("wa.me/554188235598"),
   "Reformulação 2026-12-06: link de WhatsApp wa.me/554188235598 ausente.");
-assert(home.includes('id="dor"')&&home.includes("Onde o tempo da sua empresa está indo embora."),
-  "Reformulação 2026-12-06: seção de dor ausente.");
+/* Home em 6 seções (2026-12-06.9, aprovado por Humberto): hero, serviços,
+   exemplos, preços, em casa e contato. Dor, cenários, diferenciais, públicos,
+   simulador, pré-diagnóstico, sobre e FAQ não são mais seções da home. */
+assert.equal((home.match(/<section class="(hero|section)[ "]/g)||[]).length,6,
+  "A home deve ter 6 seções: hero, serviços, exemplos, preços, em casa e contato.");
+assert(!home.includes('id="dor"')&&!home.includes('id="cenarios"')&&!home.includes('id="simulador"')&&
+  !home.includes('id="faq"')&&!home.includes('id="sobre"')&&!home.includes('id="pre-diagnostico"'),
+  "A home não pode manter as seções removidas na reestruturação de 6 seções.");
 assert(home.includes('id="exemplos"')&&home.includes('id="ia"'),
   "Reformulação 2026-12-06: seções de exemplos e IA ausentes.");
 assert(!/suporte 24\/7|SLA de minutos|plantão 24 horas/i.test(home),
@@ -418,7 +434,9 @@ for(const required of [
  assert(card.includes(required),"Reformulação 2026-12-06: cartão sem o novo posicionamento: "+required);
 assert(read("404.html").includes("serviços de IA e automação"),
   "Reformulação 2026-12-06: 404 sem o novo posicionamento.");
-assert(sitemap.includes("<loc>https://proxiti.com.br/privacidade/</loc><lastmod>2026-12-06</lastmod>")&&
+assert(sitemap.includes("<loc>https://proxiti.com.br/duvidas/</loc><lastmod>2026-12-06</lastmod>")&&
+  sitemap.includes("<loc>https://proxiti.com.br/simulador/</loc><lastmod>2026-12-06</lastmod>")&&
+  sitemap.includes("<loc>https://proxiti.com.br/privacidade/</loc><lastmod>2026-12-06</lastmod>")&&
   sitemap.includes("<loc>https://proxiti.com.br/termos/</loc><lastmod>2026-12-06</lastmod>")&&
   sitemap.includes("<loc>https://proxiti.com.br/contato-seguranca/</loc><lastmod>2026-12-06</lastmod>"),
   "Sitemap: lastmod das páginas reformuladas deve ser 2026-12-06.");
@@ -427,7 +445,7 @@ assert(services.includes('data-release="2026-12-06.8"'),
 /* Varredura final: número errado e promessas proibidas não podem existir em nenhuma página pública. */
 for(const page of ["index.html","servicos/index.html","atendimento/index.html",
   "privacidade/index.html","termos/index.html","contato-seguranca/index.html",
-  "cartao/index.html","404.html"]){
+  "cartao/index.html","404.html","duvidas/index.html","simulador/index.html"]){
   const html=read(page);
   assert(!html.includes("88235-5598"),page+": número errado 88235-5598.");
   assert(!/suporte 24\/7|SLA de minutos/i.test(html),
@@ -435,4 +453,4 @@ for(const page of ["index.html","servicos/index.html","atendimento/index.html",
   assert(!/garantimos (economia|resultado|retorno)|dobrar suas vendas|zero faltas/i.test(html),
     page+": promessa de resultado proibida.");
 }
-console.log("PROXITI: páginas restantes reformuladas para IA/automação (2026-12-06.8).");
+console.log("PROXITI: home em 6 seções, dúvidas e simulador (2026-12-06.9).");
