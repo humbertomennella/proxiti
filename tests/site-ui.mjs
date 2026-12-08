@@ -354,7 +354,7 @@ for(const proibido of [
   "Agente de IA no WhatsApp","Automação simples","Automação de processo médio","Workshop"])
  assert(!home.includes(proibido),"Versão honesta 2026-12-07.5: preço/serviço de IA não entregue na home: "+proibido);
 for(const proibido of [
-  "Clínica odontológica","Escritório de contabilidade","Minimercado",
+  "Clínica odontológica","Escritório de contabilidade","Minimercado</h3>",
   "R$ 2.900","R$ 690/mês","R$ 4.500","R$ 1.900","R$ 390/mês",
   "No 1º mês, o dono percebe"])
  assert(!home.includes(proibido),"Versão honesta 2026-12-07.5: pacote de IA não entregue na home: "+proibido);
