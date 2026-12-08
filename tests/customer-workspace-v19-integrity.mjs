@@ -12,6 +12,7 @@ const html=read("minha-proxiti/index.html"),js=read("assets/js/minha-proxiti.js"
  portal=read("assets/css/minha-proxiti-portal.css"),
  customerChatCss=read("assets/css/minha-proxiti-chat.css"),
  dashboardCss=read("assets/css/minha-proxiti-dashboard.css"),
+ v5css=read("assets/css/minha-proxiti-v5.css"),
  dashboardNav=read("assets/js/minha-proxiti-navigation.js"),
  customerChatJs=read("assets/js/minha-proxiti-chat.js"),
  embedCss=read("assets/css/support-embed-theme.css"),
@@ -28,7 +29,7 @@ const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
 assert.equal(new Set(ids).size,ids.length,"ID duplicado na área do cliente");
 const dynamic=new Set(["customer-request-dialog","customer-request-form","customer-request-subject",
  "customer-request-description","customer-request-modality","customer-request-privacy",
- "customer-request-cancel"]);
+ "customer-request-cancel","customer-request-device"]);
 for(const match of js.matchAll(/\bel\(["']([^"']+)["']\)/g))
  assert(ids.includes(match[1])||dynamic.has(match[1]),
   "ID referenciado no JS mas ausente na página: "+match[1]);
@@ -88,6 +89,7 @@ assert.equal((centralLogin.match(/{/g)||[]).length,(centralLogin.match(/}/g)||[]
 assert.equal((portal.match(/{/g)||[]).length,(portal.match(/}/g)||[]).length);
 assert.equal((customerChatCss.match(/{/g)||[]).length,(customerChatCss.match(/}/g)||[]).length);
 assert.equal((dashboardCss.match(/{/g)||[]).length,(dashboardCss.match(/}/g)||[]).length);
+assert.equal((v5css.match(/{/g)||[]).length,(v5css.match(/}/g)||[]).length);
 assert.equal((embedCss.match(/{/g)||[]).length,(embedCss.match(/}/g)||[]).length);
 assert.equal((composerCss.match(/{/g)||[]).length,(composerCss.match(/}/g)||[]).length);
 assert(html.includes('<title>MINHA PROXITI')&&html.includes('>MINHA PROXITI <span class="customer-header-caption-secondary">'),
@@ -125,7 +127,8 @@ assert(customerChatCss.includes('width:min(980px,calc(100vw - 36px))')&&
  customerChatJs.includes('panel.animate([')&&customerChatJs.includes('reduceMotion.matches')&&
  customerChatJs.includes('Promise.allSettled(animations.map'),
  "Uma única regra de janela larga deve contornar os quatro lados e preservar transições");
-assert(html.includes('Manrope:wght@400')&&chat.includes('Manrope:wght@400')&&
+assert(html.includes('family=Space+Grotesk:wght@500;600;700')&&
+ html.includes('Manrope:wght@400')&&chat.includes('Manrope:wght@400')&&
  html.includes('id="customer-support-title">Converse com a <span>PROXITI</span></strong><small>Seu suporte, com contexto e continuidade.</small>')&&
  html.includes('family=Inter:wght@400;500;600;700;800')&&
  customerChatCss.includes('.customer-support-popover-head strong span{color:var(--blue)}')&&
@@ -164,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20260929-6')&&
+ html.includes('minha-proxiti.js?v=20261208-1')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -225,10 +228,44 @@ assert(js.includes('"Cadastrar equipamento "')&&
  js.includes('"ORGANIZE SEU ESPAÇO"')&&
  !js.includes('nextAction.onclick=devices?()=>showView("equipment"):formRequest'),
  "O início sem chamados deve orientar uma ação diferente do CTA de suporte já presente");
-assert(portal.includes("auth-slider-track")&&portal.includes("height:690px")&&
+assert(portal.includes("auth-slider-track")&&portal.includes("min-height:540px")&&
+ portal.includes("height:min(690px,calc(100dvh - 190px))")&&
+ portal.includes("height:min(660px,calc(100dvh - 170px))")&&
+ !portal.includes("height:690px")&&!portal.includes("height:650px")&&
+ !portal.includes("height:660px")&&!portal.includes("max-height:700px")&&
  portal.includes("prefers-reduced-motion")&&
  js.includes('pane.inert=key!==mode')&&js.includes('viewport.hidden=!sliding'),
- "A tela deve ter layout estático, slide acessível e movimento reduzido");
+ "A tela deve ter alturas flexíveis limitadas pela viewport, slide acessível e movimento reduzido");
+assert(!centralLogin.includes("#customer-auth.auth-shell")&&
+ !centralLogin.includes(".customer-auth-hero")&&
+ !centralLogin.includes("min-height:540px")&&
+ !centralLogin.includes("height:690px"),
+ "O login central não pode redefinir a geometria do auth-shell");
+assert(html.includes('id="customer-new-ticket" type="button" class="primary" data-open-customer-request')&&
+ (html.match(/data-ticket-filter="/g)||[]).length===4&&
+ html.includes('data-ticket-filter="waiting"')&&
+ (html.match(/data-metric-view="/g)||[]).length===3&&
+ html.includes('data-metric-view="open"')&&
+ v5css.includes(".customer-ticket-filters")&&
+ v5css.includes("#customer-new-ticket")&&
+ v5css.includes("data-metric-view")&&
+ js.includes('el("customer-request-device")')&&
+ js.includes("populateRequestDevices()")&&
+ js.includes("device_id:device?.id||null")&&
+ js.includes('ticketFilter==="waiting"')&&
+ js.includes("ticketFilter=\"open\""),
+ "Novo chamado global, filtros de atendimentos, métricas clicáveis e equipamento no chamado precisam existir sem novo RPC");
+assert(html.includes('minha-proxiti-v5.css?v=20261208-1')&&
+ html.includes('minha-proxiti-theme.js?v=20261208-1')&&
+ html.includes('family=Space+Grotesk:wght@500;600;700')&&
+ v5css.includes('--font-display:"Space Grotesk"')&&
+ v5css.includes("--bg:#05070d")&&v5css.includes("--neon:#22d3ee")&&
+ v5css.includes("--neon:#0891b2")&&
+ v5css.includes("--chat-window-outline:#22d3ee")&&
+ v5css.includes("--chat-window-outline:#0891b2")&&
+ v5css.includes("backdrop-filter:blur(14px)")&&
+ !v5css.includes("height:690px"),
+ "O portal precisa carregar a camada V5 escura neon com os mesmos tokens do site");
 const illustration=read("assets/illustrations/customer-portal-access.svg");
 assert(illustration.startsWith("<svg ")&&illustration.includes("</svg>")&&
  illustration.includes("ACESSO")&&illustration.includes("ATENDIMENTO"),
@@ -241,6 +278,10 @@ assert(home.includes('class="header-account"')&&home.includes("Entrar ou criar c
  "O site precisa destacar o acesso do cliente no cabeçalho");
 assert(html.includes('class="brand-mark"')&&chat.includes('class="brand-mark"'),
  "O site, a Minha PROXITI e o atendimento devem compartilhar o logotipo oficial");
-assert(theme.includes("proxiti-theme-v3")&&redesign.includes('html[data-theme="dark"]'),
- "O tema claro e escuro precisa acompanhar a preferência do site");
+assert(theme.includes("proxiti-theme-v5")&&
+ html.includes('localStorage.getItem("proxiti-theme-v5")')&&
+ html.includes('<html lang="pt-BR" data-theme="dark">')&&
+ !html.includes('localStorage.getItem("proxiti-theme-v3")')&&
+ redesign.includes('html[data-theme="dark"]'),
+ "O tema escuro precisa ser o padrão e acompanhar a preferência do site na mesma chave");
 console.log("PASS: Minha PROXITI V19, login separado, seis páginas, chat sem login e rotas protegidas.");

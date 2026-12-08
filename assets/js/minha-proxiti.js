@@ -28,7 +28,7 @@ function updatePasswordHints(){
   node.classList.toggle("is-met",checks[node.dataset.passwordRule]===true);
 }
 const err=error=>safe(error?.message||"Não foi possível concluir a operação.",220);
-let db=null,user=null,dashboard=null,partners=[],view="home",activeTicket=null,
+let db=null,user=null,dashboard=null,partners=[],view="home",activeTicket=null,ticketFilter="all",
  refreshId=0,busy=false,recovery=false,quotesAt=new Map(),ticketPolling=null;
 const authenticated=()=>!!user&&!!dashboard&&!!db;
 function notify(message,error=false,target="customer-app-status"){
@@ -119,8 +119,14 @@ function setOptions(id,rows,prompt,value,label){
 }
 function tickets(){return dashboard?.tickets||[];}
 function openTickets(){return tickets().filter(t=>!["closed","resolved"].includes(t.status));}
+function populateRequestDevices(){
+ const select=el("customer-request-device");if(!select)return;
+ setOptions("customer-request-device",(dashboard?.devices||[]).filter(d=>!d.archived),
+  "Nenhum equipamento específico",d=>d.id,d=>d.label);
+}
 function formRequest(){
  if(!authenticated())return;
+ populateRequestDevices();
  showView("tickets");el("customer-request-dialog").hidden=false;
  el("customer-request-dialog").scrollIntoView({behavior:"smooth",block:"start"});
  el("customer-request-subject").focus();
@@ -204,12 +210,22 @@ function render(){
  el("customer-profile-channel").value=account.preferred_channel||"email";
  renderHome();
  const list=el("customer-ticket-list");list.replaceChildren();
- for(const t of tickets())list.append(ticketCard(t,false));
+ const visible=tickets().filter(t=>ticketFilter==="all"?true:
+  ticketFilter==="open"?!["closed","resolved"].includes(t.status):
+  ticketFilter==="waiting"?t.status==="waiting_customer":
+  ["closed","resolved"].includes(t.status));
+ for(const t of visible)list.append(ticketCard(t,false));
  if(!tickets().length)empty(list,"Nenhum atendimento vinculado por enquanto.");
+ else if(!visible.length)empty(list,"Nenhum atendimento nesta situação.");
+ for(const button of document.querySelectorAll("[data-ticket-filter]")){
+  const selected=button.dataset.ticketFilter===ticketFilter;
+  button.classList.toggle("active",selected);
+  button.setAttribute("aria-pressed",String(selected));
+ }
  const active=activeTicket&&tickets().find(t=>t.id===activeTicket);
  if(!active){activeTicket=null;stopPolling();el("customer-ticket-detail").hidden=true;}
  else el("customer-ticket-detail-title").textContent="Chamado #"+active.reference+" · "+active.subject;
- renderDevices();renderSchedules();renderPartners();renderLinkChoices();
+ renderDevices();renderSchedules();renderPartners();renderLinkChoices();populateRequestDevices();
 }
 function ticketCard(t,compact=false){
  const item=card("#"+t.reference+" · "+t.subject,fmt(t.created_at));
@@ -584,6 +600,20 @@ for(const button of document.querySelectorAll("[data-open-customer-request]"))
  button.addEventListener("click",formRequest);
 for(const button of document.querySelectorAll("[data-customer-shortcut]"))
  button.addEventListener("click",()=>showView(button.dataset.customerShortcut));
+for(const button of document.querySelectorAll("[data-ticket-filter]"))
+ button.addEventListener("click",()=>{ticketFilter=button.dataset.ticketFilter;render();});
+for(const metric of document.querySelectorAll("[data-metric-view]")){
+ const go=()=>{
+  const target=metric.dataset.metricView;
+  if(target==="open"){ticketFilter="open";render();showView("tickets");}
+  else if(target==="tickets"){ticketFilter="all";render();showView("tickets");}
+  else showView(target);
+ };
+ metric.addEventListener("click",go);
+ metric.addEventListener("keydown",event=>{
+  if(event.key==="Enter"||event.key===" "){event.preventDefault();go();}
+ });
+}
 el("customer-refresh").addEventListener("click",()=>void reload("Dados atualizados."));
 el("customer-close-ticket").addEventListener("click",()=>{
  activeTicket=null;stopPolling();el("customer-ticket-detail").hidden=true;
@@ -684,7 +714,7 @@ el("customer-message-form").addEventListener("submit",async event=>{
 });
 const requestForm=document.createElement("form");
 requestForm.id="customer-request-form";requestForm.className="customer-form";
-requestForm.innerHTML='<h2>Vamos entender o que aconteceu.</h2><p>Você pode pedir suporte remoto ou presencial. A equipe avalia o contexto antes de propor qualquer serviço pago.</p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Notebook não inicia"></label><label>Modalidade<select id="customer-request-modality"><option value="remote">Suporte remoto</option><option value="on_site">Atendimento presencial</option></select></label><label>Conte o problema<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="O que aconteceu e quando começou? Não informe senhas."></textarea></label><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar solicitação</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
+requestForm.innerHTML='<h2>Vamos entender o que aconteceu.</h2><p>Você pode pedir suporte remoto ou presencial. A equipe avalia o contexto antes de propor qualquer serviço pago.</p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Notebook não inicia"></label><label>Modalidade<select id="customer-request-modality"><option value="remote">Suporte remoto</option><option value="on_site">Atendimento presencial</option></select></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o problema<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="O que aconteceu e quando começou? Não informe senhas."></textarea></label><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar solicitação</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
 const requestSection=make("section",undefined,"customer-card");requestSection.id="customer-request-dialog";
 requestSection.hidden=true;requestSection.append(requestForm);
 el("customer-ticket-list").before(requestSection);
@@ -693,10 +723,16 @@ requestForm.addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!authenticated()||!requestForm.reportValidity())return;
  setBusy(true);
  try{
+  const device=(dashboard?.devices||[]).find(d=>d.id===el("customer-request-device").value);
+  const deviceNote=device?"\n\nEquipamento: "+device.label+" ("+
+   ({notebook:"Notebook",desktop:"Desktop",router:"Roteador",network:"Equipamento de rede",
+     printer:"Impressora",phone:"Celular",other:"Outro"}[device.category]||"Equipamento")+")":"";
+  const description=el("customer-request-description").value;
   const r=await api("account_open",{
    subject:el("customer-request-subject").value,
-   description:el("customer-request-description").value,
+   description:description.slice(0,2000-deviceNote.length)+deviceNote,
    modality:el("customer-request-modality").value,
+   device_id:device?.id||null,
    privacy_accepted:el("customer-request-privacy").checked});
   if(!r.id||!/^[a-f0-9]{64}$/i.test(r.access_token||""))
     throw new Error("O servidor não confirmou a criação do chamado.");

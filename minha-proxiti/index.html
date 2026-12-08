@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="light"><head>
+<html lang="pt-BR" data-theme="dark"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
-<script>try{const saved=localStorage.getItem("proxiti-theme-v3");document.documentElement.dataset.theme=saved==="light"||saved==="dark"?saved:"light"}catch{document.documentElement.dataset.theme="light"}</script>
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f6f7f9">
+<script>try{const saved=localStorage.getItem("proxiti-theme-v5");document.documentElement.dataset.theme=saved==="light"||saved==="dark"?saved:"dark"}catch{document.documentElement.dataset.theme="dark"}</script>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#05070d">
 <meta name="description" content="Minha PROXITI: seus atendimentos, equipamentos, agendamentos e propostas em um só lugar.">
 <title>MINHA PROXITI | Seu espaço de suporte</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
 <link rel="stylesheet" href="/assets/css/minha-proxiti.css?v=20260928-1">
 <link rel="stylesheet" href="/assets/css/minha-proxiti-redesign.css?v=20261206-1">
-<link rel="stylesheet" href="/assets/css/minha-proxiti-central-login.css?v=20260929-2">
-<link rel="stylesheet" href="/assets/css/minha-proxiti-portal.css?v=20260929-3">
+<link rel="stylesheet" href="/assets/css/minha-proxiti-central-login.css?v=20261208-1">
+<link rel="stylesheet" href="/assets/css/minha-proxiti-portal.css?v=20261208-1">
 <link rel="stylesheet" href="/assets/css/minha-proxiti-chat.css?v=20260929-6">
 <link rel="stylesheet" href="/assets/css/minha-proxiti-dashboard.css?v=20260929-4">
+<link rel="stylesheet" href="/assets/css/minha-proxiti-v5.css?v=20261208-1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js" defer></script>
 <script src="/assets/js/support-config.js" defer></script>
-<script src="/assets/js/minha-proxiti-theme.js?v=20260929-2" defer></script>
-<script src="/assets/js/minha-proxiti.js?v=20260929-6" defer></script>
+<script src="/assets/js/minha-proxiti-theme.js?v=20261208-1" defer></script>
+<script src="/assets/js/minha-proxiti.js?v=20261208-1" defer></script>
 <script src="/assets/js/minha-proxiti-navigation.js?v=20260929-2" defer></script>
 <script src="/assets/js/minha-proxiti-chat.js?v=20260929-3" defer></script>
 </head><body>
@@ -100,15 +100,15 @@
 <button id="customer-logout" class="sidebar-logout" type="button" aria-label="Sair da conta" title="Sair da conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-5"/></svg><span>Sair da conta</span></button>
 </div></div></aside>
 <div class="customer-content">
-<div class="app-toolbar"><span class="customer-toolbar-path"><span>Minha PROXITI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><strong id="customer-current-view">Minha página</strong></span><button id="customer-refresh" type="button" class="secondary" aria-label="Atualizar informações da conta" title="Recarregar seus dados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg><span>Atualizar</span></button></div>
+<div class="app-toolbar"><span class="customer-toolbar-path"><span>Minha PROXITI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><strong id="customer-current-view">Minha página</strong></span><span class="app-toolbar-actions"><button id="customer-new-ticket" type="button" class="primary" data-open-customer-request aria-label="Novo chamado" title="Abrir um novo chamado">Novo chamado</button><button id="customer-refresh" type="button" class="secondary" aria-label="Atualizar informações da conta" title="Recarregar seus dados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg><span>Atualizar</span></button></span></div>
 <p id="customer-app-status" class="status" role="status" aria-live="polite"></p>
 <section data-customer-panel="home" aria-labelledby="customer-home-title">
 <div class="customer-home-intro"><div><span class="eyebrow">VISÃO GERAL</span><h1 id="customer-home-title">Seu espaço, <span id="customer-home-first-name">você</span>.</h1><p>Seus atendimentos e próximos passos, em um só lugar.</p></div></div>
 <div class="welcome-hero"><div class="welcome-hero-copy"><span class="eyebrow">SEU SUPORTE</span><h2 id="customer-home-hero-title">Precisou de ajuda? <span id="customer-home-hero-accent">A gente cuida do próximo passo.</span></h2><p id="customer-home-hero-description">Descreva o problema e acompanhe seu atendimento por aqui.</p><button type="button" class="primary" id="customer-home-action">Solicitar suporte <span aria-hidden="true">↗</span></button></div><div class="customer-hero-art"><img src="/assets/illustrations/partner-workstation.svg" width="1200" height="760" loading="lazy" alt="Ilustração de estação de atendimento e suporte técnico."></div></div>
 <div id="customer-home-metrics" class="customer-metrics" aria-label="Resumo da sua conta">
-<article><div class="customer-metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h6"/></svg></div><span>Atendimentos</span><strong id="customer-metric-tickets">0</strong><small id="customer-metric-tickets-note">Seu histórico de suporte</small></article>
-<article><div class="customer-metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><span>Em andamento</span><strong id="customer-metric-open">0</strong><small id="customer-metric-open-note">Nenhum atendimento aberto</small></article>
-<article><div class="customer-metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div><span>Equipamentos</span><strong id="customer-metric-equipment">0</strong><small id="customer-metric-equipment-note">Dispositivos organizados</small></article>
+<article tabindex="0" role="button" data-metric-view="tickets" aria-label="Ver meus atendimentos"><div class="customer-metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h6"/></svg></div><span>Atendimentos</span><strong id="customer-metric-tickets">0</strong><small id="customer-metric-tickets-note">Seu histórico de suporte</small></article>
+<article tabindex="0" role="button" data-metric-view="open" aria-label="Ver atendimentos em andamento"><div class="customer-metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><span>Em andamento</span><strong id="customer-metric-open">0</strong><small id="customer-metric-open-note">Nenhum atendimento aberto</small></article>
+<article tabindex="0" role="button" data-metric-view="equipment" aria-label="Ver meus equipamentos"><div class="customer-metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div><span>Equipamentos</span><strong id="customer-metric-equipment">0</strong><small id="customer-metric-equipment-note">Dispositivos organizados</small></article>
 </div>
 <section class="customer-card customer-next-steps" aria-labelledby="customer-next-title">
 <div class="customer-next-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v7l4 2"/><circle cx="12" cy="12" r="9"/><path d="m17.5 16.5 1.5 1.5"/></svg></div>
@@ -124,6 +124,12 @@
 <section data-customer-panel="tickets" hidden aria-labelledby="customer-tickets-title">
 <div class="section-head"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2 id="customer-tickets-title">Meus atendimentos</h2><p>Histórico e conversas dos chamados vinculados à sua conta, em qualquer dispositivo após entrar.</p></div><button class="primary" data-open-customer-request type="button">Novo pedido de suporte</button></div>
 <section class="customer-card"><h2>Trazer uma conversa antiga</h2><p>Se abriu atendimento pelo chat sem login, use a chave guardada neste navegador. Só vinculamos conversas quando você possui a chave privada do chamado e o endereço do atendimento corresponde ao da sua conta.</p><form id="customer-link-ticket-form" class="customer-form inline-form"><label>Conversa salva neste navegador<select id="customer-link-ticket" required><option value="">Selecione um chamado salvo</option></select></label><button class="secondary" type="submit">Vincular à minha conta</button></form><small>Se a conversa está em outro dispositivo, use aquele navegador para vinculá-la à conta.</small></section>
+<div class="customer-ticket-filters" role="group" aria-label="Filtrar atendimentos por situação">
+<button type="button" data-ticket-filter="all" class="active" aria-pressed="true">Todos</button>
+<button type="button" data-ticket-filter="open" aria-pressed="false">Abertos</button>
+<button type="button" data-ticket-filter="waiting" aria-pressed="false">Aguardando você</button>
+<button type="button" data-ticket-filter="closed" aria-pressed="false">Encerrados</button>
+</div>
 <div id="customer-ticket-list" class="customer-card-grid"></div>
 <section id="customer-ticket-detail" class="customer-card" hidden aria-labelledby="customer-ticket-detail-title"><div class="section-head"><h2 id="customer-ticket-detail-title">Atendimento</h2><button id="customer-close-ticket" class="secondary">Voltar aos atendimentos</button></div>
 <p id="customer-thread-status" class="status" aria-live="polite"></p><div id="customer-thread" class="customer-thread" role="log" aria-label="Conversa do atendimento"></div>
