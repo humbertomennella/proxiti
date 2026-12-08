@@ -15,7 +15,7 @@
   const readTheme = () => {
     try {
       const saved = localStorage.getItem("proxiti-theme-v3");
-      return saved === "light" || saved === "dark" ? saved : "light";
+      return saved === "light" || saved === "dark" ? saved : "dark";
     } catch {
       return "light";
     }

@@ -1,0 +1,1302 @@
+/**
+ * futuro.css — Camada visual V5 "Futuro" (PROXITI)
+ * -------------------------------------------------
+ * Refação visual completa pedida por Humberto em 2026-12-07: site
+ * moderno e futurista, com o tema escuro neon como padrão.
+ *
+ * Como funciona:
+ *  - Carrega POR ÚLTIMO em todas as páginas, depois de style.css e
+ *    dos demais CSS. Só sobrescreve aparência — nenhum texto, preço,
+ *    telefone, link ou estrutura HTML muda por aqui.
+ *  - O escuro é o padrão: main.js passa a devolver "dark" quando não
+ *    há preferência salva (localStorage "proxiti-theme-v3"), e o
+ *    atributo data-theme="dark" vai para o HTML de cada página. O
+ *    botão de tema continua funcionando — quem preferir o claro
+ *    continua podendo trocar, e o claro também ganha a mesma
+ *    tipografia, os mesmos botões e os mesmos cards (versão clara).
+ *  - Tipografia de display: "Space Grotesk" (títulos) + Inter (texto).
+ *    Se a fonte não carregar, o fallback é Manrope/Inter — nada quebra.
+ *  - Só anima transform e opacity. Nada de blur pesado em área grande.
+ *  - `prefers-reduced-motion: reduce` desliga TODAS as animações.
+ *  - Nenhum número, métrica ou resultado é inventado aqui: os únicos
+ *    contadores animados do site continuam sendo os de exemplo do
+ *    demo do agente (efeitos-ia.js).
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1. Tokens                                                           */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --font-display: "Space Grotesk", Manrope, Inter, ui-sans-serif, system-ui, sans-serif;
+  --neon: #22d3ee;
+  --neon-2: #818cf8;
+  --neon-soft: rgba(34, 211, 238, 0.12);
+  --glow-blue: rgba(47, 109, 246, 0.35);
+  --glow-neon: rgba(34, 211, 238, 0.22);
+}
+
+/* Tema claro — mesma identidade, versão clara. */
+[data-theme="light"] {
+  --blue: #2456d6;
+  --blue-strong: #1d49b8;
+  --blue-soft: #e3edff;
+  --orange: #e87a2e;
+  --orange-soft: #fff0e2;
+  --line: #d5dde8;
+  --line-strong: #aeb9cc;
+}
+
+/* Tema escuro — o padrão. Fundo quase preto, vidro, neon ciano. */
+[data-theme="dark"] {
+  --paper: #05070d;
+  --paper-2: #0a0f1c;
+  --surface: #0d1526;
+  --surface-soft: #0a1120;
+  --ink: #f2f6ff;
+  --ink-2: #e6edfa;
+  --text: #c6d2e8;
+  --muted: #8fa1bd;
+  --line: rgba(148, 180, 255, 0.14);
+  --line-strong: rgba(148, 180, 255, 0.3);
+  --blue: #5b9dff;
+  --blue-strong: #8db9ff;
+  --blue-soft: #12294d;
+  --orange: #ffa25e;
+  --orange-soft: #2a1a10;
+  --green: #34d399;
+  --green-soft: #0d2b1f;
+  --shadow-sm: 0 12px 34px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 28px 72px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 44px 110px rgba(0, 0, 0, 0.65);
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Fundo — aurora + grade técnica (só no escuro)                    */
+/* ------------------------------------------------------------------ */
+
+[data-theme="dark"] body {
+  background-color: #05070d;
+  background-image:
+    radial-gradient(52rem 30rem at 85% -10%, rgba(47, 109, 246, 0.16), transparent 60%),
+    radial-gradient(44rem 26rem at -10% 22%, rgba(34, 211, 238, 0.09), transparent 60%),
+    radial-gradient(40rem 24rem at 55% 110%, rgba(129, 140, 248, 0.1), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Grade fina por trás do conteúdo, quase invisível. */
+[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 180, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 180, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 100%);
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Tipografia de display                                            */
+/* ------------------------------------------------------------------ */
+
+h1, h2, h3, .headline,
+.hero h1, .page-hero h1,
+.section-head h2, .contact-copy h2, .triage-copy h2,
+.kit-core-card h3, .product-copy h3, .product-detail h2,
+.careers-section-head h2, .partner-panel-copy h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.section-head h2, .headline {
+  font-size: clamp(2.5rem, 5.2vw, 4.8rem);
+  line-height: 0.98;
+}
+
+/* Títulos com gradiente neon no escuro. */
+[data-theme="dark"] .hero h1,
+[data-theme="dark"] .hero h1 span,
+[data-theme="dark"] .page-hero h1,
+[data-theme="dark"] .page-hero h1 span {
+  background: linear-gradient(94deg, #ffffff 15%, #a8dcff 52%, #22d3ee 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="dark"] .section-head h2,
+[data-theme="dark"] .contact-copy h2,
+[data-theme="dark"] .triage-copy h2 {
+  color: #f2f6ff;
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Barra de progresso de rolagem                                    */
+/* ------------------------------------------------------------------ */
+
+.futuro-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2f6df6, #22d3ee 55%, #f28c45);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Header — vidro + linha de luz                                    */
+/* ------------------------------------------------------------------ */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.65) 50%, transparent);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .site-header {
+  background: rgba(5, 7, 13, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.brand-mark {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 0 22px rgba(47, 109, 246, 0.45);
+}
+
+[data-theme="dark"] .brand-mark {
+  background: #0a1120;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a.active {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+[data-theme="dark"] .desktop-nav a:hover,
+[data-theme="dark"] .desktop-nav a.active {
+  background: rgba(91, 157, 255, 0.1);
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Botões — gradiente + brilho                                      */
+/* ------------------------------------------------------------------ */
+
+.button {
+  border-radius: 12px;
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.button-primary {
+  background: linear-gradient(135deg, #2f6df6, #00b8e6);
+  box-shadow: 0 12px 30px rgba(47, 109, 246, 0.4), 0 0 0 1px rgba(103, 162, 255, 0.35);
+}
+
+.button-primary:hover {
+  background: linear-gradient(135deg, #3f7bff, #22d3ee);
+  box-shadow: 0 16px 38px rgba(34, 211, 238, 0.35), 0 0 0 1px rgba(34, 211, 238, 0.5);
+}
+
+.button-accent {
+  background: linear-gradient(135deg, #f28c45, #ffb25e);
+  box-shadow: 0 12px 30px rgba(242, 140, 69, 0.35);
+}
+
+.button-accent:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 16px 38px rgba(242, 140, 69, 0.45);
+}
+
+.header-cta {
+  background: linear-gradient(135deg, #f28c45, #ffb25e);
+}
+
+[data-theme="dark"] .button-secondary {
+  border-color: rgba(148, 180, 255, 0.3);
+  background: rgba(13, 21, 38, 0.7);
+}
+
+[data-theme="dark"] .button-secondary:hover {
+  border-color: var(--neon);
+  color: #a5f3fc;
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 10px 28px rgba(34, 211, 238, 0.12);
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. Hero — aurora animada + demo como peça central                   */
+/* ------------------------------------------------------------------ */
+
+.hero {
+  padding-bottom: 88px;
+}
+
+.hero::before {
+  background:
+    radial-gradient(circle at 15% 12%, rgba(47, 109, 246, 0.32), transparent 28rem),
+    radial-gradient(circle at 88% 82%, rgba(34, 211, 238, 0.2), transparent 24rem),
+    radial-gradient(circle at 70% -10%, rgba(129, 140, 248, 0.2), transparent 26rem);
+  animation: futuro-aurora 26s ease-in-out infinite alternate;
+}
+
+/* Grade técnica sobre o hero. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 180, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 180, 255, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 80% at 50% 20%, #000 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 20%, #000 20%, transparent 78%);
+}
+
+@keyframes futuro-aurora {
+  from { transform: translate3d(-2%, -1%, 0) scale(1); opacity: 0.9; }
+  to { transform: translate3d(2%, 2%, 0) scale(1.06); opacity: 1; }
+}
+
+.hero-kicker {
+  padding: 8px 14px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.08);
+  color: #a5f3fc;
+  letter-spacing: 0.1em;
+}
+
+.hero-kicker::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 10px var(--neon);
+  animation: futuro-pulsar-ponto 2.2s ease-in-out infinite;
+}
+
+@keyframes futuro-pulsar-ponto {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(34, 211, 238, 0); }
+}
+
+.hero h1 {
+  font-size: clamp(3.1rem, 6vw, 5.6rem);
+  text-wrap: balance;
+}
+
+.hero-passos {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(13, 21, 38, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* A demo vira a peça central da coluna visual: moldura neon. */
+.hero-visual .agente-demo {
+  margin-top: 18px;
+  border-color: rgba(34, 211, 238, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.14),
+    0 24px 70px rgba(0, 0, 0, 0.55),
+    0 0 44px rgba(34, 211, 238, 0.1);
+}
+
+.hero-visual img {
+  border: 1px solid rgba(148, 180, 255, 0.16);
+}
+
+.hero-badge {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* ------------------------------------------------------------------ */
+/* 8. Seções — respiro, etiquetas e divisórias de luz                  */
+/* ------------------------------------------------------------------ */
+
+.section {
+  padding-block: 120px;
+}
+
+.section-head {
+  margin-bottom: 56px;
+}
+
+.section-label {
+  padding: 7px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--blue);
+  letter-spacing: 0.12em;
+}
+
+[data-theme="dark"] .section-label {
+  border-color: rgba(34, 211, 238, 0.35);
+  background: rgba(34, 211, 238, 0.07);
+  color: #67e8f9;
+}
+
+.section-label::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+}
+
+[data-theme="dark"] .section-soft {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.05), rgba(5, 7, 13, 0) 70%);
+}
+
+[data-theme="dark"] .section-dark {
+  background: #070c16;
+}
+
+/* ------------------------------------------------------------------ */
+/* 9. Cards — vidro, linha de luz no topo, brilho ao passar o mouse    */
+/* ------------------------------------------------------------------ */
+
+.service-panel,
+.profile-card,
+.why-card,
+.entry-card,
+.catalog-card,
+.faq-item,
+.buy-card,
+.kit-tool-card,
+.partner-step,
+.partner-benefit,
+.careers-area,
+.service-detail,
+.product-feature,
+.about-fact,
+.receive-card,
+.preview-card,
+.detail-cols > div,
+.kit-clarity,
+.careers-contact,
+.partner-panel-visual,
+.contact-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] .service-panel,
+[data-theme="dark"] .profile-card,
+[data-theme="dark"] .why-card,
+[data-theme="dark"] .entry-card,
+[data-theme="dark"] .catalog-card,
+[data-theme="dark"] .faq-item,
+[data-theme="dark"] .buy-card,
+[data-theme="dark"] .kit-tool-card,
+[data-theme="dark"] .partner-step,
+[data-theme="dark"] .partner-benefit,
+[data-theme="dark"] .careers-area,
+[data-theme="dark"] .service-detail,
+[data-theme="dark"] .product-feature,
+[data-theme="dark"] .about-fact,
+[data-theme="dark"] .receive-card,
+[data-theme="dark"] .preview-card,
+[data-theme="dark"] .detail-cols > div,
+[data-theme="dark"] .kit-clarity,
+[data-theme="dark"] .careers-contact,
+[data-theme="dark"] .partner-panel-visual,
+[data-theme="dark"] .contact-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+  border-color: rgba(148, 180, 255, 0.14);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* Linha de luz no topo, acende no hover. */
+.service-panel::before,
+.profile-card::before,
+.why-card::before,
+.entry-card::before,
+.catalog-card::before,
+.kit-tool-card::before,
+.partner-step::before,
+.partner-benefit::before,
+.careers-area::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon) 50%, transparent);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.service-panel:hover::before,
+.profile-card:hover::before,
+.why-card:hover::before,
+.entry-card:hover::before,
+.catalog-card:hover::before,
+.kit-tool-card:hover::before,
+.partner-step:hover::before,
+.partner-benefit:hover::before,
+.careers-area:hover::before {
+  opacity: 1;
+}
+
+.service-panel:hover,
+.profile-card:hover,
+.why-card:hover,
+.entry-card:hover,
+.catalog-card:hover,
+.kit-tool-card:hover,
+.partner-step:hover,
+.partner-benefit:hover,
+.careers-area:hover,
+.service-detail:hover,
+.preview-card:hover,
+.receive-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 34px rgba(34, 211, 238, 0.1);
+}
+
+/* Brilho que segue o mouse (futuro.js preenche --gx/--gy). */
+.futuro-brilho {
+  --gx: 50%;
+  --gy: 0%;
+}
+
+.futuro-brilho::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(260px circle at var(--gx) var(--gy), rgba(56, 189, 248, 0.13), transparent 70%);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.futuro-brilho:hover::after {
+  opacity: 1;
+}
+
+/* Códigos numerados dos serviços com gradiente. */
+.service-code {
+  background: linear-gradient(135deg, #16233d, #0b1220);
+  border: 1px solid rgba(148, 180, 255, 0.2);
+  color: #a5f3fc;
+  font-family: var(--font-display);
+}
+
+.service-panel:nth-child(even) .service-code {
+  background: linear-gradient(135deg, #f28c45, #ffb25e);
+  border-color: transparent;
+  color: #0b1220;
+}
+
+/* Tags dos exemplos. */
+[data-theme="dark"] .tag {
+  background: rgba(91, 157, 255, 0.1);
+  border-color: rgba(148, 180, 255, 0.25);
+  color: #c6d9ff;
+}
+
+/* Imagens dos cards com borda e leve zoom no hover. */
+.scenario-visual img,
+.servicos-visual img,
+.em-casa-visual img,
+.page-visual img,
+.hero-visual img {
+  border: 1px solid var(--line);
+  transition: transform 500ms ease, border-color 220ms ease;
+}
+
+.profile-card:hover .scenario-visual img,
+.servicos-visual:hover img,
+.em-casa-visual:hover img {
+  transform: scale(1.02);
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+/* ------------------------------------------------------------------ */
+/* 10. Trust rail, fluxo de processo e preços                          */
+/* ------------------------------------------------------------------ */
+
+[data-theme="dark"] .trust-rail {
+  background: rgba(10, 15, 28, 0.8);
+  border-bottom-color: rgba(148, 180, 255, 0.12);
+}
+
+.trust-item strong {
+  font-family: var(--font-display);
+}
+
+[data-theme="dark"] .trust-item {
+  border-right-color: rgba(148, 180, 255, 0.1);
+}
+
+.process-step {
+  background: linear-gradient(170deg, #101a2c, #0a1120);
+  border: 1px solid rgba(148, 180, 255, 0.12);
+}
+
+.process-step .num {
+  color: var(--neon);
+  font-family: var(--font-display);
+}
+
+[data-theme="dark"] .pricing-table thead th {
+  color: #67e8f9;
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+[data-theme="dark"] .pricing-table tbody tr {
+  transition: background 180ms ease;
+}
+
+[data-theme="dark"] .pricing-table tbody tr:hover {
+  background: rgba(34, 211, 238, 0.05);
+}
+
+[data-theme="dark"] .pricing-table tbody td:nth-child(2),
+[data-theme="dark"] .pricing-table tbody td:nth-child(3) {
+  color: #f2f6ff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .pricing-wrap {
+  border: 1px solid rgba(148, 180, 255, 0.14);
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  padding: 8px 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* ------------------------------------------------------------------ */
+/* 11. Formulário e contato — foco neon                                */
+/* ------------------------------------------------------------------ */
+
+[data-theme="dark"] .triage-wrap {
+  border-color: rgba(34, 211, 238, 0.28);
+  background: linear-gradient(160deg, #0e1830, #0a1120);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.4), 0 0 50px rgba(34, 211, 238, 0.06);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--neon);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+}
+
+.field label {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+[data-theme="dark"] .contact-row {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(148, 180, 255, 0.14);
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+
+[data-theme="dark"] a.contact-row:hover {
+  border-color: rgba(34, 211, 238, 0.45);
+  transform: translateY(-2px);
+}
+
+/* ------------------------------------------------------------------ */
+/* 12. Demo do agente — vidro escuro neon                              */
+/* ------------------------------------------------------------------ */
+
+[data-theme="dark"] .agente-demo {
+  background: rgba(10, 17, 32, 0.92);
+  border-color: rgba(34, 211, 238, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .agente-demo-aviso {
+  background: rgba(34, 211, 238, 0.06);
+  color: #8fa1bd;
+}
+
+[data-theme="dark"] .agente-demo-avatar {
+  background: linear-gradient(135deg, #2f6df6, #22d3ee);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+}
+
+[data-theme="dark"] .agente-demo-mensagens {
+  background: rgba(5, 7, 13, 0.7);
+  border-color: rgba(148, 180, 255, 0.14);
+}
+
+[data-theme="dark"] .agente-demo-msg--agente {
+  background: rgba(91, 157, 255, 0.16);
+  border: 1px solid rgba(91, 157, 255, 0.22);
+}
+
+[data-theme="dark"] .agente-demo-msg--usuario {
+  background: linear-gradient(135deg, #2f6df6, #0ea5c4);
+}
+
+[data-theme="dark"] .agente-demo-fluxo {
+  background: rgba(5, 7, 13, 0.6);
+  border-color: rgba(148, 180, 255, 0.14);
+}
+
+[data-theme="dark"] .agente-demo-sugestao {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(148, 180, 255, 0.25);
+}
+
+[data-theme="dark"] .agente-demo-sugestao:hover {
+  border-color: var(--neon);
+  background: rgba(34, 211, 238, 0.12);
+  color: #fff;
+}
+
+[data-theme="dark"] .agente-demo-enviar {
+  background: linear-gradient(135deg, #2f6df6, #00b8e6);
+  box-shadow: 0 8px 22px rgba(34, 211, 238, 0.3);
+}
+
+[data-theme="dark"] .agente-demo-rodape {
+  background: rgba(5, 7, 13, 0.6);
+}
+
+[data-theme="dark"] .agente-demo-stat-numero {
+  color: #67e8f9;
+}
+
+/* ------------------------------------------------------------------ */
+/* 13. Carrossel de exemplos (mobile: deslize; desktop: grade)         */
+/* ------------------------------------------------------------------ */
+
+/* Controles injetados por futuro.js — só aparecem no celular. */
+.futuro-carrossel-controles {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  #exemplos .profile-grid.futuro-carrossel {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(34, 211, 238, 0.5) transparent;
+  }
+
+  #exemplos .profile-grid.futuro-carrossel .profile-card {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+  }
+
+  #exemplos .profile-grid.futuro-carrossel .profile-card:hover {
+    transform: none;
+  }
+
+  .futuro-carrossel-controles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .futuro-carrossel-botoes {
+    display: flex;
+    gap: 8px;
+  }
+
+  .futuro-carrossel-btn {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+  }
+
+  .futuro-carrossel-btn:hover:not(:disabled) {
+    border-color: var(--neon);
+    color: var(--neon);
+  }
+
+  .futuro-carrossel-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .futuro-carrossel-status {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 14. Rodapé, chat flutuante e página interna                         */
+/* ------------------------------------------------------------------ */
+
+.site-footer {
+  position: relative;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.6) 50%, transparent);
+}
+
+[data-theme="dark"] .site-footer {
+  background: #070c16;
+  border-top-color: rgba(148, 180, 255, 0.12);
+}
+
+[data-theme="dark"] .page-hero {
+  background:
+    radial-gradient(circle at 85% 10%, rgba(47, 109, 246, 0.28), transparent 26rem),
+    radial-gradient(circle at 10% 90%, rgba(34, 211, 238, 0.14), transparent 22rem),
+    #070c16;
+}
+
+[data-theme="dark"] .floating-chat {
+  background: linear-gradient(135deg, #173f69, #0e2a44);
+  border-color: rgba(34, 211, 238, 0.4);
+  box-shadow: 0 11px 33px rgba(0, 0, 0, 0.5), 0 0 22px rgba(34, 211, 238, 0.14);
+}
+
+[data-theme="dark"] .faq-item summary::after {
+  border-color: rgba(148, 180, 255, 0.3);
+  color: #67e8f9;
+}
+
+[data-theme="dark"] .faq-item[open] {
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+/* ------------------------------------------------------------------ */
+/* 15. Celular                                                          */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  .section {
+    padding-block: 88px;
+  }
+
+  .hero {
+    padding-bottom: 64px;
+  }
+
+  .hero-visual {
+    max-width: none;
+  }
+
+  .hero-visual .agente-demo {
+    max-width: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 16. Movimento reduzido — desliga TUDO                               */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero-kicker::before,
+  .futuro-progress {
+    animation: none !important;
+  }
+
+  .hero::before {
+    transform: none;
+  }
+
+  .service-panel,
+  .profile-card,
+  .why-card,
+  .entry-card,
+  .catalog-card,
+  .kit-tool-card,
+  .partner-step,
+  .partner-benefit,
+  .careers-area,
+  .service-detail,
+  .preview-card,
+  .receive-card,
+  .futuro-brilho::after {
+    transition: none !important;
+  }
+
+  .service-panel:hover,
+  .profile-card:hover,
+  .why-card:hover,
+  .entry-card:hover,
+  .catalog-card:hover,
+  .kit-tool-card:hover,
+  .partner-step:hover,
+  .partner-benefit:hover,
+  .careers-area:hover,
+  .service-detail:hover,
+  .preview-card:hover,
+  .receive-card:hover {
+    transform: none;
+  }
+
+  #exemplos .profile-grid.futuro-carrossel {
+    scroll-behavior: auto;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 17. Assistente flutuante com IA (injetado por futuro.js)            */
+/* ------------------------------------------------------------------ */
+
+/* Botão flutuante — canto inferior ESQUERDO para não brigar com o
+   chat da equipe, que já ocupa o canto direito. */
+.ia-proxiti-botao {
+  position: fixed;
+  left: 20px;
+  bottom: 22px;
+  z-index: 115;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(13, 21, 38, 0.95), rgba(7, 12, 22, 0.95));
+  color: #f2f6ff;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 26px rgba(34, 211, 238, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.ia-proxiti-botao:hover {
+  transform: translateY(-3px);
+  border-color: var(--neon);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 34px rgba(34, 211, 238, 0.28);
+}
+
+.ia-proxiti-botao-avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2f6df6, #22d3ee);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.ia-proxiti-botao-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.25;
+}
+
+.ia-proxiti-botao-texto small {
+  color: #67e8f9;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.ia-proxiti-botao-ponto {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 10px #34d399;
+  animation: futuro-pulsar-ponto 2.2s ease-in-out infinite;
+}
+
+/* Balão de sugestão contextual (aparece 1x por seção, some ao abrir). */
+.ia-proxiti-toast {
+  position: fixed;
+  left: 20px;
+  bottom: 86px;
+  z-index: 114;
+  width: min(320px, calc(100vw - 40px));
+  padding: 12px 14px;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  border-radius: 14px;
+  background: rgba(10, 17, 32, 0.96);
+  color: #dbe7fa;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  animation: futuro-toast-entrar 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ia-proxiti-toast strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #67e8f9;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@keyframes futuro-toast-entrar {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Painel de conversa. */
+.ia-proxiti-painel {
+  position: fixed;
+  left: 20px;
+  bottom: 86px;
+  z-index: 116;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 32px));
+  height: min(620px, calc(100dvh - 130px));
+  overflow: hidden;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-radius: 20px;
+  background: rgba(10, 17, 32, 0.97);
+  color: #e6edfa;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 44px rgba(34, 211, 238, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: futuro-painel-entrar 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ia-proxiti-painel[hidden] {
+  display: none !important;
+}
+
+@keyframes futuro-painel-entrar {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ia-proxiti-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid rgba(148, 180, 255, 0.14);
+  background: linear-gradient(115deg, rgba(47, 109, 246, 0.22), rgba(34, 211, 238, 0.08));
+}
+
+.ia-proxiti-cabecalho-texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.ia-proxiti-cabecalho-texto strong {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+}
+
+.ia-proxiti-cabecalho-texto span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8fa1bd;
+  font-size: 0.76rem;
+}
+
+.ia-proxiti-cabecalho-texto span::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+  animation: futuro-pulsar-ponto 2.2s ease-in-out infinite;
+}
+
+.ia-proxiti-fechar {
+  margin-left: auto;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(148, 180, 255, 0.25);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e6edfa;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+/* Faixa de contexto — o que o visitante está vendo agora. */
+.ia-proxiti-contexto {
+  margin: 0;
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(148, 180, 255, 0.12);
+  background: rgba(34, 211, 238, 0.06);
+  color: #a5f3fc;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.ia-proxiti-mensagens {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  overscroll-behavior: contain;
+}
+
+.ia-proxiti-msg {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  animation: futuro-msg-entrar 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes futuro-msg-entrar {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ia-proxiti-msg--ia {
+  align-self: flex-start;
+  border: 1px solid rgba(91, 157, 255, 0.22);
+  border-bottom-left-radius: 4px;
+  background: rgba(91, 157, 255, 0.14);
+  color: #e6edfa;
+}
+
+.ia-proxiti-msg--usuario {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: linear-gradient(135deg, #2f6df6, #0ea5c4);
+  color: #fff;
+}
+
+.ia-proxiti-msg a {
+  color: #67e8f9;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ia-proxiti-msg--usuario a {
+  color: #fff;
+}
+
+.ia-proxiti-digitando {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 13px 15px;
+}
+
+.ia-proxiti-digitando i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8fa1bd;
+  animation: futuro-digitar 1.2s ease-in-out infinite;
+}
+
+.ia-proxiti-digitando i:nth-child(2) { animation-delay: 0.15s; }
+.ia-proxiti-digitando i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes futuro-digitar {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+.ia-proxiti-sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px 4px;
+}
+
+.ia-proxiti-sugestao {
+  padding: 7px 12px;
+  border: 1px solid rgba(148, 180, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #dbe7fa;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.ia-proxiti-sugestao:hover {
+  border-color: var(--neon);
+  background: rgba(34, 211, 238, 0.12);
+  color: #fff;
+}
+
+.ia-proxiti-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 14px;
+}
+
+.ia-proxiti-campo {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid rgba(148, 180, 255, 0.3);
+  border-radius: 10px;
+  background: rgba(5, 7, 13, 0.7);
+  color: #f2f6ff;
+  font-size: 0.9rem;
+}
+
+.ia-proxiti-campo:focus {
+  border-color: var(--neon);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+}
+
+.ia-proxiti-campo::placeholder {
+  color: #78869a;
+}
+
+.ia-proxiti-enviar {
+  flex: 0 0 auto;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2f6df6, #00b8e6);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 180ms ease;
+}
+
+.ia-proxiti-enviar:hover {
+  filter: brightness(1.12);
+}
+
+/* Tema claro: o assistente continua escuro (é um chat), mas legível. */
+[data-theme="light"] .ia-proxiti-botao,
+[data-theme="light"] .ia-proxiti-toast,
+[data-theme="light"] .ia-proxiti-painel {
+  box-shadow: 0 18px 50px rgba(11, 18, 32, 0.35), 0 0 30px rgba(34, 211, 238, 0.18);
+}
+
+/* ------------------------------------------------------------------ */
+/* 18. Física de rolagem — peso, inércia, parallax sutil              */
+/* ------------------------------------------------------------------ */
+
+/* NOTA (auditoria de integração, 2026-12-07): o `.reveal` do site é
+   gerenciado por main.js e NÃO é redefinido aqui — nem transição,
+   nem delay, nem comportamento sob prefers-reduced-motion. O "peso"
+   do movimento vem dos hovers com easing de massa, do parallax do
+   hero, da barra de progresso e do carrossel/assistente. */
+
+/* Parallax sutil: a grade do hero desliza devagar com a rolagem
+   (futuro.js preenche --hero-y; só quando há ponteiro fino). */
+.hero::after {
+  transform: translateY(var(--hero-y, 0));
+  will-change: transform;
+}
+
+/* Rolagem com inércia nativa no iOS nas áreas de rolagem internas. */
+.agente-demo-mensagens,
+.ia-proxiti-mensagens,
+#exemplos .profile-grid.futuro-carrossel {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ia-proxiti-botao-ponto,
+  .ia-proxiti-cabecalho-texto span::before,
+  .ia-proxiti-digitando i,
+  .ia-proxiti-toast,
+  .ia-proxiti-painel,
+  .ia-proxiti-msg {
+    animation: none !important;
+  }
+
+  .hero::after {
+    transform: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .ia-proxiti-botao {
+    left: 12px;
+    bottom: 12px;
+    min-height: 48px;
+    padding-right: 13px;
+  }
+
+  .ia-proxiti-toast {
+    left: 12px;
+    bottom: 72px;
+  }
+
+  .ia-proxiti-painel {
+    left: 8px;
+    bottom: 72px;
+    width: calc(100vw - 16px);
+    height: min(620px, calc(100dvh - 84px));
+  }
+}
+

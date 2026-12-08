@@ -134,3 +134,39 @@ mesmas fontes (Inter + Manrope) e mesma honestidade comercial. O que muda:
 - `prefers-reduced-motion`;
 - conteúdo essencial nunca apenas em imagem;
 - responsividade desde 320 px.
+
+## V5 — "Futuro" (2026-12-07)
+
+Evolução da V3/V4, não troca de marca: mesmos textos, preços, telefone e logo
+oficial. O que muda é a experiência — o site passa a parecer um produto vivo,
+não um documento.
+
+- **Escuro neon como padrão:** fundo quase preto (`#05070d`), vidro fosco,
+  ciano neon (`#22d3ee`) e azul (`#2f6df6`) como luz de orientação; laranja
+  continua sendo a cor de ação comercial. O tema claro continua existindo
+  (botão de tema) e recebe a mesma tipografia e os mesmos botões, em versão
+  clara. Quem já salvou `light` continua no claro; visitante novo cai no escuro.
+- **Tipografia:** "Space Grotesk" nos títulos (display) + Inter no texto.
+  Fallback Manrope/Inter — se a fonte não carregar, nada quebra.
+- **Camada nova, aditiva:** `assets/css/futuro.css` (carrega por último) +
+  `assets/js/futuro.js`. Nada de texto, preço, telefone, link ou estrutura
+  muda por causa dela; se o JS falhar, o site continua inteiro.
+- **Vida:** aurora animada e grade técnica no hero, barra de progresso de
+  rolagem, cards de vidro com linha de luz e brilho que segue o mouse,
+  parallax sutil no hero, carrossel de exemplos no celular (grade no desktop).
+- **Assistente com IA:** botão flutuante "Pergunte à IA" (canto inferior
+  esquerdo, para não brigar com o chat da equipe à direita). Acompanha a
+  navegação, reage à seção que o visitante está vendo, sugere o próximo passo
+  e responde com os dados REAIS publicados no site. Regra dura: nunca inventa
+  preço, endereço, convênio ou política — transfere para o WhatsApp. Voz
+  PROXITI: direta, calorosa, humor levemente ácido, sem jargão.
+- **Movimento com peso:** hovers e entradas com easing `cubic-bezier(.22, 1, .36, 1)`,
+  rolagem suave com inércia nativa, sem exagero que trave o celular.
+  `prefers-reduced-motion: reduce` desliga tudo.
+- **Fora do escopo da V5:** `minha-proxiti/` (portal) e `cartao/` (cartão digital)
+  são aplicações isoladas com geometria travada por testes Playwright — não
+  recebem a camada V5 sem decisão explícita.
+- **Regras que continuam valendo:** nenhum número, métrica ou resultado
+  inventado (os únicos contadores animados são os de exemplo do demo do
+  agente); carrossel com controles manuais, sem autoplay; texto completo fora
+  de imagens; contraste AA; responsivo desde 320px, mobile primeiro.
