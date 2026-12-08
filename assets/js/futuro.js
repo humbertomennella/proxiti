@@ -5,16 +5,16 @@
  * opcionais e sem nenhuma requisição de rede:
  *
  *  1. Barra de progresso de rolagem (fina, gradiente, no topo).
- *  2. Carrossel de exemplos no celular: os 3 cards de #exemplos
- *     viram uma faixa com rolagem por gesto + botões anterior/próximo
- *     e contador "1 de 3". No desktop continua a grade de 3 colunas.
- *     Controles manuais, sem autoplay, pausado por natureza.
+ *  2. Carrossel de exemplos no celular (dormente desde 2026-12-07.5:
+ *     a seção #exemplos saiu do site; a função retorna sem nada
+ *     quando não encontra a grade).
  *  3. Brilho que segue o mouse nos cards (só com ponteiro fino e
  *     sem movimento reduzido): preenche --gx/--gy usados pelo CSS.
- *  4. Assistente flutuante com IA: acompanha a navegação, reage à
+ *  4. Assistente flutuante (respostas prontas com os dados do site —
+ *     NÃO é uma inteligência artificial): acompanha a navegação, reage à
  *     seção que o visitante está vendo, sugere o próximo passo e
  *     responde perguntas com os dados REAIS publicados no site
- *     (serviços, preços, prazos, contato). Nunca inventa preço,
+ *     (serviços, preços, contato). Nunca inventa preço,
  *     endereço, convênio ou política — transfere para o WhatsApp.
  *  5. Parallax sutil do hero: a grade do hero desliza devagar com a
  *     rolagem (só com ponteiro fino e sem movimento reduzido).
@@ -25,8 +25,9 @@
  *  - JavaScript puro, sem dependências.
  *  - prefers-reduced-motion: reduce → barra vai direto ao estado
  *    final sem animação, carrossel rola sem suavização, brilho some.
- *  - Nada aqui muda texto, preço, telefone ou formulário. Se este
- *    arquivo falhar, o site continua inteiro — só perde os efeitos.
+ *  - A assistente e o demo respondem só com os dados publicados no
+ *    site. Se este arquivo falhar, o site continua inteiro — só
+ *    perde os efeitos.
  */
 (function () {
   'use strict';
@@ -176,7 +177,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* 4. Assistente flutuante com IA (base de conhecimento real)         */
+  /* 4. Assistente flutuante (respostas prontas — não é IA)              */
   /* ------------------------------------------------------------------ */
 
   /* REGRA DURA: o assistente só responde com dados publicados no site.
@@ -186,9 +187,10 @@
     encodeURIComponent('Olá, vim pelo site da PROXITI e quero conversar.');
 
   var IA_SAUDACAO =
-    'Oi, eu sou a assistente da PROXITI. Pergunta direto, sem jargão — ' +
-    'e sem vergonha: senha "123456" eu já vi, não vou julgar. ' +
-    'O que você quer resolver?';
+    'Oi, eu sou a assistente da PROXITI — um atendimento automático com ' +
+    'respostas prontas do site, não uma inteligência artificial. Pergunta ' +
+    'direto, sem jargão — e sem vergonha: senha "123456" eu já vi, não vou ' +
+    'julgar. O que você quer resolver?';
 
   var IA_TRANSFERENCIA =
     'Isso eu não sei responder com segurança — e prefiro não inventar. ' +
@@ -197,54 +199,47 @@
   var IA_BASE = [
     {
       chaves: ['preco', 'preços', 'precos', 'quanto custa', 'qual o valor', 'valor', 'custa quanto', 'tabela'],
-      resposta: 'Preço publicado, sem surpresa: diagnóstico de automação grátis (20–30 min); ' +
-        'automação simples, setup R$ 1.500–2.500 + R$ 300–500/mês; agente de IA no WhatsApp, ' +
-        'setup R$ 2.500–4.000 + R$ 590–990/mês; processo médio, setup R$ 4.000–8.000 + ' +
-        'R$ 990–1.500/mês; TI gerenciada + IA a partir de R$ 500/mês; workshop R$ 1.500–3.000 ' +
-        'e hora avulsa R$ 150–200/h. O valor final do seu caso é confirmado na proposta, ' +
-        'válida por 7 dias. Quer a conta com os seus números? Tem o simulador na página de preços.'
+      resposta: 'Preço publicado, sem surpresa: diagnóstico gratuito de 20 minutos; ' +
+        'TI gerenciada (suporte, monitoramento e backup) a partir de R$ 500/mês; ' +
+        'atendimento em casa com orçamento sob medida, após avaliação gratuita. ' +
+        'O piloto de IA e automação não tem preço — está em construção e não está à venda. ' +
+        'O valor final do seu caso é confirmado na proposta, válida por 7 dias.'
     },
     {
-      chaves: ['agente', 'whatsapp', 'atendente', 'responde'],
-      resposta: 'O agente de IA mora no WhatsApp da empresa: responde na hora — inclusive de noite — ' +
-        'informa horários, agenda, confirma 24h antes e remarca sozinho; lista de espera preenche ' +
-        'a vaga. O que ele não resolve, ele passa para você. Setup R$ 2.500–4.000 + R$ 590–990/mês. ' +
-        'Quer ver ele trabalhando? Tem um demo interativo no topo da página inicial.'
+      chaves: ['demo', 'demonstracao', 'demonstração', 'testar o agente'],
+      resposta: 'A demonstração fica no topo da página inicial e em /atendimento/: é roteirizada, ' +
+        'com a Clínica Sorriso fictícia. Não é o agente real — é para ver a ideia funcionando.'
     },
     {
-      chaves: ['automacao simples', 'automação simples', '1 fluxo', 'um fluxo', 'fluxo'],
-      resposta: 'Automação simples é 1 processo repetitivo que hoje é manual passando a acontecer ' +
-        'sozinho — 1 fluxo, 2–3 sistemas, teste com dados reais e alerta de falha. ' +
-        'Setup R$ 1.500–2.500 + R$ 300–500/mês.'
-    },
-    {
-      chaves: ['processo medio', 'processo médio', 'medio', 'médio'],
-      resposta: 'Automação de processo médio é para o processo que atravessa mais de um sistema e hoje ' +
-        'depende de planilha, telefone e memória: 2–4 fluxos integrados, status visível e relatório ' +
-        'mensal. Setup R$ 4.000–8.000 + R$ 990–1.500/mês.'
+      chaves: ['agente', 'piloto', 'ia', 'inteligencia artificial', 'automacao', 'automação', 'fluxo'],
+      resposta: 'O agente de IA no WhatsApp e as automações ainda estão em construção como piloto — ' +
+        'não há preço, prazo nem venda por enquanto, e nenhum teste de 7 dias foi executado. ' +
+        'O que existe hoje é uma demonstração roteirizada no topo da página inicial, com uma ' +
+        'clínica fictícia. Quer acompanhar? Entra na lista de interesse pelo WhatsApp.'
     },
     {
       chaves: ['ti gerenciada', 'suporte', 'base', 'mensalidade', 'monitoramento', 'backup'],
-      resposta: 'A base é suporte, monitoramento e backup a partir de R$ 500/mês, com 1 automação simples ' +
-        'incluída. É a base que mantém tudo funcionando enquanto a automação devolve o tempo.'
+      resposta: 'A TI gerenciada é suporte, monitoramento e backup a partir de R$ 500/mês. É o que ' +
+        'mantém tudo funcionando: suporte remoto e presencial, redes e Wi-Fi, backup com ' +
+        'recuperação testada e segurança preventiva.'
     },
     {
       chaves: ['diagnostico', 'diagnóstico', 'gratis', 'grátis', 'avaliacao', 'avaliação', '20 min', '20min', 'comecar', 'começar', 'inicio', 'início'],
-      resposta: 'Começa pelo diagnóstico gratuito de 20 minutos: você conta onde perde tempo, a gente ' +
-        'mapeia 1 processo e diz o que automatizar primeiro — e quanto economiza por mês. ' +
-        'Depois vem o teste de 7 dias, e o serviço vai ao ar em 1 a 3 semanas, com 30 dias de ' +
-        'ajuste incluído. É só preencher o formulário no fim da página.'
+      resposta: 'Começa pelo diagnóstico gratuito de 20 minutos: você conta o que está travando, ' +
+        'a gente avalia e diz o que resolver primeiro — e quanto custa, antes de qualquer execução. ' +
+        'Depois vem a proposta com escopo e preço, válida por 7 dias. ' +
+        'É só preencher o formulário no fim da página.'
     },
     {
       chaves: ['teste', '7 dias', 'testar', 'experimentar'],
-      resposta: 'O teste dura 7 dias, com perguntas reais, antes de fechar qualquer coisa. Se a conta ' +
-        'não fechar para você, a gente diz — e não vende. Primeiro passo é o diagnóstico gratuito.'
+      resposta: 'O teste de 7 dias ainda não existe como oferta pronta — faz parte do plano do piloto ' +
+        'de IA, que está em construção e nunca foi executado. O que existe hoje é o diagnóstico ' +
+        'gratuito de 20 minutos e a demonstração roteirizada no site.'
     },
     {
       chaves: ['prazo', 'quanto tempo', 'demora', 'quando fica pronto'],
-      resposta: 'Depois do diagnóstico e do teste de 7 dias, o serviço vai ao ar em 1 a 3 semanas, ' +
-        'com 30 dias de ajuste acompanhado. Exemplo: clínica em 2 semanas, contabilidade em ' +
-        '3 semanas, minimercado em 10 dias úteis.'
+      resposta: 'Para suporte de TI, o início é combinado caso a caso, depois do diagnóstico — não há ' +
+        'prazo padrão publicado. O piloto de IA e automação não tem prazo: está em construção.'
     },
     {
       chaves: ['casa', 'residencial', 'domestico', 'doméstico', 'wifi', 'wi-fi', 'computador lento', 'fotos'],
@@ -254,71 +249,77 @@
     },
     {
       chaves: ['clinica', 'clínica', 'odontologia', 'dentista'],
-      resposta: 'Para clínica odontológica o pacote de referência é agente + confirmação: setup R$ 2.900 + ' +
-        'R$ 690/mês (até 500 atendimentos), ferramentas incluídas no 1º ano, 2 semanas para o ar e ' +
-        '30 dias de ajuste. No 1º mês o dono percebe: menos ligação de confirmação e menos falta.'
+      resposta: 'Para clínica odontológica, o que a PROXITI entrega hoje é suporte de TI: rede e Wi-Fi ' +
+        'estáveis na recepção, backup dos dados e acessos organizados. Agente no WhatsApp e ' +
+        'confirmação automática fazem parte do piloto em construção — sem preço e sem prazo por enquanto.'
     },
     {
       chaves: ['contabilidade', 'contador', 'contabil', 'certidao', 'certidão'],
-      resposta: 'Para escritório de contabilidade o pacote de referência é o monitor de certidões: ' +
-        'setup R$ 4.500 + R$ 990/mês, 3 semanas para o ar. Não inclui responsabilidade tributária ' +
-        'nem assinatura de documentos.'
+      resposta: 'Para escritório de contabilidade, o que a PROXITI entrega hoje é suporte de TI: backup ' +
+        'e organização de arquivos, acessos seguros e monitoramento. O monitor de certidões faz ' +
+        'parte do piloto de automação em construção.'
     },
     {
       chaves: ['minimercado', 'mercado', 'mercadinho', 'pdv', 'estoque'],
-      resposta: 'Para minimercado o pacote de referência é pedido + ruptura: setup R$ 1.900 + R$ 390/mês, ' +
-        '10 dias úteis para o ar. Não inclui sistema de PDV novo nem entrega própria.'
+      resposta: 'Para minimercado, o que a PROXITI entrega hoje é suporte de TI: suporte ao PDV e à rede, ' +
+        'backup dos dados de venda e Wi-Fi estável. Pedido estruturado e alerta de ruptura fazem ' +
+        'parte do piloto em construção.'
     },
     {
       chaves: ['advocacia', 'advogado', 'advogada', 'escritorio de advocacia', 'juridico'],
-      resposta: 'Para advocacia a automação cuida do repetitivo: triagem de mensagens, lembretes de prazo ' +
-        'e organização de documentos por caso — o que hoje fica espalhado entre WhatsApp, e-mail e ' +
-        'planilha. O valor do seu caso sai no diagnóstico gratuito, sem compromisso.'
+      resposta: 'Para advocacia, o que a PROXITI entrega hoje é suporte de TI: organização de arquivos ' +
+        'por caso, backup e acessos controlados. Triagem de mensagens e lembretes automáticos fazem ' +
+        'parte do piloto em construção.'
     },
     {
       chaves: ['imobiliaria', 'imobiliária', 'corretor', 'corretora', 'imovel', 'imóvel', 'visita'],
-      resposta: 'Para imobiliária e corretor a automação cuida do lead que esfria: triagem de quem demonstrou ' +
-        'interesse, agendamento de visitas e retorno automático. O valor do seu caso sai no diagnóstico gratuito.'
+      resposta: 'Para imobiliária e corretor, o que a PROXITI entrega hoje é suporte de TI: rede, backup ' +
+        'e organização de acessos e arquivos. Triagem de leads e agendamento automático fazem parte ' +
+        'do piloto em construção.'
     },
     {
       chaves: ['salao', 'salão', 'estetica', 'estética', 'beleza', 'barbearia', 'manicure'],
-      resposta: 'Para salão e estética a automação cuida da agenda: agendamento, confirmação 24h antes e ' +
-        'remarcação sozinha, sem a recepção no telefone. O valor do seu caso sai no diagnóstico gratuito.'
+      resposta: 'Para salão e estética, o que a PROXITI entrega hoje é suporte de TI: Wi-Fi, backup da ' +
+        'agenda e dos dados. Agendamento e confirmação automáticos fazem parte do piloto em construção.'
     },
     {
       chaves: ['restaurante', 'lanchonete', 'pizzaria', 'bar', 'reserva de mesa'],
-      resposta: 'Para restaurante a automação organiza o que chega por vários canais ao mesmo tempo: pedido ' +
-        'estruturado por WhatsApp, confirmação de reserva e aviso de preparo e retirada. O valor do seu ' +
-        'caso sai no diagnóstico gratuito.'
+      resposta: 'Para restaurante, o que a PROXITI entrega hoje é suporte de TI: rede e Wi-Fi estáveis, ' +
+        'suporte ao sistema de pedidos e backup. Pedido estruturado e confirmação automática fazem ' +
+        'parte do piloto em construção.'
     },
     {
       chaves: ['escola', 'creche', 'curso', 'aluno', 'pais', 'professor'],
-      resposta: 'Para escola e creche a automação cuida da comunicação com os pais: avisos, lembretes e ' +
-        'confirmações automáticas, em vez de um por um no telefone. O valor do seu caso sai no diagnóstico gratuito.'
+      resposta: 'Para escola e creche, o que a PROXITI entrega hoje é suporte de TI: backup dos registros, ' +
+        'organização de acessos e suporte. Comunicação automática com os pais faz parte do piloto em construção.'
     },
     {
       chaves: ['oficina', 'mecanica', 'mecânica', 'carro', 'conserto'],
-      resposta: 'Para oficina a automação organiza o serviço: registro, atualização de status e aviso de ' +
-        'retirada para o cliente — sem depender do telefone e da memória. O valor do seu caso sai no diagnóstico gratuito.'
+      resposta: 'Para oficina, o que a PROXITI entrega hoje é suporte de TI: backup dos registros de ' +
+        'serviço, rede estável e suporte. Atualização automática de status faz parte do piloto em construção.'
     },
     {
       chaves: ['e-commerce', 'ecommerce', 'loja virtual', 'loja online', 'venda online'],
-      resposta: 'Para e-commerce de bairro a automação organiza o pedido por WhatsApp: pedido estruturado, ' +
-        'resposta de status e aviso de entrega ou retirada. O valor do seu caso sai no diagnóstico gratuito.'
+      resposta: 'Para e-commerce de bairro, o que a PROXITI entrega hoje é suporte de TI: backup dos ' +
+        'pedidos, rede estável e suporte. Pedido estruturado e aviso automático fazem parte do piloto ' +
+        'em construção.'
     },
     {
       chaves: ['segmento', 'segmentos', 'meu segmento', 'para quem', 'quais empresas', 'nicho'],
       resposta: 'A PROXITI atende clínicas e odontologia, contabilidade, advocacia, imobiliárias e corretores, ' +
-        'minimercados, salões e estética, restaurantes, escolas e creches, oficinas e e-commerce de bairro. ' +
-        'Se o seu segmento não está aqui e você atende pelo WhatsApp com processo repetitivo, o diagnóstico gratuito serve para você também.'
+        'minimercados, salões e estética, restaurantes, escolas e creches, oficinas e e-commerce de bairro — ' +
+        'com suporte de TI. IA e automação para esses segmentos estão no piloto em construção. Se o seu ' +
+        'segmento não está aqui e você depende de computador, rede e dados todo dia, o diagnóstico ' +
+        'gratuito serve para você também.'
     },
     {
       chaves: ['simulador', 'simular', 'economia', 'payback', 'calcular', 'conta'],
-      resposta: 'Tem um simulador que calcula a economia e o payback com os seus números — é a página ' +
-        'do simulador, ligada na seção de preços. Ou pede a planilha no diagnóstico gratuito.'
+      resposta: 'Tem um simulador que calcula quanto o tempo perdido custa por mês, com os seus números — ' +
+        'sem prometer economia. É a página do simulador, ligada na seção de preços. Ou pede a planilha ' +
+        'no diagnóstico gratuito.'
     },
     {
-      chaves: ['contato', 'telefone', 'ligar', 'email', 'e-mail', 'instagram', 'falar', 'humano', 'pessoa', 'atendente de verdade'],
+      chaves: ['contato', 'telefone', 'whatsapp', 'ligar', 'email', 'e-mail', 'instagram', 'falar', 'humano', 'pessoa', 'atendente de verdade'],
       resposta: 'Telefone e WhatsApp: (41) 8823-5598. E-mail: contato.proxiti@gmail.com. ' +
         'Instagram: @proxi_ti. Atendimento mediante solicitação — chama no WhatsApp e a gente combina.'
     },
@@ -329,13 +330,12 @@
     },
     {
       chaves: ['quem', 'proxiti', 'empresa', 'voce', 'você', 'sobre'],
-      resposta: 'A PROXITI coloca IA e automação no WhatsApp e nos processos da pequena empresa de ' +
-        'Curitiba — e o suporte de TI continua por perto para nada parar. Menos tempo perdido no ' +
-        'WhatsApp, mais dinheiro no fim do mês.'
+      resposta: 'A PROXITI é suporte de TI e atendimento doméstico em Curitiba: suporte, monitoramento, ' +
+        'backup e segurança — explicados sem jargão. IA e automação estão em construção como piloto.'
     },
     {
       chaves: ['duvida', 'dúvida', 'faq', 'pergunta'],
-      resposta: 'Tem uma página só de dúvidas frequentes, com as respostas sobre IA, compra, teste e ' +
+      resposta: 'Tem uma página só de dúvidas frequentes, com as respostas sobre serviços, preços, piloto e ' +
         'suporte. Se a sua dúvida não estiver lá, pergunta aqui ou chama no WhatsApp.'
     },
     {
@@ -346,26 +346,21 @@
     }
   ];
 
-  /* Sugestões por seção — a IA reage ao que o visitante está vendo. */
+  /* Sugestões por seção — a assistente reage ao que o visitante está vendo. */
   var IA_SECOES = {
     inicio: {
       rotulo: 'Início',
-      dica: 'Você está no começo: o resumo é — agente de IA no WhatsApp + automação do repetitivo, com preço publicado.',
-      sugestoes: ['Quanto custa?', 'O que é o agente de IA?', 'Quero o diagnóstico grátis']
+      dica: 'Você está no começo: o resumo é — suporte de TI, monitoramento e backup, com preço publicado; IA e automação são um piloto em construção.',
+      sugestoes: ['Quanto custa?', 'O que é o piloto de IA?', 'Quero o diagnóstico grátis']
     },
     ia: {
       rotulo: 'Serviços',
-      dica: 'Estes são os 3 serviços de IA. Qual deles parece o seu problema?',
-      sugestoes: ['Quanto custa o agente?', 'O que é automação simples?', 'O que é processo médio?']
-    },
-    exemplos: {
-      rotulo: 'Exemplos',
-      dica: 'Estes são pacotes de referência com preço. O valor final do seu caso sai na proposta.',
-      sugestoes: ['Quanto custa para clínica?', 'E para contabilidade?', 'E para minimercado?']
+      dica: 'Estes são os 3 serviços de TI que a PROXITI entrega hoje. Qual deles parece o seu problema?',
+      sugestoes: ['Quanto custa a TI gerenciada?', 'O que inclui o suporte?', 'O que é o piloto de IA?']
     },
     segmentos: {
       rotulo: 'Segmentos',
-      dica: 'Estes são os segmentos que mais ganham com automação: clínica, contabilidade, advocacia, imobiliária, minimercado, salão, restaurante, escola, oficina e e-commerce de bairro.',
+      dica: 'Estes são os segmentos que a PROXITI atende com suporte de TI: clínica, contabilidade, advocacia, imobiliária, minimercado, salão, restaurante, escola, oficina e e-commerce de bairro. IA e automação para eles estão no piloto em construção.',
       sugestoes: ['E para advocacia?', 'E para salão?', 'Meu segmento não está aqui']
     },
     'em-casa': {
@@ -375,7 +370,7 @@
     },
     precos: {
       rotulo: 'Preços',
-      dica: 'Preço publicado antes da conversa. Quer a conta com os seus números? Tem o simulador.',
+      dica: 'Preço publicado antes da conversa. O piloto de IA ainda não tem preço.',
       sugestoes: ['Quanto custa tudo?', 'Como funciona o simulador?', 'O que inclui a base?']
     },
     contato: {
@@ -389,29 +384,29 @@
   var IA_PAGINAS = {
     '/servicos/': {
       rotulo: 'Serviços',
-      dica: 'Aqui estão os 3 serviços de IA e a base de TI. Qual deles parece o seu problema?',
-      sugestoes: ['Quanto custa o agente?', 'O que é automação simples?', 'O que inclui a base?']
+      dica: 'Aqui estão os serviços de TI que a PROXITI entrega hoje — e o piloto de IA em construção.',
+      sugestoes: ['Quanto custa a TI gerenciada?', 'O que inclui a base?', 'O que é o piloto de IA?']
     },
     '/atendimento/': {
       rotulo: 'Atendimento',
-      dica: 'Aqui você testa o agente de IA, abre um chamado de suporte ou entra na Minha PROXITI.',
-      sugestoes: ['Quero testar o agente', 'Como abro um chamado?', 'Qual o telefone?']
+      dica: 'Aqui você vê a demonstração do piloto de IA, abre um chamado de suporte ou entra na Minha PROXITI.',
+      sugestoes: ['Quero ver a demonstração', 'Como abro um chamado?', 'Qual o telefone?']
     },
     '/simulador/': {
       rotulo: 'Simulador',
-      dica: 'O simulador calcula a economia e o payback com os seus números — é um exemplo, não promessa de resultado.',
-      sugestoes: ['Quanto custa tudo?', 'Como funciona o teste de 7 dias?', 'Quero o diagnóstico grátis']
+      dica: 'O simulador mostra quanto o tempo perdido custa por mês, com os seus números — sem prometer economia.',
+      sugestoes: ['Quanto custa tudo?', 'O que é o piloto de IA?', 'Quero o diagnóstico grátis']
     },
     '/duvidas/': {
       rotulo: 'Dúvidas',
       dica: 'Estas são as dúvidas frequentes. Se a sua não estiver aqui, pergunta — ou chama no WhatsApp.',
-      sugestoes: ['Atendem em casa?', 'E se a IA responder errado?', 'Preciso assinar contrato?']
+      sugestoes: ['Atendem em casa?', 'O que é o piloto de IA?', 'Preciso assinar contrato?']
     }
   };
 
   var IA_CONTEXTO_PADRAO = {
     dica: 'Você está navegando no site da PROXITI — pergunta sobre serviços, preços ou atendimento.',
-    sugestoes: ['Quanto custa?', 'O que é o agente de IA?', 'Qual o telefone?']
+    sugestoes: ['Quanto custa?', 'O que é o piloto de IA?', 'Qual o telefone?']
   };
 
   function normalizarIA(texto) {
@@ -451,7 +446,7 @@
     botao.setAttribute('aria-expanded', 'false');
     botao.innerHTML =
       '<span class="ia-proxiti-botao-avatar" aria-hidden="true">P</span>' +
-      '<span class="ia-proxiti-botao-texto"><small>Assistente PROXITI</small>Pergunte à IA</span>' +
+      '<span class="ia-proxiti-botao-texto"><small>Assistente PROXITI</small>Pergunte aqui</span>' +
       '<span class="ia-proxiti-botao-ponto" aria-hidden="true"></span>';
     document.body.appendChild(botao);
 
@@ -466,7 +461,7 @@
       '<header class="ia-proxiti-cabecalho">' +
         '<span class="ia-proxiti-botao-avatar" aria-hidden="true">P</span>' +
         '<span class="ia-proxiti-cabecalho-texto"><strong>Assistente PROXITI</strong>' +
-        '<span>online — responde na hora</span></span>' +
+        '<span>respostas prontas do site</span></span>' +
         '<button type="button" class="ia-proxiti-fechar" aria-label="Fechar assistente">×</button>' +
       '</header>' +
       '<p class="ia-proxiti-contexto"></p>' +

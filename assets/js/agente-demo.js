@@ -3,7 +3,8 @@
  * ------------------------------------------------------------------
  * Chat de demonstração embutido na home e em /atendimento/.
  * O visitante escreve como paciente/cliente e vê o agente responder
- * seguindo as regras REAIS da Clínica Sorriso (caso de teste validado).
+ * seguindo as regras da Clínica Sorriso (fictícia, criada só para
+ * esta demonstração).
  *
  * REGRAS DA CLÍNICA SORRISO (fictícia, criada só para esta demonstração):
  *  - Atende segunda a sexta, 8h–18h; sábado, 8h–12h; domingo fechado.
