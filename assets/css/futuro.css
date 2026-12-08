@@ -1300,3 +1300,882 @@ h1, h2, h3, .headline,
   }
 }
 
+
+/* ================================================================== */
+/* V5.1 — Correções do feedback de Humberto (2026-12-07 23:26 -03)    */
+/* ================================================================== */
+/* Ele revisou a V5 no PC e no celular e listou 11 pontos. Causas      */
+/* encontradas na revisão: (a) o navegador dele tinha "light" salvo    */
+/* no localStorage de antes da V5, então o padrão escuro nunca         */
+/* aplicou no PC — a migração de chave em main.js resolve; (b) o       */
+/* fundo fixo + grade fixa + blur do header travavam a rolagem;        */
+/* (c) o selo do hero era absoluto em relação à coluna inteira, por    */
+/* isso o ponto laranja aparecia atrás do demo; (d) os grids de        */
+/* serviços/exemplos tinham 2 colunas para 3 itens — sobrava buraco.  */
+/* Regras: nada aqui muda texto, preço, telefone, link ou envio de     */
+/* formulário. prefers-reduced-motion continua desligando tudo.        */
+/* ================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* V5.1.1 Rolagem — tirar o que trava, fluidez de verdade              */
+/* ------------------------------------------------------------------ */
+
+/* Âncoras rolam suaves e param abaixo do header fixo (antes o título
+   da seção ficava escondido atrás do header — ex.: "Preços"). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h, 82px) + 14px);
+  }
+}
+
+/* O fundo fixo + a grade fixa por cima dele eram o principal motivo
+   da rolagem travada (repintura a cada frame, pior no celular). */
+[data-theme="dark"] body {
+  background-attachment: scroll;
+}
+
+[data-theme="dark"] body::before {
+  display: none;
+}
+
+/* A grade de blueprint do hero também sai: o escuro ganha identidade
+   da aurora e do brilho, não de grade técnica. O parallax (transform)
+   continua funcionando. */
+.hero::after {
+  background-image: none;
+}
+
+/* Blur do header custa caro no celular: lá o header vira sólido. */
+@media (max-width: 760px) {
+  .site-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  [data-theme="dark"] .site-header {
+    background: rgba(5, 7, 13, 0.97);
+  }
+
+  [data-theme="light"] .site-header {
+    background: rgba(246, 247, 249, 0.97);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* V5.1.2 Botão de tema — estilo explícito nos dois temas              */
+/* ------------------------------------------------------------------ */
+
+/* Antes o botão herdava var(--surface) e, no escuro, ficava branco e
+   esquisito. Agora ele tem cara própria em cada tema. */
+[data-theme="dark"] .icon-button {
+  background: rgba(13, 21, 38, 0.92);
+  border-color: rgba(148, 180, 255, 0.28);
+  color: #dbe7fa;
+}
+
+[data-theme="dark"] .icon-button:hover {
+  border-color: rgba(34, 211, 238, 0.55);
+  color: #a5f3fc;
+}
+
+[data-theme="light"] .icon-button {
+  background: #ffffff;
+  border-color: #d5dde8;
+  color: #0b1220;
+}
+
+[data-theme="light"] .icon-button:hover {
+  border-color: #2f6df6;
+  color: #2456d6;
+}
+
+/* ------------------------------------------------------------------ */
+/* V5.1.3 Cor visível de verdade — títulos com gradiente neon          */
+/* ------------------------------------------------------------------ */
+
+/* O hero já tinha gradiente; agora as seções também — no escuro e no
+   claro. É o que faz a paleta nova ser percebida em qualquer tema. */
+.hero h1,
+.hero h1 span {
+  background: linear-gradient(94deg, #ffffff 15%, #a8dcff 52%, #22d3ee 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="dark"] .section-head h2,
+[data-theme="dark"] .contact-copy h2,
+[data-theme="dark"] .triage-copy h2 {
+  background: linear-gradient(94deg, #ffffff 8%, #a8dcff 55%, #22d3ee 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="light"] .section-head h2,
+[data-theme="light"] .contact-copy h2,
+[data-theme="light"] .triage-copy h2 {
+  background: linear-gradient(94deg, #0b1220 8%, #1d49b8 58%, #0e7490 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Brilho varrendo o botão principal no hover — micro-interação. */
+.button-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.button-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.28) 50%, transparent 60%);
+  transform: translateX(-130%);
+  transition: transform 600ms ease;
+  pointer-events: none;
+}
+
+.button-primary:hover::after {
+  transform: translateX(130%);
+}
+
+/* Entrada escalonada dos cards (só atraso — o .reveal em si não é
+   tocado, como manda a auditoria de integração). */
+@media (prefers-reduced-motion: no-preference) {
+  .service-layout .service-panel:nth-child(2),
+  #exemplos .profile-grid .profile-card:nth-child(2),
+  .segmentos-grid .segmento-card:nth-child(2),
+  .segmentos-grid .segmento-card:nth-child(5),
+  .segmentos-grid .segmento-card:nth-child(8) {
+    transition-delay: 90ms;
+  }
+
+  .service-layout .service-panel:nth-child(3),
+  #exemplos .profile-grid .profile-card:nth-child(3),
+  .segmentos-grid .segmento-card:nth-child(3),
+  .segmentos-grid .segmento-card:nth-child(6),
+  .segmentos-grid .segmento-card:nth-child(9) {
+    transition-delay: 180ms;
+  }
+}
+
+/* Flutuação sutil da imagem do hero — vida sem exagero. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-visual-media img {
+    animation: futuro-flutuar 8s ease-in-out infinite;
+  }
+}
+
+@keyframes futuro-flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ------------------------------------------------------------------ */
+/* V5.1.4 Hero — selo ancorado na imagem e demo compacta no PC        */
+/* ------------------------------------------------------------------ */
+
+/* O selo era absoluto em relação à coluna inteira (.hero-visual):
+   como o demo é alto, o selo caía para trás do demo e só o ponto
+   laranja aparecia na lateral. Agora a mídia tem seu próprio
+   container e o selo ancora nela, sobre a foto. */
+@media (min-width: 861px) {
+  .hero-visual-media {
+    position: relative;
+  }
+
+  .hero-visual .hero-badge {
+    position: absolute;
+    left: -24px;
+    bottom: 26px;
+    width: min(330px, 78%);
+    margin-top: 0;
+  }
+}
+
+/* Demo no PC: era alto demais (~860px) e ocupava espaço à toa. No
+   celular estava bom — por isso o ajuste é só desktop. */
+@media (min-width: 861px) {
+  .hero-visual .agente-demo {
+    max-width: 520px;
+  }
+
+  .hero-visual .agente-demo-mensagens {
+    max-height: 208px;
+  }
+
+  .hero-visual .agente-demo-sugestoes {
+    padding: 10px 16px 2px;
+  }
+
+  .hero-visual .agente-demo-sugestao {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .hero-visual .agente-demo-rodape {
+    padding: 10px 16px 12px;
+  }
+
+  .hero-visual .agente-demo-stats {
+    gap: 12px;
+  }
+
+  .hero-visual .agente-demo-stat-numero {
+    font-size: 1.2rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* V5.1.5 Grids — 3 itens pedem 3 colunas, sem buraco no fim          */
+/* ------------------------------------------------------------------ */
+
+/* Serviços e exemplos tinham 2 colunas para 3 itens: o 3º ficava
+   sozinho e sobrava um buraco. Escopo só da home — /servicos/ tem 4
+   painéis e continua 2x2. */
+@media (min-width: 861px) {
+  #ia .service-layout,
+  #em-casa .service-layout {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #exemplos .profile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Com 3 colunas o card fica estreito (~370px): rótulo ao lado do texto
+   espremia o texto em coluna fina e esticava o card. Empilhado, o
+   rótulo fica na sua linha e o texto usa a largura toda. */
+@media (min-width: 861px) {
+  #ia .service-flow-row {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}
+
+/* Fotos com a mesma proporção em todos os cards (antes o limite de
+   200px cortava as fotos como faixa fina e cada uma enquadrava de um
+   jeito). Cards de exemplo com a mesma altura. */
+#exemplos .scenario-visual img,
+.em-casa-visual img,
+.servicos-visual img {
+  aspect-ratio: 16 / 10;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+#exemplos .profile-card {
+  display: flex;
+  flex-direction: column;
+}
+
+#exemplos .profile-card .check-list {
+  margin-top: auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* V5.1.6 Segmentos — os 10 do escopo, dor + o que automatiza         */
+/* ------------------------------------------------------------------ */
+
+.segmentos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 1240px) {
+  .segmentos-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .segmentos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.segmento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+[data-theme="dark"] .segmento-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+  border-color: rgba(148, 180, 255, 0.14);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.segmento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon) 50%, transparent);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.segmento-card:hover::before {
+  opacity: 1;
+}
+
+.segmento-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 34px rgba(34, 211, 238, 0.1);
+}
+
+.segmento-codigo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #16233d, #0b1220);
+  border: 1px solid rgba(148, 180, 255, 0.2);
+  color: #a5f3fc;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.segmento-card:nth-child(even) .segmento-codigo {
+  background: linear-gradient(135deg, #f28c45, #ffb25e);
+  border-color: transparent;
+  color: #0b1220;
+}
+
+.segmento-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+}
+
+.segmento-card p {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.segmento-card p strong {
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ */
+/* V5.1.7 Em casa — presença de verdade, com os 3 passos              */
+/* ------------------------------------------------------------------ */
+
+/* A seção ganha fundo próprio (faixa distinta) e os passos de como
+   começa — antes eram só 3 blocos de texto perdidos no fim. */
+#em-casa {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.05), rgba(5, 7, 13, 0) 70%);
+}
+
+[data-theme="light"] #em-casa {
+  background: linear-gradient(180deg, rgba(47, 109, 246, 0.06), rgba(246, 247, 249, 0) 70%);
+}
+
+.em-casa-passos {
+  display: grid;
+  gap: 14px;
+  margin: 28px 0 8px;
+}
+
+@media (min-width: 861px) {
+  .em-casa-passos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.em-casa-passo {
+  display: flex;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+[data-theme="dark"] .em-casa-passo {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+  border-color: rgba(148, 180, 255, 0.14);
+}
+
+.em-casa-passo:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 211, 238, 0.45);
+}
+
+.em-casa-passo-numero {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2f6df6, #22d3ee);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+}
+
+.em-casa-passo div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.em-casa-passo strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+}
+
+.em-casa-passo span {
+  color: var(--text);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+/* ------------------------------------------------------------------ */
+/* V5.1.8 Preços — a tabela continua tabela, mas com vida              */
+/* ------------------------------------------------------------------ */
+
+/* A tabela é exigida por teste (não vira cards). Ganha vidro, linha
+   em destaque no "mais procurado" e preços em Space Grotesk. */
+.pricing-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.pricing-table th,
+.pricing-table td {
+  padding: 16px 18px;
+}
+
+.pricing-table thead th {
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+[data-theme="light"] .pricing-table thead th {
+  color: #1d49b8;
+}
+
+.pricing-table tbody td:first-child {
+  font-weight: 600;
+}
+
+.pricing-table tbody td:nth-child(2),
+.pricing-table tbody td:nth-child(3) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+[data-theme="light"] .pricing-table tbody td:nth-child(2),
+[data-theme="light"] .pricing-table tbody td:nth-child(3) {
+  color: #0b1220;
+}
+
+[data-theme="light"] .pricing-wrap {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  padding: 8px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .pricing-table tbody tr:hover {
+  background: rgba(47, 109, 246, 0.05);
+}
+
+/* Linha em destaque — o agente, "mais procurado". */
+.pricing-destaque {
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.13), rgba(47, 109, 246, 0.1));
+}
+
+.pricing-destaque td:first-child {
+  border-left: 3px solid var(--neon);
+}
+
+.pricing-selo {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f28c45, #ffb25e);
+  color: #0b1220;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.pricing-cta {
+  margin-top: 28px;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ */
+/* V5.1.9 Pré-diagnóstico — Empresa/Casa como cards selecionáveis     */
+/* ------------------------------------------------------------------ */
+
+/* O fieldset com borda cortava a legenda no meio (o texto ficava
+   riscado pela borda) e os rádios ficavam soltos. Sem borda, com
+   duas opções identificáveis: ícone, título e o que muda em cada uma.
+   Os inputs continuam os mesmos (name="publico") — o envio e o JS de
+   troca de rótulos não mudam. */
+.publico-field {
+  border: 0;
+  padding: 0;
+}
+
+.publico-field legend {
+  display: block;
+  float: none;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.publico-opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .publico-opcoes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.publico-opcao {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface-soft);
+  cursor: pointer;
+  transition:
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.publico-opcao:hover {
+  border-color: rgba(34, 211, 238, 0.5);
+  transform: translateY(-2px);
+}
+
+.publico-opcao input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.publico-opcao:has(input:checked),
+.publico-opcao--ativo {
+  border-color: var(--neon);
+  background: rgba(34, 211, 238, 0.09);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.4), 0 10px 28px rgba(34, 211, 238, 0.1);
+}
+
+.publico-opcao:has(input:focus-visible) {
+  outline: 3px solid rgba(34, 211, 238, 0.5);
+  outline-offset: 2px;
+}
+
+.publico-icone {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.publico-icone svg {
+  width: 22px;
+  height: 22px;
+}
+
+.publico-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-right: 22px;
+}
+
+.publico-texto strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+}
+
+.publico-texto small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.publico-marca {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.publico-opcao:has(input:checked) .publico-marca,
+.publico-opcao--ativo .publico-marca {
+  border-color: var(--neon);
+  background: var(--neon);
+  box-shadow: inset 0 0 0 3px var(--surface);
+}
+
+/* O consentimento vira um cartão — antes o texto quebrava solto. */
+.request-consent {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+/* V5.1: o label do consentimento era flex no CSS base, e cada trecho
+   de texto virava um item flex separado — "Li a" / link / "e autorizo..."
+   se espalhavam em 3 colunas. Em bloco, o texto flui normal. */
+.request-consent label {
+  display: block;
+}
+
+.request-consent input {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  margin: 0 6px 0 0;
+  vertical-align: -3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* V5.1.10 Rodapé — hierarquia, contato visível, vida                 */
+/* ------------------------------------------------------------------ */
+
+/* O rodapé é escuro nos dois temas por decisão de design — mas o
+   título PROXITI herdava var(--ink) do tema claro e sumia no escuro.
+   Agora o rodapé tem cores próprias nos dois temas. */
+.site-footer {
+  background:
+    radial-gradient(60rem 22rem at 85% -10%, rgba(47, 109, 246, 0.14), transparent 60%),
+    #070c16;
+  color: #c6d2e8;
+}
+
+.site-footer .footer-main {
+  padding: 56px 0 32px;
+}
+
+.site-footer .footer-brand p {
+  color: #a8b7ca;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.site-footer .footer-identity {
+  color: #a8b7ca;
+  font-size: 0.82rem;
+}
+
+.site-footer .footer-identity strong {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+.site-footer .footer-identity a {
+  color: #c6d2e8;
+  font-weight: 600;
+}
+
+.site-footer .footer-identity a[href^="tel:"] {
+  color: #67e8f9;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.site-footer .footer-identity a:hover {
+  color: #67e8f9;
+}
+
+.footer-titulo {
+  display: block;
+  margin-bottom: 4px;
+  color: #67e8f9;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.site-footer .footer-nav a {
+  color: #c6d2e8;
+  font-size: 0.84rem;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.site-footer .footer-nav a:hover {
+  color: #67e8f9;
+  transform: translateX(-2px);
+}
+
+.site-footer .footer-legal {
+  border-top-color: rgba(148, 180, 255, 0.14);
+}
+
+.site-footer .footer-legal a {
+  color: #8fa1bd;
+}
+
+.site-footer .footer-legal a:hover {
+  color: #67e8f9;
+}
+
+.site-footer .footer-bottom {
+  border-top: 1px solid rgba(148, 180, 255, 0.12);
+  color: #8fa1bd;
+}
+
+.site-footer .footer-bottom a {
+  color: #c6d2e8;
+}
+
+.site-footer .footer-bottom a:hover {
+  color: #67e8f9;
+}
+
+/* ------------------------------------------------------------------ */
+/* V5.1.11 Assistente — compacto no celular, sem cobrir a tela        */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 650px) {
+  /* Botão menor: some a linha pequena, cabe ao lado do chat da equipe
+     sem cobrir o texto dele. */
+  .ia-proxiti-botao {
+    left: 12px;
+    bottom: 12px;
+    min-height: 46px;
+    padding: 8px 12px 8px 8px;
+    gap: 8px;
+  }
+
+  .ia-proxiti-botao-texto small {
+    display: none;
+  }
+
+  .ia-proxiti-botao-texto {
+    font-size: 0.82rem;
+  }
+
+  .ia-proxiti-botao-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
+  }
+
+  /* Balão de sugestão menor e mais curto. */
+  .ia-proxiti-toast {
+    left: 12px;
+    bottom: 66px;
+    width: min(280px, calc(100vw - 24px));
+    font-size: 0.8rem;
+  }
+
+  /* Painel vira folha inferior compacta: 68% da altura, nunca a tela
+     toda. */
+  .ia-proxiti-painel {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    height: min(540px, 68dvh);
+  }
+
+  /* O chat da equipe encolhe junto para não brigar por espaço. */
+  .floating-chat {
+    padding: 11px 14px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual-media img,
+  .button-primary::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .button-primary::after {
+    display: none;
+  }
+
+  .segmento-card,
+  .em-casa-passo,
+  .publico-opcao {
+    transition: none !important;
+  }
+
+  .segmento-card:hover,
+  .em-casa-passo:hover,
+  .publico-opcao:hover {
+    transform: none;
+  }
+}

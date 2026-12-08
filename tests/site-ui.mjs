@@ -33,7 +33,7 @@ assert(home.includes("/assets/photos/banana-02-agente-ia.svg"), "Reformulação 
 assert(!home.includes("/assets/illustrations/diagnostico-proxiti.svg"));
 assert(!home.includes('class="hero-note"'));
 assert(home.includes('<table class="pricing-table"'), "Reformulação total Parte 02: preços em uma só tabela, não em cartões.");
-assert.equal((home.match(/<tr><td>/g)||[]).length,6,"A tabela de preços deve listar os seis serviços.");
+assert.equal((home.match(/<tr[^>]*><td>/g)||[]).length,6,"A tabela de preços deve listar os seis serviços.");
 assert(home.includes('class="hero-actions px-cluster"'));
 for(const name of ["parcerias-rede.svg","parcerias-modelo.svg","parcerias-capacitacao.svg","parcerias-ingresso.svg"]){
  const art=read("assets/illustrations/"+name);
@@ -68,7 +68,7 @@ for(const page of ["index.html","servicos/index.html","privacidade/index.html",
     "privacidade/index.html: seção 10 deve ser Atualizações após a remoção.");
 }
 assert(read("assets/css/style.css").includes('[data-theme="dark"]'));
-assert(read("assets/js/main.js").includes("proxiti-theme-v3"));
+assert(read("assets/js/main.js").includes("proxiti-theme-v5")); /* V5.1 (2026-12-07.4): chave nova para migrar quem salvou "light" antes da V5. */
 for(const name of ["main.js","chat-widget.js","site-requests.js","support-thread.js"])
  new Script(read("assets/js/"+name),{filename:name});
 for(const cssPath of ["assets/css/proxiti-ui.css","assets/css/site-refine.css"]){
@@ -125,8 +125,8 @@ for(const required of ["Vocês atendem pessoa física, em casa?","Quanto custa o
 assert(duvidas.indexOf('id="faq-ia"')!==-1&&duvidas.indexOf('id="faq-suporte"')!==-1&&
   duvidas.indexOf('id="faq-ia"')<duvidas.indexOf('id="faq-suporte"'),
   "Dúvidas: bloco de compra (IA) deve vir antes do bloco de atendimento.");
-assert(duvidas.includes('data-release="2026-12-07.3"'),
-  "Dúvidas deve declarar data-release 2026-12-07.3.");
+assert(duvidas.includes('data-release="2026-12-07.4"'),
+  "Dúvidas deve declarar data-release 2026-12-07.4.");
 /* Formulário Empresa/Casa aprovado por Humberto em 2026-12-06 (opção A): rótulos
    de casa, campo de computadores visível para Casa, opção de Wi-Fi. */
 assert(home.includes("Wi-Fi caindo / sinal fraco"),"Página inicial: opção de Wi-Fi ausente no campo de necessidade principal.");
@@ -146,8 +146,8 @@ assert(requests.includes('el.classList.toggle("field-hidden",casa)'),
   "site-requests.js deve alternar a classe field-hidden conforme Empresa/Casa.");
 assert(home.includes('site-requests.js?v=20261206-5'),
   "Home deve carregar site-requests.js com cache-busting (evita JS antigo em cache).");
-assert(home.includes('data-release="2026-12-07.3"'),
-  "Home deve declarar data-release 2026-12-07.3 (demo do agente inserido).");
+assert(home.includes('data-release="2026-12-07.4"'),
+  "Home deve declarar data-release 2026-12-07.4 (correção V5.1).");
 assert(!home.includes("Suporte de TI para micro e pequenas empresas"),
   "Reformulação total Parte 02: a linha de suporte do hero saiu.");
 assert(!home.includes('class="para-quem'),
@@ -371,11 +371,11 @@ assert(home.includes("/simulador/")&&home.includes("/duvidas/"),
   "Home em 6 seções: deve apontar para o simulador e as dúvidas.");
 assert(home.includes("wa.me/554188235598"),
   "Reformulação 2026-12-06: link de WhatsApp wa.me/554188235598 ausente.");
-/* Home em 6 seções (2026-12-06.9, aprovado por Humberto): hero, serviços,
-   exemplos, preços, em casa e contato. Dor, cenários, diferenciais, públicos,
+/* Home em 7 seções (2026-12-07.4, correção V5.1): hero, serviços,
+   exemplos, segmentos, preços, em casa e contato. Dor, cenários, diferenciais, públicos,
    simulador, pré-diagnóstico, sobre e FAQ não são mais seções da home. */
-assert.equal((home.match(/<section class="(hero|section)[ "]/g)||[]).length,6,
-  "A home deve ter 6 seções: hero, serviços, exemplos, preços, em casa e contato.");
+assert.equal((home.match(/<section class="(hero|section)[ "]/g)||[]).length,7,
+  "A home deve ter 7 seções: hero, serviços, exemplos, segmentos, preços, em casa e contato.");
 assert(!home.includes('id="dor"')&&!home.includes('id="cenarios"')&&!home.includes('id="simulador"')&&
   !home.includes('id="faq"')&&!home.includes('id="sobre"')&&!home.includes('id="pre-diagnostico"'),
   "A home não pode manter as seções removidas na reestruturação de 6 seções.");
@@ -472,8 +472,8 @@ assert(sitemap.includes("<loc>https://proxiti.com.br/duvidas/</loc><lastmod>2026
   sitemap.includes("<loc>https://proxiti.com.br/termos/</loc><lastmod>2026-12-07</lastmod>")&&
   sitemap.includes("<loc>https://proxiti.com.br/contato-seguranca/</loc><lastmod>2026-12-07</lastmod>"),
   "Sitemap: lastmod das páginas reestruturadas deve ser 2026-12-07.");
-assert(services.includes('data-release="2026-12-07.3"'),
-  "Serviços deve declarar data-release 2026-12-07.3.");
+assert(services.includes('data-release="2026-12-07.4"'),
+  "Serviços deve declarar data-release 2026-12-07.4.");
 /* Varredura final: número errado e promessas proibidas não podem existir em nenhuma página pública. */
 for(const page of ["index.html","servicos/index.html","atendimento/index.html",
   "privacidade/index.html","termos/index.html","contato-seguranca/index.html",
@@ -495,3 +495,44 @@ assert(atendimento.includes('/assets/css/efeitos-ia.css')&&atendimento.includes(
   atendimento.includes('/assets/js/agente-demo.js'),
   "Demo: /atendimento/ deve montar o agente acima do chat.");
 console.log("PROXITI: reestruturação total 2026-12-07.3 — site inteiro + demo do agente.");
+/* Correção V5.1 (2026-12-07.4, feedback de Humberto com 8 prints): rolagem,
+   tema escuro sem grade, assistente compacto no celular, demo compacta no
+   PC, grids sem buraco, segmentos, em casa com passos, preços com destaque,
+   seletor Empresa/Casa em cards e rodapé com hierarquia. */
+assert(home.includes('id="segmentos"') && home.includes('Quem perde tempo com o repetitivo.'),
+  "V5.1: home deve ter a seção de segmentos.");
+for (const seg of ["Clínicas e odontologia","Contabilidade","Advocacia","Imobiliárias e corretores",
+  "Minimercados","Salões e estética","Restaurantes","Escolas e creches","Oficinas","E-commerce de bairro"])
+  assert(home.includes(seg), "V5.1: segmento ausente na home: " + seg);
+assert(home.includes('class="em-casa-passos') && home.includes("Orçamento sob medida") &&
+  home.includes("Avaliação gratuita de 20 minutos"),
+  "V5.1: em casa deve ter os 3 passos (avaliação, orçamento, atendimento).");
+assert(home.includes('class="pricing-destaque"') && home.includes('class="pricing-selo"'),
+  "V5.1: a linha do agente (mais procurado) deve estar em destaque na tabela de preços.");
+assert(home.includes('class="field field-full publico-field"') &&
+  home.includes('class="publico-opcao"') &&
+  home.includes('name="publico"') && home.includes('value="casa"'),
+  "V5.1: seletor Empresa/Casa deve ser em cards, sem mudar os campos.");
+assert(home.includes('class="hero-visual-media"'),
+  "V5.1: imagem e selo do hero devem estar no container próprio (selo fora do demo).");
+assert(home.includes('footer-titulo'),
+  "V5.1: rodapé deve ter título na coluna de navegação.");
+const futuroCss = read("assets/css/futuro.css");
+assert(futuroCss.includes("V5.1") && futuroCss.includes("body::before") &&
+  futuroCss.includes("display: none"),
+  "V5.1: a grade fixa do tema escuro deve estar removida.");
+assert(futuroCss.includes("scroll-padding-top") && futuroCss.includes("scroll-behavior: smooth"),
+  "V5.1: rolagem suave com recuo do header deve existir.");
+assert(futuroCss.includes(".publico-opcao:has(input:checked)") &&
+  futuroCss.includes(".segmentos-grid") && futuroCss.includes(".em-casa-passos"),
+  "V5.1: CSS de seletor, segmentos e passos em casa ausente.");
+assert(futuroCss.includes("#ia .service-flow-row") &&
+  futuroCss.includes(".request-consent label"),
+  "V5.1: linhas de serviço empilhadas na home e texto de consentimento em bloco ausentes.");
+const futuroJs = read("assets/js/futuro.js");
+assert(futuroJs.includes("segmentos: {") && futuroJs.includes("advocacia") &&
+  futuroJs.includes("publico-opcao--ativo"),
+  "V5.1: assistente deve conhecer os segmentos e o seletor deve ter fallback sem :has().");
+assert.equal((futuroCss.match(/{/g)||[]).length,(futuroCss.match(/}/g)||[]).length,
+  "futuro.css V5.1 possui CSS incompleto.");
+console.log("PROXITI: correção visual V5.1 2026-12-07.4 — 11 pontos do feedback.");
