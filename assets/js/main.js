@@ -94,6 +94,27 @@
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
 
+  /* Âncoras internas deslizam suave SÓ no clique (2026-12-08).
+     O CSS `scroll-behavior: smooth` no `html` foi removido: medido em
+     navegador real, ele animava a rolagem de roda e de toque — um giro
+     de 800px levava ~500ms para assentar, 12 giros de roda perdiam
+     1200px de entrada e o fling de toque no celular caía pela metade.
+     A rolagem volta a ser nativa (instantânea, com inércia do
+     navegador); só o clique em link interno usa scrollIntoView suave,
+     respeitando prefers-reduced-motion e o scroll-padding-top do CSS. */
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const id = link.getAttribute("href").slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", `#${id}`);
+    });
+  });
+
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {

@@ -51,7 +51,13 @@
   --shadow-lg:0 44px 110px rgba(0,0,0,.42);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 20px)}
+/* Rolagem nativa (2026-12-08): SEM scroll-behavior: smooth no html.
+   Medido em navegador real, o smooth global animava a rolagem de roda e
+   de toque: um giro de 800px levava ~500ms para assentar, 12 giros de
+   roda perdiam 1200px de entrada e o fling de toque no celular caía
+   pela metade. O deslize suave fica só no clique em âncora interna,
+   via main.js (scrollIntoView), sem tocar na rolagem de roda/toque. */
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--header-h) + 20px)}
 body{
   min-width:320px;margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);
   font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;

@@ -1320,11 +1320,14 @@ h1, h2, h3, .headline,
 /* V5.1.1 Rolagem — tirar o que trava, fluidez de verdade              */
 /* ------------------------------------------------------------------ */
 
-/* Âncoras rolam suaves e param abaixo do header fixo (antes o título
-   da seção ficava escondido atrás do header — ex.: "Preços"). */
+/* Âncoras param abaixo do header fixo (antes o título da seção ficava
+   escondido atrás do header — ex.: "Preços"). O deslize suave NÃO fica
+   no CSS: `scroll-behavior: smooth` no html animava roda e toque e
+   travava a rolagem (medido 2026-12-08: giro de 800px assentava em
+   ~500ms, 12 giros perdiam 1200px, fling no celular caía pela metade).
+   A âncora desliza suave via main.js (scrollIntoView) — só no clique. */
 @media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-h, 82px) + 14px);
   }
 }
