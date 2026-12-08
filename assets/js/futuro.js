@@ -1,7 +1,7 @@
 /**
  * futuro.js — Interações da camada visual V5 "Futuro" (PROXITI)
  * --------------------------------------------------------------
- * Complementa assets/css/futuro.css com cinco interações, todas
+ * Complementa assets/css/futuro.css com seis interações, todas
  * opcionais e sem nenhuma requisição de rede:
  *
  *  1. Barra de progresso de rolagem (fina, gradiente, no topo).
@@ -18,6 +18,8 @@
  *     endereço, convênio ou política — transfere para o WhatsApp.
  *  5. Parallax sutil do hero: a grade do hero desliza devagar com a
  *     rolagem (só com ponteiro fino e sem movimento reduzido).
+ *  6. Seletor Empresa/Casa (V5.1): marca o card selecionado para
+ *     navegadores sem suporte a :has() — o formulário não muda.
  *
  * Regras:
  *  - JavaScript puro, sem dependências.
@@ -268,6 +270,49 @@
         '10 dias úteis para o ar. Não inclui sistema de PDV novo nem entrega própria.'
     },
     {
+      chaves: ['advocacia', 'advogado', 'advogada', 'escritorio de advocacia', 'juridico'],
+      resposta: 'Para advocacia a automação cuida do repetitivo: triagem de mensagens, lembretes de prazo ' +
+        'e organização de documentos por caso — o que hoje fica espalhado entre WhatsApp, e-mail e ' +
+        'planilha. O valor do seu caso sai no diagnóstico gratuito, sem compromisso.'
+    },
+    {
+      chaves: ['imobiliaria', 'imobiliária', 'corretor', 'corretora', 'imovel', 'imóvel', 'visita'],
+      resposta: 'Para imobiliária e corretor a automação cuida do lead que esfria: triagem de quem demonstrou ' +
+        'interesse, agendamento de visitas e retorno automático. O valor do seu caso sai no diagnóstico gratuito.'
+    },
+    {
+      chaves: ['salao', 'salão', 'estetica', 'estética', 'beleza', 'barbearia', 'manicure'],
+      resposta: 'Para salão e estética a automação cuida da agenda: agendamento, confirmação 24h antes e ' +
+        'remarcação sozinha, sem a recepção no telefone. O valor do seu caso sai no diagnóstico gratuito.'
+    },
+    {
+      chaves: ['restaurante', 'lanchonete', 'pizzaria', 'bar', 'reserva de mesa'],
+      resposta: 'Para restaurante a automação organiza o que chega por vários canais ao mesmo tempo: pedido ' +
+        'estruturado por WhatsApp, confirmação de reserva e aviso de preparo e retirada. O valor do seu ' +
+        'caso sai no diagnóstico gratuito.'
+    },
+    {
+      chaves: ['escola', 'creche', 'curso', 'aluno', 'pais', 'professor'],
+      resposta: 'Para escola e creche a automação cuida da comunicação com os pais: avisos, lembretes e ' +
+        'confirmações automáticas, em vez de um por um no telefone. O valor do seu caso sai no diagnóstico gratuito.'
+    },
+    {
+      chaves: ['oficina', 'mecanica', 'mecânica', 'carro', 'conserto'],
+      resposta: 'Para oficina a automação organiza o serviço: registro, atualização de status e aviso de ' +
+        'retirada para o cliente — sem depender do telefone e da memória. O valor do seu caso sai no diagnóstico gratuito.'
+    },
+    {
+      chaves: ['e-commerce', 'ecommerce', 'loja virtual', 'loja online', 'venda online'],
+      resposta: 'Para e-commerce de bairro a automação organiza o pedido por WhatsApp: pedido estruturado, ' +
+        'resposta de status e aviso de entrega ou retirada. O valor do seu caso sai no diagnóstico gratuito.'
+    },
+    {
+      chaves: ['segmento', 'segmentos', 'meu segmento', 'para quem', 'quais empresas', 'nicho'],
+      resposta: 'A PROXITI atende clínicas e odontologia, contabilidade, advocacia, imobiliárias e corretores, ' +
+        'minimercados, salões e estética, restaurantes, escolas e creches, oficinas e e-commerce de bairro. ' +
+        'Se o seu segmento não está aqui e você atende pelo WhatsApp com processo repetitivo, o diagnóstico gratuito serve para você também.'
+    },
+    {
       chaves: ['simulador', 'simular', 'economia', 'payback', 'calcular', 'conta'],
       resposta: 'Tem um simulador que calcula a economia e o payback com os seus números — é a página ' +
         'do simulador, ligada na seção de preços. Ou pede a planilha no diagnóstico gratuito.'
@@ -317,6 +362,11 @@
       rotulo: 'Exemplos',
       dica: 'Estes são pacotes de referência com preço. O valor final do seu caso sai na proposta.',
       sugestoes: ['Quanto custa para clínica?', 'E para contabilidade?', 'E para minimercado?']
+    },
+    segmentos: {
+      rotulo: 'Segmentos',
+      dica: 'Estes são os segmentos que mais ganham com automação: clínica, contabilidade, advocacia, imobiliária, minimercado, salão, restaurante, escola, oficina e e-commerce de bairro.',
+      sugestoes: ['E para advocacia?', 'E para salão?', 'Meu segmento não está aqui']
     },
     'em-casa': {
       rotulo: 'PROXITI em casa',
@@ -436,6 +486,7 @@
     var campo = painel.querySelector('.ia-proxiti-campo');
     var fecharBtn = painel.querySelector('.ia-proxiti-fechar');
     var toast = null;
+    var toastTimer = null;
     var secoesVistas = {};
     var secaoAtual = 'inicio';
     var aberto = false;
@@ -486,29 +537,40 @@
       mostrarSugestoes(info.sugestoes);
     }
 
+    /* V5.1: o balão acompanha a seção — antes ele congelava na primeira
+       seção vista ("Serviços") e ficava parado na tela. Agora ele atualiza
+       o texto quando a seção muda e some sozinho depois de 7s. */
     function mostrarToast() {
-      if (aberto || toast || secoesVistas[secaoAtual]) return;
-      secoesVistas[secaoAtual] = true;
+      if (aberto) return;
       var info = IA_SECOES[secaoAtual];
       if (!info || secaoAtual === 'inicio') return;
-      toast = document.createElement('div');
-      toast.className = 'ia-proxiti-toast';
-      toast.setAttribute('role', 'button');
-      toast.setAttribute('tabindex', '0');
-      var titulo = document.createElement('strong');
-      titulo.textContent = 'Assistente PROXITI · ' + info.rotulo;
-      var texto = document.createElement('span');
-      texto.textContent = info.dica;
-      toast.appendChild(titulo);
-      toast.appendChild(texto);
-      toast.addEventListener('click', abrir);
-      toast.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); }
-      });
-      document.body.appendChild(toast);
+      if (toast) {
+        toast.querySelector('strong').textContent = 'Assistente PROXITI · ' + info.rotulo;
+        toast.querySelector('span').textContent = info.dica;
+      } else {
+        toast = document.createElement('div');
+        toast.className = 'ia-proxiti-toast';
+        toast.setAttribute('role', 'button');
+        toast.setAttribute('tabindex', '0');
+        var titulo = document.createElement('strong');
+        titulo.textContent = 'Assistente PROXITI · ' + info.rotulo;
+        var texto = document.createElement('span');
+        texto.textContent = info.dica;
+        toast.appendChild(titulo);
+        toast.appendChild(texto);
+        toast.addEventListener('click', abrir);
+        toast.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); }
+        });
+        document.body.appendChild(toast);
+      }
+      secoesVistas[secaoAtual] = true;
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(removerToast, 7000);
     }
 
     function removerToast() {
+      if (toastTimer) { window.clearTimeout(toastTimer); toastTimer = null; }
       if (toast) { toast.remove(); toast = null; }
     }
 
@@ -638,6 +700,28 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* 6. Seletor Empresa/Casa — fallback sem :has() (V5.1)               */
+  /* ------------------------------------------------------------------ */
+
+  /* Marca o card selecionado com a mesma classe que o CSS usa, para
+     navegadores sem suporte a :has(). O comportamento do formulário
+     (site-requests.js) não muda. */
+  function iniciarPublico() {
+    var form = document.querySelector('#pre-diagnostico-form');
+    if (!form) return;
+    var opcoes = form.querySelectorAll('.publico-opcao input[name="publico"]');
+    if (!opcoes.length) return;
+    var sincronizar = function () {
+      opcoes.forEach(function (radio) {
+        var rotulo = radio.closest('.publico-opcao');
+        if (rotulo) rotulo.classList.toggle('publico-opcao--ativo', radio.checked);
+      });
+    };
+    opcoes.forEach(function (radio) { radio.addEventListener('change', sincronizar); });
+    sincronizar();
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Início                                                              */
   /* ------------------------------------------------------------------ */
 
@@ -647,6 +731,7 @@
     iniciarBrilho();
     iniciarAssistente();
     iniciarParallax();
+    iniciarPublico();
   }
 
   if (document.readyState === 'loading') {

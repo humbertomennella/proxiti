@@ -14,7 +14,11 @@
 
   const readTheme = () => {
     try {
-      const saved = localStorage.getItem("proxiti-theme-v3");
+      /* V5.1 (2026-12-07): chave nova para migrar quem salvou "light" antes
+         da V5 — o padrão do site passou a ser o escuro, e a preferência
+         antiga não pode manter o visitante preso no claro. Quem trocar o
+         tema depois da V5 continua com a escolha respeitada. */
+      const saved = localStorage.getItem("proxiti-theme-v5");
       return saved === "light" || saved === "dark" ? saved : "dark";
     } catch {
       return "light";
@@ -35,7 +39,7 @@
   themeButton?.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     applyTheme(next);
-    try { localStorage.setItem("proxiti-theme-v3", next); } catch {}
+    try { localStorage.setItem("proxiti-theme-v5", next); } catch {}
   });
 
   const setInert = (value) => {
