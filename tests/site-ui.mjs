@@ -125,8 +125,8 @@ for(const required of ["Vocês atendem pessoa física, em casa?","Quanto custa o
 assert(duvidas.indexOf('id="faq-ia"')!==-1&&duvidas.indexOf('id="faq-suporte"')!==-1&&
   duvidas.indexOf('id="faq-ia"')<duvidas.indexOf('id="faq-suporte"'),
   "Dúvidas: bloco de compra (IA) deve vir antes do bloco de atendimento.");
-assert(duvidas.includes('data-release="2026-12-07.5"'),
-  "Dúvidas deve declarar data-release 2026-12-07.5.");
+assert(duvidas.includes('data-release="2026-12-07.6"'),
+  "Dúvidas deve declarar data-release 2026-12-07.6.");
 /* Formulário Empresa/Casa aprovado por Humberto em 2026-12-06 (opção A): rótulos
    de casa, campo de computadores visível para Casa, opção de Wi-Fi. */
 assert(home.includes("Wi-Fi caindo / sinal fraco"),"Página inicial: opção de Wi-Fi ausente no campo de necessidade principal.");
@@ -146,8 +146,22 @@ assert(requests.includes('el.classList.toggle("field-hidden",casa)'),
   "site-requests.js deve alternar a classe field-hidden conforme Empresa/Casa.");
 assert(home.includes('site-requests.js?v=20261206-5'),
   "Home deve carregar site-requests.js com cache-busting (evita JS antigo em cache).");
-assert(home.includes('data-release="2026-12-07.5"'),
-  "Home deve declarar data-release 2026-12-07.5 (correção V5.1).");
+assert(home.includes('data-release="2026-12-07.6"'),
+  "Home deve declarar data-release 2026-12-07.6 (rolagem nativa).");
+/* Correção 2026-12-08 (rolagem travada): `scroll-behavior: smooth` no
+   `html` animava a rolagem de roda e de toque e perdia entrada — medido
+   em navegador real (giro de 800px assentava em ~500ms; 12 giros de roda
+   perdiam 1200px; fling de toque no celular caía de ~455px para ~235px).
+   A rolagem volta a ser nativa; só o clique em âncora interna desliza
+   suave, via scrollIntoView em main.js. */
+const futuroCssRolagem = read("assets/css/futuro.css");
+const mainJs = read("assets/js/main.js");
+assert(!/html\s*\{[^}]*scroll-behavior:\s*smooth/.test(styleCss),
+  "style.css não pode declarar scroll-behavior: smooth no html.");
+assert(!/html\s*\{[^}]*scroll-behavior:\s*smooth/.test(futuroCssRolagem),
+  "futuro.css não pode declarar scroll-behavior: smooth no html.");
+assert(mainJs.includes('target.scrollIntoView({ behavior:'),
+  "main.js deve deslizar suave só no clique em âncora interna.");
 assert(!home.includes("Suporte de TI para micro e pequenas empresas"),
   "Reformulação total Parte 02: a linha de suporte do hero saiu.");
 assert(!home.includes('class="para-quem'),
@@ -474,8 +488,8 @@ assert(sitemap.includes("<loc>https://proxiti.com.br/duvidas/</loc><lastmod>2026
   sitemap.includes("<loc>https://proxiti.com.br/termos/</loc><lastmod>2026-12-07</lastmod>")&&
   sitemap.includes("<loc>https://proxiti.com.br/contato-seguranca/</loc><lastmod>2026-12-07</lastmod>"),
   "Sitemap: lastmod das páginas reestruturadas deve ser 2026-12-07.");
-assert(services.includes('data-release="2026-12-07.5"'),
-  "Serviços deve declarar data-release 2026-12-07.5.");
+assert(services.includes('data-release="2026-12-07.6"'),
+  "Serviços deve declarar data-release 2026-12-07.6.");
 /* Varredura final: número errado e promessas proibidas não podem existir em nenhuma página pública. */
 for(const page of ["index.html","servicos/index.html","atendimento/index.html",
   "privacidade/index.html","termos/index.html","contato-seguranca/index.html",
