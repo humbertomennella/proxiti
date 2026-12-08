@@ -119,6 +119,8 @@ try{
   }else if(b.action==="account_open"){
    response={ok:true,id:"55555555-5555-4555-8555-555555555555",
     reference:17,status:"new",access_token:"a".repeat(64)};
+   await page.evaluate(input=>window.__customerFixture.requests.push(input),{
+    action:"account_open",device_id:b.device_id??null,description:b.description??null});
    await page.evaluate(()=>{window.__customerFixture.tickets.push({
     id:"55555555-5555-4555-8555-555555555555",reference:17,
     subject:"Notebook não inicia",status:"new",description:"Notebook não abre o sistema",
@@ -145,8 +147,8 @@ try{
  await page.goto(base+"/minha-proxiti/",{waitUntil:"domcontentloaded"});
  await page.waitForSelector("#customer-login-form:not([hidden])");
  assert.equal(await page.locator("#customer-app").isVisible(),false);
- assert.equal(await page.locator('html').getAttribute("data-theme"),"light");
- assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema claro");
+ assert.equal(await page.locator('html').getAttribute("data-theme"),"dark");
+ assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema escuro");
  assert.equal(await page.locator(".customer-header .brand-mark").count(),1);
  assert.equal(await page.locator(".customer-header .customer-brand").getAttribute("href"),"/minha-proxiti/");
  assert.equal(await page.locator(".customer-footer .customer-brand").getAttribute("href"),"/minha-proxiti/");
@@ -188,7 +190,7 @@ try{
   "Controles e janela precisam ter tamanho e cantos acessíveis");
  assert(mobile.edges.every(edge=>parseFloat(edge)>=2),
   "A borda precisa contornar a janela inteira no celular");
- assert(mobile.lettering.includes("Manrope"),"A janela precisa usar a nova tipografia");
+ assert(mobile.lettering.includes("Space Grotesk"),"A janela precisa usar a nova tipografia");
  assert.equal(await page.locator(".customer-chat-actions svg").count(),2);
  await page.setViewportSize({width:1280,height:850});
  const desktop=await headerGeometry();
@@ -196,8 +198,8 @@ try{
   "A janela precisa ficar significativamente mais larga no desktop");
  assert(desktop.edges.every(edge=>parseFloat(edge)>=2),
   "As quatro bordas devem estar visíveis no desktop");
- assert(desktop.outline==="rgb(98, 136, 206)",
-  "Borda externa precisa ter cor sólida e visível no tema claro");
+ assert(desktop.outline==="rgb(34, 211, 238)",
+  "Borda externa precisa ter a cor neon do tema escuro");
  assert.equal(await page.locator("#customer-support-title").innerText(),"Converse com a PROXITI");
  assert.equal(await page.locator(".customer-support-popover-head small").innerText(),
   "Seu suporte, com contexto e continuidade.");
@@ -213,7 +215,7 @@ try{
    heroAccent:getComputedStyle(heroAccent).color,
    subtitleFont:getComputedStyle(subtitle).fontFamily};
  });
- assert(typography.font.includes("Inter")&&typography.subtitleFont.includes("Inter")&&
+ assert(typography.font.includes("Space Grotesk")&&typography.subtitleFont.includes("Inter")&&
   typography.size>=27&&typography.weight>=800,
   "Cabeçalho deve usar a tipografia forte do título da tela de login");
  assert.equal(typography.accent,typography.heroAccent,
@@ -231,7 +233,7 @@ try{
  const chatUrl=new URL(await page.locator("#customer-support-frame").getAttribute("src"),base);
  assert.equal(chatUrl.pathname,"/atendimento/");
  assert.equal(chatUrl.searchParams.get("embed"),"1");
- assert.equal(chatUrl.searchParams.get("theme"),"light");
+ assert.equal(chatUrl.searchParams.get("theme"),"dark");
  await page.frameLocator("#customer-support-frame").locator("#support-start").waitFor({state:"visible"});
  const firstChatLayout=()=>page.frameLocator("#customer-support-frame").locator("body").evaluate(()=>{
   const box=id=>{const r=document.getElementById(id).getBoundingClientRect();
@@ -259,7 +261,7 @@ try{
   initialChat.send.right<=initialChat.viewport&&initialChat.send.width>=120,
   "No desktop, Iniciar deve ficar fora do campo, separado por espaço visível");
  await page.setViewportSize({width:390,height:800});
- assert.equal(await page.frameLocator("#customer-support-frame").locator("html").getAttribute("data-theme"),"light");
+ assert.equal(await page.frameLocator("#customer-support-frame").locator("html").getAttribute("data-theme"),"dark");
  assert.equal(await page.frameLocator("#customer-support-frame").locator("#customer-quotes").count(),0);
  assert.equal(await page.frameLocator("#customer-support-frame").locator(".support-account-invite").isVisible(),false);
  await page.click("#customer-support-minimize");
@@ -267,16 +269,16 @@ try{
  assert.equal(await page.locator("#customer-chat-overlay").isVisible(),false);
  assert.equal(await page.locator("#customer-chat-minimized").isVisible(),true);
  await page.click("#customer-theme-toggle");
- assert.equal(await page.locator('html').getAttribute("data-theme"),"dark");
+ assert.equal(await page.locator('html').getAttribute("data-theme"),"light");
  await page.click("#customer-chat-restore");
  await page.waitForSelector("#customer-support-popover:not([hidden])");
- await page.waitForFunction(()=>document.querySelector("#customer-support-frame")?.contentDocument?.documentElement.dataset.theme==="dark");
- assert.equal(await page.frameLocator("#customer-support-frame").locator("html").getAttribute("data-theme"),"dark");
+ await page.waitForFunction(()=>document.querySelector("#customer-support-frame")?.contentDocument?.documentElement.dataset.theme==="light");
+ assert.equal(await page.frameLocator("#customer-support-frame").locator("html").getAttribute("data-theme"),"light");
  await page.click("#customer-support-minimize");
  await page.locator("#customer-support-popover").waitFor({state:"hidden"});
  await page.click("#customer-theme-toggle");
  await page.click("#customer-chat-restore");
- await page.waitForFunction(()=>document.querySelector("#customer-support-frame")?.contentDocument?.documentElement.dataset.theme==="light");
+ await page.waitForFunction(()=>document.querySelector("#customer-support-frame")?.contentDocument?.documentElement.dataset.theme==="dark");
  await page.click("#customer-support-close");
  await page.locator("#customer-support-popover").waitFor({state:"hidden"});
  assert.equal(await page.locator("#customer-support-popover").isVisible(),false);
@@ -303,13 +305,13 @@ try{
   "No desktop, o cartão deve estar ao lado do hero");
  await page.setViewportSize({width:390,height:800});
  await page.click("#customer-theme-toggle");
- assert.equal(await page.locator('html').getAttribute("data-theme"),"dark");
- assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema escuro");
- assert.equal(await page.evaluate(()=>localStorage.getItem("proxiti-theme-v3")),"dark");
- await page.click("#customer-theme-toggle");
  assert.equal(await page.locator('html').getAttribute("data-theme"),"light");
  assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema claro");
- assert.equal(await page.evaluate(()=>localStorage.getItem("proxiti-theme-v3")),"light");
+ assert.equal(await page.evaluate(()=>localStorage.getItem("proxiti-theme-v5")),"light");
+ await page.click("#customer-theme-toggle");
+ assert.equal(await page.locator('html').getAttribute("data-theme"),"dark");
+ assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema escuro");
+ assert.equal(await page.evaluate(()=>localStorage.getItem("proxiti-theme-v5")),"dark");
  // Os blocos externos não podem crescer, mudar de posição nem fazer a página pular.
  await page.setViewportSize({width:1280,height:850});
  const geometry=()=>page.evaluate(()=>{
@@ -372,6 +374,13 @@ try{
  await page.click("#customer-next-action");
  assert.equal(await page.locator('[data-customer-panel="equipment"]').isVisible(),true);
  assert.equal(await page.evaluate(()=>document.activeElement?.id),"customer-device-label");
+ await page.fill("#customer-device-label","Meu notebook");
+ await page.click("#customer-device-form button[type=submit]");
+ await page.waitForFunction(()=>window.__customerFixture.devices.length===1);
+ assert((await page.textContent("#customer-device-list")).includes("Meu notebook"));
+ await page.click("#customer-mobile-menu");
+ await page.click('[data-customer-view="home"]');
+ assert.equal(await page.locator("#customer-metric-equipment").innerText(),"1");
  assert.equal(await page.locator("#customer-nav").count(),0);
  assert.equal(await page.locator(".customer-nav svg").count(),6);
  assert.equal(await page.locator("#customer-mobile-menu").getAttribute("aria-expanded"),"false");
@@ -505,12 +514,23 @@ try{
   "A ação de recuperação de senha permanece disponível");
  await page.setViewportSize({width:1280,height:850});
  await page.click('[data-customer-view="tickets"]');
- await page.click('[data-customer-panel="tickets"] [data-open-customer-request]');
+ assert.equal(await page.locator("#customer-new-ticket").isVisible(),true,
+  "A ação global Novo chamado precisa estar visível na toolbar");
+ await page.click("#customer-new-ticket");
+ await page.waitForSelector("#customer-request-dialog:not([hidden])");
+ assert.equal(await page.locator("#customer-request-device").isVisible(),true);
+ assert((await page.locator("#customer-request-device").textContent()).includes("Meu notebook"));
+ await page.selectOption("#customer-request-device","33333333-3333-4333-8333-333333333333");
  await page.fill("#customer-request-subject","Notebook não inicia");
  await page.fill("#customer-request-description","O notebook não abre o sistema operacional.");
  await page.check("#customer-request-privacy");
  await page.click("#customer-request-form button[type=submit]");
  await page.waitForFunction(()=>window.__customerFixture.tickets.length===1);
+ const openRequest=await page.evaluate(()=>window.__customerFixture.requests.find(r=>r.action==="account_open"));
+ assert.equal(openRequest.device_id,"33333333-3333-4333-8333-333333333333",
+  "O chamado precisa levar o equipamento selecionado");
+ assert(openRequest.description.includes("Equipamento: Meu notebook (Notebook)"),
+  "A descrição precisa registrar o equipamento selecionado");
  await page.waitForFunction(()=>document.querySelector("#customer-ticket-detail")?.hidden===false);
  await page.waitForFunction(()=>document.querySelector("#customer-detail-quotes")?.textContent.includes("Suporte remoto"),{timeout:10000});
  assert((await page.textContent("#customer-detail-quotes")).includes("R$ 40,00")||
@@ -533,13 +553,32 @@ try{
  await page.click("#customer-next-action");
  await page.waitForFunction(()=>document.querySelector("#customer-ticket-detail")?.hidden===false);
  assert.equal(await page.locator('[data-customer-panel="tickets"]').isVisible(),true);
- await page.click('[data-customer-view="equipment"]');
- await page.fill("#customer-device-label","Meu notebook");
- await page.click("#customer-device-form button[type=submit]");
- await page.waitForFunction(()=>window.__customerFixture.devices.length===1);
- assert((await page.textContent("#customer-device-list")).includes("Meu notebook"));
+ await page.click('[data-ticket-filter="closed"]');
+ assert((await page.textContent("#customer-ticket-list")).includes("Nenhum atendimento nesta situação."),
+  "O filtro Encerrados precisa esconder o chamado aberto");
+ await page.click('[data-ticket-filter="waiting"]');
+ assert((await page.textContent("#customer-ticket-list")).includes("Nenhum atendimento nesta situação."),
+  "O filtro Aguardando você precisa esconder o chamado sem resposta pendente");
+ await page.click('[data-ticket-filter="open"]');
+ assert((await page.textContent("#customer-ticket-list")).includes("Notebook não inicia"),
+  "O filtro Abertos precisa mostrar o chamado em andamento");
+ await page.click('[data-ticket-filter="all"]');
+ assert((await page.textContent("#customer-ticket-list")).includes("Notebook não inicia"));
  await page.click('[data-customer-view="home"]');
- assert.equal(await page.locator("#customer-metric-equipment").innerText(),"1");
+ await page.click('[data-metric-view="equipment"]');
+ assert.equal(await page.locator('[data-customer-panel="equipment"]').isVisible(),true,
+  "A métrica de equipamentos precisa abrir a tela de equipamentos");
+ await page.click('[data-customer-view="home"]');
+ await page.click('[data-metric-view="open"]');
+ assert.equal(await page.locator('[data-customer-panel="tickets"]').isVisible(),true,
+  "A métrica de atendimentos em andamento precisa abrir os atendimentos");
+ assert(await page.locator('[data-ticket-filter="open"]').evaluate(el=>el.classList.contains("active")),
+  "A métrica de atendimentos em andamento precisa ativar o filtro Abertos");
+ await page.click('[data-customer-view="home"]');
+ await page.click('[data-metric-view="tickets"]');
+ assert(await page.locator('[data-ticket-filter="all"]').evaluate(el=>el.classList.contains("active")),
+  "A métrica de atendimentos precisa ativar o filtro Todos");
+ await page.click('[data-customer-view="home"]');
  await page.click('[data-customer-shortcut="schedule"]');
  assert.equal(await page.locator('[data-customer-panel="schedule"]').isVisible(),true);
  await page.selectOption("#customer-schedule-ticket","55555555-5555-4555-8555-555555555555");
