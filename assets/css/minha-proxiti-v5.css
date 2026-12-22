@@ -277,3 +277,44 @@ html[data-theme="dark"] .customer-login-method button.active{background:#293851}
  #customer-app .customer-data-card{padding:18px}
  #customer-app .customer-data-card .record-actions button{flex:1 1 100%}
 }
+
+/* Lote 3 cliente/painel (2026-12-22): dono/data, aguardando você/PROXITI,
+   jornada com preço e o que falta — linhas curtas, sem poluição,
+   desktop e mobile. */
+.customer-journey-line,.customer-email-note{
+ margin:6px 0 0;color:var(--muted);font-size:.84rem;line-height:1.6;max-width:68ch}
+.customer-email-note a{color:inherit}
+.customer-state-lines{display:grid;gap:4px;margin-top:6px}
+.customer-state-lines small{color:var(--muted);font-size:.82rem;line-height:1.55}
+.customer-state-lines .customer-state-waiting{color:var(--text);font-weight:700}
+.customer-ticket-state{
+ display:grid;gap:8px;margin:14px 0;padding:16px;
+ border:1px solid var(--line);border-radius:14px;background:var(--surface2)}
+.customer-ticket-state p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.65;max-width:72ch}
+.customer-ticket-state .customer-state-next{color:var(--text)}
+.customer-state-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.customer-journey{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+ list-style:none;margin:4px 0;padding:0}
+.customer-journey li{
+ display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);
+ border-radius:12px;color:var(--muted);font-size:.8rem;line-height:1.45}
+.customer-journey li strong{color:var(--text);font-size:.84rem}
+.customer-journey li.is-current{
+ border-color:var(--focus);background:var(--surface);color:var(--text)}
+.customer-state-missing-list{margin:0;padding-left:20px;color:var(--muted);
+ font-size:.88rem;line-height:1.65}
+.customer-request-forecast{
+ margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+ background:var(--surface2);color:var(--text);font-size:.88rem;line-height:1.65}
+.customer-device-advanced{border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.customer-device-advanced summary{cursor:pointer;min-height:44px;display:flex;
+ align-items:center;color:var(--text);font-weight:650}
+.customer-device-advanced[open]{display:grid;gap:12px}
+@media(max-width:760px){
+ .customer-journey{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .customer-ticket-state{padding:14px}
+}
+@media(max-width:420px){
+ .customer-journey{grid-template-columns:minmax(0,1fr)}
+}

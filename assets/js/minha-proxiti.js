@@ -5,8 +5,8 @@ const safe=(x,n=300)=>String(x??"").slice(0,n);
 const make=(tag,value,cls)=>{const n=document.createElement(tag);
  if(value!==undefined&&value!==null)n.textContent=String(value);
  if(cls)n.className=cls;return n;};
-const statuses={new:"Novo",triage:"Em triagem",in_progress:"Em atendimento",
- waiting_customer:"Aguardando sua resposta",resolved:"Resolvido",closed:"Encerrado",
+const statuses={new:"Registrado",triage:"Em triagem",in_progress:"Em atendimento",
+ waiting_customer:"Aguardando você",resolved:"Resolvido",closed:"Encerrado",
  pending:"Aguardando confirmação",reviewed:"Em análise",declined:"Não confirmado",
  cancelled:"Cancelado",issued:"Aguardando sua resposta",accepted:"Aceito"};
 const fmt=value=>value?new Date(value).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):"A confirmar";
@@ -47,6 +47,221 @@ const PRIVACY_POLICY_VERSION="2026-12-21";
 const PIX_CONFIG=Object.freeze({key:"",receiver:""});
 const PAYMENT_MARKER=/\[pagamento-declarado:([A-Za-z0-9-]+):(\d+):(primeira|segunda|unica|mensalidade)\]/g;
 let conversationMessages=[],currentQuotes=null;
+/* Lote 3 cliente/painel (2026-12-22): próximo passo com dono e data,
+   status "aguardando você / aguardando PROXITI" desde quando, etapa da
+   jornada com preço, status derivado da conversa (chamado antigo ainda
+   "Novo" no servidor com resposta não mostra "Novo" cru) e lista do que
+   falta para as informações ficarem completas. Tudo derivado do que o
+   portal já carrega (dashboard + conversa + propostas do chamado);
+   nenhum dado inventado. Dias úteis = segunda a sexta; feriado pode
+   empurrar a previsão, e o texto diz isso onde a data aparece. */
+const STAGES={
+ triagem:{id:"triagem",label:"Triagem gratuita",price:"sem custo",slaDays:2,
+  deliverable:"mini-mapa de 1 página"},
+ duvida:{id:"duvida",label:"Dúvida (entra na triagem gratuita)",price:"sem custo",slaDays:1,
+  deliverable:"resposta à sua dúvida"},
+ outro:{id:"outro",label:"Outro pedido (começa pela triagem gratuita)",price:"sem custo até a proposta",slaDays:2,
+  deliverable:"primeira resposta e triagem do caso"},
+ raiox:{id:"raiox",label:"Raio-X Digital Guiado",price:"R$ 149",slaDays:3,
+  deliverable:"relatório assinado e plano de 30 dias"},
+ acompanhamento:{id:"acompanhamento",label:"Acompanhamento Mensal",price:"R$ 249/mês",slaDays:1,
+  deliverable:"resposta por mensagem e conferência do mês"},
+ casa:{id:"casa",label:"Casa Organizada",price:"R$ 99",slaDays:1,
+  deliverable:"resposta do sprint guiado de 7 dias"}
+};
+const REQUEST_TYPES={
+ triagem:{label:"Triagem gratuita",stage:"triagem",
+  forecast:"mini-mapa de 1 página em até 2 dias úteis"},
+ duvida:{label:"Dúvida",stage:"duvida",
+  forecast:"resposta em até 1 dia útil (o próximo dia útil)"},
+ acompanhamento:{label:"Acompanhamento mensal (R$ 249/mês)",stage:"acompanhamento",
+  forecast:"resposta em até 1 dia útil (o próximo dia útil)"},
+ outro:{label:"Outro",stage:"outro",
+  forecast:"primeira resposta e triagem em até 2 dias úteis"}
+};
+const DEVICE_TYPES={notebook:"Notebook",desktop:"Desktop / computador de mesa",
+ router:"Roteador",network:"Equipamento de rede",printer:"Impressora",
+ phone:"Celular",other:"Outro"};
+const fmtDay=value=>value?new Date(value).toLocaleDateString("pt-BR",
+ {day:"2-digit",month:"2-digit",year:"numeric"}):"data a confirmar";
+function addBusinessDays(value,days){
+ const date=new Date(value);if(Number.isNaN(date.getTime()))return null;
+ let left=days;
+ while(left>0){date.setDate(date.getDate()+1);
+  if(date.getDay()!==0&&date.getDay()!==6)left--;}
+ return date;
+}
+const ticketSummaries=new Map();
+function summaryOf(t){
+ const cached=ticketSummaries.get(t.id);
+ if(cached)return cached;
+ if(activeTicket===t.id&&(conversationMessages.length||currentQuotes))
+  return {messages:conversationMessages,quotes:currentQuotes||[]};
+ return null;
+}
+function stageFromText(text){
+ const value=String(text||"").toLowerCase();
+ if(/tipo:\s*acompanhamento|acompanhamento mensal/.test(value))return "acompanhamento";
+ if(/tipo:\s*d[uú]vida/.test(value))return "duvida";
+ if(/tipo:\s*outro/.test(value))return "outro";
+ if(/raio[-\s]?x/.test(value))return "raiox";
+ if(/casa organizada/.test(value))return "casa";
+ if(/tipo:\s*triagem|triagem gratuita/.test(value))return "triagem";
+ return "";
+}
+function stageOf(t,quotes){
+ const relevant=(quotes||[]).filter(q=>["issued","accepted"].includes(q.status))
+  .sort((a,b)=>(b.reference||0)-(a.reference||0))[0];
+ if(relevant){
+  const kind=quoteKind(relevant);
+  if(kind==="split")return STAGES.raiox;
+  if(kind==="monthly")return STAGES.acompanhamento;
+  if(kind==="single")return STAGES.casa;
+ }
+ return STAGES[stageFromText((t.subject||"")+" "+(t.description||""))||"triagem"];
+}
+function ticketState(t){
+ const summary=summaryOf(t),messages=summary?.messages||null,
+  quotes=summary?.quotes||null,stage=stageOf(t,quotes||[]);
+ const staff=(messages||[]).filter(m=>m.sender_kind!=="customer"),
+  mine=(messages||[]).filter(m=>m.sender_kind==="customer");
+ const lastStaff=staff.at(-1)||null,lastMine=mine.at(-1)||null,
+  lastAny=(messages||[]).at(-1)||null;
+ const done=["resolved","closed"].includes(t.status);
+ const issued=(quotes||[]).filter(q=>q.status==="issued"&&
+   !(q.valid_until&&q.valid_until<new Date().toISOString().slice(0,10)))
+  .sort((a,b)=>(b.reference||0)-(a.reference||0))[0]||null;
+ const accepted=(quotes||[]).filter(q=>q.status==="accepted")
+  .sort((a,b)=>(b.reference||0)-(a.reference||0))[0]||null;
+ /* Derivado da conversa: se já houve resposta, "Novo" cru não aparece.
+    Última palavra do Humberto = aguardando você; sua = aguardando PROXITI. */
+ const acceptedPending=accepted?quoteInstallments(accepted)
+  .filter(entry=>!declaredParts(accepted,messages||[]).has(entry.part)):[];
+ let waiting="proxiti",derived=false;
+ if(done)waiting="done";
+ else if(issued||acceptedPending.length)waiting="customer";
+ else if(t.status==="waiting_customer")waiting="customer";
+ else if(messages&&lastAny){
+  const fromConversation=lastAny.sender_kind==="customer"?"proxiti":"customer";
+  if(t.status==="new"||fromConversation!==waiting){waiting=fromConversation;derived=true;}
+ }
+ const since=waiting==="customer"?(lastStaff?.created_at||t.updated_at||t.created_at):
+  waiting==="proxiti"?(lastMine?.created_at||t.created_at):
+  (lastAny?.created_at||t.updated_at||t.created_at);
+ const sinceBasis=waiting==="customer"&&lastStaff?"última mensagem do Humberto":
+  waiting==="proxiti"&&lastMine?"sua última mensagem":
+  done&&lastAny?"última mensagem da conversa":"abertura do chamado";
+ const owner=waiting==="customer"?"você":waiting==="done"?"ninguém":
+  (t.assigned_name||"Humberto · PROXITI");
+ const label=done?(statuses[t.status]||"Encerrado"):
+  waiting==="customer"?"Aguardando você":"Aguardando PROXITI";
+ let nextAction,dueLabel;
+ if(done){
+  nextAction=t.status==="resolved"?
+   "nenhuma ação pendente — se algo voltar, abra um novo chamado; a avaliação libera em Atendimento e avaliação":
+   "nenhuma ação pendente — histórico guardado aqui";
+  dueLabel="sem prazo";
+ }else if(issued){
+  nextAction="aceitar ou recusar a proposta #"+issued.reference+" ("+stage.label+
+   ", "+money(issued.total_cents)+") na proposta abaixo";
+  dueLabel=issued.valid_until?"até "+fmtDay(issued.valid_until+"T12:00:00")+
+   " (validade da proposta)":"validade da proposta a confirmar na proposta abaixo";
+ }else if(acceptedPending.length){
+  nextAction="pagar "+money(acceptedPending[0].cents)+" ("+
+   acceptedPending[0].label.split(" — ")[0].toLowerCase()+
+   ") e tocar em “Já paguei” na proposta abaixo";
+  dueLabel="sem prazo seu; depois da sua declaração, o Humberto confere no banco e o prazo de "+stage.deliverable+" conta a partir das informações completas";
+ }else if(waiting==="customer"){
+  nextAction="responder à mensagem do Humberto neste chamado"+
+   (["triagem","raiox","casa"].includes(stage.id)?
+    " e enviar a evidência pedida, se houver (print/foto sem senha)":"");
+  const conditional=addBusinessDays(new Date(),stage.slaDays);
+  dueLabel="sem prazo seu; se responder hoje ("+fmtDay(new Date())+
+   "), o retorno ("+stage.deliverable+") fica previsto até "+fmtDay(conditional)+
+   " ("+stage.slaDays+(stage.slaDays===1?" dia útil":" dias úteis")+", seg–sex)";
+ }else{
+  nextAction=(t.status==="new"&&!staff.length?"primeira análise do chamado e ":
+   staff.length?"analisar sua resposta e entregar ":"entregar ")+stage.deliverable;
+  const due=addBusinessDays(since,stage.slaDays);
+  const overdue=due&&due<new Date(new Date().toDateString());
+  dueLabel="previsão até "+fmtDay(due)+" ("+stage.slaDays+
+   (stage.slaDays===1?" dia útil":" dias úteis")+" desde "+fmtDay(since)+", seg–sex)"+
+   (overdue?" — essa data já passou; cobre pelo WhatsApp (41) 8823-5598":"");
+ }
+ const missing=[];
+ if(!done){
+  if(issued)missing.push("seu aceite ou recusa da proposta #"+issued.reference+
+   (issued.valid_until?" até "+fmtDay(issued.valid_until+"T12:00:00"):"")+" (dono: você)");
+  if(accepted){
+   const pending=acceptedPending;
+   if(pending.length)missing.push("pagamento de "+money(pending[0].cents)+
+    " ("+pending[0].label.split(" — ")[0].toLowerCase()+
+    ") e tocar em “Já paguei” (dono: você); depois, conferência no banco (dono: Humberto)");
+   else missing.push("conferência do pagamento declarado no banco (dono: Humberto)");
+  }
+  if(waiting==="customer"&&!issued&&!acceptedPending.length)
+   missing.push("sua resposta à mensagem de "+fmtDay(since)+" (dono: você)");
+  const hasEvidence=(messages||[]).some(m=>m.sender_kind==="customer"&&
+   /\[evidencia:/i.test(String(m.body||"")));
+  if(["triagem","raiox","casa"].includes(stage.id)&&messages&&!hasEvidence&&!accepted&&!issued)
+   missing.push("evidência para conferir: print ou foto sem senha, código ou dado pessoal — ou responda dizendo que não tem (dono: você)");
+  if(waiting==="proxiti")
+   missing.push("análise e resposta do Humberto (dono: PROXITI) — "+dueLabel);
+  if(waiting==="customer"&&!missing.length)
+   missing.push("sua resposta neste chamado (dono: você)");
+ }
+ const reading=done?
+  "Atendimento "+(t.status==="resolved"?"resolvido":"encerrado")+
+   ". O histórico continua aqui; avaliação só agora, nunca durante.":
+  t.status==="new"&&staff.length?
+   "O servidor ainda marca este chamado como novo, mas já há resposta do Humberto em "+
+   fmt(lastStaff.created_at)+" — vale a conversa, não o rótulo antigo.":
+  waiting==="customer"?
+   "Humberto respondeu em "+fmt(since)+". O chamado só avança com a sua parte: "+
+   missing[0]+".":
+  staff.length?
+   "Você respondeu em "+fmt(since)+". Falta a análise do Humberto; nada seu pendente além do listado abaixo.":
+   "Chamado registrado em "+fmt(t.created_at)+", ainda sem primeira resposta. "+
+   "O dono do próximo passo é o Humberto, com a previsão acima.";
+ return {stage,waiting,derived,label,owner,since,sinceBasis,nextAction,
+  dueLabel,missing,reading,issued,accepted,hasSummary:!!summary};
+}
+function journeyLine(state){
+ return "Etapa atual: "+state.stage.label+" · "+state.stage.price+
+  ". Próxima ação: "+state.nextAction+" — dono: "+state.owner+", "+state.dueLabel+".";
+}
+function stateLines(t,compact=false){
+ const state=ticketState(t),box=make("div",undefined,"customer-state-lines");
+ box.append(make("small",state.label+" desde "+fmt(state.since)+
+  " ("+state.sinceBasis+").","customer-state-waiting"));
+ box.append(make("small",journeyLine(state),"customer-state-journey"));
+ if(!compact&&state.missing.length)
+  box.append(make("small","O que falta: "+state.missing.join("; ")+".",
+   "customer-state-missing"));
+ return {state,box};
+}
+async function enrichOpenTickets(){
+ if(!authenticated())return;
+ const uid=user.id,id=refreshId;
+ const open=[...openTickets()].sort((a,b)=>
+   (ticketState(a).waiting==="customer"?0:1)-(ticketState(b).waiting==="customer"?0:1)||
+   (Date.parse(b.created_at)||0)-(Date.parse(a.created_at)||0)).slice(0,8);
+ if(!open.length)return;
+ await Promise.all(open.map(async t=>{
+  try{
+   const [conversation,quotes]=await Promise.all([
+    api("account_conversation",{ticket_id:t.id}),
+    api("account_quotes",{ticket_id:t.id}).catch(()=>({quotes:[]}))]);
+   if(uid!==user?.id||id!==refreshId)return;
+   ticketSummaries.set(t.id,{messages:conversation.messages||[],
+    quotes:quotes.quotes||[]});
+   const serverTicket=conversation.ticket;
+   if(serverTicket?.status&&serverTicket.status!=="new")t.status=serverTicket.status;
+  }catch{/* sem conversa carregada, o cartão usa status e abertura */}
+ }));
+ if(uid===user?.id&&id===refreshId&&authenticated())render();
+}
+
 function quoteKind(q){
  const text=(q.items||[]).map(entry=>(entry.title||"")+" "+(entry.scope||""))
   .join(" ").toLowerCase();
@@ -71,9 +286,9 @@ function quoteInstallments(q){
  return [{part:"unica",
   label:"Pagamento da proposta — condições como combinadas nela",cents:total}];
 }
-function declaredParts(q){
+function declaredParts(q,messages=conversationMessages){
  const found=new Set();
- for(const m of conversationMessages){
+ for(const m of messages){
   if(m.sender_kind!=="customer")continue;
   PAYMENT_MARKER.lastIndex=0;
   for(const match of String(m.body||"").matchAll(PAYMENT_MARKER))
@@ -231,7 +446,7 @@ function cleanAuthUrl(){
 }
 function showMagicLinkProblem(){
  formMode("login");setLoginMethod("magic");
- notify("Este link de acesso expirou ou já foi usado. Peça um link novo abaixo ou entre com a sua senha. Se o e-mail não chegar, veja spam ou lixo eletrônico — ou chame no WhatsApp (41) 8823-5598.",
+ notify("Este link de acesso expirou (vale por 1 hora a partir do pedido) ou já foi usado — ele só funciona uma vez. Peça um link novo abaixo ou entre com a sua senha. O link novo pode ser aberto em outro navegador ou aparelho. Se o e-mail não chegar, veja spam ou lixo eletrônico — ou chame no WhatsApp (41) 8823-5598.",
   true,"customer-auth-status");
 }
 /* Oferta redesenhada (21/12/2026): não há sessão para agendar nem
@@ -305,7 +520,7 @@ function showAccess(title,message,canActivate=false){
 function stopPolling(){if(ticketPolling)clearInterval(ticketPolling);ticketPolling=null;}
 function resetPrivate(){
  refreshId++;user=null;dashboard=null;partners=[];activeTicket=null;quotesAt.clear();stopPolling();
- conversationMessages=[];currentQuotes=null;
+ conversationMessages=[];currentQuotes=null;ticketSummaries.clear();
  for(const id of ["customer-ticket-list","customer-home-tickets","customer-device-list",
  "customer-schedule-list","customer-partner-directory","customer-thread","customer-detail-quotes"])
   el(id).replaceChildren();
@@ -385,33 +600,29 @@ function renderHome(){
  const sorted=[...all].sort((a,b)=>(Date.parse(b.created_at)||0)-(Date.parse(a.created_at)||0));
  for(const t of sorted.slice(0,3))recent.append(ticketCard(t,true));
  if(!all.length)empty(recent,"Quando abrir um chamado, seus atendimentos aparecerão aqui.");
- const rank=t=>t.status==="waiting_customer"?0:t.status==="in_progress"?1:t.status==="triage"?2:3;
+ const rank=t=>ticketState(t).waiting==="customer"?0:1;
  const priority=[...open].sort((a,b)=>rank(a)-rank(b)||
   ((Date.parse(b.created_at)||0)-(Date.parse(a.created_at)||0)))[0];
  if(priority){
-  const justRegistered=priority.status==="new";
-  title.firstChild.textContent=justRegistered?"Seu pedido está registrado. ":
-   priority.status==="waiting_customer"?"O atendimento aguarda você. ":"Seu acompanhamento continua. ";
-  accent.textContent=justRegistered?"Acompanhe o próximo passo.":"Acompanhe cada etapa.";
-  description.textContent=justRegistered?
-   "Sua solicitação está registrada. Você pode acompanhar o histórico e a resposta do atendimento.":
-   open.length===1?
-    "Você tem um atendimento em andamento. Acompanhe a conversa e os próximos passos.":
-    "Seus atendimentos estão organizados. Acompanhe o histórico e as respostas do atendimento.";
+  const state=ticketState(priority);
+  title.firstChild.textContent=state.waiting==="customer"?
+   "O atendimento aguarda você. ":"Seu acompanhamento continua. ";
+  accent.textContent="Acompanhe cada etapa.";
+  description.textContent=open.length===1?
+   "Você tem um atendimento em andamento, com dono e previsão no cartão abaixo.":
+   "Seus atendimentos estão organizados. O mais urgente aparece abaixo, com dono e previsão.";
   heroAction.firstChild.textContent="Ver meus atendimentos ";
   heroAction.onclick=()=>showView("tickets");
-  nextStatus.textContent=priority.status==="waiting_customer"?
-   "SUA RESPOSTA É O PRÓXIMO PASSO":priority.status==="new"?
-   "CHAMADO REGISTRADO":priority.status==="triage"?
-   "EM TRIAGEM":"ATENDIMENTO EM ANDAMENTO";
+  nextStatus.textContent=state.waiting==="customer"?
+   "AGUARDANDO VOCÊ — SUA RESPOSTA É O PRÓXIMO PASSO":
+   "AGUARDANDO PROXITI — DONO: HUMBERTO";
   const reference=priority.reference?"Chamado #"+priority.reference:"Seu atendimento";
-  nextDescription.textContent=priority.status==="waiting_customer"?
-   reference+" aguarda sua resposta. Abra a conversa para continuar.":
-   priority.status==="new"?
-    reference+" foi registrado. Acompanhe a conversa e as atualizações do atendimento.":
-    reference+" · "+(statuses[priority.status]||"Em acompanhamento")+
-    ". Acompanhe a conversa e as orientações do atendimento.";
-  nextAction.firstChild.textContent=priority.status==="waiting_customer"?
+  nextDescription.textContent=reference+" · "+state.label+" desde "+
+   fmt(state.since)+" ("+state.sinceBasis+"). Próximo passo: "+
+   state.nextAction+" — dono: "+state.owner+", "+state.dueLabel+".";
+  el("customer-next-journey").textContent=journeyLine(state)+
+   (state.missing.length?" O que falta: "+state.missing.join("; ")+".":"");
+  nextAction.firstChild.textContent=state.waiting==="customer"?
    "Responder ao atendimento ":"Ver atendimento ";
   nextAction.onclick=()=>void openTicket(priority.id);
  }else{
@@ -420,7 +631,9 @@ function renderHome(){
   description.textContent="Descreva o caso, sem senha, e acompanhe por aqui. Resposta assíncrona, em dias úteis.";
   heroAction.firstChild.textContent="Abrir chamado ";
   heroAction.onclick=formRequest;
-  nextStatus.textContent=devices?"SEUS EQUIPAMENTOS":"ORGANIZE SEU ESPAÇO";
+  nextStatus.textContent="COMECE PELA TRIAGEM GRATUITA";
+  el("customer-next-journey").textContent=
+   "Etapa atual: Triagem gratuita · sem custo. Próxima ação: abrir um chamado e contar o caso — dono: você, quando quiser; depois do envio, mini-mapa do Humberto em até 2 dias úteis. Raio-X R$ 149, Casa Organizada R$ 99 e Acompanhamento R$ 249/mês só entram com proposta aceita por você.";
   nextDescription.textContent=devices?
    "Seus equipamentos continuam disponíveis. Consulte-os para revisar os dados antes de abrir um chamado.":
    "Cadastre seu equipamento para reunir os detalhes que ajudam no próximo atendimento.";
@@ -437,16 +650,18 @@ function render(){
  el("customer-welcome").textContent=account.display_name||"Cliente PROXITI";
  el("customer-sidebar-avatar").textContent=String(account.display_name||"P").trim().charAt(0).toLocaleUpperCase("pt-BR")||"P";
  el("customer-email").textContent=user.email||"";
- el("customer-profile-name").value=account.display_name||"";
- el("customer-profile-email").value=user.email||"";
- el("customer-profile-phone").value=account.phone||"";
- el("customer-profile-city").value=account.city||"";
- el("customer-profile-channel").value=account.preferred_channel||"email";
+ const profileValues={"customer-profile-name":account.display_name||"",
+  "customer-profile-email":user.email||"","customer-profile-phone":account.phone||"",
+  "customer-profile-city":account.city||"",
+  "customer-profile-channel":account.preferred_channel||"email"};
+ for(const [id,value] of Object.entries(profileValues))
+  if(document.activeElement!==el(id))el(id).value=value;
  renderHome();
  const list=el("customer-ticket-list");list.replaceChildren();
  const visible=tickets().filter(t=>ticketFilter==="all"?true:
   ticketFilter==="open"?!["closed","resolved"].includes(t.status):
-  ticketFilter==="waiting"?t.status==="waiting_customer":
+  ticketFilter==="waiting"?ticketState(t).waiting==="customer":
+  ticketFilter==="waiting_proxiti"?ticketState(t).waiting==="proxiti":
   ["closed","resolved"].includes(t.status));
  for(const t of visible)list.append(ticketCard(t,false));
  if(!tickets().length)empty(list,"Nenhum atendimento vinculado por enquanto.");
@@ -458,28 +673,73 @@ function render(){
  }
  const active=activeTicket&&tickets().find(t=>t.id===activeTicket);
  if(!active){activeTicket=null;stopPolling();el("customer-ticket-detail").hidden=true;}
- else el("customer-ticket-detail-title").textContent="Chamado #"+active.reference+" · "+active.subject;
+ else{
+  el("customer-ticket-detail-title").textContent="Chamado #"+active.reference+" · "+active.subject;
+  renderTicketState(active);
+ }
+ const firstOpen=openTickets()[0];
+ el("customer-schedule-stage").textContent=firstOpen?
+  journeyLine(ticketState(firstOpen)):
+  "Sua etapa atual: Triagem gratuita · sem custo. Abra um chamado; Raio-X R$ 149, Casa Organizada R$ 99 e Acompanhamento R$ 249/mês só entram com proposta aceita por você.";
  renderDevices();renderSchedules();renderPartners();renderLinkChoices();populateRequestDevices();
 }
 function ticketCard(t,compact=false){
- const item=card("#"+t.reference+" · "+t.subject,fmt(t.created_at));
- item.append(badge(statuses[t.status]||t.status,["resolved","closed"].includes(t.status)));
- if(t.assigned_name)item.append(make("small","Responsável pelo atendimento: "+t.assigned_name));
+ const item=card("#"+t.reference+" · "+t.subject,"Aberto em "+fmt(t.created_at));
+ const {state,box}=stateLines(t,compact);
+ item.append(badge(state.label,state.waiting==="done"));
+ item.append(box);
+ if(t.assigned_name&&state.owner!==t.assigned_name)
+  item.append(make("small","Responsável pelo atendimento: "+t.assigned_name));
  const actions=make("div",undefined,"record-actions");
  actions.append(button("Abrir atendimento",()=>void openTicket(t.id)));
  item.append(actions);if(compact)item.classList.add("compact");return item;
+}
+function renderTicketState(t){
+ const host=el("customer-ticket-state");if(!host)return;
+ const state=ticketState(t);
+ host.replaceChildren();
+ const head=make("div",undefined,"customer-state-head");
+ head.append(badge(state.label,state.waiting==="done"),
+  make("strong","Próximo passo — dono: "+state.owner));
+ host.append(head);
+ host.append(make("p",state.label+" desde "+fmt(state.since)+" ("+state.sinceBasis+
+  "). Próxima ação: "+state.nextAction+", "+state.dueLabel+".",
+  "customer-state-next"));
+ const journey=make("ol",undefined,"customer-journey");
+ for(const key of ["triagem","raiox","casa","acompanhamento"]){
+  const stage=STAGES[key],item=make("li");
+  const current=state.stage.id===key||
+   (key==="triagem"&&["duvida","outro"].includes(state.stage.id));
+  if(current)item.setAttribute("aria-current","step");
+  item.className=current?"is-current":"";
+  item.append(make("strong",stage.label),make("span",stage.price));
+  journey.append(item);
+ }
+ host.append(make("p","Etapa atual: "+state.stage.label+" · "+state.stage.price+
+  ". Você só paga pacote se aceitar a proposta.","customer-state-stage"),journey);
+ host.append(make("p",state.reading,"customer-state-reading"));
+ if(state.missing.length){
+  host.append(make("strong","O que falta para as informações ficarem completas:"));
+  const list=make("ul",undefined,"customer-state-missing-list");
+  for(const item of state.missing)list.append(make("li",item));
+  host.append(list);
+ }else host.append(make("p","Nada faltando da sua parte neste chamado."));
+ host.append(make("p",
+  "Avisos automáticos por e-mail ainda não estão ligados: a resposta aparece aqui. "+
+  "Para cobrar a previsão, WhatsApp (41) 8823-5598.","customer-email-note"));
 }
 function renderDevices(){
  const host=el("customer-device-list");host.replaceChildren();
  const records=dashboard.devices||[];
  for(const device of records){
-  const item=card(device.label,[device.category,device.brand,device.model].filter(Boolean).join(" · "));
+  const item=card(device.label,[DEVICE_TYPES[device.category]||"Equipamento",device.brand,device.model].filter(Boolean).join(" · "));
   if(device.notes)item.append(make("small",device.notes));
   const actions=make("div",undefined,"record-actions");
   actions.append(button("Editar",()=>{
    el("customer-device-id").value=device.id;
    for(const field of ["label","category","brand","model","notes"])
     el("customer-device-"+field).value=device[field]||"";
+   el("customer-device-advanced").open=!!(device.brand||device.model||device.notes);
    showView("equipment");el("customer-device-label").focus();
   }));
   actions.append(button("Arquivar",()=>void archiveDevice(device)));
@@ -544,9 +804,19 @@ function renderPartners(){
  setOptions("customer-preference-partner",partners,"Sem preferência registrada",p=>p.id,p=>p.name+
   (p.headline?" · "+p.headline:""));
  const rated=new Set((dashboard.ratings||[]).map(x=>x.ticket_id));
- setOptions("customer-rating-ticket",tickets().filter(t=>["resolved","closed"].includes(t.status)
-   &&t.assigned_name&&!rated.has(t.id)),"Escolha um atendimento concluído",t=>t.id,
+ const eligible=tickets().filter(t=>["resolved","closed"].includes(t.status)
+   &&t.assigned_name&&!rated.has(t.id));
+ setOptions("customer-rating-ticket",eligible,"Escolha um atendimento concluído",t=>t.id,
   t=>"#"+t.reference+" · "+t.subject);
+ el("customer-rating-form").hidden=!eligible.length;
+ const concluded=tickets().filter(t=>["resolved","closed"].includes(t.status));
+ el("customer-rating-empty").hidden=!!eligible.length;
+ el("customer-rating-empty").textContent=eligible.length?"":
+  concluded.length&&concluded.every(t=>rated.has(t.id))?
+   "Você já avaliou os atendimentos concluídos. Obrigado — nova avaliação só após outro atendimento ser resolvido ou encerrado.":
+  concluded.length?
+   "Há atendimento concluído, mas a avaliação ainda não liberou neste painel (falta o registro do responsável). Chame no WhatsApp (41) 8823-5598 citando o chamado.":
+   "A avaliação só libera depois que um atendimento for marcado como resolvido ou encerrado — nunca durante o atendimento. Quando liberar, o chamado aparece aqui.";
 }
 function renderLinkChoices(){
  const rows=[];
@@ -583,7 +853,7 @@ async function reload(message=""){
    read(db.rpc("proxiti_customer_partner_directory"))]);
   if(id!==refreshId||uid!==user?.id)return;
   dashboard=a;partners=Array.isArray(b)?b:[];render();
-  notify(message);
+  notify(message);void enrichOpenTickets();
  }catch(e){
   if(id!==refreshId)return;
   dashboard=null;
@@ -809,6 +1079,12 @@ async function loadConversation(){
   const result=await api("account_conversation",{ticket_id:id});
   if(activeTicket!==id||user?.id!==uid)return;
   conversationMessages=result.messages||[];
+  const known=tickets().find(t=>t.id===id);
+  if(known&&result.ticket?.status&&result.ticket.status!=="new")
+   known.status=result.ticket.status;
+  ticketSummaries.set(id,{messages:conversationMessages,
+   quotes:ticketSummaries.get(id)?.quotes||currentQuotes||[]});
+  if(known)renderTicketState(known);
   const host=el("customer-thread");host.replaceChildren(...conversationMessages.map(bubble));
   /* O estado do pagamento sai das declarações da conversa: se as
      propostas já estão na tela, re-renderiza com o estado certo. */
@@ -826,7 +1102,7 @@ async function openTicket(id){
  el("customer-ticket-detail").hidden=false;
  el("customer-ticket-detail-title").textContent="Chamado #"+t.reference+" · "+t.subject;
  el("customer-thread").replaceChildren(make("p","Consultando a conversa…","customer-empty"));
- el("customer-detail-quotes").replaceChildren();
+ el("customer-detail-quotes").replaceChildren();renderTicketState(t);
  el("customer-ticket-detail").scrollIntoView({behavior:"smooth",block:"start"});
  await Promise.all([loadConversation(),loadQuotes(true)]);startPolling();
 }
@@ -837,7 +1113,11 @@ async function loadQuotes(force=false){
  try{
   const result=await api("account_quotes",{ticket_id:id});
   if(activeTicket!==id||user?.id!==uid)return;
-  currentQuotes=result.quotes||[];renderQuotes(currentQuotes);
+  currentQuotes=result.quotes||[];
+  ticketSummaries.set(id,{messages:ticketSummaries.get(id)?.messages||conversationMessages,
+   quotes:currentQuotes});
+  renderQuotes(currentQuotes);
+  const known=tickets().find(t=>t.id===id);if(known)renderTicketState(known);
  }catch(e){
   if(activeTicket===id)empty(el("customer-detail-quotes"),
     "Não conseguimos atualizar as propostas: "+err(e));
@@ -871,7 +1151,9 @@ function renderQuotes(quotes){
    const actions=make("div",undefined,"record-actions");
    actions.append(button("Aceitar proposta",()=>void decide(q,"accepted",check)),
     button("Recusar proposta",()=>void decide(q,"declined",check)));
-   item.append(label,actions);
+   item.append(label,actions,make("p",
+    "Avisos automáticos por e-mail ainda não estão ligados: sua decisão fica registrada neste chamado e o próximo passo aparece aqui. Dúvida antes de decidir? Responda na conversa acima ou chame no WhatsApp (41) 8823-5598.",
+    "customer-email-note"));
   }
   if(q.status==="accepted")item.append(paymentPanel(q));
   host.append(item);
@@ -886,10 +1168,10 @@ async function decide(q,decision,check){
  try{
   await api("account_quote_decision",{ticket_id:ticket,quote_id:q.id,decision,confirmed:true});
   if(activeTicket===ticket){quotesAt.delete(ticket);
-   await Promise.all([loadConversation(),loadQuotes(true)]);}
+   await Promise.all([loadConversation(),loadQuotes(true)]);render();}
   notify(decision==="accepted"?
-   "Proposta aceita. As instruções de pagamento estão logo abaixo dela — nenhum pagamento foi feito ainda.":
-   "Sua decisão foi registrada. O atendimento poderá acompanhar pelo chamado.");
+   "Proposta aceita. As instruções de pagamento estão logo abaixo dela — nenhum pagamento foi feito ainda. Sem aviso automático por e-mail: acompanhe por aqui.":
+   "Sua decisão foi registrada neste chamado. Sem aviso automático por e-mail: o próximo passo aparece aqui.");
  }catch(e){quotesAt.delete(ticket);notify(err(e),true);await loadQuotes(true);}
 }
 async function useSession(event,session){
@@ -948,7 +1230,10 @@ el("customer-magic-form").addEventListener("submit",async event=>{
      idêntica à de sucesso, para não vazar se a conta existe. */
   if(error&&error.code!=="otp_disabled"&&
      !/signups not allowed/i.test(error.message||""))throw error;
-  notify("Se este e-mail tiver conta na PROXITI, enviamos um link para entrar. Ele pode demorar alguns minutos — veja também spam ou lixo eletrônico. O link vale por pouco tempo e só funciona uma vez; se expirar, peça outro ou entre com a sua senha.",
+  const expiresAt=new Date(Date.now()+60*60*1000);
+  notify("Se este e-mail tiver conta na PROXITI, enviamos um link para entrar. Ele vale por 1 hora a partir deste pedido (até cerca de "+
+   expiresAt.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+
+   ") e só funciona uma vez; pode abrir em outro navegador ou aparelho. O e-mail pode demorar alguns minutos — veja também spam ou lixo eletrônico. Se expirar, peça outro ou entre com a sua senha.",
    false,"customer-auth-status");
  }catch(e){
   const rate=e?.status===429||/rate|too many/i.test((e?.code||"")+" "+(e?.message||""));
@@ -1142,11 +1427,13 @@ el("customer-device-form").addEventListener("submit",async event=>{
    p_brand:el("customer-device-brand").value,p_model:el("customer-device-model").value,
    p_notes:el("customer-device-notes").value,p_archived:false}));
   event.currentTarget.reset();el("customer-device-id").value="";
+  el("customer-device-advanced").open=false;
   await reload("Equipamento salvo.");showView("equipment");
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });
 el("customer-device-clear").addEventListener("click",()=>{
  el("customer-device-form").reset();el("customer-device-id").value="";
+ el("customer-device-advanced").open=false;
 });
 el("customer-preference-form").addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!authenticated()||!event.currentTarget.reportValidity())return;
@@ -1161,6 +1448,9 @@ el("customer-preference-form").addEventListener("submit",async event=>{
 });
 el("customer-rating-form").addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!authenticated()||!event.currentTarget.reportValidity())return;
+ const ratingTicket=tickets().find(t=>t.id===el("customer-rating-ticket").value);
+ if(!ratingTicket||!["resolved","closed"].includes(ratingTicket.status)){
+  notify("A avaliação só libera depois que o atendimento for resolvido ou encerrado.",true);return;}
  setBusy(true);
  try{
   await read(db.rpc("proxiti_customer_rate",{
@@ -1331,8 +1621,8 @@ el("customer-message-form").addEventListener("submit",async event=>{
   }
   await api("account_reply",{ticket_id:ticket,message:body});
   el("customer-message").value="";messageEvidence.clear();
-  await loadConversation();
-  notify("Mensagem enviada.");
+  await loadConversation();render();
+  notify("Mensagem enviada e registrada neste chamado. Ainda não há aviso automático por e-mail: a resposta do Humberto aparece aqui — dono do próximo passo agora é a PROXITI.");
  }catch(e){
   if(messageEvidence.pending)
    messageEvidence.setStatus("A evidência subiu, mas a mensagem não foi registrada. Toque em Enviar mensagem de novo — não precisa anexar outra vez.",true);
@@ -1344,7 +1634,7 @@ requestForm.id="customer-request-form";requestForm.className="customer-form";
 /* Sem escolha de modalidade: o formato é guiado e assíncrono. O campo
    modality continua no payload com o valor já existente ("remote") porque
    o servidor o espera; ele não significa sessão nem acesso à máquina. */
-requestForm.innerHTML='<h2>Vamos entender o que aconteceu.</h2><p>Você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra no seu computador e nunca pedimos sua senha. Resposta assíncrona, em dias úteis.</p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Backup que ninguém sabe se existe"></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="O que está desorganizado e desde quando? Não informe senhas nem dados sensíveis."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é o que a gente confere. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o anexo ainda não estiver liberado na sua conta, o chamado abre do mesmo jeito e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
+requestForm.innerHTML='<h2>Vamos entender o que aconteceu.</h2><p>Você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra no seu computador e nunca pedimos sua senha. Resposta assíncrona, em dias úteis.</p><label>Tipo do chamado<select id="customer-request-type" required><option value="triagem">Triagem gratuita — mini-mapa em até 2 dias úteis</option><option value="duvida">Dúvida — resposta até o próximo dia útil</option><option value="acompanhamento">Acompanhamento mensal (R$ 249/mês) — resposta até o próximo dia útil</option><option value="outro">Outro — primeira resposta e triagem em até 2 dias úteis</option></select></label><p id="customer-request-forecast" class="customer-request-forecast" aria-live="polite"></p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Backup que ninguém sabe se existe"></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="O que está desorganizado e desde quando? Não informe senhas nem dados sensíveis."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é o que a gente confere. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o anexo ainda não estiver liberado na sua conta, o chamado abre do mesmo jeito e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><p class="customer-email-note">Avisos automáticos por e-mail ainda não estão ligados: depois de enviar, acompanhe a resposta aqui no portal (o chamado mostra dono e previsão). Para cobrar, WhatsApp (41) 8823-5598.</p><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
 const requestSection=make("section",undefined,"customer-card");requestSection.id="customer-request-dialog";
 requestSection.hidden=true;requestSection.append(requestForm);
 el("customer-ticket-list").before(requestSection);
@@ -1352,8 +1642,22 @@ requestEvidence=makeEvidencePicker({input:"customer-request-attach-input",
  button:"customer-request-attach-button",preview:"customer-request-attach-preview",
  img:"customer-request-attach-img",name:"customer-request-attach-name",
  remove:"customer-request-attach-remove",status:"customer-request-attach-status"});
+function updateRequestForecast(){
+ const type=REQUEST_TYPES[el("customer-request-type").value]||REQUEST_TYPES.triagem;
+ const stage=STAGES[type.stage],due=addBusinessDays(new Date(),stage.slaDays);
+ el("customer-request-forecast").textContent="Previsão antes de enviar: "+
+  type.forecast+" — se enviar hoje ("+fmtDay(new Date())+"), até "+fmtDay(due)+
+  " (dias úteis, segunda a sexta; feriado pode empurrar). Dono do próximo passo depois do envio: Humberto · PROXITI. Etapa: "+
+  stage.label+" · "+stage.price+
+  (type.stage==="acompanhamento"?
+   ". Se você ainda não contratou o acompanhamento, este chamado começa como triagem gratuita e nada é cobrado sem proposta aceita.":
+   ". Pacote pago (Raio-X R$ 149, Casa Organizada R$ 99, Acompanhamento R$ 249/mês) só entra com proposta aceita por você.");
+ return {type,stage,due};
+}
+el("customer-request-type").addEventListener("change",updateRequestForecast);
+updateRequestForecast();
 el("customer-request-cancel").addEventListener("click",()=>{
- requestSection.hidden=true;requestForm.reset();requestEvidence.clear();});
+ requestSection.hidden=true;requestForm.reset();requestEvidence.clear();updateRequestForecast();});
 requestForm.addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!authenticated()||!requestForm.reportValidity())return;
  setBusy(true);
@@ -1362,10 +1666,14 @@ requestForm.addEventListener("submit",async event=>{
   const deviceNote=device?"\n\nEquipamento: "+device.label+" ("+
    ({notebook:"Notebook",desktop:"Desktop",router:"Roteador",network:"Equipamento de rede",
      printer:"Impressora",phone:"Celular",other:"Outro"}[device.category]||"Equipamento")+")":"";
+  const {type,stage,due}=updateRequestForecast();
+  const typeNote="Tipo: "+type.label+"\nEtapa: "+stage.label+" · "+stage.price+
+   "\nPrevisão combinada no envio: "+type.forecast+" (até "+fmtDay(due)+
+   ", dias úteis seg–sex). Dono do próximo passo: Humberto · PROXITI.\n\n";
   const description=el("customer-request-description").value;
   const r=await api("account_open",{
    subject:el("customer-request-subject").value,
-   description:description.slice(0,2000-deviceNote.length)+deviceNote,
+   description:(typeNote+description).slice(0,2000-deviceNote.length)+deviceNote,
    modality:"remote", /* valor existente esperado pelo servidor; sem sessão */
    device_id:device?.id||null,
    privacy_accepted:el("customer-request-privacy").checked});
@@ -1391,8 +1699,8 @@ requestForm.addEventListener("submit",async event=>{
      r.reference+".";
    }
   }
-  requestForm.reset();requestEvidence.clear();requestSection.hidden=true;
-  await reload("Chamado #"+r.reference+" registrado. A triagem já pode começar."+attachNote+" Ainda não há aviso automático por e-mail: acompanhe por aqui ou pelo WhatsApp.");
+  requestForm.reset();requestEvidence.clear();requestSection.hidden=true;updateRequestForecast();
+  await reload("Chamado #"+r.reference+" registrado ("+type.label+"). Dono do próximo passo: Humberto · PROXITI, com previsão de "+type.forecast+" — até "+fmtDay(due)+"."+attachNote+" Ainda não há aviso automático por e-mail: acompanhe por aqui ou pelo WhatsApp (41) 8823-5598.");
   showView("tickets");void openTicket(r.id);
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });

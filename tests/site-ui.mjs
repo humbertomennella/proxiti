@@ -888,3 +888,17 @@ console.log("PROXITI: oferta redesenhada — formato guiado, preços novos e aus
     "Lote 2: assistente sem demo no topo e com responsável nomeado.");
   console.log("PROXITI: lote 2 cliente/site — piloto fora da primeira tela, canais unificados, computadores, triagem curta, pagamento claro, responsável nomeado, protocolo.");
 }
+
+/* Lote 3 cliente/painel (2026-12-22): portal com dono/data e jornada. */
+{
+  const portal3=read("minha-proxiti/index.html"),js3=read("assets/js/minha-proxiti.js");
+  assert(portal3.includes("quem é o dono do próximo passo, desde quando e a data da previsão")&&
+   portal3.includes("Aguardando PROXITI")&&
+   portal3.includes("O link vale por 1 hora a partir do pedido")&&
+   js3.includes("Aguardando você")&&js3.includes("Etapa atual: ")&&
+   js3.includes("Previsão antes de enviar: "),
+   "Lote 3: portal precisa de dono/data, jornada e link de 1 hora");
+  assert(!/R\$\s*500|20\s*min|TI gerenciada|diagnóstico gratuito/i.test(portal3),
+   "Lote 3: portal sem promessa da oferta antiga");
+  console.log("PROXITI: lote 3 cliente/painel — dono/data, aguardando você/PROXITI, jornada com preço, link 1h.");
+}
