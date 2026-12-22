@@ -15,11 +15,11 @@
 <link rel="stylesheet" href="/assets/css/minha-proxiti-portal.css?v=20261208-1">
 <link rel="stylesheet" href="/assets/css/minha-proxiti-chat.css?v=20260929-6">
 <link rel="stylesheet" href="/assets/css/minha-proxiti-dashboard.css?v=20260929-4">
-<link rel="stylesheet" href="/assets/css/minha-proxiti-v5.css?v=20261221-2">
+<link rel="stylesheet" href="/assets/css/minha-proxiti-v5.css?v=20261221-3">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js" defer></script>
 <script src="/assets/js/support-config.js" defer></script>
 <script src="/assets/js/minha-proxiti-theme.js?v=20261208-1" defer></script>
-<script src="/assets/js/minha-proxiti.js?v=20261221-2" defer></script>
+<script src="/assets/js/minha-proxiti.js?v=20261221-3" defer></script>
 <script src="/assets/js/minha-proxiti-navigation.js?v=20260929-2" defer></script>
 <script src="/assets/js/minha-proxiti-chat.js?v=20260929-3" defer></script>
 </head><body>
@@ -52,13 +52,22 @@
 <button type="button" id="customer-show-signup" aria-pressed="false">Criar conta</button></div>
 <div id="customer-auth-viewport" class="auth-slider-viewport"><div class="auth-slider-track">
 <section class="auth-pane auth-pane-login" aria-label="Entrar" aria-hidden="false">
-<form id="customer-login-form" class="customer-form"><h2>Bom ter você de volta.</h2><p>Seu histórico está aqui. Entre e continue de onde parou.</p>
+<div class="customer-login-head"><h2>Bom ter você de volta.</h2><p>Seu histórico está aqui. Entre com a sua senha ou receba um link no e-mail e entre sem senha.</p></div>
+<div class="customer-login-method" role="group" aria-label="Como você quer entrar">
+<button type="button" id="customer-login-with-password" aria-pressed="true" class="active">Com senha</button>
+<button type="button" id="customer-login-without-password" aria-pressed="false">Sem senha</button></div>
+<form id="customer-login-form" class="customer-form">
 <label>E-mail<input id="customer-login-email" type="email" required maxlength="254" autocomplete="email" placeholder="voce@exemplo.com"></label>
 <label>Senha<input id="customer-login-password" type="password" required autocomplete="current-password"></label>
 <button class="primary customer-auth-submit" type="submit">Entrar</button>
 <button class="text-button" id="customer-forgot" type="button">Esqueci minha senha</button><button class="text-button" id="customer-resend-confirmation" type="button" hidden>Reenviar e-mail de confirmação</button></form>
+<form id="customer-magic-form" class="customer-form" hidden>
+<p class="customer-magic-help">Informe o e-mail da sua conta e enviamos um link para você entrar, sem digitar senha. O link vale por pouco tempo e só funciona uma vez. O e-mail pode demorar alguns minutos — veja também spam ou lixo eletrônico. Se não chegar, você continua podendo entrar com senha.</p>
+<label>E-mail<input id="customer-magic-email" type="email" required maxlength="254" autocomplete="email" placeholder="voce@exemplo.com"></label>
+<button class="primary customer-auth-submit" type="submit">Enviar link para entrar</button>
+<p class="customer-magic-note">Ainda não tem conta? Toque em “Criar conta” acima. O link só entra em conta que já existe; ele não cria conta nova.</p></form>
 </section><section class="auth-pane auth-pane-signup" aria-label="Criar conta" aria-hidden="true" inert>
-<form id="customer-signup-form" class="customer-form" hidden><h2>Seu espaço começa aqui.</h2><p>Crie sua conta e deixe o histórico do suporte com a gente. Sua memória agradece. Se pedirmos a confirmação do e-mail, enviamos um link para você clicar antes de entrar.</p>
+<form id="customer-signup-form" class="customer-form" hidden><h2>Seu espaço começa aqui.</h2><p>Crie sua conta e deixe o histórico do suporte com a gente. Sua memória agradece. Se pedirmos a confirmação do e-mail, enviamos um link para você clicar antes de entrar. Depois de criada a conta, você também pode entrar sem senha, pelo link enviado ao seu e-mail.</p>
 <label>Como podemos chamar você?<input id="customer-signup-name" type="text" minlength="2" maxlength="120" required autocomplete="name"></label>
 <label>E-mail<input id="customer-signup-email" type="email" maxlength="254" required autocomplete="email"></label>
 <label>Senha<input id="customer-signup-password" type="password" minlength="10" maxlength="72" required autocomplete="new-password" aria-describedby="customer-password-help customer-password-rules"></label><p id="customer-password-help" class="customer-password-help">Use uma senha exclusiva, com letra, número e símbolo. Maiúsculas e minúsculas são uma boa dupla.</p><div class="customer-password-rules" id="customer-password-rules" aria-label="Requisitos da senha"><span data-password-rule="length">10 a 72 caracteres</span><span data-password-rule="letter">Letra</span><span data-password-rule="number">Número</span><span data-password-rule="symbol">Símbolo</span><span data-password-rule="case">Maiúscula e minúscula recomendadas</span></div>

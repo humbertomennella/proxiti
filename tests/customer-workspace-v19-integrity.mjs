@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261221-2')&&
+ html.includes('minha-proxiti.js?v=20261221-3')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -255,7 +255,7 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
  js.includes('ticketFilter==="waiting"')&&
  js.includes("ticketFilter=\"open\""),
  "Novo chamado global, filtros de atendimentos, métricas clicáveis e equipamento no chamado precisam existir sem novo RPC");
-assert(html.includes('minha-proxiti-v5.css?v=20261221-2')&&
+assert(html.includes('minha-proxiti-v5.css?v=20261221-3')&&
  html.includes('minha-proxiti-theme.js?v=20261208-1')&&
  html.includes('family=Space+Grotesk:wght@500;600;700')&&
  v5css.includes('--font-display:"Space Grotesk"')&&
@@ -342,3 +342,40 @@ assert(js.includes("Ainda não há aviso automático por e-mail")&&
  html.includes("Avisos automáticos por e-mail ainda não estão ligados"),
  "Portal precisa salvar o canal preferido sem prometer aviso automático");
 console.log("PASS: etapa 4 — canal preferido salvo, sem promessa de notificação.");
+
+/* Etapa 5 — entrar sem senha (magic link): só para conta que já existe,
+   resposta neutra que não vaza existência de conta, retorno do link
+   (hash ou ?code=) com URL limpa e caminho claro se o link morreu.
+   Senha continua visível como alternativa; cadastro não complica. */
+assert(html.includes('id="customer-login-with-password"')&&
+ html.includes('id="customer-login-without-password"')&&
+ html.includes(">Com senha</button>")&&html.includes(">Sem senha</button>")&&
+ html.includes('id="customer-magic-form"')&&
+ html.includes('id="customer-magic-email" type="email"')&&
+ html.includes("Enviar link para entrar")&&
+ html.includes("ele não cria conta nova")&&
+ html.includes("pode demorar alguns minutos")&&
+ html.includes("veja também spam ou lixo eletrônico")&&
+ html.includes("você continua podendo entrar com senha")&&
+ html.includes("Depois de criada a conta, você também pode entrar sem senha"),
+ "Login precisa oferecer Com senha / Sem senha, sem prometer entrega do e-mail");
+assert(js.includes("db.auth.signInWithOtp({email,")&&
+ js.includes('emailRedirectTo:"https://proxiti.com.br/minha-proxiti/"')&&
+ js.includes("shouldCreateUser:false")&&
+ js.includes('error.code!=="otp_disabled"')&&
+ js.includes("Se este e-mail tiver conta na PROXITI, enviamos um link para entrar")&&
+ !js.includes("shouldCreateUser:true"),
+ "Magic link não pode criar conta silenciosa nem vazar se a conta existe");
+assert(js.includes("detectSessionInUrl:true")&&
+ js.includes('flowType:"implicit"')&&
+ js.includes("authReturn.hasSession")&&
+ js.includes("db.auth.exchangeCodeForSession(authReturn.code)")&&
+ js.includes("cleanAuthUrl()")&&
+ js.includes("Este link de acesso expirou ou já foi usado")&&
+ js.includes("Peça um link novo abaixo ou entre com a sua senha")&&
+ js.includes("(41) 8823-5598"),
+ "Retorno do link precisa entrar, limpar a URL e tratar link expirado");
+assert(v5css.includes(".customer-login-method button")&&
+ v5css.includes("#customer-auth .auth-pane .customer-form[hidden]{display:none}"),
+ "Alternância Com senha / Sem senha precisa de CSS e de [hidden] que vence o grid");
+console.log("PASS: etapa 5 — entrar sem senha, sem criar conta e sem vazar existência.");
