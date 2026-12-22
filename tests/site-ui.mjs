@@ -583,7 +583,7 @@ assert(atendimento.includes("Ainda não enviamos aviso por e-mail quando ele res
   "Etapa 4: chat sem login precisa avisar que não há aviso por e-mail.");
 const portal4=read("minha-proxiti/index.html");
 assert(portal4.includes("Avisos automáticos por e-mail ainda não estão ligados")&&
- portal4.includes("É por onde o Humberto tenta falar com você primeiro"),
+ portal4.includes("É por onde Humberto · PROXITI tenta falar com você primeiro"),
   "Etapa 4: portal precisa dizer que aviso automático ainda não está ligado e o que o canal preferido significa.");
 const priv4=read("privacidade/index.html");
 assert(priv4.includes("ainda não envia avisos automáticos por e-mail sobre chamados")&&
