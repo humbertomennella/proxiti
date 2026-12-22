@@ -767,7 +767,7 @@ console.log("PROXITI: oferta redesenhada — formato guiado, preços novos e aus
     "conforto.css possui CSS incompleto.");
   for(const page of [...pages,"minha-proxiti/index.html"]){
     const html=read(page);
-    const idx=html.indexOf("/assets/css/conforto.css?v=20261222-1");
+    const idx=html.indexOf("/assets/css/conforto.css?v=20261222-2");
     assert(idx>0,page+" não carrega a camada de conforto.");
     const cssLinks=[...html.matchAll(/href="[^"]+\.css[^"]*"/g)].map(m=>m.index);
     assert(idx-6===Math.max(...cssLinks),page+": conforto.css precisa ser o último CSS.");
@@ -780,4 +780,37 @@ console.log("PROXITI: oferta redesenhada — formato guiado, preços novos e aus
   assert(!/animation:[^;]*infinite/.test(conforto),
     "conforto.css não pode introduzir animação infinita.");
   console.log("PROXITI: etapa visual conforto — camada única por último, grafite calmo, cantos redondos, toque grande.");
+}
+
+/* Lote 1B (2026-12-22): defeitos visuais site/painel cliente —
+   ícone "Minha PROXITI" proporcional em páginas internas, tabela de
+   preços sem corte, um canal flutuante no máximo, cartão do portal
+   sem rolagem interna e sem estouro horizontal. */
+{
+  const conforto=read("assets/css/conforto.css");
+  for(const required of [
+    ".header-account svg{",
+    "width:21px;height:21px",
+    ".pricing-table{",
+    "table-layout:fixed",
+    "white-space:normal;overflow-wrap:break-word",
+    ".pricing-wrap{overflow:visible",
+    ".ia-proxiti-botao,.ia-proxiti-toast,.ia-proxiti-painel{display:none!important}",
+    "env(safe-area-inset-bottom)",
+    "#customer-auth .auth-panel{",
+    "height:auto;min-height:0;max-height:none;overflow:visible",
+    '#customer-auth .auth-pane[aria-hidden="true"]{',
+    ".customer-verify{",
+    ".agente-demo{width:100%;max-width:min(560px,100%)}",
+    ".hero-badge{left:16px"])
+   assert(conforto.includes(required),"Lote 1B: conforto.css sem: "+required);
+  const futuroJs1b=read("assets/js/futuro.js");
+  assert(!futuroJs1b.includes("\n    iniciarAssistente();"),
+    "Lote 1B: assistente flutuante não pode ser injetado (um canal no máximo).");
+  assert(home.includes('class="floating-chat"'),
+    "Lote 1B: o canal flutuante que fica é o chat real da home.");
+  for(const page of [...pages,"minha-proxiti/index.html"])
+   assert(read(page).includes("/assets/css/conforto.css?v=20261222-2"),
+     "Lote 1B: "+page+" sem a versão nova da camada de conforto.");
+  console.log("PROXITI: lote 1B — ícone proporcional, preços sem corte, um flutuante, portal sem rolagem interna.");
 }

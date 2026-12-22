@@ -730,7 +730,11 @@
     iniciarProgresso();
     iniciarCarrosselExemplos();
     iniciarBrilho();
-    iniciarAssistente();
+    /* Lote 1B (2026-12-22): um canal flutuante no máximo. O assistente
+       de respostas prontas competia com o chat real da home e o balão
+       cobria texto — não é mais injetado. O canal flutuante que fica
+       é o chat com a PROXITI; nas demais páginas, contato pelo
+       cabeçalho/rodapé e pela página de atendimento. */
     iniciarParallax();
     iniciarPublico();
   }

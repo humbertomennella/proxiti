@@ -499,3 +499,21 @@ assert(v5css.includes(".customer-data-card{")&&
  v5css.includes(".customer-data-card .record-actions button"),
  "Cartão Seus dados precisa de CSS próprio");
 console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitada com prazo.");
+
+/* Lote 1B (2026-12-22): cartão de cadastro e confirmação por link sem
+   rolagem interna nem corte — a camada de conforto (última) libera a
+   altura do painel e o conteúdo inteiro fica visível. */
+{
+ const conforto=read("assets/css/conforto.css");
+ assert(html.includes("/assets/css/conforto.css?v=20261222-2"),
+  "Portal precisa carregar a camada de conforto do lote 1B");
+ for(const required of [
+   "#customer-auth .auth-panel{",
+   "height:auto;min-height:0;max-height:none;overflow:visible",
+   "#customer-auth .auth-pane{",
+   "height:auto;overflow:visible",
+   ".customer-verify{"])
+  assert(conforto.includes(required),
+   "Lote 1B: conforto.css sem a liberação do portal: "+required);
+ console.log("PASS: lote 1B — portal sem rolagem interna no cadastro/confirmação.");
+}

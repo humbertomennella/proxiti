@@ -267,3 +267,128 @@ html[data-theme="dark"] #customer-app .welcome-hero h2 span{color:var(--blue)}
   *,*::before,*::after{
     animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ---------------------------------------------------------------- */
+/* Lote 1B (2026-12-22): defeitos visuais site/painel cliente        */
+/* ---------------------------------------------------------------- */
+
+/* 1. "Minha PROXITI" no topo: páginas internas (dúvidas, simulador,
+   privacidade, termos, contato-seguranca, 404) não carregam
+   site-refine.css, que era quem dimensionava o ícone — sem tamanho,
+   o SVG ocupava a largura toda do cabeçalho. A regra vive aqui, na
+   camada que todas as páginas carregam por último. */
+.header-account{
+  display:inline-flex;align-items:center;gap:9px;flex:none;
+  min-height:48px;padding:6px 12px;
+  border:1px solid var(--line-strong);border-radius:var(--cf-r-sm);
+  background:var(--surface);color:var(--ink);text-decoration:none}
+.header-account:hover{border-color:var(--blue)}
+.header-account svg{
+  display:block;width:21px;height:21px;flex:none;color:var(--blue)}
+.header-account-label{
+  display:grid;line-height:1.25;gap:2px;text-align:left;white-space:nowrap}
+.header-account-label strong{font-size:.8rem;font-weight:800}
+.header-account-label small{font-size:.68rem;font-weight:650;color:var(--muted)}
+.header-inner,.header-actions{min-width:0}
+.brand{flex:none}
+@media (max-width:660px){
+  .header-account{width:44px;height:44px;min-height:44px;padding:0;justify-content:center}
+  .header-account-label{display:none}
+  .header-account svg{width:20px;height:20px}
+}
+
+/* 2. Tabela de preços: a coluna "O que é" tinha white-space:nowrap
+   (futuro.css) com texto longo — a tabela passava do container e a
+   direita era cortada. Agora a tabela cabe em qualquer largura:
+   layout fixo, texto quebrando, sem rolagem horizontal. */
+.pricing-wrap{overflow:visible;max-width:100%}
+.pricing-table{
+  width:100%;max-width:100%;table-layout:fixed;border-collapse:separate}
+.pricing-table th:nth-child(1){width:27%}
+.pricing-table th:nth-child(2){width:47%}
+.pricing-table th:nth-child(3){width:26%}
+[data-theme] .pricing-table tbody td:nth-child(2),
+[data-theme] .pricing-table tbody td:nth-child(3),
+.pricing-table th,.pricing-table td{
+  white-space:normal;overflow-wrap:break-word;vertical-align:top}
+.pricing-selo{max-width:100%;white-space:normal}
+@media (max-width:760px){
+  .pricing-table td,.pricing-table th{padding:14px 10px;font-size:.94rem}
+  .pricing-table th:nth-child(1){width:28%}
+  .pricing-table th:nth-child(2){width:45%}
+  .pricing-table th:nth-child(3){width:27%}
+}
+
+/* 3. Um canal flutuante no máximo: fica o chat real da home
+   (.floating-chat). O assistente de respostas prontas e o balão de
+   sugestão competiam com ele e cobriam texto — não são mais
+   injetados (futuro.js) e, se um cache antigo injetar, não aparecem.
+   O canal que fica respeita a área segura e não cobre o rodapé. */
+.ia-proxiti-botao,.ia-proxiti-toast,.ia-proxiti-painel{display:none!important}
+.floating-chat{
+  right:max(16px,env(safe-area-inset-right));
+  bottom:max(16px,env(safe-area-inset-bottom));
+  max-width:calc(100vw - 24px);min-height:52px;border-radius:var(--cf-r-pill)}
+.support-widget{
+  right:max(16px,env(safe-area-inset-right));
+  bottom:calc(max(16px,env(safe-area-inset-bottom)) + 64px);
+  width:min(426px,calc(100vw - 24px));
+  height:min(670px,calc(100dvh - 96px))}
+.site-footer{padding-bottom:104px}
+@media (max-width:650px){
+  .floating-chat{
+    right:max(12px,env(safe-area-inset-right));
+    bottom:max(12px,env(safe-area-inset-bottom))}
+  .support-widget{
+    right:max(8px,env(safe-area-inset-right));
+    bottom:calc(max(12px,env(safe-area-inset-bottom)) + 60px);
+    width:calc(100vw - 16px);height:min(650px,calc(100dvh - 84px))}
+  .customer-chat-minimized:not([hidden]){
+    right:max(12px,env(safe-area-inset-right));
+    bottom:max(12px,env(safe-area-inset-bottom));
+    max-width:calc(100vw - 24px)}
+}
+
+/* 4. Portal: cartão de cadastro e confirmação por link sem rolagem
+   interna nem corte. O painel tinha altura fixa pela viewport e o
+   formulário rolava por dentro; agora o cartão cresce com o
+   conteúdo ativo (a página rola, o cartão não) e o painel inativo
+   não impõe altura. Vale desktop e mobile. */
+#customer-auth .auth-panel{
+  height:auto;min-height:0;max-height:none;overflow:visible}
+#customer-auth .auth-slider-viewport{
+  flex:none;min-height:0;overflow:hidden}
+#customer-auth .auth-slider-track{height:auto;align-items:flex-start}
+#customer-auth .auth-pane{
+  height:auto;overflow:visible;padding:2px 2px 10px}
+#customer-auth .auth-pane[aria-hidden="true"]{
+  height:0;overflow:hidden;padding-top:0;padding-bottom:0}
+#customer-auth .auth-panel>.status{
+  max-height:none;overflow:visible}
+#customer-auth #customer-recovery-form:not([hidden]),
+#customer-auth #customer-reset-form:not([hidden]){
+  overflow:visible}
+.customer-verify{
+  width:calc(100% - 32px);max-width:650px;overflow:visible;
+  border-radius:var(--cf-r-lg)}
+@media (min-width:641px){
+  #customer-auth .auth-panel{height:auto}
+}
+@media (min-width:981px){
+  #customer-auth .auth-panel{height:auto}
+}
+
+/* 5. Sem estouro horizontal (1021/768/390px): filhos de grade podem
+   encolher, selo do hero dentro da imagem, demo contida, cabeçalho
+   do atendimento quebrando linha e e-mails longos quebrando. */
+.hero-grid>*,.page-hero-grid>*,.section-head>*,.support-layout>*,
+.support-intro>*,.caminhos>*,#customer-auth.auth-shell>*,
+.service-panel>*,.trust-grid>*,.footer-main>*{min-width:0}
+.agente-demo{width:100%;max-width:min(560px,100%)}
+.support-head{flex-wrap:wrap}
+.support-brand{min-width:0}
+.site-footer a,.support-aside-card>a,.contact-row strong{
+  overflow-wrap:anywhere}
+@media (min-width:861px){
+  .hero-badge{left:16px;max-width:calc(100% - 32px)}
+}
