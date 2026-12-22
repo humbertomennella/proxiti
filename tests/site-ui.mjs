@@ -264,10 +264,10 @@ for(const [page,url] of [
 }
 assert(!read("termos/index.html").includes("Produtos digitais"));
 assert(!read("404.html").includes("catálogo de produtos"));
-assert(sitemap.includes("<loc>https://proxiti.com.br/</loc><lastmod>2026-12-21</lastmod>"),"Sitemap: data da home deve refletir a última revisão de conteúdo.");
+assert(sitemap.includes("<loc>https://proxiti.com.br/</loc><lastmod>2026-12-22</lastmod>"),"Sitemap: data da home deve refletir a última revisão de conteúdo.");
 assert(sitemap.includes("<loc>https://proxiti.com.br/atendimento/</loc>"),"Sitemap: página de atendimento deve estar listada.");
 assert(!sitemap.includes("https://proxiti.com.br/minha-proxiti/")&&!sitemap.includes("https://proxiti.com.br/cartao/"),"Sitemap: portal logado e cartão digital ficam fora do sitemap.");
-assert(sitemap.includes("<loc>https://proxiti.com.br/servicos/</loc><lastmod>2026-12-21</lastmod>"),"Sitemap: data da página de serviços deve refletir a oferta redesenhada.");
+assert(sitemap.includes("<loc>https://proxiti.com.br/servicos/</loc><lastmod>2026-12-22</lastmod>"),"Sitemap: data da página de serviços deve refletir a última revisão.");
 assert(!services.includes("R$ 500"),"Oferta redesenhada: R$ 500/mês saiu de Serviços.");
 assert(services.includes("R$ 249/mês"),"Serviços: acompanhamento mensal deve declarar R$ 249/mês.");
 
@@ -482,12 +482,12 @@ for(const required of [
  assert(card.includes(required),"Versão honesta 2026-12-07.5: cartão sem o novo posicionamento: "+required);
 assert(read("404.html").includes("demonstração do piloto"),
   "Versão honesta 2026-12-07.5: 404 sem o novo posicionamento.");
-assert(sitemap.includes("<loc>https://proxiti.com.br/duvidas/</loc><lastmod>2026-12-21</lastmod>")&&
-  sitemap.includes("<loc>https://proxiti.com.br/simulador/</loc><lastmod>2026-12-21</lastmod>")&&
-  sitemap.includes("<loc>https://proxiti.com.br/privacidade/</loc><lastmod>2026-12-21</lastmod>")&&
+assert(sitemap.includes("<loc>https://proxiti.com.br/duvidas/</loc><lastmod>2026-12-22</lastmod>")&&
+  sitemap.includes("<loc>https://proxiti.com.br/simulador/</loc><lastmod>2026-12-22</lastmod>")&&
+  sitemap.includes("<loc>https://proxiti.com.br/privacidade/</loc><lastmod>2026-12-22</lastmod>")&&
   sitemap.includes("<loc>https://proxiti.com.br/termos/</loc><lastmod>2026-12-21</lastmod>")&&
   sitemap.includes("<loc>https://proxiti.com.br/contato-seguranca/</loc><lastmod>2026-12-21</lastmod>"),
-  "Sitemap: lastmod das páginas da oferta redesenhada deve ser 2026-12-21.");
+  "Sitemap: lastmod das páginas alteradas na etapa 8 deve ser 2026-12-22.");
 assert(services.includes('data-release="2026-12-07.6"'),
   "Serviços deve declarar data-release 2026-12-07.6.");
 /* Varredura final: número errado e promessas proibidas não podem existir em nenhuma página pública. */
@@ -560,7 +560,7 @@ for(const required of [
   "esse aceite fica registrado com data, hora e a versão aceita",
   "podemos enviar um link de confirmação",
   "o acesso só é liberado depois do clique no link",
-  "Versão atual: 21 de dezembro de 2026",
+  "Versão atual: 22 de dezembro de 2026",
   "(41) 8823-5598"])
  assert(priv3.includes(required),"Etapa 3: privacidade sem registro do aceite/confirmação: "+required);
 console.log("PROXITI: etapa 3 — aceite registrado e confirmação de e-mail na política.");
@@ -682,4 +682,47 @@ console.log("PROXITI: oferta redesenhada — formato guiado, preços novos e aus
   assert(futuro7.includes("não há cobrança nem confirmação automática"),
    "Etapa 7: assistente precisa responder pagamento sem inventar gateway.");
   console.log("PROXITI: etapa 7 — pagamento pós-aceite coerente, sem chave publicada.");
+}
+
+/* Etapa 8 — calculadora do simulador na página (sem pedir contato, sem
+   promessa de economia), contador de visitas próprio agregado (sem
+   cookie, sem terceiro, falha em silêncio) e privacidade dizendo a
+   verdade dos três: calculadora local, contador e exportar/excluir. */
+{
+  const sim8=read("simulador/index.html"),simJs=read("assets/js/simulador.js"),
+   analytics=read("assets/js/analytics.js"),priv8=read("privacidade/index.html");
+  new Script(simJs,{filename:"simulador.js"});
+  new Script(analytics,{filename:"analytics.js"});
+  for(const required of ['id="simulador-calculadora"','id="simulador-horas"',
+    'id="simulador-custo-hora"','id="simulador-pessoas"','id="simulador-resultado"',
+    "Horas perdidas por semana","Custo estimado de cada hora","Calcular",
+    "sem pedir contato","É uma estimativa sua"])
+   assert(sim8.includes(required),"Etapa 8: simulador sem calculadora confortável: "+required);
+  assert(sim8.includes("/assets/js/simulador.js")&&
+   !sim8.includes("planilha de simulação é devolvida"),
+   "Etapa 8: calculadora substitui a promessa de planilha devolvida.");
+  assert(simJs.includes("(weekly * 52) / 12")&&simJs.includes("weekly * 52")&&
+   simJs.includes("sem promessa de economia")&&simJs.includes("R$ 149")&&
+   simJs.includes("R$ 249/mês")&&simJs.includes("pode não se pagar")&&
+   !/fetch\(|XMLHttpRequest|sendBeacon/.test(simJs),
+   "Etapa 8: conta mensal/anual local, comparação honesta e nada enviado.");
+  for(const page of ["index.html","servicos/index.html","duvidas/index.html",
+    "simulador/index.html","atendimento/index.html","cartao/index.html"])
+   assert(read(page).includes("/assets/js/analytics.js"),
+    "Etapa 8: contador próprio ausente em "+page);
+  assert(analytics.includes("proxiti_pageview")&&analytics.includes("doNotTrack")&&
+   analytics.includes("p_page: page")&&
+   !/document\.cookie|localStorage|sessionStorage|navigator\.userAgent|document\.referrer/i.test(analytics)&&
+   !/google-analytics|googletagmanager|plausible|umami|matomo/i.test(analytics),
+   "Etapa 8: contador só com a página, sem cookie/identificador/terceiro.");
+  for(const required of ["contador de visitas próprio","sem cookie de rastreamento",
+    "Não guarda nome, e-mail, endereço IP, navegador",
+    "enquanto isso não acontece, nenhuma visita é registrada",
+    "Não usamos Google Analytics",
+    "calculadora do simulador roda só no seu navegador",
+    "Meu perfil → Seus dados","em até 15 dias",
+    "A exclusão não é imediata nem automática",
+    "Versão atual: 22 de dezembro de 2026."])
+   assert(priv8.includes(required),"Etapa 8: privacidade sem a verdade nova: "+required);
+  console.log("PROXITI: etapa 8 — calculadora local, contador agregado próprio e privacidade atualizada.");
 }

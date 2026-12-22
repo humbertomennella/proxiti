@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261222-2')&&
+ html.includes('minha-proxiti.js?v=20261222-3')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -255,7 +255,7 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
  js.includes('ticketFilter==="waiting"')&&
  js.includes("ticketFilter=\"open\""),
  "Novo chamado global, filtros de atendimentos, métricas clicáveis e equipamento no chamado precisam existir sem novo RPC");
-assert(html.includes('minha-proxiti-v5.css?v=20261222-2')&&
+assert(html.includes('minha-proxiti-v5.css?v=20261222-3')&&
  html.includes('minha-proxiti-theme.js?v=20261208-1')&&
  html.includes('family=Space+Grotesk:wght@500;600;700')&&
  v5css.includes('--font-display:"Space Grotesk"')&&
@@ -466,3 +466,36 @@ assert(v5css.includes(".customer-payment{")&&
  v5css.includes(".customer-payment-key input"),
  "Painel de pagamento precisa de CSS próprio");
 console.log("PASS: etapa 7 — pagamento pós-aceite honesto, chave vazia e declaração manual.");
+
+/* Etapa 8 — seus dados no perfil: exportar JSON/CSV gerado no
+   navegador a partir do dashboard + conversa/propostas, sem segredo
+   no arquivo; exclusão como solicitação registrada em chamado, com
+   prazo de 15 dias e sem fingir exclusão imediata. */
+assert(html.includes('id="customer-export-json"')&&
+ html.includes('id="customer-export-csv"')&&
+ html.includes('id="customer-delete-request"')&&
+ html.includes("Baixar meus dados (JSON)")&&
+ html.includes("Solicitar exclusão da minha conta")&&
+ html.includes("A exclusão não é imediata nem automática")&&
+ html.includes("em até 15 dias"),
+ "Perfil precisa de exportar dados e solicitar exclusão com prazo declarado");
+assert(js.includes("async function collectExport()")&&
+ js.includes('api("account_conversation",{ticket_id:t.id})')&&
+ js.includes('api("account_quotes",{ticket_id:t.id})')&&
+ js.includes("equipamentos:dashboard.devices")&&
+ js.includes("function scrubSecrets(value)")&&
+ js.includes("/token|secret|password|senha/i")&&
+ js.includes("proxiti-meus-dados-")&&js.includes("proxiti-chamados-e-mensagens-")&&
+ js.includes("URL.createObjectURL"),
+ "Exportação real no navegador, com conversa/propostas e sem segredo no arquivo");
+assert(js.includes('const DELETE_SUBJECT="Solicitação de exclusão da minha conta e dos meus dados"')&&
+ js.includes("subject:DELETE_SUBJECT")&&
+ js.includes("Sua solicitação de exclusão já está registrada no chamado #")&&
+ js.includes("Solicitação de exclusão registrada no chamado #")&&
+ js.includes("a exclusão não é imediata")&&
+ !/conta excluída|dados apagados|exclusão concluída/i.test(js),
+ "Exclusão registrada em chamado, sem duplicar e sem fingir conclusão");
+assert(v5css.includes(".customer-data-card{")&&
+ v5css.includes(".customer-data-card .record-actions button"),
+ "Cartão Seus dados precisa de CSS próprio");
+console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitada com prazo.");

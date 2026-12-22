@@ -251,3 +251,29 @@ html[data-theme="dark"] .customer-login-method button.active{background:#293851}
  background:var(--surface);color:var(--text);font:inherit;
 }
 .customer-payment .customer-link{min-height:44px;align-items:center}
+
+/* Etapa 8 — seus dados: exportar (JSON/CSV no navegador) e solicitar
+   exclusão com prazo declarado, sem fingir exclusão imediata. */
+#customer-app .customer-data-card{
+ display:grid;align-content:start;gap:14px;margin-top:16px;
+ padding:clamp(19px,2vw,26px);
+ border:1px solid var(--line);border-radius:15px;background:var(--surface);
+}
+#customer-app .customer-data-card h2{
+ margin:0;color:var(--text);font-size:1.09rem;font-weight:800;
+ line-height:1.35;letter-spacing:-.024em;
+}
+#customer-app .customer-data-card p{
+ margin:0;max-width:72ch;color:var(--muted);font-size:.85rem;line-height:1.64;
+}
+#customer-app .customer-data-card .record-actions{
+ display:flex;flex-wrap:wrap;gap:10px;
+}
+#customer-app .customer-data-card .record-actions button{
+ min-height:46px;padding:10px 16px;font-size:.82rem;font-weight:760;
+ white-space:normal;line-height:1.4;
+}
+@media(max-width:620px){
+ #customer-app .customer-data-card{padding:18px}
+ #customer-app .customer-data-card .record-actions button{flex:1 1 100%}
+}

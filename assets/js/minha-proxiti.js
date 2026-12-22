@@ -1189,6 +1189,117 @@ el("customer-profile-password").addEventListener("click",async()=>{
   if(error)throw error;notify("Confira seu e-mail para alterar a senha.");
  }catch(e){notify("Não foi possível enviar o link de recuperação.",true);}
 });
+/* Seus dados (etapa 8): exportar é real e acontece no navegador, a
+   partir do que o portal já carrega (dashboard) mais a conversa e as
+   propostas de cada chamado. Nenhum servidor novo, nenhum envio.
+   Excluir conta de verdade exige servidor/admin, então o botão não
+   finge exclusão imediata: registra a solicitação num chamado, com
+   prazo declarado, para o Humberto confirmar e executar (pacote GPT
+   da etapa 8 para a exclusão no servidor). */
+const DELETE_SUBJECT="Solicitação de exclusão da minha conta e dos meus dados";
+function scrubSecrets(value){
+ if(Array.isArray(value))return value.map(scrubSecrets);
+ if(value&&typeof value==="object"){
+  const clean={};
+  for(const [key,item] of Object.entries(value))
+   if(!/token|secret|password|senha/i.test(key))clean[key]=scrubSecrets(item);
+  return clean;
+ }
+ return value;
+}
+async function collectExport(){
+ const chamados=[];
+ for(const t of tickets()){
+  notify("Preparando sua cópia: chamado #"+t.reference+"…",false,"customer-data-status");
+  const entry={...scrubSecrets(t),mensagens:[],propostas:[]};
+  try{
+   const conversation=await api("account_conversation",{ticket_id:t.id});
+   entry.mensagens=scrubSecrets(conversation.messages||[]);
+  }catch{entry.mensagens_erro="Não foi possível carregar as mensagens deste chamado agora.";}
+  try{
+   const quotes=await api("account_quotes",{ticket_id:t.id});
+   entry.propostas=scrubSecrets(quotes.quotes||[]);
+  }catch{entry.propostas_erro="Não foi possível carregar as propostas deste chamado agora.";}
+  chamados.push(entry);
+ }
+ return scrubSecrets({
+  exportado_em:new Date().toISOString(),
+  conta:{email:user.email||"",perfil:dashboard.account||{}},
+  chamados,
+  equipamentos:dashboard.devices||[],
+  avaliacoes:dashboard.ratings||[],
+  registros_antigos:{agendamentos:dashboard.schedule||[],
+   compromissos:dashboard.appointments||[]}});
+}
+function downloadFile(name,content,type){
+ const url=URL.createObjectURL(new Blob([content],{type}));
+ const link=document.createElement("a");
+ link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+const exportStamp=()=>new Date().toISOString().slice(0,10);
+async function exportData(format){
+ if(busy||!authenticated())return;
+ setBusy(true);
+ try{
+  const data=await collectExport();
+  if(format==="json"){
+   downloadFile("proxiti-meus-dados-"+exportStamp()+".json",
+    JSON.stringify(data,null,2),"application/json");
+  }else{
+   const cell=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+   const rows=[["tipo","chamado","assunto","situacao","data","autor","texto"]];
+   for(const t of data.chamados){
+    rows.push(["chamado",t.reference,t.subject,statuses[t.status]||t.status||"",
+     t.created_at||"","",""]);
+    for(const m of t.mensagens||[])
+     rows.push(["mensagem",t.reference,t.subject,"",m.created_at||"",
+      m.sender_kind==="customer"?"Você":"Humberto · PROXITI",m.body||""]);
+   }
+   downloadFile("proxiti-chamados-e-mensagens-"+exportStamp()+".csv",
+    "\ufeff"+rows.map(row=>row.map(cell).join(";")).join("\r\n"),"text/csv;charset=utf-8");
+  }
+  notify("Cópia gerada e baixada. Guarde o arquivo em lugar seguro: ele tem o histórico do seu atendimento.",
+   false,"customer-data-status");
+ }catch(e){notify(err(e),true,"customer-data-status");}
+ finally{setBusy(false);}
+}
+el("customer-export-json").addEventListener("click",()=>void exportData("json"));
+el("customer-export-csv").addEventListener("click",()=>void exportData("csv"));
+el("customer-delete-request").addEventListener("click",async()=>{
+ if(busy||!authenticated())return;
+ const existing=tickets().find(t=>t.subject===DELETE_SUBJECT&&
+  !["closed","resolved"].includes(t.status));
+ if(existing){
+  notify("Sua solicitação de exclusão já está registrada no chamado #"+existing.reference+
+   ". O Humberto confirma com você por lá e apaga a conta e os dados em até 15 dias, "+
+   "salvo o que a lei obriga a guardar.",false,"customer-data-status");
+  showView("tickets");void openTicket(existing.id);return;
+ }
+ if(!window.confirm("Solicitar a exclusão da sua conta e dos seus dados?\n\n"+
+  "A exclusão não é imediata: o pedido fica registrado num chamado, o Humberto confirma "+
+  "com você e apaga a conta e os dados em até 15 dias, salvo o que a lei obriga a guardar "+
+  "(por exemplo, registros de pagamento).\n\nSe ainda não baixou a cópia dos seus dados, "+
+  "cancele e baixe primeiro."))return;
+ setBusy(true);
+ try{
+  const r=await api("account_open",{
+   subject:DELETE_SUBJECT,
+   description:"Solicito a exclusão da minha conta ("+(user.email||"")+") e dos meus dados "+
+    "pessoais, conforme a Política de Privacidade. Pedido registrado pelo portal em "+
+    new Date().toLocaleString("pt-BR",{timeZone:SCHEDULE_TZ})+" (Curitiba). "+
+    "Sei que a exclusão não é imediata: aguardo a confirmação do Humberto neste chamado "+
+    "e a conclusão em até 15 dias, salvo retenção exigida por lei.",
+   modality:"remote", /* valor existente esperado pelo servidor; sem sessão */
+   device_id:null,privacy_accepted:true});
+  if(!r.id)throw new Error("O servidor não confirmou o registro da solicitação.");
+  try{localStorage.setItem("proxiti_ticket_"+r.id,JSON.stringify({token:r.access_token}));}catch{}
+  await reload("Solicitação de exclusão registrada no chamado #"+r.reference+
+   ". O Humberto confirma com você por lá; prazo de até 15 dias, salvo retenção legal.");
+  showView("tickets");void openTicket(r.id);
+ }catch(e){notify(err(e),true,"customer-data-status");}
+ finally{setBusy(false);}
+});
 messageEvidence=makeEvidencePicker({input:"customer-attach-input",
  button:"customer-attach-button",preview:"customer-attach-preview",
  img:"customer-attach-img",name:"customer-attach-name",

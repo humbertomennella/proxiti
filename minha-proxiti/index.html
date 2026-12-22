@@ -15,11 +15,11 @@
 <link rel="stylesheet" href="/assets/css/minha-proxiti-portal.css?v=20261208-1">
 <link rel="stylesheet" href="/assets/css/minha-proxiti-chat.css?v=20260929-6">
 <link rel="stylesheet" href="/assets/css/minha-proxiti-dashboard.css?v=20260929-4">
-<link rel="stylesheet" href="/assets/css/minha-proxiti-v5.css?v=20261222-2">
+<link rel="stylesheet" href="/assets/css/minha-proxiti-v5.css?v=20261222-3">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js" defer></script>
 <script src="/assets/js/support-config.js" defer></script>
 <script src="/assets/js/minha-proxiti-theme.js?v=20261208-1" defer></script>
-<script src="/assets/js/minha-proxiti.js?v=20261222-2" defer></script>
+<script src="/assets/js/minha-proxiti.js?v=20261222-3" defer></script>
 <script src="/assets/js/minha-proxiti-navigation.js?v=20260929-2" defer></script>
 <script src="/assets/js/minha-proxiti-chat.js?v=20260929-3" defer></script>
 </head><body>
@@ -191,7 +191,20 @@
 <p>O e-mail de acesso não pode ser alterado por este formulário. Para atualizar credenciais ou dados sensíveis, fale com a PROXITI.</p>
 <button id="customer-profile-password" class="secondary" type="button">Enviar link para alterar senha</button>
 </section>
-</div></section>
+</div>
+<section class="customer-card customer-data-card" aria-labelledby="customer-data-title">
+<h2 id="customer-data-title">Seus dados</h2>
+<p>Você pode baixar uma cópia dos seus dados — perfil, chamados, mensagens, propostas e equipamentos — gerada aqui mesmo, no seu navegador. Guarde o arquivo em lugar seguro: ele contém o histórico do seu atendimento.</p>
+<div class="record-actions">
+<button id="customer-export-json" class="primary" type="button">Baixar meus dados (JSON)</button>
+<button id="customer-export-csv" class="secondary" type="button">Baixar chamados e mensagens (CSV)</button>
+</div>
+<p class="customer-data-delete">Quer encerrar a conta? A exclusão não é imediata nem automática: ao solicitar, o pedido fica registrado num chamado, o Humberto confirma com você e apaga a conta e os dados em até 15 dias, salvo o que a lei obriga a guardar (por exemplo, registros de pagamento). Antes de pedir, baixe a cópia dos seus dados acima.</p>
+<div class="record-actions">
+<button id="customer-delete-request" class="secondary" type="button">Solicitar exclusão da minha conta</button>
+</div>
+<p id="customer-data-status" class="status" aria-live="polite"></p>
+</section></section>
 </div></div>
 </main>
 <footer class="customer-footer"><div class="customer-footer-inner">
