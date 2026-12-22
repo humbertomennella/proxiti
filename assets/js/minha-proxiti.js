@@ -35,7 +35,7 @@ const err=error=>safe(error?.message||"Não foi possível concluir a operação.
    Confirmação de e-mail: o cliente aceita os dois mundos. Com sessão,
    entra direto; sem sessão (confirmação pendente), orienta a clicar no
    link enviado e oferece reenvio, sem travar quem já tinha conta. */
-const PRIVACY_POLICY_VERSION="2026-12-21";
+const PRIVACY_POLICY_VERSION="2026-12-22";
 /* Pagamento após o aceite (etapa 7): sem provedor de pagamento contratado e sem
    confirmação automática. O cliente paga por Pix fora do site, declara
    aqui ("Já paguei") e a declaração entra na conversa do chamado para o
