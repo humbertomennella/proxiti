@@ -589,3 +589,17 @@ for(const [name,content] of [["formulário",requests4],["atendimento",atendiment
  assert(!/você (receberá|vai receber) (um )?(e-mail|aviso)|avisaremos por e-mail|notificaremos/i.test(content),
   "Etapa 4: "+name+" promete notificação que ainda não existe.");
 console.log("PROXITI: etapa 4 — sem promessa de aviso; textos honestos até o provedor ligar.");
+
+/* Etapa 5 — entrar sem senha: o portal oferece o link por e-mail sem
+   prometer entrega (provedor da etapa 4 ainda não ligado) e mantém a
+   senha como alternativa visível. */
+const portal5=read("minha-proxiti/index.html");
+assert(portal5.includes(">Sem senha</button>")&&portal5.includes(">Com senha</button>")&&
+ portal5.includes("Enviar link para entrar")&&
+ portal5.includes("pode demorar alguns minutos")&&
+ portal5.includes("spam ou lixo eletrônico")&&
+ portal5.includes("(41) 8823-5598"),
+ "Etapa 5: portal precisa da opção sem senha com texto honesto sobre o e-mail.");
+assert(!/entrega garantida|garantimos a entrega|chega na hora|receberá o link em/i.test(portal5),
+ "Etapa 5: portal não pode prometer entrega do link enquanto o provedor não liga.");
+console.log("PROXITI: etapa 5 — entrar sem senha, sem promessa de entrega.");

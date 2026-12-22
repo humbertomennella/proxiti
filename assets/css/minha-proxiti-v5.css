@@ -175,3 +175,29 @@ html[data-theme="light"] .customer-support-popover-head strong span{color:var(--
 html[data-theme="light"] .customer-schedule-slots button[aria-pressed="true"]{color:#fff}
 .customer-schedule-slots button:disabled{opacity:.45}
 #customer-schedule-status{margin:0}
+
+/* Entrar sem senha (etapa 5): alternância simples dentro do login,
+   uma ação principal por vez. O [hidden] precisa vencer o display:grid
+   dos formulários do painel, senão os dois aparecem juntos. */
+#customer-auth .auth-pane .customer-form[hidden]{display:none}
+.customer-login-head h2{margin:0;font-size:1.46rem;line-height:1.18;letter-spacing:-.043em;color:var(--text)}
+.customer-login-head p{margin:6px 0 14px;color:var(--muted);font-size:.81rem;line-height:1.58}
+.customer-login-method{
+ display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;
+ margin:0 0 14px;border:1px solid var(--line);border-radius:11px;
+ background:var(--surface2);
+}
+.customer-login-method button{
+ min-height:42px;padding:9px 8px;border:0;border-radius:8px;
+ background:transparent;color:var(--muted);
+ font-size:.8rem;font-weight:750;cursor:pointer;
+}
+.customer-login-method button.active{
+ background:var(--surface);color:var(--text);
+ box-shadow:0 2px 8px rgba(11,18,32,.09);
+}
+html[data-theme="dark"] .customer-login-method button.active{background:#293851}
+.customer-login-method button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#customer-auth .customer-magic-help,#customer-auth .customer-magic-note{
+ margin:0;color:var(--muted);font-size:.78rem;line-height:1.6;
+}

@@ -41,13 +41,50 @@ const emailConfirmationPending=error=>error?.code==="email_not_confirmed"||
 let pendingConfirmationEmail="";
 function showEmailConfirmation(email,created=false){
  pendingConfirmationEmail=email||pendingConfirmationEmail;
- formMode("login");
+ formMode("login");setLoginMethod("password");
  if(pendingConfirmationEmail)el("customer-login-email").value=pendingConfirmationEmail;
  el("customer-resend-confirmation").hidden=false;
  notify((created?"Conta criada! Falta confirmar seu e-mail":"Seu e-mail ainda não foi confirmado")+
   (pendingConfirmationEmail?": enviamos um link para "+pendingConfirmationEmail:"")+
   ". Clique nele e depois entre aqui. Não achou? Veja spam ou lixo eletrônico.",
   false,"customer-auth-status");
+}
+/* Entrar sem senha (etapa 5): magic link por e-mail (signInWithOtp) só
+   para conta que já existe (shouldCreateUser:false) — e-mail desconhecido
+   NÃO cria conta e a resposta na tela é a mesma, para não vazar se a
+   conta existe. O retorno do link chega no hash (fluxo implícito, que
+   funciona mesmo abrindo o e-mail em outro aparelho) ou, se um dia o
+   fluxo mudar, com ?code=. Capturamos isso ANTES de criar o cliente do
+   Supabase: ele consome o hash sozinho (detectSessionInUrl) e dispara
+   SIGNED_IN; aqui guardamos o erro (link expirado/usado) e limpamos a
+   URL depois, para o token não ficar na barra de endereço/histórico.
+   Depende do e-mail chegar: enquanto o provedor transacional da etapa 4
+   não estiver ligado, o remetente é o e-mail embutido do Supabase, que
+   é de teste e limitado — por isso nenhum texto promete entrega. */
+const authReturn=(()=>{
+ const hash=new URLSearchParams(location.hash.replace(/^#/,""));
+ const query=new URLSearchParams(location.search);
+ return {
+  error:hash.get("error_code")||query.get("error_code")||
+   hash.get("error")||query.get("error")||"",
+  code:query.get("code")||"",
+  hasSession:hash.has("access_token")
+ };
+})();
+let authReturnHandled=false;
+function cleanAuthUrl(){
+ try{
+  const url=new URL(location.href);
+  for(const key of ["code","error","error_code","error_description","sb"])
+   url.searchParams.delete(key);
+  url.hash="";
+  history.replaceState(null,"",url.pathname+url.search);
+ }catch{history.replaceState(null,"",location.pathname);}
+}
+function showMagicLinkProblem(){
+ formMode("login");setLoginMethod("magic");
+ notify("Este link de acesso expirou ou já foi usado. Peça um link novo abaixo ou entre com a sua senha. Se o e-mail não chegar, veja spam ou lixo eletrônico — ou chame no WhatsApp (41) 8823-5598.",
+  true,"customer-auth-status");
 }
 /* Agendamento realista (etapa 2): operação solo. Turno Festval 13h–21h50
    seg/ter/qui/sáb/dom; folgas qua/sex. Janelas oferecidas, sempre no
@@ -135,7 +172,7 @@ function initSchedulePicker(){
  scheduleSlot=null;renderScheduleSlots();
 }
 let db=null,user=null,dashboard=null,partners=[],view="home",activeTicket=null,ticketFilter="all",
- refreshId=0,busy=false,recovery=false,quotesAt=new Map(),ticketPolling=null;
+ refreshId=0,busy=false,recovery=false,loginMethod="password",quotesAt=new Map(),ticketPolling=null;
 const authenticated=()=>!!user&&!!dashboard&&!!db;
 function notify(message,error=false,target="customer-app-status"){
  const n=el(target);n.textContent=message;n.className="status"+(error?" error":message?" success":"");
@@ -154,6 +191,7 @@ function formMode(mode){
   pane.setAttribute("aria-hidden",String(key!==mode));
   if(key===mode)pane.scrollTop=0;
  }
+ applyLoginMethod(sliding);
  el("customer-recovery-form").hidden=mode!=="forgot";
  el("customer-reset-form").hidden=mode!=="reset";
  for(const [key,id] of [["login","customer-show-login"],["signup","customer-show-signup"]]){
@@ -161,6 +199,24 @@ function formMode(mode){
   el(id).setAttribute("aria-pressed",String(key===mode));
  }
  notify(" ",false,"customer-auth-status");
+}
+function applyLoginMethod(sliding){
+ el("customer-login-form").hidden=!sliding||loginMethod!=="password";
+ el("customer-magic-form").hidden=!sliding||loginMethod!=="magic";
+ for(const [key,id] of [["password","customer-login-with-password"],
+  ["magic","customer-login-without-password"]]){
+  el(id).classList.toggle("active",key===loginMethod);
+  el(id).setAttribute("aria-pressed",String(key===loginMethod));
+ }
+}
+function setLoginMethod(method){
+ loginMethod=method==="magic"?"magic":"password";
+ /* O e-mail digitado num modo aparece no outro: ninguém redigita. */
+ const from=el(loginMethod==="magic"?"customer-login-email":"customer-magic-email");
+ const to=el(loginMethod==="magic"?"customer-magic-email":"customer-login-email");
+ if(from.value.trim()&&!to.value.trim())to.value=from.value.trim();
+ const mode=el("customer-auth-panel").dataset.authMode;
+ applyLoginMethod(mode==="login"||mode==="signup");
 }
 function showArea(area){
  el("customer-auth").hidden=area!=="auth";
@@ -585,10 +641,20 @@ async function decide(q,decision,check){
  }catch(e){quotesAt.delete(ticket);notify(err(e),true);await loadQuotes(true);}
 }
 async function useSession(event,session){
- if(event==="PASSWORD_RECOVERY"){recovery=true;showArea("auth");formMode("reset");return;}
+ if(event==="PASSWORD_RECOVERY"){recovery=true;cleanAuthUrl();showArea("auth");formMode("reset");return;}
  if(event==="SIGNED_OUT"){resetPrivate();return;}
+ /* Voltou do link do e-mail com sessão: entra e tira o token da URL. */
+ if(session?.user&&(authReturn.hasSession||authReturn.code||authReturn.error))cleanAuthUrl();
  if(event==="TOKEN_REFRESHED"&&user?.id===session?.user?.id)return;
- if(session?.user)await authorize(session);else resetPrivate();
+ if(session?.user)await authorize(session);
+ else{
+  resetPrivate();
+  /* Link expirado, já usado ou inválido: caminho claro para pedir outro
+     ou entrar com senha, em vez de uma tela de login muda. */
+  if(authReturn.error&&!authReturnHandled){
+   authReturnHandled=true;cleanAuthUrl();showMagicLinkProblem();
+  }
+ }
 }
 function setBusy(value){busy=value;for(const node of document.querySelectorAll(".customer-form button[type=submit]"))node.disabled=value;}
 el("customer-show-login").addEventListener("click",()=>formMode("login"));
@@ -611,6 +677,34 @@ el("customer-login-form").addEventListener("submit",async event=>{
   else notify("Não foi possível entrar. Confira seus dados ou recupere a senha.",true,"customer-auth-status");
  }
  finally{setBusy(false);}
+});
+el("customer-login-with-password").addEventListener("click",()=>{
+ setLoginMethod("password");notify(" ",false,"customer-auth-status");});
+el("customer-login-without-password").addEventListener("click",()=>{
+ setLoginMethod("magic");notify(" ",false,"customer-auth-status");});
+el("customer-magic-form").addEventListener("submit",async event=>{
+ event.preventDefault();if(busy||!db||!event.currentTarget.reportValidity())return;
+ const email=el("customer-magic-email").value.trim().toLowerCase();
+ el("customer-login-email").value=email;
+ setBusy(true);
+ try{
+  const {error}=await db.auth.signInWithOtp({email,
+   options:{emailRedirectTo:"https://proxiti.com.br/minha-proxiti/",
+    shouldCreateUser:false}});
+  /* Com shouldCreateUser:false, e-mail sem conta volta como erro
+     otp_disabled ("Signups not allowed for otp"). A resposta na tela é
+     idêntica à de sucesso, para não vazar se a conta existe. */
+  if(error&&error.code!=="otp_disabled"&&
+     !/signups not allowed/i.test(error.message||""))throw error;
+  notify("Se este e-mail tiver conta na PROXITI, enviamos um link para entrar. Ele pode demorar alguns minutos — veja também spam ou lixo eletrônico. O link vale por pouco tempo e só funciona uma vez; se expirar, peça outro ou entre com a sua senha.",
+   false,"customer-auth-status");
+ }catch(e){
+  const rate=e?.status===429||/rate|too many/i.test((e?.code||"")+" "+(e?.message||""));
+  notify(rate?
+   "Muitos pedidos em pouco tempo. Aguarde um minuto e tente de novo — ou entre com a sua senha.":
+   "Não foi possível pedir o link agora. Tente de novo em alguns minutos ou entre com a sua senha. Se precisar, chame no WhatsApp (41) 8823-5598.",
+   true,"customer-auth-status");
+ }finally{setBusy(false);}
 });
 el("customer-resend-confirmation").addEventListener("click",async()=>{
  if(busy||!db)return;
@@ -664,7 +758,7 @@ el("customer-signup-form").addEventListener("submit",async event=>{
   if(response.status===409){
    el("customer-signup-password").value="";
    el("customer-signup-confirm").value="";
-   formMode("login");el("customer-login-email").value=email;
+   formMode("login");setLoginMethod("password");el("customer-login-email").value=email;
    notify("Este e-mail já pode estar cadastrado na PROXITI. Entre com a senha da conta existente e ative sua área de cliente. Se esqueceu a senha, use Recuperar acesso.",
     true,"customer-auth-status");
    return;
@@ -683,7 +777,7 @@ el("customer-signup-form").addEventListener("submit",async event=>{
    if(emailConfirmationPending(loginError)){
     form.reset();showEmailConfirmation(email,true);return;
    }
-   formMode("login");el("customer-login-email").value=email;
+   formMode("login");setLoginMethod("password");el("customer-login-email").value=email;
    notify("Conta criada. Entre com o e-mail e a senha que acabou de escolher.",
      false,"customer-auth-status");return;
   }
@@ -903,15 +997,37 @@ requestForm.addEventListener("submit",async event=>{
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });
 if(!cfg?.url||!cfg?.publishableKey||!window.supabase?.createClient){
- formMode("login");notify("Área do cliente indisponível no momento. O chat sem login continua aberto.",true,"customer-auth-status");
+ cleanAuthUrl();formMode("login");notify("Área do cliente indisponível no momento. O chat sem login continua aberto.",true,"customer-auth-status");
  return;
 }
 try{db=window.supabase.createClient(cfg.url,cfg.publishableKey,{
+ /* flowType implícito de propósito: o link do e-mail precisa funcionar
+    mesmo aberto em outro aparelho/navegador (pediu no computador, abriu
+    no celular). PKCE amarraria o link ao navegador que pediu. */
  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,
-  storageKey:"proxiti-customer-session"}});
+  flowType:"implicit",storageKey:"proxiti-customer-session"}});
 }catch{
- formMode("login");notify("Não foi possível iniciar o acesso. Use o chat sem login.",true,"customer-auth-status");return;
+ cleanAuthUrl();formMode("login");notify("Não foi possível iniciar o acesso. Use o chat sem login.",true,"customer-auth-status");return;
 }
 db.auth.onAuthStateChange((event,session)=>queueMicrotask(()=>void useSession(event,session)));
 formMode("login");
+if(authReturn.hasSession||authReturn.code)
+ notify("Confirmando seu link de acesso…",false,"customer-auth-status");
+/* Retorno com ?code= (se o fluxo um dia mudar para PKCE): troca o código
+   por sessão; se não der, é o mesmo caminho do link expirado. */
+if(authReturn.code&&!authReturn.error){
+ void (async()=>{
+  try{
+   const {data}=await db.auth.getSession();
+   if(data?.session){cleanAuthUrl();return;}
+   const {error}=await db.auth.exchangeCodeForSession(authReturn.code);
+   if(error)throw error;
+   cleanAuthUrl();
+  }catch{
+   if(!authReturnHandled){
+    authReturnHandled=true;cleanAuthUrl();showMagicLinkProblem();
+   }
+  }
+ })();
+}
 })();
