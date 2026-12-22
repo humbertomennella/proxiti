@@ -70,7 +70,7 @@
     const item=document.createElement("div");
     item.className="bubble"+(kind==="customer"?" mine":"");
     const meta=document.createElement("small");
-    meta.textContent=(kind==="customer"?"Você":"Equipe PROXITI")+" · "+
+    meta.textContent=(kind==="customer"?"Você":"Humberto · PROXITI")+" · "+
       new Date(created).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
     const text=document.createElement("div");text.textContent=body;
     item.append(meta,text);return item;
@@ -79,8 +79,8 @@
     try{
       const result=await call("online"),n=Number(result.online)||0;
       el("online-status").classList.toggle("available",n>0);
-      el("online-status").textContent=n>0?"Equipe disponível no chat agora":
-        "Nenhum técnico online no momento · Sua solicitação ficará na fila";
+      el("online-status").textContent=n>0?"Humberto disponível no chat agora":
+        "Humberto não está online agora · Sua solicitação fica registrada e ele responde no próximo período fora do turno";
     }catch{el("online-status").textContent="Disponibilidade não confirmada · Sua solicitação será registrada";}
   }
   async function refresh(){

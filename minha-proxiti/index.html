@@ -19,7 +19,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js" defer></script>
 <script src="/assets/js/support-config.js" defer></script>
 <script src="/assets/js/minha-proxiti-theme.js?v=20261208-1" defer></script>
-<script src="/assets/js/minha-proxiti.js?v=20261208-1" defer></script>
+<script src="/assets/js/minha-proxiti.js?v=20261221-1" defer></script>
 <script src="/assets/js/minha-proxiti-navigation.js?v=20260929-2" defer></script>
 <script src="/assets/js/minha-proxiti-chat.js?v=20260929-3" defer></script>
 </head><body>
@@ -122,7 +122,7 @@
 </section></div>
 </section>
 <section data-customer-panel="tickets" hidden aria-labelledby="customer-tickets-title">
-<div class="section-head"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2 id="customer-tickets-title">Meus atendimentos</h2><p>Histórico e conversas dos chamados vinculados à sua conta, em qualquer dispositivo após entrar.</p></div><button class="primary" data-open-customer-request type="button">Novo pedido de suporte</button></div>
+<div class="section-head"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2 id="customer-tickets-title">Meus atendimentos</h2><p>Histórico e conversas dos chamados vinculados à sua conta, em qualquer dispositivo após entrar.</p><p class="customer-help">Quem responde é o Humberto, sozinho: ele trabalha em outro turno das 13h às 21h50 (folgas quarta e sexta). Mensagem enviada de manhã costuma ter retorno no mesmo dia; durante o turno, o retorno vem no próximo período fora dele. Não há plantão 24h. Para urgência, o canal principal é o WhatsApp <a href="https://wa.me/554188235598" target="_blank" rel="noopener noreferrer">(41) 8823-5598</a>; este portal é o registro e o histórico do atendimento.</p></div><button class="primary" data-open-customer-request type="button">Novo pedido de suporte</button></div>
 <section class="customer-card"><h2>Trazer uma conversa antiga</h2><p>Se abriu atendimento pelo chat sem login, use a chave guardada neste navegador. Só vinculamos conversas quando você possui a chave privada do chamado e o endereço do atendimento corresponde ao da sua conta.</p><form id="customer-link-ticket-form" class="customer-form inline-form"><label>Conversa salva neste navegador<select id="customer-link-ticket" required><option value="">Selecione um chamado salvo</option></select></label><button class="secondary" type="submit">Vincular à minha conta</button></form><small>Se a conversa está em outro dispositivo, use aquele navegador para vinculá-la à conta.</small></section>
 <div class="customer-ticket-filters" role="group" aria-label="Filtrar atendimentos por situação">
 <button type="button" data-ticket-filter="all" class="active" aria-pressed="true">Todos</button>
@@ -132,7 +132,7 @@
 </div>
 <div id="customer-ticket-list" class="customer-card-grid"></div>
 <section id="customer-ticket-detail" class="customer-card" hidden aria-labelledby="customer-ticket-detail-title"><div class="section-head"><h2 id="customer-ticket-detail-title">Atendimento</h2><button id="customer-close-ticket" class="secondary">Voltar aos atendimentos</button></div>
-<p id="customer-thread-status" class="status" aria-live="polite"></p><div id="customer-thread" class="customer-thread" role="log" aria-label="Conversa do atendimento"></div>
+<p class="customer-help">Previsão de resposta: Quem responde é o Humberto, sozinho: ele trabalha em outro turno das 13h às 21h50 (folgas quarta e sexta). Mensagem enviada de manhã costuma ter retorno no mesmo dia; durante o turno, o retorno vem no próximo período fora dele. Não há plantão 24h.</p><p id="customer-thread-status" class="status" aria-live="polite"></p><div id="customer-thread" class="customer-thread" role="log" aria-label="Conversa do atendimento"></div>
 <form id="customer-message-form" class="customer-form"><label>Responder ao atendimento<textarea id="customer-message" rows="3" maxlength="2000" required placeholder="Conte o que mudou, sem informar senhas ou códigos."></textarea></label><button type="submit" class="primary">Enviar mensagem</button></form>
 <div id="customer-detail-quotes" class="customer-quotes"></div>
 </section>
@@ -152,8 +152,8 @@
 <label>Observação (opcional)<textarea id="customer-schedule-note" maxlength="500" rows="2" placeholder="Ex.: tenho disponibilidade à tarde."></textarea></label>
 <button type="submit" class="primary">Enviar pedido de horário</button></form></section>
 <section class="customer-card"><h2>Solicitações enviadas</h2><div id="customer-schedule-list"></div></section></div></section>
-<section data-customer-panel="professionals" hidden aria-labelledby="customer-professionals-title"><div class="section-head"><div><span class="eyebrow">ATENDIMENTO DIRETO</span><h2 id="customer-professionals-title">Atendimento e avaliação</h2><p>Seu atendimento é direto com a PROXITI, sem intermediários. Aqui você registra preferências para um chamado e avalia atendimentos concluídos.</p></div></div>
-<div class="two-col"><section class="customer-card"><h2>Preferência para um atendimento</h2><form id="customer-preference-form" class="customer-form">
+<section data-customer-panel="professionals" hidden aria-labelledby="customer-professionals-title"><div class="section-head"><div><span class="eyebrow">ATENDIMENTO DIRETO</span><h2 id="customer-professionals-title">Atendimento e avaliação</h2><p>Seu atendimento é direto com o Humberto, sem intermediários. Aqui você avalia atendimentos concluídos.</p></div></div>
+<div class="two-col"><section class="customer-card" id="customer-preference-card" hidden><h2>Preferência para um atendimento</h2><form id="customer-preference-form" class="customer-form">
 <label>Chamado<select id="customer-preference-ticket" required></select></label>
 <label>Preferência de atendimento<select id="customer-preference-partner"><option value="">Sem preferência registrada</option></select></label>
 <button type="submit" class="primary">Salvar preferência</button></form><p class="customer-help">Uma preferência não reserva horário; ela só fica registrada para o atendimento considerar.</p></section>
@@ -162,7 +162,7 @@
 <label>Como foi o atendimento?<select id="customer-rating-stars"><option value="5">5 · Muito bom</option><option value="4">4 · Bom</option><option value="3">3 · Regular</option><option value="2">2 · Poderia melhorar</option><option value="1">1 · Ruim</option></select></label>
 <label>Conte sua experiência (opcional)<textarea id="customer-rating-comment" rows="3" maxlength="500" placeholder="Sua avaliação ajuda a PROXITI a melhorar."></textarea></label>
 <button type="submit" class="primary">Enviar avaliação</button></form></section></div>
-<section class="customer-card"><h2>Quem atende você</h2><div id="customer-partner-directory" class="customer-card-grid"></div></section></section>
+<section class="customer-card" id="customer-directory-card" hidden><h2>Quem atende você</h2><div id="customer-partner-directory" class="customer-card-grid"></div></section></section>
 <section data-customer-panel="profile" hidden aria-labelledby="customer-profile-title"><div class="section-head"><div><span class="eyebrow">SUA CONTA</span><h2 id="customer-profile-title">Meu perfil</h2><p>Mantenha apenas as informações necessárias para o seu atendimento.</p></div></div>
 <div class="customer-profile-layout">
 <section class="customer-card customer-profile-card" aria-labelledby="customer-profile-details-title"><h2 id="customer-profile-details-title">Suas informações</h2>
