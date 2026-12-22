@@ -226,3 +226,28 @@ html[data-theme="dark"] .customer-login-method button.active{background:#293851}
  border-radius:10px;border:1px solid var(--line);background:var(--surface2);
 }
 .customer-evidence-link:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* Pagamento após o aceite (etapa 7): instruções claras, sem gateway e
+   sem confirmação automática — declaração na conversa, conferência
+   manual do Humberto. */
+.customer-payment{
+ display:grid;gap:10px;margin-top:6px;padding:14px;
+ border:1px solid var(--line);border-radius:12px;background:var(--surface2);
+}
+.customer-payment h3{margin:0;font-size:1rem;line-height:1.35;color:var(--text)}
+.customer-payment p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.65}
+.customer-payment-parts{list-style:none;display:grid;gap:10px;padding:0;margin:0}
+.customer-payment-parts li{
+ display:grid;gap:4px;border-top:1px solid var(--line);padding-top:10px;
+}
+.customer-payment-parts strong{font-size:.88rem;color:var(--text)}
+.customer-payment-parts span{font-size:1.05rem;font-weight:800;color:var(--text)}
+.customer-payment-parts small{color:var(--muted);font-size:.78rem;line-height:1.55}
+.customer-payment-pix{display:grid;gap:8px}
+.customer-payment-key{display:flex;gap:8px;flex-wrap:wrap}
+.customer-payment-key input{
+ flex:1 1 220px;min-width:0;min-height:44px;padding:10px 12px;
+ border:1px solid var(--line);border-radius:10px;
+ background:var(--surface);color:var(--text);font:inherit;
+}
+.customer-payment .customer-link{min-height:44px;align-items:center}

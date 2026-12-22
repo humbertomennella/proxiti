@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261222-1')&&
+ html.includes('minha-proxiti.js?v=20261222-2')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -255,7 +255,7 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
  js.includes('ticketFilter==="waiting"')&&
  js.includes("ticketFilter=\"open\""),
  "Novo chamado global, filtros de atendimentos, métricas clicáveis e equipamento no chamado precisam existir sem novo RPC");
-assert(html.includes('minha-proxiti-v5.css?v=20261222-1')&&
+assert(html.includes('minha-proxiti-v5.css?v=20261222-2')&&
  html.includes('minha-proxiti-theme.js?v=20261208-1')&&
  html.includes('family=Space+Grotesk:wght@500;600;700')&&
  v5css.includes('--font-display:"Space Grotesk"')&&
@@ -421,3 +421,48 @@ assert(v5css.includes(".customer-attach-preview")&&
  v5css.includes(".customer-attach-preview[hidden]{display:none}"),
  "Prévia e miniatura clicável precisam de CSS próprio");
 console.log("PASS: etapa 6 — anexo de evidência privado, com prévia e falha honesta sem bucket.");
+
+/* Etapa 7 — pagamento após o aceite: sem gateway, sem chave Pix
+   inventada e sem confirmação automática. A chave só aparece se o
+   Humberto preencher o único ponto de configuração (PIX_CONFIG),
+   que nasce vazio; vazio = chave enviada pelo WhatsApp após o aceite.
+   "Já paguei" declara na conversa do chamado para conferência manual. */
+assert((js.match(/const PIX_CONFIG=/g)||[]).length===1&&
+ js.includes('const PIX_CONFIG=Object.freeze({key:"",receiver:""});')&&
+ !/key:"[^"]+"/.test(js)&&!js.includes("000201"),
+ "Chave Pix precisa nascer vazia, num único ponto, sem placeholder que pareça real");
+assert(js.includes('if(q.status==="accepted")item.append(paymentPanel(q));')&&
+ js.includes('"Pagamento após o aceite"')&&
+ js.includes('"Aguardando pagamento"')&&
+ js.includes('"Pagamento declarado, aguardando conferência"'),
+ "Instruções de pagamento só após o aceite, com estado visível");
+assert(js.includes('"Primeira metade (50%) — para começar"')&&
+ js.includes('"Segunda metade (50%) — só na entrega do relatório"')&&
+ js.includes('"Primeira mensalidade — as seguintes, como combinar"')&&
+ js.includes('"Pagamento único — para começar"')&&
+ js.includes("Math.round(total/2)"),
+ "50/50 do Raio-X, mensalidade como combinar e pacote único precisam estar certos");
+assert(js.includes('"A chave Pix é enviada pelo WhatsApp após o aceite')&&
+ js.includes('if(PIX_CONFIG.key){')&&
+ js.includes('"Chave Pix — copiar e colar no seu banco"')&&
+ js.includes('"Pedir a chave Pix no WhatsApp (41) 8823-5598"')&&
+ js.includes('"https://wa.me/554188235598?text="')&&
+ js.includes("aceitei a proposta #"),
+ "Sem chave configurada: WhatsApp pré-preenchido citando proposta/valor; com chave: copia-e-cola");
+assert(js.includes('"Já paguei a primeira metade"')&&
+ js.includes('"Já paguei a segunda metade"')&&
+ js.includes('"Já paguei a primeira mensalidade"')&&
+ js.includes("[pagamento-declarado:")&&
+ js.includes('await api("account_reply",{ticket_id:ticket,message:')&&
+ js.includes('replace(/\\[pagamento-declarado:/gi,"[pagamento-declarado :")'),
+ "Declaração estruturada na conversa, com marcador forjado neutralizado no envio comum");
+assert(js.includes("Não há confirmação automática")&&
+ js.includes("aguardando conferência")&&
+ js.includes("Se o relatório atrasar, devolvemos o que foi pago")&&
+ !/pagamento confirmado automaticamente|confirmamos (o )?seu pagamento|checkout|gateway/i.test(js),
+ "Nada de confirmação automática, checkout ou gateway que não existe");
+assert(v5css.includes(".customer-payment{")&&
+ v5css.includes(".customer-payment-parts")&&
+ v5css.includes(".customer-payment-key input"),
+ "Painel de pagamento precisa de CSS próprio");
+console.log("PASS: etapa 7 — pagamento pós-aceite honesto, chave vazia e declaração manual.");

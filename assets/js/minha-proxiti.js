@@ -36,6 +36,154 @@ const err=error=>safe(error?.message||"Não foi possível concluir a operação.
    entra direto; sem sessão (confirmação pendente), orienta a clicar no
    link enviado e oferece reenvio, sem travar quem já tinha conta. */
 const PRIVACY_POLICY_VERSION="2026-12-21";
+/* Pagamento após o aceite (etapa 7): sem provedor de pagamento contratado e sem
+   confirmação automática. O cliente paga por Pix fora do site, declara
+   aqui ("Já paguei") e a declaração entra na conversa do chamado para o
+   Humberto conferir no banco dele. A chave Pix NÃO está no repo e não
+   pode ser inventada: ela só aparece no portal se o Humberto preencher
+   PIX_CONFIG abaixo — este é o ÚNICO ponto de configuração. Vazio =
+   o portal diz que a chave é enviada pelo WhatsApp após o aceite.
+   Nunca coloque aqui chave de exemplo/placeholder que pareça real. */
+const PIX_CONFIG=Object.freeze({key:"",receiver:""});
+const PAYMENT_MARKER=/\[pagamento-declarado:([A-Za-z0-9-]+):(\d+):(primeira|segunda|unica|mensalidade)\]/g;
+let conversationMessages=[],currentQuotes=null;
+function quoteKind(q){
+ const text=(q.items||[]).map(entry=>(entry.title||"")+" "+(entry.scope||""))
+  .join(" ").toLowerCase();
+ if(/raio[-\s]?x/.test(text))return "split";
+ if(/acompanhamento|mensal/.test(text))return "monthly";
+ if(/casa organizada/.test(text))return "single";
+ return "generic";
+}
+function quoteInstallments(q){
+ const total=Number(q.total_cents),kind=quoteKind(q);
+ if(kind==="split"){
+  const first=Math.round(total/2);
+  return [
+   {part:"primeira",label:"Primeira metade (50%) — para começar",cents:first},
+   {part:"segunda",label:"Segunda metade (50%) — só na entrega do relatório",
+    cents:total-first}];
+ }
+ if(kind==="monthly")return [{part:"mensalidade",
+  label:"Primeira mensalidade — as seguintes, como combinar",cents:total}];
+ if(kind==="single")return [{part:"unica",
+  label:"Pagamento único — para começar",cents:total}];
+ return [{part:"unica",
+  label:"Pagamento da proposta — condições como combinadas nela",cents:total}];
+}
+function declaredParts(q){
+ const found=new Set();
+ for(const m of conversationMessages){
+  if(m.sender_kind!=="customer")continue;
+  PAYMENT_MARKER.lastIndex=0;
+  for(const match of String(m.body||"").matchAll(PAYMENT_MARKER))
+   if(match[1]===String(q.reference))found.add(match[3]);
+ }
+ return found;
+}
+function paymentWhatsappLink(q,installment){
+ const ticket=tickets().find(t=>t.id===activeTicket);
+ const text="Olá, aceitei a proposta #"+q.reference+
+  (ticket?" do chamado #"+ticket.reference:"")+" na Minha PROXITI ("+
+  installment.label.split(" — ")[0].toLowerCase()+": "+money(installment.cents)+
+  "). Pode me enviar a chave Pix para pagar?";
+ return "https://wa.me/554188235598?text="+encodeURIComponent(text);
+}
+async function declarePayment(q,installment){
+ if(!authenticated()||!activeTicket||busy)return;
+ if(!window.confirm("Declarar o pagamento de "+money(installment.cents)+
+  " ("+installment.label.split(" — ")[0].toLowerCase()+") da proposta #"+
+  q.reference+"? A declaração entra na conversa deste chamado para o "+
+  "Humberto conferir no banco dele — não é confirmação automática."))return;
+ const ticket=activeTicket;
+ setBusy(true);
+ try{
+  await api("account_reply",{ticket_id:ticket,message:
+   "Pagamento declarado — proposta #"+q.reference+": paguei "+
+   money(installment.cents)+" ("+
+   installment.label.split(" — ")[0].toLowerCase()+") via Pix. "+
+   "Aguardando a conferência do Humberto no banco dele; esta declaração "+
+   "não é confirmação automática.\n[pagamento-declarado:"+q.reference+":"+
+   installment.cents+":"+installment.part+"]"});
+  if(activeTicket===ticket){
+   quotesAt.delete(ticket);
+   await Promise.all([loadConversation(),loadQuotes(true)]);
+  }
+  notify("Pagamento declarado e registrado na conversa. Aguardando conferência do Humberto no banco dele.");
+ }catch(e){notify(err(e),true);}
+ finally{setBusy(false);}
+}
+function paymentPanel(q){
+ const kind=quoteKind(q),installments=quoteInstallments(q),
+  declared=declaredParts(q);
+ const panel=make("section",undefined,"customer-payment");
+ panel.append(make("h3","Pagamento após o aceite"));
+ const pending=installments.filter(entry=>!declared.has(entry.part));
+ panel.append(badge(pending.length===installments.length?
+   "Aguardando pagamento":
+   pending.length?"Pagamento declarado, aguardando conferência":
+   "Pagamento declarado, aguardando conferência",
+  pending.length<installments.length));
+ const list=make("ul",undefined,"customer-payment-parts");
+ for(const entry of installments){
+  const line=make("li");
+  line.append(make("strong",entry.label),
+   make("span",money(entry.cents)));
+  if(declared.has(entry.part))
+   line.append(make("small",
+    "Declarado por você nesta conversa — aguardando conferência do Humberto no banco dele."));
+  else{
+   const actions=make("div",undefined,"record-actions");
+   actions.append(button(entry.part==="segunda"?"Já paguei a segunda metade":
+     entry.part==="primeira"?"Já paguei a primeira metade":
+     entry.part==="mensalidade"?"Já paguei a primeira mensalidade":"Já paguei",
+    ()=>void declarePayment(q,entry),"primary"));
+   line.append(actions);
+  }
+  list.append(line);
+ }
+ panel.append(list);
+ const due=pending[0]||installments[0];
+ if(PIX_CONFIG.key){
+  const box=make("div",undefined,"customer-payment-pix");
+  box.append(make("strong","Chave Pix — copiar e colar no seu banco"));
+  const row=make("div",undefined,"customer-payment-key");
+  const input=make("input");input.value=PIX_CONFIG.key;input.readOnly=true;
+  input.setAttribute("aria-label","Chave Pix da PROXITI");
+  const copy=button("Copiar chave",async()=>{
+   try{await navigator.clipboard.writeText(PIX_CONFIG.key);
+    notify("Chave Pix copiada. Confira o nome do recebedor e o valor antes de confirmar no banco.");}
+   catch{input.select();notify("Selecione e copie a chave Pix acima.");}
+  });
+  row.append(input,copy);box.append(row);
+  box.append(make("p",(PIX_CONFIG.receiver?
+    "Recebedor: "+PIX_CONFIG.receiver+". ":"")+
+   "Confira o nome do recebedor e o valor de "+money(due.cents)+
+   " antes de confirmar. A PROXITI nunca pede pagamento por outro número ou link."));
+  panel.append(box);
+ }else{
+  panel.append(make("p",
+   "A chave Pix é enviada pelo WhatsApp após o aceite — ela não fica publicada no site. "+
+   "Chame no botão abaixo: a mensagem já cita o chamado, a proposta e o valor."));
+ }
+ const actions=make("div",undefined,"record-actions");
+ const whatsapp=make("a",PIX_CONFIG.key?"Falar no WhatsApp (41) 8823-5598":
+  "Pedir a chave Pix no WhatsApp (41) 8823-5598","secondary customer-link");
+ whatsapp.href=paymentWhatsappLink(q,due);
+ whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";
+ actions.append(whatsapp);panel.append(actions);
+ panel.append(make("p",
+  "Depois de pagar, toque em “Já paguei”: a declaração fica registrada nesta conversa e o Humberto confere no banco dele. "+
+  "Não há confirmação automática — o estado aqui é “declarado, aguardando conferência” até ele responder. "+
+  (kind==="split"?
+   "Confirmada a primeira metade, começa o checklist guiado; o relatório sai em até 3 dias úteis após as evidências completas, e a segunda metade só é paga na entrega dele. Se o relatório atrasar, devolvemos o que foi pago.":
+   kind==="monthly"?
+   "Confirmada a primeira mensalidade, começa o mês de acompanhamento; o vencimento das seguintes é como combinar, sem cobrança automática.":
+   "Confirmado o pagamento, começa o checklist guiado e o sprint de 7 dias por mensagem."),
+  "customer-payment-next"));
+ return panel;
+}
+
 const emailConfirmationPending=error=>error?.code==="email_not_confirmed"||
  /email not confirmed/i.test(error?.message||"");
 let pendingConfirmationEmail="";
@@ -157,6 +305,7 @@ function showAccess(title,message,canActivate=false){
 function stopPolling(){if(ticketPolling)clearInterval(ticketPolling);ticketPolling=null;}
 function resetPrivate(){
  refreshId++;user=null;dashboard=null;partners=[];activeTicket=null;quotesAt.clear();stopPolling();
+ conversationMessages=[];currentQuotes=null;
  for(const id of ["customer-ticket-list","customer-home-tickets","customer-device-list",
  "customer-schedule-list","customer-partner-directory","customer-thread","customer-detail-quotes"])
   el(id).replaceChildren();
@@ -647,7 +796,9 @@ function bubble(m){
  const body=String(m.body||"");
  EVIDENCE_MARKER.lastIndex=0;
  const paths=[...body.matchAll(EVIDENCE_MARKER)].map(match=>match[1]);
- const text=body.replace(EVIDENCE_MARKER,"").replace(/\n{3,}/g,"\n\n").trim();
+ const text=body.replace(EVIDENCE_MARKER,"")
+  .replace(/\[pagamento-declarado:[^\]]*\]/g,"")
+  .replace(/\n{3,}/g,"\n\n").trim();
  if(text||!paths.length)item.append(make("div",text));
  for(const path of paths)item.append(evidenceFigure(path));
  return item;
@@ -657,7 +808,11 @@ async function loadConversation(){
  try{
   const result=await api("account_conversation",{ticket_id:id});
   if(activeTicket!==id||user?.id!==uid)return;
-  const host=el("customer-thread");host.replaceChildren(...(result.messages||[]).map(bubble));
+  conversationMessages=result.messages||[];
+  const host=el("customer-thread");host.replaceChildren(...conversationMessages.map(bubble));
+  /* O estado do pagamento sai das declarações da conversa: se as
+     propostas já estão na tela, re-renderiza com o estado certo. */
+  if(currentQuotes)renderQuotes(currentQuotes);
   host.scrollTop=host.scrollHeight;
   el("customer-message-form").hidden=result.ticket?.status==="closed";
   notify("Histórico atualizado.",false,"customer-thread-status");
@@ -666,7 +821,8 @@ async function loadConversation(){
 function startPolling(){stopPolling();ticketPolling=setInterval(()=>void loadConversation(),12000);}
 async function openTicket(id){
  const t=tickets().find(x=>x.id===id);if(!t||!authenticated())return;
- activeTicket=id;messageEvidence?.clear();showView("tickets");
+ activeTicket=id;conversationMessages=[];currentQuotes=null;
+ messageEvidence?.clear();showView("tickets");
  el("customer-ticket-detail").hidden=false;
  el("customer-ticket-detail-title").textContent="Chamado #"+t.reference+" · "+t.subject;
  el("customer-thread").replaceChildren(make("p","Consultando a conversa…","customer-empty"));
@@ -681,7 +837,7 @@ async function loadQuotes(force=false){
  try{
   const result=await api("account_quotes",{ticket_id:id});
   if(activeTicket!==id||user?.id!==uid)return;
-  renderQuotes(result.quotes||[]);
+  currentQuotes=result.quotes||[];renderQuotes(currentQuotes);
  }catch(e){
   if(activeTicket===id)empty(el("customer-detail-quotes"),
     "Não conseguimos atualizar as propostas: "+err(e));
@@ -717,6 +873,7 @@ function renderQuotes(quotes){
     button("Recusar proposta",()=>void decide(q,"declined",check)));
    item.append(label,actions);
   }
+  if(q.status==="accepted")item.append(paymentPanel(q));
   host.append(item);
  }
 }
@@ -728,8 +885,11 @@ async function decide(q,decision,check){
  const ticket=activeTicket;
  try{
   await api("account_quote_decision",{ticket_id:ticket,quote_id:q.id,decision,confirmed:true});
-  if(activeTicket===ticket){quotesAt.delete(ticket);await loadQuotes(true);}
-  notify("Sua decisão foi registrada. O atendimento poderá acompanhar pelo chamado.");
+  if(activeTicket===ticket){quotesAt.delete(ticket);
+   await Promise.all([loadConversation(),loadQuotes(true)]);}
+  notify(decision==="accepted"?
+   "Proposta aceita. As instruções de pagamento estão logo abaixo dela — nenhum pagamento foi feito ainda.":
+   "Sua decisão foi registrada. O atendimento poderá acompanhar pelo chamado.");
  }catch(e){quotesAt.delete(ticket);notify(err(e),true);await loadQuotes(true);}
 }
 async function useSession(event,session){
@@ -1042,7 +1202,8 @@ el("customer-message-form").addEventListener("submit",async event=>{
  }
  setBusy(true);
  try{
-  let body=msg.replace(/\[evidencia:/gi,"[evidencia :");
+  let body=msg.replace(/\[evidencia:/gi,"[evidencia :")
+   .replace(/\[pagamento-declarado:/gi,"[pagamento-declarado :");
   if(messageEvidence.pending){
    messageEvidence.setStatus("Enviando a evidência…");
    let path;
