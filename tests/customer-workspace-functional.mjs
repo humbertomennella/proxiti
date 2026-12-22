@@ -131,8 +131,8 @@ try{
   }else if(b.action==="account_quotes"){
    response={quotes:[{id:"66666666-6666-4666-8666-666666666666",reference:2,
     status:"issued",valid_until:"2099-12-31",total_cents:4000,
-    items:[{title:"Suporte remoto",quantity:1,unit_price_cents:4000,
-     subtotal_cents:4000,scope:"Diagnóstico remoto orientado."}]}]};
+    items:[{title:"Raio-X Digital Guiado",quantity:1,unit_price_cents:14900,
+     subtotal_cents:14900,scope:"Checklist guiado, evidências e relatório assinado."}]}]};
   }else if(b.action==="account_quote_decision"){
    await page.evaluate(input=>window.__customerFixture.quoteDecisions.push(input),{
     ticket_id:b.ticket_id,quote_id:b.quote_id,decision:b.decision,confirmed:b.confirmed});
@@ -202,7 +202,7 @@ try{
   "Borda externa precisa ter a cor neon do tema escuro");
  assert.equal(await page.locator("#customer-support-title").innerText(),"Converse com a PROXITI");
  assert.equal(await page.locator(".customer-support-popover-head small").innerText(),
-  "Seu suporte, com contexto e continuidade.");
+  "Seu acompanhamento, com contexto e continuidade.");
  const typography=await page.evaluate(()=>{
   const title=document.getElementById("customer-support-title");
   const accent=title.querySelector("span");
@@ -532,7 +532,7 @@ try{
  assert(openRequest.description.includes("Equipamento: Meu notebook (Notebook)"),
   "A descrição precisa registrar o equipamento selecionado");
  await page.waitForFunction(()=>document.querySelector("#customer-ticket-detail")?.hidden===false);
- await page.waitForFunction(()=>document.querySelector("#customer-detail-quotes")?.textContent.includes("Suporte remoto"),{timeout:10000});
+ await page.waitForFunction(()=>document.querySelector("#customer-detail-quotes")?.textContent.includes("Raio-X Digital Guiado"),{timeout:10000});
  assert((await page.textContent("#customer-detail-quotes")).includes("R$ 40,00")||
   (await page.textContent("#customer-detail-quotes")).includes("R$ 40,00"));
  assert((await page.textContent("#customer-detail-quotes")).includes("Propostas deste atendimento"));
@@ -581,31 +581,17 @@ try{
  await page.click('[data-customer-view="home"]');
  await page.click('[data-customer-shortcut="schedule"]');
  assert.equal(await page.locator('[data-customer-panel="schedule"]').isVisible(),true);
- await page.selectOption("#customer-schedule-ticket","55555555-5555-4555-8555-555555555555");
- /* Etapa 2: dia + slot dentro da janela real (turno 8h–12h, folga qua/sex
-    8h–18h, Curitiba). Sem slot, o envio é recusado na tela. */
- await page.click("#customer-schedule-form button[type=submit]");
- assert.equal(await page.evaluate(()=>window.__customerFixture.schedule.length),0,
-  "Sem horário escolhido, nenhuma solicitação pode ser enviada");
- assert((await page.textContent("#customer-schedule-status")).includes("Escolha um dia"),
-  "A recusa sem slot precisa ser explicada na tela");
- const spDay=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",
-  year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()+5*86400000));
- await page.fill("#customer-schedule-date",spDay);
- await page.dispatchEvent("#customer-schedule-date","change");
- const slotHours=await page.evaluate(()=>
-  [...document.querySelectorAll("#customer-schedule-slots button")]
-   .map(b=>Number(b.dataset.scheduleHour)));
- const weekday=new Date(spDay+"T12:00:00Z").getUTCDay();
- const expectedHours=(weekday===3||weekday===5)?[8,9,10,11,12,13,14,15,16,17]:[8,9,10,11];
- assert.deepEqual(slotHours,expectedHours,
-  "Slots devem ser só os da janela real do dia: "+JSON.stringify(slotHours));
- assert((await page.textContent("#customer-schedule-window")).includes("solicitação"),
-  "A janela precisa deixar claro que é solicitação, não reserva");
- await page.click('#customer-schedule-slots button[data-schedule-hour="9"]');
- await page.click("#customer-schedule-form button[type=submit]");
- await page.waitForFunction(()=>window.__customerFixture.schedule.length===1);
- assert((await page.textContent("#customer-schedule-list")).includes("Aguardando confirmação"));
+ /* Oferta redesenhada: sem formulário de agendamento nem modalidade;
+    o painel declara os prazos assíncronos em dias úteis. */
+ assert.equal(await page.locator("#customer-schedule-form").count(),0,
+  "Não pode existir formulário de agendamento de sessão");
+ assert.equal(await page.locator("#customer-schedule-modality").count(),0,
+  "Não pode existir escolha de modalidade");
+ const prazos=await page.textContent('[data-customer-panel="schedule"]');
+ assert(prazos.includes("Prazos de resposta")&&prazos.includes("Não há sessão para agendar")&&
+  prazos.includes("mini-mapa de 1 página em até 2 dias úteis")&&
+  prazos.includes("próximo dia útil"),
+  "Painel precisa declarar os prazos assíncronos");
  await page.click('[data-customer-view="professionals"]');
  await page.selectOption("#customer-preference-ticket","55555555-5555-4555-8555-555555555555");
  await page.selectOption("#customer-preference-partner","11111111-1111-4111-8111-111111111111");
@@ -656,6 +642,6 @@ try{
  assert((await page.textContent("#customer-welcome")).includes("Cliente de teste"));
  assert.deepEqual(errors,[]);
  await page.close();
- console.log("PASS: cadastro, ativação de conta existente, login, chamado, conversa, proposta, equipamento, agenda e logout sem vazamento.");
+ console.log("PASS: cadastro, ativação de conta existente, login, chamado, conversa, proposta, equipamento, prazos e logout sem vazamento.");
 }finally{await page?.close().catch(()=>{});await browser.close();
  await new Promise(resolve=>server.close(resolve));}

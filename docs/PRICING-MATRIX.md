@@ -1,5 +1,5 @@
 # Matriz comercial e de preços PROXITI
-**Status: PARCIALMENTE APROVADA em 2026-12-05.** Decisão registrada por Humberto: o valor empresarial publicado no site — contratos personalizados a partir de R$ 500/mês, com avaliação inicial de 20 minutos — fica aprovado como preço de partida para micro e pequenas empresas. Os demais campos desta matriz (custos, escopo detalhado, SLA, ferramentas) continuam pendentes e não autorizam venda fora do que está publicado. Para usuários domésticos não há preço aprovado: atendimento com orçamento sob medida, após avaliação.
+**Status: oferta redesenhada aprovada por Humberto em 2026-12-21.** Formato guiado assíncrono, sem sessão e sem ninguém entrar no computador do cliente: triagem gratuita assíncrona (mini-mapa em até 2 dias úteis, até 3 por semana), Raio-X Digital Guiado R$ 149 (empresa até 3 estações, 50/50, relatório em até 3 dias úteis após evidências completas, sprint guiado de 7 dias), Acompanhamento Mensal R$ 249/mês (até 5 estações, +R$ 30/estação, até 10 chamados/mês, resposta até o próximo dia útil, teto de 6 clientes) e Casa Organizada R$ 99 (pacote único, sprint de 7 dias). Urgência, rede física, PDV parado, formatação e peça ficam fora, com indicação de técnico local. Os demais campos desta matriz (custos, margem, ferramentas) continuam pendentes.
 
 ## Regras
 1. Cada serviço precisa de custo, escopo, limites, capacidade e responsável.
@@ -16,7 +16,7 @@
 | Preço mensal | PENDENTE | PENDENTE | PENDENTE |
 | Usuários/dispositivos | PENDENTE | PENDENTE | PENDENTE |
 | Horário e política de chamados | PENDENTE | PENDENTE | PENDENTE |
-| Presencial e deslocamento | PENDENTE | PENDENTE | PENDENTE |
+| Presencial e deslocamento | Fora do escopo | Fora do escopo | Fora do escopo |
 | Ferramentas de monitoramento | PENDENTE | PENDENTE | PENDENTE |
 | Backup: escopo/frequência/retenção | PENDENTE | PENDENTE | PENDENTE |
 | Testes de restauração | PENDENTE | PENDENTE | PENDENTE |
@@ -26,9 +26,9 @@
 ## Serviços avulsos
 | Serviço | Unidade | Custo direto | Preço de venda | Status |
 |---|---|---|---|---|
-| Avaliação/diagnóstico | PENDENTE | PENDENTE | PENDENTE | Não aprovado |
-| Suporte remoto | PENDENTE | PENDENTE | PENDENTE | Não aprovado |
-| Visita presencial | PENDENTE | PENDENTE | PENDENTE | Não aprovado |
+| Triagem gratuita assíncrona | Questionário guiado | — | Grátis | Aprovada em 2026-12-21 |
+| Sessão remota ou visita | — | — | — | Fora do escopo |
+| Raio-X Digital Guiado / Casa Organizada | Pacote único | PENDENTE | R$ 149 / R$ 99 | Aprovados em 2026-12-21 |
 | Configuração de rede/Wi-Fi | PENDENTE | PENDENTE | PENDENTE | Não aprovado |
 | Configuração de backup | PENDENTE | PENDENTE | PENDENTE | Não aprovado |
 | Organização de acessos/2FA | PENDENTE | PENDENTE | PENDENTE | Não aprovado |
@@ -37,10 +37,10 @@
 ## Cálculo e aprovação
 Calcular horas × custo/hora, ferramentas, licenças, armazenamento, fornecedores, deslocamento, materiais, taxas, impostos conforme orientação contábil, contingência e margem. Registrar aprovador, versão, data e revisão contábil/fiscal.
 
-O site público anuncia, para empresas, contratos personalizados a partir de R$ 500/mês — valor aprovado em 2026-12-05. Nenhum outro preço fixo deve ser anunciado enquanto escopo, custos, limites e margem não estiverem aprovados. Para uso doméstico, nenhum preço fixo foi aprovado: orçamento sob medida, após avaliação.
+O site público anuncia a oferta redesenhada aprovada em 2026-12-21 (triagem gratuita, R$ 149, R$ 249/mês e R$ 99). Nenhum outro preço deve ser anunciado sem aprovação de escopo, custos, limites e margem.
 
 - Responsável pelo cálculo: [PENDENTE]
-- Aprovador comercial: Humberto Mennella (aprovação do valor empresarial de partida em 2026-12-05)
+- Aprovador comercial: Humberto Mennella (oferta redesenhada aprovada em 2026-12-21)
 - Revisão contábil/fiscal: [PENDENTE]
 - Versão/data aprovada: [PENDENTE]
 

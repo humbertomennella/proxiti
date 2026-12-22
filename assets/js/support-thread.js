@@ -79,9 +79,9 @@
     try{
       const result=await call("online"),n=Number(result.online)||0;
       el("online-status").classList.toggle("available",n>0);
-      el("online-status").textContent=n>0?"Humberto disponível no chat agora":
-        "Humberto não está online agora · Sua solicitação fica registrada e ele responde no próximo período fora do turno";
-    }catch{el("online-status").textContent="Disponibilidade não confirmada · Sua solicitação será registrada";}
+      el("online-status").textContent=n>0?"Humberto por aqui agora · A resposta continua assíncrona, em dias úteis":
+        "Resposta assíncrona, em dias úteis, sem promessa imediata · Sua solicitação fica registrada";
+    }catch{el("online-status").textContent="Resposta assíncrona, em dias úteis · Sua solicitação será registrada";}
   }
   async function refresh(){
     if(!ticketId||!token||document.hidden)return;

@@ -28,13 +28,13 @@ new Script(embedJs,{filename:"support-embed-theme.js"});
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
 assert.equal(new Set(ids).size,ids.length,"ID duplicado na área do cliente");
 const dynamic=new Set(["customer-request-dialog","customer-request-form","customer-request-subject",
- "customer-request-description","customer-request-modality","customer-request-privacy",
+ "customer-request-description","customer-request-privacy",
  "customer-request-cancel","customer-request-device"]);
 for(const match of js.matchAll(/\bel\(["']([^"']+)["']\)/g))
  assert(ids.includes(match[1])||dynamic.has(match[1]),
   "ID referenciado no JS mas ausente na página: "+match[1]);
 for(const id of ["customer-auth","customer-signup-form","customer-login-form","customer-verify",
- "customer-app","customer-ticket-list","customer-device-form","customer-schedule-form",
+ "customer-app","customer-ticket-list","customer-device-form",
  "customer-preference-form","customer-rating-form","customer-link-ticket-form",
  "customer-detail-quotes","customer-logout"])
  assert(html.includes('id="'+id+'"'));
@@ -129,7 +129,7 @@ assert(customerChatCss.includes('width:min(980px,calc(100vw - 36px))')&&
  "Uma única regra de janela larga deve contornar os quatro lados e preservar transições");
 assert(html.includes('family=Space+Grotesk:wght@500;600;700')&&
  html.includes('Manrope:wght@400')&&chat.includes('Manrope:wght@400')&&
- html.includes('id="customer-support-title">Converse com a <span>PROXITI</span></strong><small>Seu suporte, com contexto e continuidade.</small>')&&
+ html.includes('id="customer-support-title">Converse com a <span>PROXITI</span></strong><small>Seu acompanhamento, com contexto e continuidade.</small>')&&
  html.includes('family=Inter:wght@400;500;600;700;800')&&
  customerChatCss.includes('.customer-support-popover-head strong span{color:var(--blue)}')&&
  customerChatCss.includes('font-size:clamp(1.6rem,2.5vw,2.15rem)')&&
@@ -149,7 +149,7 @@ assert(chat.includes('class="support-start-composer-row"')&&
 assert(chat.includes('class="reply-composer-row"')&&
  chat.includes('id="reply-submit" class="support-primary reply-send"')&&
  chat.includes('support-composer.css?v=20260929-4')&&
- chat.includes('support-thread.js?v=20261221-1')&&
+ chat.includes('support-thread.js?v=20261221-2')&&
  composerCss.includes('#customer-reply .reply-composer-row #reply-submit')&&
  chatJs.includes('replyField.addEventListener("keydown"')&&
  chatJs.includes('event.shiftKey')&&chatJs.includes('sendingReply=true'),
@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261221-3')&&
+ html.includes('minha-proxiti.js?v=20261221-4')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -286,28 +286,27 @@ assert(theme.includes("proxiti-theme-v5")&&
  "O tema escuro precisa ser o padrão e acompanhar a preferência do site na mesma chave");
 console.log("PASS: Minha PROXITI V19, login separado, seis páginas, chat sem login e rotas protegidas.");
 
-/* Etapa 2 — agendamento realista: dia + slots, janelas do turno/folgas,
-   solicitação (não reserva) e urgência no WhatsApp. Sem datetime-local cru. */
-assert(html.includes('id="customer-schedule-date" type="date"')&&
- !html.includes('id="customer-schedule-date" type="datetime-local"')&&
- html.includes('id="customer-schedule-slots"')&&
- html.includes('id="customer-schedule-window"')&&
- html.includes('id="customer-schedule-status"')&&
- html.includes("solicitação de horário")&&
- html.includes("não uma reserva garantida")&&
- html.includes("manhãs das 8h às 12h")&&
- html.includes("das 8h às 18h")&&
+/* Oferta redesenhada (2026-12-21): sem sessão para agendar e sem
+   modalidade para escolher. O painel "schedule" virou prazos de resposta
+   assíncronos; o histórico antigo continua listado, sem modalidade. */
+assert(html.includes("Prazos de resposta")&&
+ html.includes("Não há sessão para agendar")&&
+ html.includes("mini-mapa de 1 página em até 2 dias úteis")&&
+ html.includes("relatório em até 3 dias úteis após as evidências completas")&&
+ html.includes("resposta por mensagem até o próximo dia útil")&&
+ html.includes('id="customer-schedule-list"')&&
+ !html.includes('id="customer-schedule-form"')&&
+ !html.includes("Modalidade")&&
  html.includes("wa.me/554188235598")&&html.includes("(41) 8823-5598")&&
- js.includes('SCHEDULE_TZ="America/Sao_Paulo"')&&
- js.includes("scheduleWindow")&&js.includes("scheduleError")&&
- js.includes("Esse horário já passou")&&
- js.includes("proxiti_customer_schedule")&&
- v5css.includes(".customer-schedule-slots button")&&
- v5css.includes("min-height:48px"),
- "Agendamento precisa oferecer só as janelas reais, em slots, como solicitação");
-assert(home.includes("manhãs das 8h às 12h")&&home.includes("das 8h às 18h")&&
- chat.includes("manhãs das 8h às 12h")&&chat.includes("das 8h às 18h"),
- "Janelas de agendamento também fora do portal (home e atendimento)");
+ !js.includes("proxiti_customer_schedule")&&
+ !js.includes("customer-request-modality")&&
+ js.includes('modality:"remote"')&&
+ js.includes("Registro do formato antigo"),
+ "Portal precisa declarar prazos assíncronos, sem agendamento de sessão nem modalidade");
+assert(home.includes("mini-mapa em até 2 dias úteis")&&
+ chat.includes("PRAZOS DE RESPOSTA")&&chat.includes("próximo dia útil")&&
+ !home.includes("manhãs das 8h às 12h")&&!chat.includes("manhãs das 8h às 12h"),
+ "Prazos assíncronos também fora do portal (home e atendimento), sem janela de agendamento");
 
 /* Etapa 3 — aceite de privacidade gravado + confirmação de e-mail:
    cadastro envia timestamp/versão (com fallback sem os campos novos se o
