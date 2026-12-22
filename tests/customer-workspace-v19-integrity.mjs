@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261221-4')&&
+ html.includes('minha-proxiti.js?v=20261222-1')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -255,7 +255,7 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
  js.includes('ticketFilter==="waiting"')&&
  js.includes("ticketFilter=\"open\""),
  "Novo chamado global, filtros de atendimentos, métricas clicáveis e equipamento no chamado precisam existir sem novo RPC");
-assert(html.includes('minha-proxiti-v5.css?v=20261221-3')&&
+assert(html.includes('minha-proxiti-v5.css?v=20261222-1')&&
  html.includes('minha-proxiti-theme.js?v=20261208-1')&&
  html.includes('family=Space+Grotesk:wght@500;600;700')&&
  v5css.includes('--font-display:"Space Grotesk"')&&
@@ -378,3 +378,46 @@ assert(v5css.includes(".customer-login-method button")&&
  v5css.includes("#customer-auth .auth-pane .customer-form[hidden]{display:none}"),
  "Alternância Com senha / Sem senha precisa de CSS e de [hidden] que vence o grid");
 console.log("PASS: etapa 5 — entrar sem senha, sem criar conta e sem vazar existência.");
+
+/* Etapa 6 — anexo/foto de evidência: bucket privado ticket-evidence,
+   pasta do dono, URL assinada curta, validação/compressão no navegador,
+   prévia antes de enviar e falha honesta enquanto o bucket/RLS não
+   existirem (pacote GPT) — nada público, nada pela metade. */
+assert(html.includes('id="customer-attach-input" type="file" accept="image/jpeg,image/png,image/webp"')&&
+ html.includes('id="customer-attach-button"')&&
+ html.includes("Anexar print ou foto")&&
+ html.includes('id="customer-attach-preview"')&&
+ html.includes("Não envie senha, código ou documento; oculte dados pessoais no print")&&
+ html.includes("Se o anexo ainda não estiver liberado na sua conta")&&
+ html.includes("(41) 8823-5598"),
+ "Conversa do chamado precisa de anexo com orientação de privacidade e caminho honesto");
+assert(js.includes('EVIDENCE_BUCKET="ticket-evidence"')&&
+ js.includes("EVIDENCE_MAX_BYTES=5*1024*1024")&&
+ js.includes('"image/jpeg":"jpg"')&&js.includes('"image/png":"png"')&&
+ js.includes('"image/webp":"webp"')&&
+ js.includes("createImageBitmap(file,{imageOrientation:\"from-image\"})")&&
+ js.includes('canvas.toBlob(resolve,"image/webp",.87)')&&
+ js.includes("1920/Math.max(width,height)"),
+ "Anexo precisa validar tipo/tamanho e reduzir foto de celular no navegador");
+assert(js.includes("db.storage.from(EVIDENCE_BUCKET)")&&
+ js.includes(".upload(path,pending.blob,{contentType:pending.contentType,upsert:false})")&&
+ js.includes('const path=user.id+"/"+ticketId+"/"+Date.now()')&&
+ js.includes(".createSignedUrl(path,3600)")&&
+ !js.includes("getPublicUrl"),
+ "Upload na pasta do dono e exibição só por URL assinada — nunca público");
+assert(js.includes("Evidência anexada: [evidencia:")&&
+ js.includes('replace(/\\[evidencia:/gi,"[evidencia :")')&&
+ js.includes("evidenceUnavailable(e)")&&
+ js.includes("O anexo ainda não está liberado no portal, então nada foi enviado")&&
+ js.includes("O anexo ainda não está liberado no portal: envie a imagem pelo WhatsApp"),
+ "Referência estruturada na mensagem, marcador forjado neutralizado e falha graciosa sem bucket");
+assert(js.includes('id="customer-request-attach-input"')&&
+ js.includes("Anexar print ou foto (opcional)")&&
+ js.includes("uploadEvidence(requestEvidence,r.id)")&&
+ js.includes("evidenceMessage(\"\",path)"),
+ "Novo chamado também aceita evidência, subindo depois que o chamado existe");
+assert(v5css.includes(".customer-attach-preview")&&
+ v5css.includes(".customer-evidence-link img")&&
+ v5css.includes(".customer-attach-preview[hidden]{display:none}"),
+ "Prévia e miniatura clicável precisam de CSS próprio");
+console.log("PASS: etapa 6 — anexo de evidência privado, com prévia e falha honesta sem bucket.");
