@@ -149,7 +149,7 @@ assert(chat.includes('class="support-start-composer-row"')&&
 assert(chat.includes('class="reply-composer-row"')&&
  chat.includes('id="reply-submit" class="support-primary reply-send"')&&
  chat.includes('support-composer.css?v=20260929-4')&&
- chat.includes('support-thread.js?v=20260929-4')&&
+ chat.includes('support-thread.js?v=20261221-1')&&
  composerCss.includes('#customer-reply .reply-composer-row #reply-submit')&&
  chatJs.includes('replyField.addEventListener("keydown"')&&
  chatJs.includes('event.shiftKey')&&chatJs.includes('sendingReply=true'),
@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261208-1')&&
+ html.includes('minha-proxiti.js?v=20261221-1')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&

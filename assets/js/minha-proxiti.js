@@ -157,7 +157,7 @@ function renderHome(){
  if(priority){
   const justRegistered=priority.status==="new";
   title.firstChild.textContent=justRegistered?"Seu pedido está registrado. ":
-   priority.status==="waiting_customer"?O atendimento aguarda você. ":"Seu suporte continua. ";
+   priority.status==="waiting_customer"?"O atendimento aguarda você. ":"Seu suporte continua. ";
   accent.textContent=justRegistered?"Acompanhe o próximo passo.":"Acompanhe cada etapa.";
   description.textContent=justRegistered?
    "Sua solicitação está registrada. Você pode acompanhar o histórico e a resposta do atendimento.":
@@ -178,7 +178,7 @@ function renderHome(){
     reference+" · "+(statuses[priority.status]||"Em acompanhamento")+
     ". Acompanhe a conversa e as orientações do atendimento.";
   nextAction.firstChild.textContent=priority.status==="waiting_customer"?
-   Responder ao atendimento ":"Ver atendimento ";
+   "Responder ao atendimento ":"Ver atendimento ";
   nextAction.onclick=()=>void openTicket(priority.id);
  }else{
   title.firstChild.textContent="Precisou de ajuda? ";
@@ -230,7 +230,7 @@ function render(){
 function ticketCard(t,compact=false){
  const item=card("#"+t.reference+" · "+t.subject,fmt(t.created_at));
  item.append(badge(statuses[t.status]||t.status,["resolved","closed"].includes(t.status)));
- if(t.assigned_name)item.append(make("small","Profissional responsável: "+t.assigned_name));
+ if(t.assigned_name)item.append(make("small","Responsável pelo atendimento: "+t.assigned_name));
  const actions=make("div",undefined,"record-actions");
  actions.append(button("Abrir atendimento",()=>void openTicket(t.id)));
  item.append(actions);if(compact)item.classList.add("compact");return item;
@@ -296,14 +296,17 @@ function renderSchedules(){
 }
 function renderPartners(){
  const dir=el("customer-partner-directory");dir.replaceChildren();
+ /* Operação solo: sem diretório, preferência e "quem atende" só ocupam tela. */
+ el("customer-preference-card").hidden=!partners.length;
+ el("customer-directory-card").hidden=!partners.length;
  for(const person of partners){
-  const item=card(person.name,person.headline||"Profissional parceiro da PROXITI");
+  const item=card(person.name,person.headline||"Atendimento direto PROXITI");
   const specialties=Array.isArray(person.specialties)?person.specialties.join(" · "):"";
   if(specialties)item.append(make("small",specialties));
   item.append(badge([person.remote?"Remoto":null,person.on_site?"Presencial":null].filter(Boolean).join(" e ")));
   dir.append(item);
  }
- if(!partners.length)empty(dir,"Seu atendimento é direto com a PROXITI, sem intermediários.");
+ if(!partners.length)empty(dir,"Seu atendimento é direto com o Humberto, sem intermediários.");
  setOptions("customer-preference-ticket",openTickets(),"Escolha um chamado",t=>t.id,
   t=>"#"+t.reference+" · "+t.subject);
  setOptions("customer-preference-partner",partners,"Sem preferência registrada",p=>p.id,p=>p.name+
@@ -390,7 +393,7 @@ async function authorize(session){
 }
 function bubble(m){
  const item=make("div",undefined,"customer-bubble"+(m.sender_kind==="customer"?" mine":""));
- item.append(make("small",(m.sender_kind==="customer"?"Você":"Equipe PROXITI")+" · "+fmt(m.created_at)),
+ item.append(make("small",(m.sender_kind==="customer"?"Você":"Humberto · PROXITI")+" · "+fmt(m.created_at)),
   make("div",m.body));return item;
 }
 async function loadConversation(){

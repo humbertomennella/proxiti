@@ -71,7 +71,7 @@
         try{stash.setItem("proxiti_ticket_"+result.id,JSON.stringify({token:result.access_token,savedAt:Date.now()}));}
         catch{ /* O registro remoto não deve falhar por restrições de armazenamento local. */ }
       }
-      tell("Solicitação "+(isCasa?"para casa":"comercial")+" #"+result.reference+" registrada. Abrindo o WhatsApp para combinar a avaliação inicial…");
+      tell("Solicitação "+(isCasa?"para casa":"comercial")+" registrada — chamado #"+result.reference+". Guarde esse número. Quem responde é o Humberto, sozinho: ele trabalha em outro turno das 13h às 21h50 (folgas quarta e sexta). Mensagem enviada de manhã costuma ter retorno no mesmo dia; durante o turno, o retorno vem no próximo período fora dele. Para agilizar, continue no WhatsApp, o canal principal:");
       const commercialMessage=isCasa?[
         "Olá! Solicitei uma avaliação inicial de TI da Proxiti para minha casa.",
         "Responsável: "+String(data.get("nome")||""),
@@ -85,7 +85,17 @@
         "Principal necessidade: "+String(data.get("area")||""),
         "Referência da solicitação: "+String(result.reference||"")
       ].join("\n");
-      window.location.assign("https://wa.me/554188235598?text="+encodeURIComponent(commercialMessage));
+      let whatsappLink=form.querySelector("#triage-whatsapp");
+      if(!whatsappLink){
+        whatsappLink=document.createElement("a");
+        whatsappLink.id="triage-whatsapp";
+        whatsappLink.className="button button-secondary";
+        whatsappLink.target="_blank";whatsappLink.rel="noopener noreferrer";
+        whatsappLink.textContent="Continuar no WhatsApp";
+        status.after(whatsappLink);
+      }
+      whatsappLink.href="https://wa.me/554188235598?text="+encodeURIComponent(commercialMessage);
+      form.reset();updatePublico();
     }catch(error){
       tell((error.message||"Falha de conexão.")+
         " Se necessário, utilize o e-mail de contato exibido no rodapé.");

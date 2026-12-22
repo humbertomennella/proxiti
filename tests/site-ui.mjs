@@ -33,7 +33,7 @@ assert(home.includes("/assets/photos/banana-02-agente-ia.svg"), "Reformulação 
 assert(!home.includes("/assets/illustrations/diagnostico-proxiti.svg"));
 assert(!home.includes('class="hero-note"'));
 assert(home.includes('<table class="pricing-table"'), "Reformulação total Parte 02: preços em uma só tabela, não em cartões.");
-assert.equal((home.match(/<tr[^>]*><td>/g)||[]).length,3,"A tabela de preços deve listar os três serviços entregues hoje.");
+assert.equal((home.match(/<tr[^>]*><td>/g)||[]).length,4,"A tabela de preços deve listar os serviços entregues hoje: diagnóstico, TI gerenciada, revisão pontual R$ 149 e atendimento em casa.");
 assert(home.includes('class="hero-actions px-cluster"'));
 for(const name of ["parcerias-rede.svg","parcerias-modelo.svg","parcerias-capacitacao.svg","parcerias-ingresso.svg"]){
  const art=read("assets/illustrations/"+name);
@@ -144,7 +144,7 @@ assert(styleCss.includes(".field.field-hidden{display:none!important}"),
   "style.css deve esconder .field.field-hidden.");
 assert(requests.includes('el.classList.toggle("field-hidden",casa)'),
   "site-requests.js deve alternar a classe field-hidden conforme Empresa/Casa.");
-assert(home.includes('site-requests.js?v=20261206-5'),
+assert(home.includes('site-requests.js?v=20261221-1'),
   "Home deve carregar site-requests.js com cache-busting (evita JS antigo em cache).");
 assert(home.includes('data-release="2026-12-07.6"'),
   "Home deve declarar data-release 2026-12-07.6 (rolagem nativa).");
@@ -244,7 +244,7 @@ for(const panel of servicePanels)
     "Versão honesta 2026-12-07.5: painel de TI sem o preço da base.");
 assert(home.includes('<div class="service-base reveal">')&&home.includes("A base:")&&home.includes("a partir de R$ 500/mês"),
   "Reformulação total Parte 02: TI gerenciada vira bloco curto de base, não 4º serviço.");
-assert(home.includes("Prevenção antes da interrupção"));
+assert(home.includes("Prevenção configurada na implantação"));
 assert(home.includes("R$ 500/mês"));
 assert(services.includes("backup com recuperação testada")||services.includes("backup, segurança preventiva"),
   "Serviços: a base deve mencionar backup e segurança preventiva.");
@@ -264,7 +264,9 @@ for(const [page,url] of [
 }
 assert(!read("termos/index.html").includes("Produtos digitais"));
 assert(!read("404.html").includes("catálogo de produtos"));
-assert(sitemap.includes("<loc>https://proxiti.com.br/</loc><lastmod>2026-12-07</lastmod>"),"Sitemap: data da home deve refletir a última revisão de conteúdo.");
+assert(sitemap.includes("<loc>https://proxiti.com.br/</loc><lastmod>2026-12-21</lastmod>"),"Sitemap: data da home deve refletir a última revisão de conteúdo.");
+assert(sitemap.includes("<loc>https://proxiti.com.br/atendimento/</loc>"),"Sitemap: página de atendimento deve estar listada.");
+assert(!sitemap.includes("https://proxiti.com.br/minha-proxiti/")&&!sitemap.includes("https://proxiti.com.br/cartao/"),"Sitemap: portal logado e cartão digital ficam fora do sitemap.");
 assert(sitemap.includes("<loc>https://proxiti.com.br/servicos/</loc><lastmod>2026-12-07</lastmod>"),"Sitemap: data da página de serviços deve refletir a última revisão de conteúdo.");
 assert(services.includes("R$ 500/mês"),"Restauração aprovada 2026-12-05: preço R$ 500/mês restaurado em Serviços.");
 assert(services.includes("a partir de R$ 500/mês"),"Serviços: a base deve declarar o preço a partir de R$ 500/mês.");
