@@ -201,3 +201,28 @@ html[data-theme="dark"] .customer-login-method button.active{background:#293851}
 #customer-auth .customer-magic-help,#customer-auth .customer-magic-note{
  margin:0;color:var(--muted);font-size:.78rem;line-height:1.6;
 }
+
+/* Anexo de evidência (etapa 6): uma ação clara por formulário, prévia
+   antes de enviar e miniatura clicável na conversa. Sem poluição. */
+.customer-attach{display:grid;gap:8px;justify-items:start}
+.customer-attach-help{margin:0;color:var(--muted);font-size:.78rem;line-height:1.6;max-width:62ch}
+.customer-attach-preview{
+ display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+ border:1px solid var(--line);border-radius:11px;padding:10px 12px;
+ background:var(--surface2);max-width:100%;
+}
+.customer-attach-preview[hidden]{display:none}
+.customer-attach-preview img{
+ width:96px;height:72px;object-fit:cover;border-radius:8px;
+ border:1px solid var(--line);background:var(--surface);
+}
+.customer-attach-preview span{color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}
+.customer-attach .status{margin:0}
+.customer-evidence{margin:6px 0 2px}
+.customer-evidence figcaption{color:var(--muted);font-size:.78rem;line-height:1.55}
+.customer-evidence-link{display:block;max-width:min(320px,100%)}
+.customer-evidence-link img{
+ display:block;width:100%;height:auto;max-height:320px;object-fit:contain;
+ border-radius:10px;border:1px solid var(--line);background:var(--surface2);
+}
+.customer-evidence-link:focus-visible{outline:3px solid var(--focus);outline-offset:2px}

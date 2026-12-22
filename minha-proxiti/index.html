@@ -15,11 +15,11 @@
 <link rel="stylesheet" href="/assets/css/minha-proxiti-portal.css?v=20261208-1">
 <link rel="stylesheet" href="/assets/css/minha-proxiti-chat.css?v=20260929-6">
 <link rel="stylesheet" href="/assets/css/minha-proxiti-dashboard.css?v=20260929-4">
-<link rel="stylesheet" href="/assets/css/minha-proxiti-v5.css?v=20261221-3">
+<link rel="stylesheet" href="/assets/css/minha-proxiti-v5.css?v=20261222-1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js" defer></script>
 <script src="/assets/js/support-config.js" defer></script>
 <script src="/assets/js/minha-proxiti-theme.js?v=20261208-1" defer></script>
-<script src="/assets/js/minha-proxiti.js?v=20261221-4" defer></script>
+<script src="/assets/js/minha-proxiti.js?v=20261222-1" defer></script>
 <script src="/assets/js/minha-proxiti-navigation.js?v=20260929-2" defer></script>
 <script src="/assets/js/minha-proxiti-chat.js?v=20260929-3" defer></script>
 </head><body>
@@ -142,7 +142,15 @@
 <div id="customer-ticket-list" class="customer-card-grid"></div>
 <section id="customer-ticket-detail" class="customer-card" hidden aria-labelledby="customer-ticket-detail-title"><div class="section-head"><h2 id="customer-ticket-detail-title">Atendimento</h2><button id="customer-close-ticket" class="secondary">Voltar aos atendimentos</button></div>
 <p class="customer-help">Previsão de resposta: assíncrona, em dias úteis e sem promessa imediata. Triagem gratuita: mini-mapa em até 2 dias úteis. Raio-X: relatório em até 3 dias úteis após as evidências completas. Acompanhamento mensal: resposta por mensagem até o próximo dia útil. Quem aprova e assina é o Humberto, sozinho, item a item. Não há plantão 24h nem urgência — para emergência, indicamos técnico local. Avisos automáticos por e-mail ainda não estão ligados: acompanhe a resposta por aqui ou pelo WhatsApp (41) 8823-5598.</p><p id="customer-thread-status" class="status" aria-live="polite"></p><div id="customer-thread" class="customer-thread" role="log" aria-label="Conversa do atendimento"></div>
-<form id="customer-message-form" class="customer-form"><label>Responder ao atendimento<textarea id="customer-message" rows="3" maxlength="2000" required placeholder="Conte o que mudou, sem informar senhas ou códigos."></textarea></label><button type="submit" class="primary">Enviar mensagem</button></form>
+<form id="customer-message-form" class="customer-form"><label>Responder ao atendimento<textarea id="customer-message" rows="3" maxlength="2000" placeholder="Conte o que mudou, sem informar senhas ou códigos."></textarea></label>
+<div class="customer-attach">
+<input id="customer-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<button type="button" id="customer-attach-button" class="secondary customer-attach-button">Anexar print ou foto</button>
+<p class="customer-attach-help">A evidência é o que a gente confere. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o anexo ainda não estiver liberado na sua conta, a tela avisa e você envia pelo WhatsApp (41) 8823-5598.</p>
+<div id="customer-attach-preview" class="customer-attach-preview" hidden><img id="customer-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-attach-name"></span><button type="button" id="customer-attach-remove" class="text-button">Remover</button></div>
+<p id="customer-attach-status" class="status" aria-live="polite"></p>
+</div>
+<button type="submit" class="primary">Enviar mensagem</button></form>
 <div id="customer-detail-quotes" class="customer-quotes"></div>
 </section>
 </section>

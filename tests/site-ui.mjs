@@ -633,3 +633,19 @@ console.log("PROXITI: etapa 5 — entrar sem senha, sem promessa de entrega.");
     "Formulário: confirmação da triagem com prazo em dias úteis.");
 }
 console.log("PROXITI: oferta redesenhada — formato guiado, preços novos e ausência da oferta antiga.");
+
+/* Etapa 6 — canal da evidência sem promessa: enquanto o anexo no
+   portal não estiver liberado na conta, o caminho declarado é o
+   WhatsApp; retenção de 30 dias após a entrega declarada. */
+{
+  const servicos6=read("servicos/index.html"),atendimento6=read("atendimento/index.html"),
+   duvidas6=read("duvidas/index.html"),privacidade6=read("privacidade/index.html");
+  assert(servicos6.includes("pelo portal, quando o anexo estiver liberado na sua conta, ou pelo WhatsApp enquanto isso")&&
+   atendimento6.includes("quando o anexo estiver liberado na sua conta, ou pelo WhatsApp enquanto isso"),
+   "Etapa 6: serviços/atendimento precisam declarar o canal atual da evidência");
+  assert(duvidas6.includes("apagamos as evidências em até 30 dias, salvo no acompanhamento mensal")&&
+   privacidade6.includes("sem link público")&&
+   privacidade6.includes("Apagamos as evidências em até 30 dias após a entrega"),
+   "Etapa 6: retenção e privacidade das evidências declaradas");
+  console.log("PROXITI: etapa 6 — evidência pelo portal quando liberado, WhatsApp enquanto isso.");
+}

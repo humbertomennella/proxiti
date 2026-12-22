@@ -161,6 +161,7 @@ function resetPrivate(){
  "customer-schedule-list","customer-partner-directory","customer-thread","customer-detail-quotes"])
   el(id).replaceChildren();
  el("customer-ticket-detail").hidden=true;notify("");
+ clearEvidencePickers();
  el("customer-welcome").textContent="Cliente PROXITI";
  el("customer-sidebar-avatar").textContent="P";
  el("customer-email").textContent="";
@@ -475,10 +476,181 @@ async function authorize(session){
  showArea("app");await reload();
  showView(view);
 }
+/* Anexo de evidência (etapa 6): print/foto é o coração do formato
+   guiado. Upload direto do navegador para o bucket PRIVADO
+   "ticket-evidence" do Supabase Storage, na pasta do dono
+   ({user_id}/{ticket_id}/{timestamp}-{nome}), e exibição só por URL
+   assinada de curta duração — nunca anexo público, nunca senha,
+   código ou documento.
+   Não há campo/RPC de anexo no servidor hoje, então a referência viaja
+   na própria mensagem como marcador estruturado [evidencia:<caminho>],
+   acrescentado só depois do upload confirmado e dentro do limite de
+   2000 caracteres do account_reply. Quem lê a conversa crua (dashboard
+   admin) vê o caminho e localiza o arquivo no Storage; o portal troca
+   o marcador pela miniatura. Marcador digitado à mão é neutralizado no
+   envio, e a exibição depende da RLS: caminho de outra pessoa não
+   assina URL.
+   Enquanto o bucket/RLS não existirem (pacote GPT da etapa 6), o upload
+   falha e a tela diz isso com honestidade, sem enviar a mensagem pela
+   metade: o caminho atual é o WhatsApp (41) 8823-5598. */
+const EVIDENCE_BUCKET="ticket-evidence";
+const EVIDENCE_MAX_BYTES=5*1024*1024;
+const EVIDENCE_TYPES={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
+const EVIDENCE_MARKER=/\[evidencia:([0-9a-f-]{36}\/[0-9a-f-]{36}\/[A-Za-z0-9][A-Za-z0-9._-]*)\]/gi;
+const signedEvidence=new Map();
+let messageEvidence=null,requestEvidence=null;
+const formatBytes=bytes=>bytes>=1024*1024?
+ (bytes/(1024*1024)).toFixed(1).replace(".",",")+" MB":
+ Math.max(1,Math.round(bytes/1024))+" KB";
+function evidenceBaseName(name){
+ const base=String(name||"").replace(/\.[^.]*$/,"").normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-")
+  .replace(/^-+|-+$/g,"").slice(0,40);
+ return base||"evidencia";
+}
+async function prepareEvidence(file){
+ if(!EVIDENCE_TYPES[file?.type])
+  throw new Error("Formato não aceito: envie JPG, PNG ou WebP — ou mande a imagem pelo WhatsApp (41) 8823-5598.");
+ if(file.size>25*1024*1024)
+  throw new Error("Esta imagem é grande demais para preparar aqui. Envie pelo WhatsApp (41) 8823-5598.");
+ let bitmap=null;
+ try{bitmap=await createImageBitmap(file,{imageOrientation:"from-image"});}
+ catch{try{bitmap=await createImageBitmap(file);}catch{/* cai para <img> */}}
+ let source=bitmap,width=bitmap?.width,height=bitmap?.height,objectUrl="";
+ if(!source){
+  objectUrl=URL.createObjectURL(file);
+  const img=new Image();img.src=objectUrl;
+  try{await img.decode();}
+  catch{URL.revokeObjectURL(objectUrl);
+   throw new Error("Não foi possível ler esta imagem. Tente outra ou envie pelo WhatsApp (41) 8823-5598.");}
+  source=img;width=img.naturalWidth;height=img.naturalHeight;
+ }
+ try{
+  /* Foto JPEG sempre é recodificada: reduz para no máximo 1920px e
+     apaga os metadados (EXIF, inclusive localização). Print PNG/WebP
+     pequeno vai como está, para o texto continuar legível. */
+  const recompress=file.type==="image/jpeg"||Math.max(width,height)>1920||
+   file.size>1536*1024;
+  if(!recompress){
+   if(file.size>EVIDENCE_MAX_BYTES)
+    throw new Error("A imagem passa de 5 MB. Envie pelo WhatsApp (41) 8823-5598.");
+   return {blob:file,ext:EVIDENCE_TYPES[file.type],contentType:file.type};
+  }
+  const scale=Math.min(1,1920/Math.max(width,height));
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(width*scale));
+  canvas.height=Math.max(1,Math.round(height*scale));
+  canvas.getContext("2d").drawImage(source,0,0,canvas.width,canvas.height);
+  let blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",.87));
+  let ext="webp",contentType="image/webp";
+  if(!blob||blob.type!=="image/webp"){
+   blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.87));
+   ext="jpg";contentType="image/jpeg";
+  }
+  if(!blob)
+   throw new Error("Não foi possível preparar esta imagem. Tente outra ou envie pelo WhatsApp (41) 8823-5598.");
+  if(blob.size>EVIDENCE_MAX_BYTES)
+   throw new Error("Mesmo reduzida, a imagem passa de 5 MB. Envie pelo WhatsApp (41) 8823-5598.");
+  return {blob,ext,contentType};
+ }finally{
+  bitmap?.close?.();if(objectUrl)URL.revokeObjectURL(objectUrl);
+ }
+}
+function makeEvidencePicker(ids){
+ const input=el(ids.input),preview=el(ids.preview),img=el(ids.img),
+  name=el(ids.name),status=el(ids.status);
+ const picker={pending:null,
+  setStatus(message,error=false){
+   status.textContent=message;
+   status.className="status"+(error?" error":message?" success":"");
+  },
+  clear(){
+   if(picker.pending?.previewUrl)URL.revokeObjectURL(picker.pending.previewUrl);
+   picker.pending=null;input.value="";preview.hidden=true;
+   img.removeAttribute("src");name.textContent="";picker.setStatus("");
+  }
+ };
+ el(ids.button).addEventListener("click",()=>{if(!busy)input.click();});
+ el(ids.remove).addEventListener("click",()=>{if(!busy)picker.clear();});
+ input.addEventListener("change",async()=>{
+  const file=input.files?.[0];input.value="";if(!file||busy)return;
+  picker.setStatus("Preparando a imagem…");
+  try{
+   const prepared=await prepareEvidence(file);
+   if(picker.pending?.previewUrl)URL.revokeObjectURL(picker.pending.previewUrl);
+   const previewUrl=URL.createObjectURL(prepared.blob);
+   picker.pending={...prepared,baseName:evidenceBaseName(file.name),
+    previewUrl,uploadedPath:""};
+   img.src=previewUrl;
+   name.textContent=file.name+" · "+formatBytes(prepared.blob.size);
+   preview.hidden=false;
+   picker.setStatus("Imagem pronta. Confira a prévia: não pode aparecer senha, código ou dado pessoal.");
+  }catch(e){picker.setStatus(err(e),true);}
+ });
+ return picker;
+}
+function clearEvidencePickers(){
+ messageEvidence?.clear();requestEvidence?.clear();signedEvidence.clear();
+}
+async function uploadEvidence(picker,ticketId){
+ const pending=picker.pending;
+ if(pending.uploadedPath)return pending.uploadedPath;
+ const path=user.id+"/"+ticketId+"/"+Date.now()+"-"+pending.baseName+"."+pending.ext;
+ const {error}=await db.storage.from(EVIDENCE_BUCKET)
+  .upload(path,pending.blob,{contentType:pending.contentType,upsert:false});
+ if(error)throw error;
+ pending.uploadedPath=path;return path;
+}
+function evidenceUnavailable(error){
+ const text=((error?.statusCode||"")+" "+(error?.code||"")+" "+
+  (error?.message||"")).toLowerCase();
+ return /bucket not found|nosuchbucket|404|403|row-level security|permission|not authorized|unauthorized/.test(text);
+}
+function evidenceMessage(text,path){
+ const suffix="\n\nEvidência anexada: [evidencia:"+path+"]";
+ const clean=String(text||"").replace(/\[evidencia:/gi,"[evidencia :").trim();
+ if(!clean)return suffix.trim();
+ return clean.slice(0,2000-suffix.length)+suffix;
+}
+function evidenceFigure(path){
+ const figure=make("figure",undefined,"customer-evidence");
+ const caption=make("figcaption","Carregando evidência…");
+ figure.append(caption);
+ void (async()=>{
+  try{
+   if(!db)throw new Error("sem sessão");
+   const cached=signedEvidence.get(path);
+   let url=cached&&cached.expires>Date.now()+60000?cached.url:"";
+   if(!url){
+    const {data,error}=await db.storage.from(EVIDENCE_BUCKET)
+     .createSignedUrl(path,3600);
+    if(error||!data?.signedUrl)throw error||new Error("sem URL assinada");
+    url=data.signedUrl;
+    signedEvidence.set(path,{url,expires:Date.now()+3600*1000});
+   }
+   const link=make("a",undefined,"customer-evidence-link");
+   link.href=url;link.target="_blank";link.rel="noopener noreferrer";
+   const img=make("img");
+   img.src=url;img.loading="lazy";
+   img.alt="Evidência anexada ao chamado. Toque para ampliar.";
+   link.append(img);figure.replaceChildren(link);
+  }catch{
+   caption.textContent="Evidência anexada — não foi possível exibir agora. "+
+    "Ela fica guardada no chamado; se precisar, envie também pelo WhatsApp (41) 8823-5598.";
+  }
+ })();
+ return figure;
+}
 function bubble(m){
  const item=make("div",undefined,"customer-bubble"+(m.sender_kind==="customer"?" mine":""));
- item.append(make("small",(m.sender_kind==="customer"?"Você":"Humberto · PROXITI")+" · "+fmt(m.created_at)),
-  make("div",m.body));return item;
+ item.append(make("small",(m.sender_kind==="customer"?"Você":"Humberto · PROXITI")+" · "+fmt(m.created_at)));
+ const body=String(m.body||"");
+ EVIDENCE_MARKER.lastIndex=0;
+ const paths=[...body.matchAll(EVIDENCE_MARKER)].map(match=>match[1]);
+ const text=body.replace(EVIDENCE_MARKER,"").replace(/\n{3,}/g,"\n\n").trim();
+ if(text||!paths.length)item.append(make("div",text));
+ for(const path of paths)item.append(evidenceFigure(path));
+ return item;
 }
 async function loadConversation(){
  const id=activeTicket,uid=user?.id;if(!id||!uid||view!=="tickets"||document.hidden)return;
@@ -494,7 +666,7 @@ async function loadConversation(){
 function startPolling(){stopPolling();ticketPolling=setInterval(()=>void loadConversation(),12000);}
 async function openTicket(id){
  const t=tickets().find(x=>x.id===id);if(!t||!authenticated())return;
- activeTicket=id;showView("tickets");
+ activeTicket=id;messageEvidence?.clear();showView("tickets");
  el("customer-ticket-detail").hidden=false;
  el("customer-ticket-detail-title").textContent="Chamado #"+t.reference+" · "+t.subject;
  el("customer-thread").replaceChildren(make("p","Consultando a conversa…","customer-empty"));
@@ -576,7 +748,7 @@ async function useSession(event,session){
   }
  }
 }
-function setBusy(value){busy=value;for(const node of document.querySelectorAll(".customer-form button[type=submit]"))node.disabled=value;}
+function setBusy(value){busy=value;for(const node of document.querySelectorAll(".customer-form button[type=submit],.customer-attach-button"))node.disabled=value;}
 el("customer-show-login").addEventListener("click",()=>formMode("login"));
 el("customer-show-signup").addEventListener("click",()=>formMode("signup"));
 el("customer-signup-password").addEventListener("input",updatePasswordHints);
@@ -783,7 +955,8 @@ for(const metric of document.querySelectorAll("[data-metric-view]")){
 }
 el("customer-refresh").addEventListener("click",()=>void reload("Dados atualizados."));
 el("customer-close-ticket").addEventListener("click",()=>{
- activeTicket=null;stopPolling();el("customer-ticket-detail").hidden=true;
+ activeTicket=null;stopPolling();messageEvidence?.clear();
+ el("customer-ticket-detail").hidden=true;
  el("customer-thread").replaceChildren();el("customer-detail-quotes").replaceChildren();
 });
 el("customer-link-ticket-form").addEventListener("submit",async event=>{
@@ -856,26 +1029,59 @@ el("customer-profile-password").addEventListener("click",async()=>{
   if(error)throw error;notify("Confira seu e-mail para alterar a senha.");
  }catch(e){notify("Não foi possível enviar o link de recuperação.",true);}
 });
+messageEvidence=makeEvidencePicker({input:"customer-attach-input",
+ button:"customer-attach-button",preview:"customer-attach-preview",
+ img:"customer-attach-img",name:"customer-attach-name",
+ remove:"customer-attach-remove",status:"customer-attach-status"});
 el("customer-message-form").addEventListener("submit",async event=>{
- event.preventDefault();if(busy||!authenticated()||!activeTicket||!event.currentTarget.reportValidity())return;
- const ticket=activeTicket,msg=el("customer-message").value.trim();if(!msg)return;
+ event.preventDefault();if(busy||!authenticated()||!activeTicket)return;
+ const ticket=activeTicket,msg=el("customer-message").value.trim();
+ if(!msg&&!messageEvidence.pending){
+  notify("Escreva uma mensagem ou anexe um print/foto.",true,"customer-thread-status");
+  el("customer-message").focus();return;
+ }
  setBusy(true);
  try{
-  await api("account_reply",{ticket_id:ticket,message:msg});
-  el("customer-message").value="";await loadConversation();
+  let body=msg.replace(/\[evidencia:/gi,"[evidencia :");
+  if(messageEvidence.pending){
+   messageEvidence.setStatus("Enviando a evidência…");
+   let path;
+   try{path=await uploadEvidence(messageEvidence,ticket);}
+   catch(e){
+    /* Sem bucket/RLS ainda, nada sai pela metade: texto e prévia ficam
+       na tela e o caminho honesto é o WhatsApp. */
+    messageEvidence.setStatus(evidenceUnavailable(e)?
+     "O anexo ainda não está liberado no portal, então nada foi enviado. Envie a imagem pelo WhatsApp (41) 8823-5598 — ou remova o anexo e envie só o texto.":
+     "Não foi possível enviar a evidência agora, então nada foi enviado. Tente de novo ou envie a imagem pelo WhatsApp (41) 8823-5598.",true);
+    return;
+   }
+   body=evidenceMessage(msg,path);
+  }
+  await api("account_reply",{ticket_id:ticket,message:body});
+  el("customer-message").value="";messageEvidence.clear();
+  await loadConversation();
   notify("Mensagem enviada.");
- }catch(e){notify(err(e),true);}finally{setBusy(false);}
+ }catch(e){
+  if(messageEvidence.pending)
+   messageEvidence.setStatus("A evidência subiu, mas a mensagem não foi registrada. Toque em Enviar mensagem de novo — não precisa anexar outra vez.",true);
+  notify(err(e),true);
+ }finally{setBusy(false);}
 });
 const requestForm=document.createElement("form");
 requestForm.id="customer-request-form";requestForm.className="customer-form";
 /* Sem escolha de modalidade: o formato é guiado e assíncrono. O campo
    modality continua no payload com o valor já existente ("remote") porque
    o servidor o espera; ele não significa sessão nem acesso à máquina. */
-requestForm.innerHTML='<h2>Vamos entender o que aconteceu.</h2><p>Você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra no seu computador e nunca pedimos sua senha. Resposta assíncrona, em dias úteis.</p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Backup que ninguém sabe se existe"></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="O que está desorganizado e desde quando? Não informe senhas nem dados sensíveis."></textarea></label><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
+requestForm.innerHTML='<h2>Vamos entender o que aconteceu.</h2><p>Você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra no seu computador e nunca pedimos sua senha. Resposta assíncrona, em dias úteis.</p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Backup que ninguém sabe se existe"></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="O que está desorganizado e desde quando? Não informe senhas nem dados sensíveis."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é o que a gente confere. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o anexo ainda não estiver liberado na sua conta, o chamado abre do mesmo jeito e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
 const requestSection=make("section",undefined,"customer-card");requestSection.id="customer-request-dialog";
 requestSection.hidden=true;requestSection.append(requestForm);
 el("customer-ticket-list").before(requestSection);
-el("customer-request-cancel").addEventListener("click",()=>{requestSection.hidden=true;requestForm.reset();});
+requestEvidence=makeEvidencePicker({input:"customer-request-attach-input",
+ button:"customer-request-attach-button",preview:"customer-request-attach-preview",
+ img:"customer-request-attach-img",name:"customer-request-attach-name",
+ remove:"customer-request-attach-remove",status:"customer-request-attach-status"});
+el("customer-request-cancel").addEventListener("click",()=>{
+ requestSection.hidden=true;requestForm.reset();requestEvidence.clear();});
 requestForm.addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!authenticated()||!requestForm.reportValidity())return;
  setBusy(true);
@@ -895,8 +1101,26 @@ requestForm.addEventListener("submit",async event=>{
     throw new Error("O servidor não confirmou a criação do chamado.");
   try{localStorage.setItem("proxiti_ticket_"+r.id,JSON.stringify({
     token:r.access_token,savedAt:Date.now()}));}catch{}
-  requestForm.reset();requestSection.hidden=true;
-  await reload("Chamado #"+r.reference+" registrado. A triagem já pode começar. Ainda não há aviso automático por e-mail: acompanhe por aqui ou pelo WhatsApp.");
+  /* O anexo sobe depois que o chamado existe (o caminho leva o id dele)
+     e entra como primeira mensagem da conversa. Se o bucket ainda não
+     estiver liberado, o chamado não é punido: abre igual e a tela diz
+     o caminho atual, sem prometer o que não está ligado. */
+  let attachNote="";
+  if(requestEvidence.pending){
+   try{
+    requestEvidence.setStatus("Enviando a evidência…");
+    const path=await uploadEvidence(requestEvidence,r.id);
+    await api("account_reply",{ticket_id:r.id,message:evidenceMessage("",path)});
+    attachNote=" Evidência anexada ao chamado.";
+   }catch(e){
+    attachNote=(evidenceUnavailable(e)?
+     " O anexo ainda não está liberado no portal: envie a imagem pelo WhatsApp (41) 8823-5598 citando o chamado #":
+     " Não foi possível anexar a imagem agora: envie pelo WhatsApp (41) 8823-5598 citando o chamado #")+
+     r.reference+".";
+   }
+  }
+  requestForm.reset();requestEvidence.clear();requestSection.hidden=true;
+  await reload("Chamado #"+r.reference+" registrado. A triagem já pode começar."+attachNote+" Ainda não há aviso automático por e-mail: acompanhe por aqui ou pelo WhatsApp.");
   showView("tickets");void openTicket(r.id);
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });
