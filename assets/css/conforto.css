@@ -392,3 +392,14 @@ html[data-theme="dark"] #customer-app .welcome-hero h2 span{color:var(--blue)}
 @media (min-width:861px){
   .hero-badge{left:16px;max-width:calc(100% - 32px)}
 }
+
+/* Lote 2 cliente/site (2026-12-22): hierarquia de canais legivel sem
+   poluir — nota curta sob a acao principal, links de apoio discretos,
+   dica do campo de e-mail e demo do piloto centrada depois dos
+   pacotes (fora da primeira tela). Grafite/azul, sem efeito novo. */
+.hero-canais,.contact-canais-apoio{
+  margin-top:14px;font-size:.95rem;line-height:1.55;color:var(--muted)}
+.contact-canais-apoio a{font-weight:600}
+.field-hint{display:block;margin-top:6px;font-size:.88rem;line-height:1.45;color:var(--muted)}
+#ia .agente-demo{margin:28px auto 0}
+#piloto{margin-top:28px}
