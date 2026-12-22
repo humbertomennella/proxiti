@@ -91,7 +91,7 @@
 <button type="button" data-customer-view="tickets" aria-label="Meus atendimentos" title="Meus atendimentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h6"/></svg><span>Meus atendimentos</span></button>
 <button type="button" data-customer-view="equipment" aria-label="Meus equipamentos" title="Meus equipamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Meus equipamentos</span></button>
 <button type="button" data-customer-view="schedule" aria-label="Agendamentos" title="Agendamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h3"/></svg><span>Agendamentos</span></button>
-<button type="button" data-customer-view="professionals" aria-label="Meus profissionais" title="Meus profissionais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 6a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5"/></svg><span>Meus profissionais</span></button>
+<button type="button" data-customer-view="professionals" aria-label="Atendimento e avaliação" title="Atendimento e avaliação"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 6a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5"/></svg><span>Atendimento e avaliação</span></button>
 <button type="button" data-customer-view="profile" aria-label="Meu perfil" title="Meu perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Meu perfil</span></button>
 </nav>
 <div class="customer-sidebar-bottom">
@@ -133,7 +133,7 @@
 <div id="customer-ticket-list" class="customer-card-grid"></div>
 <section id="customer-ticket-detail" class="customer-card" hidden aria-labelledby="customer-ticket-detail-title"><div class="section-head"><h2 id="customer-ticket-detail-title">Atendimento</h2><button id="customer-close-ticket" class="secondary">Voltar aos atendimentos</button></div>
 <p id="customer-thread-status" class="status" aria-live="polite"></p><div id="customer-thread" class="customer-thread" role="log" aria-label="Conversa do atendimento"></div>
-<form id="customer-message-form" class="customer-form"><label>Responder à equipe<textarea id="customer-message" rows="3" maxlength="2000" required placeholder="Conte o que mudou, sem informar senhas ou códigos."></textarea></label><button type="submit" class="primary">Enviar mensagem</button></form>
+<form id="customer-message-form" class="customer-form"><label>Responder ao atendimento<textarea id="customer-message" rows="3" maxlength="2000" required placeholder="Conte o que mudou, sem informar senhas ou códigos."></textarea></label><button type="submit" class="primary">Enviar mensagem</button></form>
 <div id="customer-detail-quotes" class="customer-quotes"></div>
 </section>
 </section>
@@ -145,24 +145,24 @@
 <label>Observações úteis (opcional)<textarea id="customer-device-notes" maxlength="500" rows="2" placeholder="Ex.: sistema operacional e sintoma recorrente."></textarea></label>
 <button type="submit" class="primary">Salvar equipamento</button><button id="customer-device-clear" type="button" class="text-button">Limpar formulário</button></form></section>
 <section class="customer-card"><h2>Seus dispositivos</h2><div id="customer-device-list"></div></section></div></section>
-<section data-customer-panel="schedule" hidden aria-labelledby="customer-schedule-title"><div class="section-head"><div><span class="eyebrow">COMBINANDO O MELHOR HORÁRIO</span><h2 id="customer-schedule-title">Agendamentos</h2><p>Solicite um horário para um chamado aberto. O agendamento só estará confirmado depois da resposta da equipe.</p></div></div>
+<section data-customer-panel="schedule" hidden aria-labelledby="customer-schedule-title"><div class="section-head"><div><span class="eyebrow">COMBINANDO O MELHOR HORÁRIO</span><h2 id="customer-schedule-title">Agendamentos</h2><p>Solicite um horário para um chamado aberto. O agendamento só estará confirmado depois da confirmação do atendimento.</p></div></div>
 <div class="two-col"><section class="customer-card"><h2>Solicitar horário</h2><form id="customer-schedule-form" class="customer-form"><label>Chamado<select id="customer-schedule-ticket" required></select></label>
 <label>Modalidade<select id="customer-schedule-modality"><option value="remote">Remoto</option><option value="on_site">Presencial</option></select></label>
 <label>Data e horário de preferência<input id="customer-schedule-date" type="datetime-local" required></label>
 <label>Observação (opcional)<textarea id="customer-schedule-note" maxlength="500" rows="2" placeholder="Ex.: tenho disponibilidade à tarde."></textarea></label>
 <button type="submit" class="primary">Enviar pedido de horário</button></form></section>
 <section class="customer-card"><h2>Solicitações enviadas</h2><div id="customer-schedule-list"></div></section></div></section>
-<section data-customer-panel="professionals" hidden aria-labelledby="customer-professionals-title"><div class="section-head"><div><span class="eyebrow">GENTE QUE CONHECE SUA HISTÓRIA</span><h2 id="customer-professionals-title">Meus profissionais</h2><p>Se gostou de um atendimento, pode indicar aquele profissional como preferência. A PROXITI confirma disponibilidade e autorização antes de atribuir o chamado.</p></div></div>
+<section data-customer-panel="professionals" hidden aria-labelledby="customer-professionals-title"><div class="section-head"><div><span class="eyebrow">ATENDIMENTO DIRETO</span><h2 id="customer-professionals-title">Atendimento e avaliação</h2><p>Seu atendimento é direto com a PROXITI, sem intermediários. Aqui você registra preferências para um chamado e avalia atendimentos concluídos.</p></div></div>
 <div class="two-col"><section class="customer-card"><h2>Preferência para um atendimento</h2><form id="customer-preference-form" class="customer-form">
 <label>Chamado<select id="customer-preference-ticket" required></select></label>
-<label>Profissional de preferência<select id="customer-preference-partner"><option value="">Sem preferência · a equipe escolhe</option></select></label>
-<button type="submit" class="primary">Salvar preferência</button></form><p class="customer-help">Uma preferência não reserva horário nem obriga um profissional a aceitar a solicitação.</p></section>
+<label>Preferência de atendimento<select id="customer-preference-partner"><option value="">Sem preferência registrada</option></select></label>
+<button type="submit" class="primary">Salvar preferência</button></form><p class="customer-help">Uma preferência não reserva horário; ela só fica registrada para o atendimento considerar.</p></section>
 <section class="customer-card"><h2>Avaliar um atendimento concluído</h2><form id="customer-rating-form" class="customer-form">
 <label>Chamado concluído<select id="customer-rating-ticket" required></select></label>
 <label>Como foi o atendimento?<select id="customer-rating-stars"><option value="5">5 · Muito bom</option><option value="4">4 · Bom</option><option value="3">3 · Regular</option><option value="2">2 · Poderia melhorar</option><option value="1">1 · Ruim</option></select></label>
 <label>Conte sua experiência (opcional)<textarea id="customer-rating-comment" rows="3" maxlength="500" placeholder="Sua avaliação ajuda a PROXITI a melhorar."></textarea></label>
 <button type="submit" class="primary">Enviar avaliação</button></form></section></div>
-<section class="customer-card"><h2>Profissionais disponíveis na rede</h2><div id="customer-partner-directory" class="customer-card-grid"></div></section></section>
+<section class="customer-card"><h2>Quem atende você</h2><div id="customer-partner-directory" class="customer-card-grid"></div></section></section>
 <section data-customer-panel="profile" hidden aria-labelledby="customer-profile-title"><div class="section-head"><div><span class="eyebrow">SUA CONTA</span><h2 id="customer-profile-title">Meu perfil</h2><p>Mantenha apenas as informações necessárias para o seu atendimento.</p></div></div>
 <div class="customer-profile-layout">
 <section class="customer-card customer-profile-card" aria-labelledby="customer-profile-details-title"><h2 id="customer-profile-details-title">Suas informações</h2>
@@ -175,7 +175,7 @@
 </div><button type="submit" class="primary">Salvar perfil</button></form>
 </section>
 <section class="customer-card customer-profile-security" aria-labelledby="customer-profile-security-title"><div class="customer-security-heading"><span class="customer-security-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4v5c0 5-3.2 7.8-8 9-4.8-1.2-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg></span><h2 id="customer-profile-security-title">Segurança da conta</h2></div>
-<p>O e-mail de acesso não pode ser alterado por este formulário. Para atualizar credenciais ou dados sensíveis, fale com a equipe.</p>
+<p>O e-mail de acesso não pode ser alterado por este formulário. Para atualizar credenciais ou dados sensíveis, fale com a PROXITI.</p>
 <button id="customer-profile-password" class="secondary" type="button">Enviar link para alterar senha</button>
 </section>
 </div></section>
@@ -184,7 +184,7 @@
 <footer class="customer-footer"><div class="customer-footer-inner">
 <div class="customer-footer-about"><a class="customer-brand brand" href="/minha-proxiti/" aria-label="MINHA PROXITI: permanecer na área do cliente"><span class="brand-mark" aria-hidden="true"><span>P</span></span><span class="brand-name"><span>PROXI</span><span class="brand-ti">TI</span></span></a>
 <p>Diagnóstico antes da intervenção. Suporte técnico, redes e segurança preventiva com clareza do primeiro contato ao acompanhamento.</p></div>
-<nav aria-label="Links úteis"><a href="/#como-funciona">Como funciona</a><a href="/privacidade/">Privacidade</a><button type="button" id="customer-footer-chat" aria-controls="customer-support-popover" aria-expanded="false">Conversar com a equipe</button></nav>
+<nav aria-label="Links úteis"><a href="/#como-funciona">Como funciona</a><a href="/privacidade/">Privacidade</a><button type="button" id="customer-footer-chat" aria-controls="customer-support-popover" aria-expanded="false">Conversar com a PROXITI</button></nav>
 </div><div class="customer-footer-bottom"><span>PROXITI · Curitiba/PR</span><span>Menos repetição. Mais contexto para resolver.</span></div></footer>
 <div id="customer-chat-overlay" class="customer-chat-overlay" hidden></div>
 <section id="customer-support-popover" class="customer-support-popover" role="dialog" aria-modal="true" aria-labelledby="customer-support-title" hidden>
@@ -193,7 +193,7 @@
 <button class="customer-chat-control" type="button" id="customer-support-minimize" aria-label="Minimizar conversa" title="Minimizar conversa"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 <button class="customer-chat-control" type="button" id="customer-support-close" aria-label="Fechar conversa" title="Fechar conversa"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 </div></header>
-<iframe id="customer-support-frame" title="Chat com a equipe PROXITI" data-src="/atendimento/?chat=1&amp;embed=1" loading="lazy"></iframe>
+<iframe id="customer-support-frame" title="Chat com a PROXITI" data-src="/atendimento/?chat=1&amp;embed=1" loading="lazy"></iframe>
 </section>
 <div id="customer-chat-minimized" class="customer-chat-minimized" hidden>
 <button type="button" id="customer-chat-restore" aria-label="Retomar conversa com a PROXITI"><span aria-hidden="true">◉</span> Retomar conversa</button>

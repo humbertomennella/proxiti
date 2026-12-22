@@ -90,7 +90,7 @@ function showView(next){
  view=next;
  el("customer-current-view").textContent={home:"Minha página",tickets:"Meus atendimentos",
   equipment:"Meus equipamentos",schedule:"Agendamentos",
-  professionals:"Meus profissionais",profile:"Meu perfil"}[next];
+  professionals:"Atendimento e avaliação",profile:"Meu perfil"}[next];
  for(const panel of document.querySelectorAll("[data-customer-panel]"))
   panel.hidden=panel.dataset.customerPanel!==next;
  for(const button of document.querySelectorAll("[data-customer-view]")){
@@ -157,13 +157,13 @@ function renderHome(){
  if(priority){
   const justRegistered=priority.status==="new";
   title.firstChild.textContent=justRegistered?"Seu pedido está registrado. ":
-   priority.status==="waiting_customer"?"A equipe aguarda você. ":"Seu suporte continua. ";
+   priority.status==="waiting_customer"?O atendimento aguarda você. ":"Seu suporte continua. ";
   accent.textContent=justRegistered?"Acompanhe o próximo passo.":"Acompanhe cada etapa.";
   description.textContent=justRegistered?
-   "Sua solicitação está registrada. Você pode acompanhar o histórico e a resposta da equipe.":
+   "Sua solicitação está registrada. Você pode acompanhar o histórico e a resposta do atendimento.":
    open.length===1?
     "Você tem um atendimento em andamento. Acompanhe a conversa e os próximos passos.":
-    "Seus atendimentos estão organizados. Acompanhe o histórico e as respostas da equipe.";
+    "Seus atendimentos estão organizados. Acompanhe o histórico e as respostas do atendimento.";
   heroAction.firstChild.textContent="Ver meus atendimentos ";
   heroAction.onclick=()=>showView("tickets");
   nextStatus.textContent=priority.status==="waiting_customer"?
@@ -174,11 +174,11 @@ function renderHome(){
   nextDescription.textContent=priority.status==="waiting_customer"?
    reference+" aguarda sua resposta. Abra a conversa para continuar.":
    priority.status==="new"?
-    reference+" foi registrado. Acompanhe a conversa e as atualizações da equipe.":
+    reference+" foi registrado. Acompanhe a conversa e as atualizações do atendimento.":
     reference+" · "+(statuses[priority.status]||"Em acompanhamento")+
-    ". Acompanhe a conversa e as orientações da equipe.";
+    ". Acompanhe a conversa e as orientações do atendimento.";
   nextAction.firstChild.textContent=priority.status==="waiting_customer"?
-   "Responder à equipe ":"Ver atendimento ";
+   Responder ao atendimento ":"Ver atendimento ";
   nextAction.onclick=()=>void openTicket(priority.id);
  }else{
   title.firstChild.textContent="Precisou de ajuda? ";
@@ -281,7 +281,7 @@ function renderSchedules(){
   if(request.status==="pending")item.append(button("Cancelar pedido de horário",()=>void cancelSchedule(request)));
   host.append(item);
  }
- if(!(dashboard.schedule||[]).length)empty(host,"Nenhum horário solicitado. A confirmação depende da equipe.");
+ if(!(dashboard.schedule||[]).length)empty(host,"Nenhum horário solicitado. A confirmação depende do atendimento.");
  for(const appointment of dashboard.appointments||[]){
   const t=tickets().find(x=>x.id===appointment.ticket_id);
   const item=card("Agendamento confirmado · chamado #"+(t?.reference??"—"),
@@ -303,10 +303,10 @@ function renderPartners(){
   item.append(badge([person.remote?"Remoto":null,person.on_site?"Presencial":null].filter(Boolean).join(" e ")));
   dir.append(item);
  }
- if(!partners.length)empty(dir,"Os profissionais habilitados aparecerão aqui quando estiverem disponíveis para esta etapa.");
+ if(!partners.length)empty(dir,"Seu atendimento é direto com a PROXITI, sem intermediários.");
  setOptions("customer-preference-ticket",openTickets(),"Escolha um chamado",t=>t.id,
   t=>"#"+t.reference+" · "+t.subject);
- setOptions("customer-preference-partner",partners,"Sem preferência · a equipe escolhe",p=>p.id,p=>p.name+
+ setOptions("customer-preference-partner",partners,"Sem preferência registrada",p=>p.id,p=>p.name+
   (p.headline?" · "+p.headline:""));
  const rated=new Set((dashboard.ratings||[]).map(x=>x.ticket_id));
  setOptions("customer-rating-ticket",tickets().filter(t=>["resolved","closed"].includes(t.status)
@@ -448,7 +448,7 @@ function renderQuotes(quotes){
   }
   item.append(list,make("strong","Total: "+money(q.total_cents),"customer-quote-total"));
   if(q.client_notes)item.append(make("p",q.client_notes));
-  if(expired)item.append(make("p","Peça à equipe uma proposta atualizada antes de aceitar."));
+  if(expired)item.append(make("p","Peça uma proposta atualizada antes de aceitar."));
   if(q.status==="issued"&&!expired){
    const label=make("label",undefined,"customer-quote-check"),check=make("input");
    check.type="checkbox";label.append(check,make("span",
@@ -470,7 +470,7 @@ async function decide(q,decision,check){
  try{
   await api("account_quote_decision",{ticket_id:ticket,quote_id:q.id,decision,confirmed:true});
   if(activeTicket===ticket){quotesAt.delete(ticket);await loadQuotes(true);}
-  notify("Sua decisão foi registrada. A equipe poderá acompanhar pelo chamado.");
+  notify("Sua decisão foi registrada. O atendimento poderá acompanhar pelo chamado.");
  }catch(e){quotesAt.delete(ticket);notify(err(e),true);await loadQuotes(true);}
 }
 async function useSession(event,session){
@@ -657,7 +657,7 @@ el("customer-schedule-form").addEventListener("submit",async event=>{
   await read(db.rpc("proxiti_customer_schedule",{
    p_ticket:el("customer-schedule-ticket").value,p_at:at.toISOString(),
    p_modality:el("customer-schedule-modality").value,p_note:el("customer-schedule-note").value}));
-  event.currentTarget.reset();await reload("Horário solicitado. A equipe precisa confirmar.");
+  event.currentTarget.reset();await reload("Horário solicitado. O atendimento precisa confirmar.");
   showView("schedule");
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });
@@ -668,7 +668,7 @@ el("customer-preference-form").addEventListener("submit",async event=>{
   await read(db.rpc("proxiti_customer_set_partner",{
    p_ticket:el("customer-preference-ticket").value,
    p_partner:el("customer-preference-partner").value||null}));
-  await reload("Preferência registrada. O profissional ainda precisa confirmar disponibilidade.");
+  await reload("Preferência registrada. A preferência ficou registrada para o atendimento.");
   showView("professionals");
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });
@@ -714,7 +714,7 @@ el("customer-message-form").addEventListener("submit",async event=>{
 });
 const requestForm=document.createElement("form");
 requestForm.id="customer-request-form";requestForm.className="customer-form";
-requestForm.innerHTML='<h2>Vamos entender o que aconteceu.</h2><p>Você pode pedir suporte remoto ou presencial. A equipe avalia o contexto antes de propor qualquer serviço pago.</p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Notebook não inicia"></label><label>Modalidade<select id="customer-request-modality"><option value="remote">Suporte remoto</option><option value="on_site">Atendimento presencial</option></select></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o problema<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="O que aconteceu e quando começou? Não informe senhas."></textarea></label><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar solicitação</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
+requestForm.innerHTML='<h2>Vamos entender o que aconteceu.</h2><p>Você pode pedir suporte remoto ou presencial. O atendimento avalia o contexto antes de propor qualquer serviço pago.</p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Notebook não inicia"></label><label>Modalidade<select id="customer-request-modality"><option value="remote">Suporte remoto</option><option value="on_site">Atendimento presencial</option></select></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o problema<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="O que aconteceu e quando começou? Não informe senhas."></textarea></label><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar solicitação</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
 const requestSection=make("section",undefined,"customer-card");requestSection.id="customer-request-dialog";
 requestSection.hidden=true;requestSection.append(requestForm);
 el("customer-ticket-list").before(requestSection);
@@ -739,7 +739,7 @@ requestForm.addEventListener("submit",async event=>{
   try{localStorage.setItem("proxiti_ticket_"+r.id,JSON.stringify({
     token:r.access_token,savedAt:Date.now()}));}catch{}
   requestForm.reset();requestSection.hidden=true;
-  await reload("Chamado #"+r.reference+" registrado. A equipe já pode fazer a triagem.");
+  await reload("Chamado #"+r.reference+" registrado. A triagem já pode começar.");
   showView("tickets");void openTicket(r.id);
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });
