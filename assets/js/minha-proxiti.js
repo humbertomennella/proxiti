@@ -28,6 +28,91 @@ function updatePasswordHints(){
   node.classList.toggle("is-met",checks[node.dataset.passwordRule]===true);
 }
 const err=error=>safe(error?.message||"Não foi possível concluir a operação.",220);
+/* Agendamento realista (etapa 2): operação solo. Turno Festval 13h–21h50
+   seg/ter/qui/sáb/dom; folgas qua/sex. Janelas oferecidas, sempre no
+   horário de Curitiba: dias de turno 8h–12h, folgas 8h–18h. Fora disso
+   (madrugada, turno, noite) não é agendamento — urgência vai pelo WhatsApp.
+   O pedido é SOLICITAÇÃO: o Humberto confirma depois, sem reserva garantida.
+   A mesma regra precisa valer no servidor (RPC proxiti_customer_schedule);
+   pacote SQL pendente de execução via GPT. */
+const SCHEDULE_TZ="America/Sao_Paulo",SCHEDULE_MAX_DAYS=60;
+let scheduleSlot=null;
+const spParts=value=>{
+ const parts=new Intl.DateTimeFormat("en-US",{timeZone:SCHEDULE_TZ,year:"numeric",
+  month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",
+  weekday:"short"}).formatToParts(value);
+ const get=type=>parts.find(p=>p.type===type)?.value;
+ return {year:+get("year"),month:+get("month"),day:+get("day"),
+  hour:+get("hour")%24,minute:+get("minute"),
+  weekday:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday"))};
+};
+const spDateTime=(year,month,day,hour)=>{
+ const target=Date.UTC(year,month-1,day,hour,0);let utc=target;
+ for(let i=0;i<2;i++){const p=spParts(new Date(utc));
+  utc+=target-Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute);}
+ return new Date(utc);
+};
+const scheduleWindow=weekday=>(weekday===3||weekday===5)?
+ {start:8,end:18,label:"8h às 18h"}:{start:8,end:12,label:"8h às 12h"};
+const fmtSchedule=value=>value?new Date(value).toLocaleString("pt-BR",
+ {dateStyle:"short",timeStyle:"short",timeZone:SCHEDULE_TZ}):"A confirmar";
+function scheduleError(at){
+ if(!at||Number.isNaN(at.getTime()))
+  return "Escolha um dia e toque em um horário para enviar a solicitação.";
+ const now=Date.now();
+ if(at.getTime()<=now)return "Esse horário já passou. Escolha um horário futuro.";
+ if(at.getTime()-now>SCHEDULE_MAX_DAYS*86400000)
+  return "Escolha um horário nos próximos "+SCHEDULE_MAX_DAYS+" dias.";
+ const p=spParts(at),w=scheduleWindow(p.weekday);
+ if(p.hour<w.start||p.hour>=w.end)
+  return "Fora da janela de atendimento desse dia ("+w.label+
+   ", horário de Curitiba). Para urgência, chame no WhatsApp (41) 8823-5598.";
+ return "";
+}
+function renderScheduleSlots(){
+ const host=el("customer-schedule-slots"),hint=el("customer-schedule-window");
+ const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(el("customer-schedule-date").value||"");
+ host.replaceChildren();
+ if(!match){scheduleSlot=null;
+  hint.textContent="Escolha um dia para ver os horários que dá para solicitar.";return;}
+ const year=+match[1],month=+match[2],day=+match[3];
+ const weekday=new Date(Date.UTC(year,month-1,day)).getUTCDay(),w=scheduleWindow(weekday);
+ const names=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+ hint.textContent="Nesse dia ("+names[weekday]+") dá para solicitar das "+w.label+
+  " (horário de Curitiba). É uma solicitação: o Humberto confirma depois.";
+ let available=0;
+ for(let hour=w.start;hour<w.end;hour++){
+  const at=spDateTime(year,month,day,hour),slot=make("button",hour+"h");
+  slot.type="button";slot.dataset.scheduleHour=String(hour);
+  slot.setAttribute("aria-pressed",String(scheduleSlot?.getTime()===at.getTime()));
+  slot.setAttribute("aria-label","Solicitar às "+hour+"h");
+  if(scheduleError(at))slot.disabled=true;else available++;
+  slot.addEventListener("click",()=>{scheduleSlot=at;
+   el("customer-schedule-status").textContent="";
+   for(const other of host.querySelectorAll("button"))
+    other.setAttribute("aria-pressed",String(other===slot));});
+  host.append(slot);
+ }
+ if(scheduleSlot&&scheduleError(scheduleSlot))scheduleSlot=null;
+ if(!available)hint.textContent+=" Os horários desse dia já passaram — escolha outro dia.";
+}
+function initSchedulePicker(){
+ const input=el("customer-schedule-date"),today=spParts(new Date());
+ const iso=(y,m,d)=>y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+ input.min=iso(today.year,today.month,today.day);
+ const limit=new Date(Date.UTC(today.year,today.month-1,today.day+SCHEDULE_MAX_DAYS));
+ input.max=iso(limit.getUTCFullYear(),limit.getUTCMonth()+1,limit.getUTCDate());
+ /* Primeiro dia com horário solicitável, para não abrir num dia morto. */
+ for(let offset=0;offset<=7;offset++){
+  const date=new Date(Date.UTC(today.year,today.month-1,today.day+offset));
+  const w=scheduleWindow(date.getUTCDay());
+  const first=spDateTime(date.getUTCFullYear(),date.getUTCMonth()+1,
+   date.getUTCDate(),w.end-1);
+  if(!scheduleError(first)){
+   input.value=iso(date.getUTCFullYear(),date.getUTCMonth()+1,date.getUTCDate());break;}
+ }
+ scheduleSlot=null;renderScheduleSlots();
+}
 let db=null,user=null,dashboard=null,partners=[],view="home",activeTicket=null,ticketFilter="all",
  refreshId=0,busy=false,recovery=false,quotesAt=new Map(),ticketPolling=null;
 const authenticated=()=>!!user&&!!dashboard&&!!db;
@@ -255,10 +340,10 @@ function renderDevices(){
 }
 async function cancelSchedule(request){
  if(!authenticated()||request.status!=="pending"||
-   !window.confirm("Cancelar o pedido de horário para "+fmt(request.preferred_at)+"?"))return;
+   !window.confirm("Cancelar a solicitação de horário para "+fmtSchedule(request.preferred_at)+" (Curitiba)?"))return;
  try{
   await read(db.rpc("proxiti_customer_cancel_schedule",{p_id:request.id}));
-  await reload("Pedido de horário cancelado.");showView("schedule");
+  await reload("Solicitação de horário cancelada.");showView("schedule");
  }catch(e){notify(err(e),true);}
 }
 async function archiveDevice(device){
@@ -274,18 +359,18 @@ function renderSchedules(){
  const host=el("customer-schedule-list");host.replaceChildren();
  for(const request of dashboard.schedule||[]){
   const t=tickets().find(x=>x.id===request.ticket_id);
-  const item=card("Chamado #"+(t?.reference??"—")+" · "+fmt(request.preferred_at),
+  const item=card("Chamado #"+(t?.reference??"—")+" · "+fmtSchedule(request.preferred_at)+" (Curitiba)",
     request.modality==="remote"?"Atendimento remoto":"Atendimento presencial");
   item.append(badge(statuses[request.status]||request.status));
   if(request.note)item.append(make("small",request.note));
-  if(request.status==="pending")item.append(button("Cancelar pedido de horário",()=>void cancelSchedule(request)));
+  if(request.status==="pending")item.append(button("Cancelar solicitação de horário",()=>void cancelSchedule(request)));
   host.append(item);
  }
- if(!(dashboard.schedule||[]).length)empty(host,"Nenhum horário solicitado. A confirmação depende do atendimento.");
+ if(!(dashboard.schedule||[]).length)empty(host,"Nenhum horário solicitado. Quando solicitar, o Humberto confirma depois — não é reserva garantida.");
  for(const appointment of dashboard.appointments||[]){
   const t=tickets().find(x=>x.id===appointment.ticket_id);
   const item=card("Agendamento confirmado · chamado #"+(t?.reference??"—"),
-    appointment.title+" · "+fmt(appointment.starts_at)+" · "+
+    appointment.title+" · "+fmtSchedule(appointment.starts_at)+" (Curitiba) · "+
     (appointment.modality==="remote"?"Remoto":"Presencial"));
   item.append(badge(appointment.status==="confirmed"?"Confirmado":
     appointment.status==="done"?"Realizado":"Cancelado",appointment.status==="confirmed"));
@@ -651,18 +736,24 @@ el("customer-device-form").addEventListener("submit",async event=>{
 el("customer-device-clear").addEventListener("click",()=>{
  el("customer-device-form").reset();el("customer-device-id").value="";
 });
+el("customer-schedule-date").addEventListener("change",()=>{
+ scheduleSlot=null;el("customer-schedule-status").textContent="";renderScheduleSlots();});
+initSchedulePicker();
 el("customer-schedule-form").addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!authenticated()||!event.currentTarget.reportValidity())return;
- const at=new Date(el("customer-schedule-date").value);
- if(Number.isNaN(at.getTime())){notify("Confira o horário solicitado.",true);return;}
+ const at=scheduleSlot,problem=scheduleError(at);
+ if(problem){notify(problem,true,"customer-schedule-status");notify(problem,true);return;}
  setBusy(true);
  try{
   await read(db.rpc("proxiti_customer_schedule",{
    p_ticket:el("customer-schedule-ticket").value,p_at:at.toISOString(),
    p_modality:el("customer-schedule-modality").value,p_note:el("customer-schedule-note").value}));
-  event.currentTarget.reset();await reload("Horário solicitado. O atendimento precisa confirmar.");
+  event.currentTarget.reset();initSchedulePicker();
+  await reload("Solicitação de horário enviada para "+fmtSchedule(at)+
+   " (Curitiba). Ainda não é reserva garantida: o Humberto confirma depois.");
   showView("schedule");
- }catch(e){notify(err(e),true);}finally{setBusy(false);}
+ }catch(e){notify(err(e),true,"customer-schedule-status");notify(err(e),true);}
+ finally{setBusy(false);}
 });
 el("customer-preference-form").addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!authenticated()||!event.currentTarget.reportValidity())return;
