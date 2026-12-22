@@ -201,9 +201,19 @@
       chaves: ['preco', 'preços', 'precos', 'quanto custa', 'qual o valor', 'valor', 'custa quanto', 'tabela'],
       resposta: 'Preço publicado, sem surpresa: triagem gratuita assíncrona, com mini-mapa ' +
         'em até 2 dias úteis; Raio-X Digital Guiado por R$ 149 (empresa até 3 estações, 50/50); ' +
-        'Acompanhamento Mensal por R$ 249/mês (até 5 estações); Casa Organizada por R$ 99. ' +
+        'Acompanhamento Mensal por R$ 249/mês (até 5 estações, vencimento como combinar); ' +
+        'Casa Organizada por R$ 99, pagamento único. ' +
         'Você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra ' +
         'no seu computador. O piloto de IA no WhatsApp não tem preço — está em construção.'
+    },
+    {
+      chaves: ['pagamento', 'pix', 'como pago', 'pagar', 'boleto', 'cartão', 'cartao'],
+      resposta: 'Depois que você aceita a proposta no portal, as instruções de pagamento ' +
+        'aparecem no chamado. Raio-X: 50% para começar e 50% só na entrega do relatório — ' +
+        'se o relatório atrasar, devolvemos o que foi pago. ' +
+        'A chave Pix é enviada pelo WhatsApp após o aceite, não fica publicada no site. ' +
+        'Você paga, declara no portal ' +
+        'e o Humberto confere no banco dele: não há cobrança nem confirmação automática.'
     },
     {
       chaves: ['demo', 'demonstracao', 'demonstração', 'testar o agente'],

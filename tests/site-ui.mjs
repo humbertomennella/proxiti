@@ -649,3 +649,37 @@ console.log("PROXITI: oferta redesenhada — formato guiado, preços novos e aus
    "Etapa 6: retenção e privacidade das evidências declaradas");
   console.log("PROXITI: etapa 6 — evidência pelo portal quando liberado, WhatsApp enquanto isso.");
 }
+
+/* Etapa 7 — textos públicos de pagamento coerentes com o portal:
+   50/50, devolução por atraso do relatório, mensalidade como
+   combinar, chave Pix só pelo WhatsApp após o aceite e conferência
+   manual. Nenhuma chave publicada/inventada em página pública. */
+{
+  const home7=read("index.html"),servicos7=read("servicos/index.html"),
+   duvidas7=read("duvidas/index.html"),futuro7=read("assets/js/futuro.js");
+  for(const [name,content] of [["home",home7],["serviços",servicos7],
+    ["dúvidas",duvidas7],["assistente",futuro7]]){
+   assert(content.includes("a chave Pix é enviada pelo WhatsApp após o aceite")||
+     content.includes("A chave Pix é enviada pelo WhatsApp após o aceite"),
+     "Etapa 7: "+name+" precisa dizer que a chave Pix vai pelo WhatsApp após o aceite.");
+   assert(!/chave pix\s*[:=]\s*\S+/i.test(content)&&!content.includes("000201"),
+     "Etapa 7: "+name+" não pode publicar chave Pix.");
+  }
+  assert(home7.includes("50% para começar e 50% na entrega do relatório")&&
+   home7.includes("se atrasar, devolvemos o que foi pago")&&
+   home7.includes("vencimento como combinar e sem cobrança automática")&&
+   home7.includes("Casa Organizada: R$ 99 em pagamento único"),
+   "Etapa 7: home precisa de 50/50, devolução, mensal como combinar e Casa único.");
+  assert(servicos7.includes("50% para começar, 50% na entrega do relatório")&&
+   servicos7.includes("se o relatório atrasar, devolvemos o que foi pago")&&
+   servicos7.includes("Vencimento como combinar, sem cobrança automática")&&
+   servicos7.includes("conferência é manual"),
+   "Etapa 7: serviços precisa dos mesmos termos de pagamento.");
+  assert(duvidas7.includes("Como eu pago depois de aceitar a proposta?")&&
+   duvidas7.includes("declarado, aguardando conferência")&&
+   duvidas7.includes("não há confirmação automática"),
+   "Etapa 7: dúvidas precisa explicar o pagamento pós-aceite sem confirmação automática.");
+  assert(futuro7.includes("não há cobrança nem confirmação automática"),
+   "Etapa 7: assistente precisa responder pagamento sem inventar gateway.");
+  console.log("PROXITI: etapa 7 — pagamento pós-aceite coerente, sem chave publicada.");
+}
