@@ -117,8 +117,9 @@ mesmas fontes (Inter + Manrope) e mesma honestidade comercial. O que muda:
 - **Personalidade no texto:** hero, cenários, entrada, contato e rodapé falam
   direto com a pessoa ("você"), sem jargão e sem vergonha de perguntar,
   conforme o documento de identidade do Instagram. Preços e promessas
-  não mudam: R$ 500/mês só para empresas, avaliação gratuita de 20 min,
-  doméstico com orçamento sob medida.
+  seguem a oferta redesenhada aprovada em 2026-12-21: triagem gratuita
+  assíncrona, Raio-X R$ 149, acompanhamento R$ 249/mês e Casa Organizada
+  R$ 99, sem sessão e sem ninguém entrar no computador do cliente.
 - **Camada visual nova:** `assets/css/redesign-2026.css`, mobile-first —
   base no celular (botões mín. 48px, fonte 16px sem zoom, imagens com
   `aspect-ratio` e `object-fit: cover`), breakpoints em 390px / 660px / 861px,

@@ -5,10 +5,10 @@
 Entender a necessidade de uma micro ou pequena empresa, verificar se está no escopo atual e combinar o próximo passo sem prometer resultado, prazo ou preço não aprovado.
 
 ## Abertura
-“Olá, aqui é da PROXITI. Ajudamos pequenas empresas com suporte técnico, redes, backup, organização de acessos e segurança preventiva. Para entender se conseguimos ajudar, posso fazer algumas perguntas?”
+“Olá, aqui é da PROXITI. A gente organiza a tecnologia de pequenas empresas com guia: você executa, a gente analisa, confere e assina o relatório. Ninguém entra no seu computador. Começamos pela triagem gratuita assíncrona — posso fazer algumas perguntas?”
 
 ## Qualificação
-Registrar apenas o necessário: empresa e contato; cidade; quantidade aproximada de computadores e usuários; sistemas relevantes; problema ou objetivo; impacto e urgência relatados; situação conhecida do backup; necessidade de atendimento remoto ou presencial; pessoa autorizada a aprovar o serviço.
+Registrar apenas o necessário: empresa e contato; cidade; quantidade aproximada de computadores e usuários; sistemas relevantes; problema ou objetivo; impacto e urgência relatados; situação conhecida do backup; acessos e senhas (sem pedir senha); pessoa autorizada a aprovar o pacote.
 
 ## Perguntas
 1. O que está acontecendo e desde quando?
@@ -16,7 +16,7 @@ Registrar apenas o necessário: empresa e contato; cidade; quantidade aproximada
 3. Há atividade parada ou risco imediato para dados?
 4. O que já foi tentado?
 5. Existe backup recente e a restauração foi testada?
-6. Quem autoriza acesso e aprova escopo e orçamento?
+6. Quem aprova escopo, preço e prazo?
 7. É um problema pontual ou uma necessidade recorrente?
 
 Não solicitar senhas, códigos MFA, documentos pessoais desnecessários ou arquivos confidenciais no primeiro contato.
@@ -24,7 +24,8 @@ Não solicitar senhas, códigos MFA, documentos pessoais desnecessários ou arqu
 ## Triagem e limites
 - Em suspeita de comprometimento ativo, perda de dados ou incidente, não prometer contenção ou recuperação; registrar fatos essenciais e encaminhar para avaliação humana.
 - Não oferecer como disponíveis pentest profissional, Red Team, SOC/SIEM gerenciado, perícia digital, resposta especializada a incidentes, consultoria jurídica de LGPD ou desenvolvimento de software.
-- Não acessar contas nem executar mudanças sem autorização.
+- Não acessar contas nem a máquina do cliente: o formato é guiado, por evidência, e nunca pedimos senha.
+- Urgência, rede física, PDV parado, formatação e peça ficam fora: indicar técnico local.
 - Se depender de fornecedor, hardware ou especialidade não disponível, explicar antes de propor.
 
 ## Proposta

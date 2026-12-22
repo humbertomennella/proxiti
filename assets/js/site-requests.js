@@ -43,10 +43,10 @@
       name:String(data.get("nome")||"").trim(),email:String(data.get("email")||"").trim(),
       phone:String(data.get("telefone")||"").trim(),company_website:String(data.get("company_website")||""),
       customer_type:isCasa?"Usuário doméstico":"Micro ou pequeno negócio",service_type:String(data.get("area")||""),
-      impact:String(data.get("impacto")||""),subject:isCasa?"Checkup em casa: "+String(data.get("area")||"Gestão de TI"):"Checkup B2B: "+String(data.get("empresa")||"Empresa")+" — "+String(data.get("area")||"Gestão de TI"),
+      impact:String(data.get("impacto")||""),subject:isCasa?"Triagem gratuita (casa): "+String(data.get("area")||"Organização digital"):"Triagem gratuita: "+String(data.get("empresa")||"Empresa")+" — "+String(data.get("area")||"Organização digital"),
       description:isCasa
-        ?"Perfil: Usuário doméstico\nPrincipal necessidade: "+String(data.get("area")||"")+"\nComputadores em casa: "+String(data.get("equipamento")||"Não informado")+"\nImpacto: "+String(data.get("impacto")||"")+"\n\nContexto:\n"+String(data.get("sintoma")||"").trim()
-        :"Perfil: Micro ou pequeno negócio\nEmpresa: "+String(data.get("empresa")||"Não informada")+"\nCargo: "+String(data.get("cargo")||"Não informado")+"\nEstações de trabalho: "+String(data.get("equipamento")||"Não informado")+"\nImpacto: "+String(data.get("impacto")||"")+"\n\nContexto:\n"+String(data.get("sintoma")||"").trim(),
+        ?"Pedido: triagem gratuita assíncrona\nPerfil: Usuário doméstico\nPrincipal necessidade: "+String(data.get("area")||"")+"\nComputadores em casa: "+String(data.get("equipamento")||"Não informado")+"\nImpacto: "+String(data.get("impacto")||"")+"\n\nContexto:\n"+String(data.get("sintoma")||"").trim()
+        :"Pedido: triagem gratuita assíncrona\nPerfil: Micro ou pequeno negócio\nEmpresa: "+String(data.get("empresa")||"Não informada")+"\nCargo: "+String(data.get("cargo")||"Não informado")+"\nEstações de trabalho: "+String(data.get("equipamento")||"Não informado")+"\nImpacto: "+String(data.get("impacto")||"")+"\n\nContexto:\n"+String(data.get("sintoma")||"").trim(),
       privacy_accepted:data.get("privacidade")==="on"
     };
     send.disabled=true;tell("Registrando sua solicitação com segurança…");
@@ -71,14 +71,14 @@
         try{stash.setItem("proxiti_ticket_"+result.id,JSON.stringify({token:result.access_token,savedAt:Date.now()}));}
         catch{ /* O registro remoto não deve falhar por restrições de armazenamento local. */ }
       }
-      tell("Solicitação "+(isCasa?"para casa":"comercial")+" registrada — chamado #"+result.reference+". Guarde esse número: ainda não enviamos confirmação nem aviso por e-mail, então acompanhe pelo WhatsApp ou pelo portal Minha PROXITI. Quem responde é o Humberto, sozinho: ele trabalha em outro turno das 13h às 21h50 (folgas quarta e sexta). Mensagem enviada de manhã costuma ter retorno no mesmo dia; durante o turno, o retorno vem no próximo período fora dele. Para agilizar, continue no WhatsApp, o canal principal:");
+      tell("Pedido de triagem gratuita registrado — chamado #"+result.reference+". Guarde esse número: ainda não enviamos confirmação nem aviso por e-mail, então acompanhe pelo WhatsApp ou pelo portal Minha PROXITI. O mini-mapa de 1 página chega em até 2 dias úteis (fazemos até 3 triagens gratuitas por semana; se a semana lotar, avisamos e o pedido entra na fila da semana seguinte). Ninguém entra no seu computador e nunca pedimos sua senha. Para agilizar, continue no WhatsApp:");
       const commercialMessage=isCasa?[
-        "Olá! Solicitei uma avaliação inicial de TI da Proxiti para minha casa.",
+        "Olá! Pedi a triagem gratuita assíncrona da PROXITI para minha casa.",
         "Responsável: "+String(data.get("nome")||""),
         "Principal necessidade: "+String(data.get("area")||""),
         "Referência da solicitação: "+String(result.reference||"")
       ].join("\n"):[
-        "Olá! Solicitei uma avaliação inicial de TI da Proxiti.",
+        "Olá! Pedi a triagem gratuita assíncrona da PROXITI.",
         "Empresa: "+String(data.get("empresa")||""),
         "Responsável: "+String(data.get("nome")||"")+" ("+String(data.get("cargo")||"")+")",
         "Estações: "+String(data.get("equipamento")||""),

@@ -86,91 +86,13 @@ function showMagicLinkProblem(){
  notify("Este link de acesso expirou ou já foi usado. Peça um link novo abaixo ou entre com a sua senha. Se o e-mail não chegar, veja spam ou lixo eletrônico — ou chame no WhatsApp (41) 8823-5598.",
   true,"customer-auth-status");
 }
-/* Agendamento realista (etapa 2): operação solo. Turno Festval 13h–21h50
-   seg/ter/qui/sáb/dom; folgas qua/sex. Janelas oferecidas, sempre no
-   horário de Curitiba: dias de turno 8h–12h, folgas 8h–18h. Fora disso
-   (madrugada, turno, noite) não é agendamento — urgência vai pelo WhatsApp.
-   O pedido é SOLICITAÇÃO: o Humberto confirma depois, sem reserva garantida.
-   A mesma regra precisa valer no servidor (RPC proxiti_customer_schedule);
-   pacote SQL pendente de execução via GPT. */
-const SCHEDULE_TZ="America/Sao_Paulo",SCHEDULE_MAX_DAYS=60;
-let scheduleSlot=null;
-const spParts=value=>{
- const parts=new Intl.DateTimeFormat("en-US",{timeZone:SCHEDULE_TZ,year:"numeric",
-  month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",
-  weekday:"short"}).formatToParts(value);
- const get=type=>parts.find(p=>p.type===type)?.value;
- return {year:+get("year"),month:+get("month"),day:+get("day"),
-  hour:+get("hour")%24,minute:+get("minute"),
-  weekday:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday"))};
-};
-const spDateTime=(year,month,day,hour)=>{
- const target=Date.UTC(year,month-1,day,hour,0);let utc=target;
- for(let i=0;i<2;i++){const p=spParts(new Date(utc));
-  utc+=target-Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute);}
- return new Date(utc);
-};
-const scheduleWindow=weekday=>(weekday===3||weekday===5)?
- {start:8,end:18,label:"8h às 18h"}:{start:8,end:12,label:"8h às 12h"};
+/* Oferta redesenhada (21/12/2026): não há sessão para agendar nem
+   modalidade para escolher. O painel "schedule" virou prazos de resposta
+   assíncronos; a lista abaixo é só histórico de solicitações antigas.
+   fmtSchedule fica para exibir esse histórico em horário de Curitiba. */
+const SCHEDULE_TZ="America/Sao_Paulo";
 const fmtSchedule=value=>value?new Date(value).toLocaleString("pt-BR",
  {dateStyle:"short",timeStyle:"short",timeZone:SCHEDULE_TZ}):"A confirmar";
-function scheduleError(at){
- if(!at||Number.isNaN(at.getTime()))
-  return "Escolha um dia e toque em um horário para enviar a solicitação.";
- const now=Date.now();
- if(at.getTime()<=now)return "Esse horário já passou. Escolha um horário futuro.";
- if(at.getTime()-now>SCHEDULE_MAX_DAYS*86400000)
-  return "Escolha um horário nos próximos "+SCHEDULE_MAX_DAYS+" dias.";
- const p=spParts(at),w=scheduleWindow(p.weekday);
- if(p.hour<w.start||p.hour>=w.end)
-  return "Fora da janela de atendimento desse dia ("+w.label+
-   ", horário de Curitiba). Para urgência, chame no WhatsApp (41) 8823-5598.";
- return "";
-}
-function renderScheduleSlots(){
- const host=el("customer-schedule-slots"),hint=el("customer-schedule-window");
- const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(el("customer-schedule-date").value||"");
- host.replaceChildren();
- if(!match){scheduleSlot=null;
-  hint.textContent="Escolha um dia para ver os horários que dá para solicitar.";return;}
- const year=+match[1],month=+match[2],day=+match[3];
- const weekday=new Date(Date.UTC(year,month-1,day)).getUTCDay(),w=scheduleWindow(weekday);
- const names=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
- hint.textContent="Nesse dia ("+names[weekday]+") dá para solicitar das "+w.label+
-  " (horário de Curitiba). É uma solicitação: o Humberto confirma depois.";
- let available=0;
- for(let hour=w.start;hour<w.end;hour++){
-  const at=spDateTime(year,month,day,hour),slot=make("button",hour+"h");
-  slot.type="button";slot.dataset.scheduleHour=String(hour);
-  slot.setAttribute("aria-pressed",String(scheduleSlot?.getTime()===at.getTime()));
-  slot.setAttribute("aria-label","Solicitar às "+hour+"h");
-  if(scheduleError(at))slot.disabled=true;else available++;
-  slot.addEventListener("click",()=>{scheduleSlot=at;
-   el("customer-schedule-status").textContent="";
-   for(const other of host.querySelectorAll("button"))
-    other.setAttribute("aria-pressed",String(other===slot));});
-  host.append(slot);
- }
- if(scheduleSlot&&scheduleError(scheduleSlot))scheduleSlot=null;
- if(!available)hint.textContent+=" Os horários desse dia já passaram — escolha outro dia.";
-}
-function initSchedulePicker(){
- const input=el("customer-schedule-date"),today=spParts(new Date());
- const iso=(y,m,d)=>y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
- input.min=iso(today.year,today.month,today.day);
- const limit=new Date(Date.UTC(today.year,today.month-1,today.day+SCHEDULE_MAX_DAYS));
- input.max=iso(limit.getUTCFullYear(),limit.getUTCMonth()+1,limit.getUTCDate());
- /* Primeiro dia com horário solicitável, para não abrir num dia morto. */
- for(let offset=0;offset<=7;offset++){
-  const date=new Date(Date.UTC(today.year,today.month-1,today.day+offset));
-  const w=scheduleWindow(date.getUTCDay());
-  const first=spDateTime(date.getUTCFullYear(),date.getUTCMonth()+1,
-   date.getUTCDate(),w.end-1);
-  if(!scheduleError(first)){
-   input.value=iso(date.getUTCFullYear(),date.getUTCMonth()+1,date.getUTCDate());break;}
- }
- scheduleSlot=null;renderScheduleSlots();
-}
 let db=null,user=null,dashboard=null,partners=[],view="home",activeTicket=null,ticketFilter="all",
  refreshId=0,busy=false,recovery=false,loginMethod="password",quotesAt=new Map(),ticketPolling=null;
 const authenticated=()=>!!user&&!!dashboard&&!!db;
@@ -251,7 +173,7 @@ function showView(next){
  if(!authenticated()||!["home","tickets","equipment","schedule","professionals","profile"].includes(next))return;
  view=next;
  el("customer-current-view").textContent={home:"Minha página",tickets:"Meus atendimentos",
-  equipment:"Meus equipamentos",schedule:"Agendamentos",
+  equipment:"Meus equipamentos",schedule:"Prazos de resposta",
   professionals:"Atendimento e avaliação",profile:"Meu perfil"}[next];
  for(const panel of document.querySelectorAll("[data-customer-panel]"))
   panel.hidden=panel.dataset.customerPanel!==next;
@@ -300,7 +222,7 @@ function renderHome(){
  el("customer-metric-open").textContent=String(open.length);
  el("customer-metric-equipment").textContent=String(devices);
  el("customer-metric-tickets-note").textContent=all.length===0?
-  "Seu histórico de suporte":all.length===1?"1 solicitação registrada":"Solicitações registradas";
+  "Seu histórico de chamados":all.length===1?"1 solicitação registrada":"Solicitações registradas";
  el("customer-metric-open-note").textContent=open.length===0?
   "Nenhum atendimento aberto":open.length===1?"1 atendimento aberto":"Atendimentos abertos";
  el("customer-metric-equipment-note").textContent=devices===0?
@@ -312,14 +234,14 @@ function renderHome(){
  recent.replaceChildren();
  const sorted=[...all].sort((a,b)=>(Date.parse(b.created_at)||0)-(Date.parse(a.created_at)||0));
  for(const t of sorted.slice(0,3))recent.append(ticketCard(t,true));
- if(!all.length)empty(recent,"Quando solicitar suporte, seus atendimentos aparecerão aqui.");
+ if(!all.length)empty(recent,"Quando abrir um chamado, seus atendimentos aparecerão aqui.");
  const rank=t=>t.status==="waiting_customer"?0:t.status==="in_progress"?1:t.status==="triage"?2:3;
  const priority=[...open].sort((a,b)=>rank(a)-rank(b)||
   ((Date.parse(b.created_at)||0)-(Date.parse(a.created_at)||0)))[0];
  if(priority){
   const justRegistered=priority.status==="new";
   title.firstChild.textContent=justRegistered?"Seu pedido está registrado. ":
-   priority.status==="waiting_customer"?"O atendimento aguarda você. ":"Seu suporte continua. ";
+   priority.status==="waiting_customer"?"O atendimento aguarda você. ":"Seu acompanhamento continua. ";
   accent.textContent=justRegistered?"Acompanhe o próximo passo.":"Acompanhe cada etapa.";
   description.textContent=justRegistered?
    "Sua solicitação está registrada. Você pode acompanhar o histórico e a resposta do atendimento.":
@@ -344,13 +266,13 @@ function renderHome(){
   nextAction.onclick=()=>void openTicket(priority.id);
  }else{
   title.firstChild.textContent="Precisou de ajuda? ";
-  accent.textContent="A gente cuida do próximo passo.";
-  description.textContent="Descreva o problema e acompanhe seu atendimento por aqui.";
-  heroAction.firstChild.textContent="Solicitar suporte ";
+  accent.textContent="Você executa com guia, a gente confere.";
+  description.textContent="Descreva o caso, sem senha, e acompanhe por aqui. Resposta assíncrona, em dias úteis.";
+  heroAction.firstChild.textContent="Abrir chamado ";
   heroAction.onclick=formRequest;
   nextStatus.textContent=devices?"SEUS EQUIPAMENTOS":"ORGANIZE SEU ESPAÇO";
   nextDescription.textContent=devices?
-   "Seus equipamentos continuam disponíveis. Consulte-os para revisar os dados antes de pedir suporte.":
+   "Seus equipamentos continuam disponíveis. Consulte-os para revisar os dados antes de abrir um chamado.":
    "Cadastre seu equipamento para reunir os detalhes que ajudam no próximo atendimento.";
   nextAction.firstChild.textContent=devices?"Ver equipamentos ":"Cadastrar equipamento ";
   nextAction.onclick=()=>{
@@ -417,10 +339,10 @@ function renderDevices(){
 }
 async function cancelSchedule(request){
  if(!authenticated()||request.status!=="pending"||
-   !window.confirm("Cancelar a solicitação de horário para "+fmtSchedule(request.preferred_at)+" (Curitiba)?"))return;
+   !window.confirm("Cancelar o registro antigo de "+fmtSchedule(request.preferred_at)+" (Curitiba)?"))return;
  try{
   await read(db.rpc("proxiti_customer_cancel_schedule",{p_id:request.id}));
-  await reload("Solicitação de horário cancelada.");showView("schedule");
+  await reload("Registro antigo cancelado.");showView("schedule");
  }catch(e){notify(err(e),true);}
 }
 async function archiveDevice(device){
@@ -437,24 +359,22 @@ function renderSchedules(){
  for(const request of dashboard.schedule||[]){
   const t=tickets().find(x=>x.id===request.ticket_id);
   const item=card("Chamado #"+(t?.reference??"—")+" · "+fmtSchedule(request.preferred_at)+" (Curitiba)",
-    request.modality==="remote"?"Atendimento remoto":"Atendimento presencial");
+   "Registro do formato antigo, só como histórico");
   item.append(badge(statuses[request.status]||request.status));
   if(request.note)item.append(make("small",request.note));
-  if(request.status==="pending")item.append(button("Cancelar solicitação de horário",()=>void cancelSchedule(request)));
+  if(request.status==="pending")item.append(button("Cancelar registro antigo",()=>void cancelSchedule(request)));
   host.append(item);
  }
- if(!(dashboard.schedule||[]).length)empty(host,"Nenhum horário solicitado. Quando solicitar, o Humberto confirma depois — não é reserva garantida.");
+ if(!(dashboard.schedule||[]).length&&!(dashboard.appointments||[]).length)
+  empty(host,"Nenhum registro antigo. No formato atual não há sessão para agendar: os prazos são assíncronos, em dias úteis.");
  for(const appointment of dashboard.appointments||[]){
   const t=tickets().find(x=>x.id===appointment.ticket_id);
-  const item=card("Agendamento confirmado · chamado #"+(t?.reference??"—"),
-    appointment.title+" · "+fmtSchedule(appointment.starts_at)+" (Curitiba) · "+
-    (appointment.modality==="remote"?"Remoto":"Presencial"));
+  const item=card("Registro antigo · chamado #"+(t?.reference??"—"),
+   appointment.title+" · "+fmtSchedule(appointment.starts_at)+" (Curitiba)");
   item.append(badge(appointment.status==="confirmed"?"Confirmado":
-    appointment.status==="done"?"Realizado":"Cancelado",appointment.status==="confirmed"));
+   appointment.status==="done"?"Realizado":"Cancelado",appointment.status==="confirmed"));
   host.prepend(item);
  }
- setOptions("customer-schedule-ticket",openTickets(),"Escolha o chamado",t=>t.id,
-  t=>"#"+t.reference+" · "+t.subject);
 }
 function renderPartners(){
  const dir=el("customer-partner-directory");dir.replaceChildren();
@@ -465,7 +385,7 @@ function renderPartners(){
   const item=card(person.name,person.headline||"Atendimento direto PROXITI");
   const specialties=Array.isArray(person.specialties)?person.specialties.join(" · "):"";
   if(specialties)item.append(make("small",specialties));
-  item.append(badge([person.remote?"Remoto":null,person.on_site?"Presencial":null].filter(Boolean).join(" e ")));
+  item.append(badge("Acompanhamento guiado assíncrono"));
   dir.append(item);
  }
  if(!partners.length)empty(dir,"Seu atendimento é direto com o Humberto, sem intermediários.");
@@ -895,25 +815,6 @@ el("customer-device-form").addEventListener("submit",async event=>{
 el("customer-device-clear").addEventListener("click",()=>{
  el("customer-device-form").reset();el("customer-device-id").value="";
 });
-el("customer-schedule-date").addEventListener("change",()=>{
- scheduleSlot=null;el("customer-schedule-status").textContent="";renderScheduleSlots();});
-initSchedulePicker();
-el("customer-schedule-form").addEventListener("submit",async event=>{
- event.preventDefault();if(busy||!authenticated()||!event.currentTarget.reportValidity())return;
- const at=scheduleSlot,problem=scheduleError(at);
- if(problem){notify(problem,true,"customer-schedule-status");notify(problem,true);return;}
- setBusy(true);
- try{
-  await read(db.rpc("proxiti_customer_schedule",{
-   p_ticket:el("customer-schedule-ticket").value,p_at:at.toISOString(),
-   p_modality:el("customer-schedule-modality").value,p_note:el("customer-schedule-note").value}));
-  event.currentTarget.reset();initSchedulePicker();
-  await reload("Solicitação de horário enviada para "+fmtSchedule(at)+
-   " (Curitiba). Ainda não é reserva garantida: o Humberto confirma depois. Sem aviso automático por e-mail por enquanto — confira a confirmação aqui ou no WhatsApp.");
-  showView("schedule");
- }catch(e){notify(err(e),true,"customer-schedule-status");notify(err(e),true);}
- finally{setBusy(false);}
-});
 el("customer-preference-form").addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!authenticated()||!event.currentTarget.reportValidity())return;
  setBusy(true);
@@ -944,7 +845,7 @@ el("customer-profile-form").addEventListener("submit",async event=>{
   await read(db.rpc("proxiti_customer_update",{
    p_name:el("customer-profile-name").value,p_phone:el("customer-profile-phone").value,
    p_city:el("customer-profile-city").value,p_channel:el("customer-profile-channel").value}));
-  await reload("Seu perfil foi atualizado.");showView("profile");
+  await reload("Seu perfil foi atualizado. Sem aviso automático por e-mail por enquanto: acompanhe pelo portal ou pelo WhatsApp.");showView("profile");
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });
 el("customer-profile-password").addEventListener("click",async()=>{
@@ -967,7 +868,10 @@ el("customer-message-form").addEventListener("submit",async event=>{
 });
 const requestForm=document.createElement("form");
 requestForm.id="customer-request-form";requestForm.className="customer-form";
-requestForm.innerHTML='<h2>Vamos entender o que aconteceu.</h2><p>Você pode pedir suporte remoto ou presencial. O atendimento avalia o contexto antes de propor qualquer serviço pago.</p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Notebook não inicia"></label><label>Modalidade<select id="customer-request-modality"><option value="remote">Suporte remoto</option><option value="on_site">Atendimento presencial</option></select></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o problema<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="O que aconteceu e quando começou? Não informe senhas."></textarea></label><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar solicitação</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
+/* Sem escolha de modalidade: o formato é guiado e assíncrono. O campo
+   modality continua no payload com o valor já existente ("remote") porque
+   o servidor o espera; ele não significa sessão nem acesso à máquina. */
+requestForm.innerHTML='<h2>Vamos entender o que aconteceu.</h2><p>Você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra no seu computador e nunca pedimos sua senha. Resposta assíncrona, em dias úteis.</p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Backup que ninguém sabe se existe"></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="O que está desorganizado e desde quando? Não informe senhas nem dados sensíveis."></textarea></label><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
 const requestSection=make("section",undefined,"customer-card");requestSection.id="customer-request-dialog";
 requestSection.hidden=true;requestSection.append(requestForm);
 el("customer-ticket-list").before(requestSection);
@@ -984,7 +888,7 @@ requestForm.addEventListener("submit",async event=>{
   const r=await api("account_open",{
    subject:el("customer-request-subject").value,
    description:description.slice(0,2000-deviceNote.length)+deviceNote,
-   modality:el("customer-request-modality").value,
+   modality:"remote", /* valor existente esperado pelo servidor; sem sessão */
    device_id:device?.id||null,
    privacy_accepted:el("customer-request-privacy").checked});
   if(!r.id||!/^[a-f0-9]{64}$/i.test(r.access_token||""))

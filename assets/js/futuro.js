@@ -199,11 +199,11 @@
   var IA_BASE = [
     {
       chaves: ['preco', 'preços', 'precos', 'quanto custa', 'qual o valor', 'valor', 'custa quanto', 'tabela'],
-      resposta: 'Preço publicado, sem surpresa: diagnóstico gratuito de 20 minutos; ' +
-        'TI gerenciada (suporte, monitoramento e backup) a partir de R$ 500/mês; ' +
-        'atendimento em casa com orçamento sob medida, após avaliação gratuita. ' +
-        'O piloto de IA e automação não tem preço — está em construção e não está à venda. ' +
-        'O valor final do seu caso é confirmado na proposta, válida por 7 dias.'
+      resposta: 'Preço publicado, sem surpresa: triagem gratuita assíncrona, com mini-mapa ' +
+        'em até 2 dias úteis; Raio-X Digital Guiado por R$ 149 (empresa até 3 estações, 50/50); ' +
+        'Acompanhamento Mensal por R$ 249/mês (até 5 estações); Casa Organizada por R$ 99. ' +
+        'Você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra ' +
+        'no seu computador. O piloto de IA no WhatsApp não tem preço — está em construção.'
     },
     {
       chaves: ['demo', 'demonstracao', 'demonstração', 'testar o agente'],
@@ -218,105 +218,108 @@
         'clínica fictícia. Quer acompanhar? Entra na lista de interesse pelo WhatsApp.'
     },
     {
-      chaves: ['ti gerenciada', 'suporte', 'base', 'mensalidade', 'monitoramento', 'backup'],
-      resposta: 'A TI gerenciada é suporte, monitoramento e backup a partir de R$ 500/mês. É o que ' +
-        'mantém tudo funcionando: suporte remoto e presencial, redes e Wi-Fi, backup com ' +
-        'recuperação testada e segurança preventiva.'
+      chaves: ['acompanhamento', 'mensalidade', 'mensal', 'monitoramento', 'backup', 'ti gerenciada', 'suporte'],
+      resposta: 'Não é TI gerenciada nem monitoramento contínuo: é acompanhamento mensal guiado ' +
+        'por R$ 249/mês, até 5 estações. Conferência mensal de backup por evidência, revisão de ' +
+        'acessos, lembretes de vencimento, relatório de 1 página e suporte por mensagem com ' +
+        'resposta até o próximo dia útil. Ninguém entra no seu computador.'
     },
     {
-      chaves: ['diagnostico', 'diagnóstico', 'gratis', 'grátis', 'avaliacao', 'avaliação', '20 min', '20min', 'comecar', 'começar', 'inicio', 'início'],
-      resposta: 'Começa pelo diagnóstico gratuito de 20 minutos: você conta o que está travando, ' +
-        'a gente avalia e diz o que resolver primeiro — e quanto custa, antes de qualquer execução. ' +
-        'Depois vem a proposta com escopo e preço, válida por 7 dias. ' +
-        'É só preencher o formulário no fim da página.'
+      chaves: ['triagem', 'diagnostico', 'diagnóstico', 'gratis', 'grátis', 'avaliacao', 'avaliação', 'comecar', 'começar', 'inicio', 'início'],
+      resposta: 'Começa pela triagem gratuita assíncrona: questionário guiado, sem ligação ' +
+        'obrigatória e sem ninguém entrar no seu computador. Você recebe um mini-mapa de 1 página ' +
+        'em até 2 dias úteis, com os 3 riscos principais e o que corrigir primeiro. Fazemos até ' +
+        '3 triagens gratuitas por semana. É só preencher o formulário no fim da página.'
     },
     {
       chaves: ['teste', '7 dias', 'testar', 'experimentar'],
       resposta: 'O teste de 7 dias ainda não existe como oferta pronta — faz parte do plano do piloto ' +
-        'de IA, que está em construção e nunca foi executado. O que existe hoje é o diagnóstico ' +
-        'gratuito de 20 minutos e a demonstração roteirizada no site.'
+        'de IA, que está em construção e nunca foi executado. O que existe hoje é a triagem ' +
+        'gratuita assíncrona e a demonstração roteirizada no site.'
     },
     {
       chaves: ['prazo', 'quanto tempo', 'demora', 'quando fica pronto'],
-      resposta: 'Para suporte de TI, o início é combinado caso a caso, depois do diagnóstico — não há ' +
-        'prazo padrão publicado. O piloto de IA e automação não tem prazo: está em construção.'
+      resposta: 'Prazos assíncronos, em dias úteis: mini-mapa da triagem em até 2 dias úteis; ' +
+        'relatório do Raio-X em até 3 dias úteis após as evidências completas; no acompanhamento ' +
+        'mensal, resposta por mensagem até o próximo dia útil. O piloto de IA não tem prazo: ' +
+        'está em construção.'
     },
     {
       chaves: ['casa', 'residencial', 'domestico', 'doméstico', 'wifi', 'wi-fi', 'computador lento', 'fotos'],
-      resposta: 'Em casa a PROXITI atende com o mesmo cuidado, sem contrato de empresa: computador e ' +
-        'Wi-Fi, fotos e backup testado, segurança e uma aula prática no seu ritmo. Orçamento sob ' +
-        'medida, após avaliação gratuita de 20 minutos — nada é cobrado sem a sua aprovação.'
+      resposta: 'Em casa é o Casa Organizada: R$ 99, pacote único e sem mensalidade. Checklist ' +
+        'guiado e relatório curto para backup de fotos e documentos, senhas e 2FA, proteção contra ' +
+        'golpes, teste simples de Wi-Fi e atualizações, com sprint guiado de 7 dias por mensagem. ' +
+        'Ninguém entra no seu computador e nunca pedimos sua senha.'
     },
     {
       chaves: ['clinica', 'clínica', 'odontologia', 'dentista'],
-      resposta: 'Para clínica odontológica, o que a PROXITI entrega hoje é suporte de TI: rede e Wi-Fi ' +
-        'estáveis na recepção, backup dos dados e acessos organizados. Agente no WhatsApp e ' +
+      resposta: 'Para clínica odontológica, a PROXITI organiza com guia: backup conferido por evidência, ' +
+        'acessos organizados e atualizações em dia, com relatório assinado. Agente no WhatsApp e ' +
         'confirmação automática fazem parte do piloto em construção — sem preço e sem prazo por enquanto.'
     },
     {
       chaves: ['contabilidade', 'contador', 'contabil', 'certidao', 'certidão'],
-      resposta: 'Para escritório de contabilidade, o que a PROXITI entrega hoje é suporte de TI: backup ' +
-        'e organização de arquivos, acessos seguros e monitoramento. O monitor de certidões faz ' +
-        'parte do piloto de automação em construção.'
+      resposta: 'A PROXITI não tem nicho contábil: atende micro e pequenas empresas em geral com ' +
+        'organização digital guiada — backup conferido por evidência, acessos organizados e ' +
+        'relatório assinado. Você executa com guia e ninguém entra no seu computador.'
     },
     {
       chaves: ['minimercado', 'mercado', 'mercadinho', 'pdv', 'estoque'],
-      resposta: 'Para minimercado, o que a PROXITI entrega hoje é suporte de TI: suporte ao PDV e à rede, ' +
-        'backup dos dados de venda e Wi-Fi estável. Pedido estruturado e alerta de ruptura fazem ' +
+      resposta: 'Para minimercado, a PROXITI organiza com guia: backup dos dados conferido por evidência e ' +
+        'acessos organizados. PDV parado é urgência e fica fora, com indicação de técnico local. Pedido estruturado e alerta de ruptura fazem ' +
         'parte do piloto em construção.'
     },
     {
       chaves: ['advocacia', 'advogado', 'advogada', 'escritorio de advocacia', 'juridico'],
-      resposta: 'Para advocacia, o que a PROXITI entrega hoje é suporte de TI: organização de arquivos ' +
-        'por caso, backup e acessos controlados. Triagem de mensagens e lembretes automáticos fazem ' +
+      resposta: 'Para advocacia, a PROXITI organiza com guia: arquivos, backup conferido e acessos ' +
+        'controlados, com plano priorizado por escrito. Triagem de mensagens e lembretes automáticos fazem ' +
         'parte do piloto em construção.'
     },
     {
       chaves: ['imobiliaria', 'imobiliária', 'corretor', 'corretora', 'imovel', 'imóvel', 'visita'],
-      resposta: 'Para imobiliária e corretor, o que a PROXITI entrega hoje é suporte de TI: rede, backup ' +
-        'e organização de acessos e arquivos. Triagem de leads e agendamento automático fazem parte ' +
+      resposta: 'Para imobiliária e corretor, a PROXITI organiza com guia: acessos, arquivos e backup ' +
+        'conferido por evidência. Triagem de leads e agendamento automático fazem parte ' +
         'do piloto em construção.'
     },
     {
       chaves: ['salao', 'salão', 'estetica', 'estética', 'beleza', 'barbearia', 'manicure'],
-      resposta: 'Para salão e estética, o que a PROXITI entrega hoje é suporte de TI: Wi-Fi, backup da ' +
-        'agenda e dos dados. Agendamento e confirmação automáticos fazem parte do piloto em construção.'
+      resposta: 'Para salão e estética, a PROXITI organiza com guia: backup da agenda conferido, senhas e ' +
+        '2FA organizados. Agendamento e confirmação automáticos fazem parte do piloto em construção.'
     },
     {
       chaves: ['restaurante', 'lanchonete', 'pizzaria', 'bar', 'reserva de mesa'],
-      resposta: 'Para restaurante, o que a PROXITI entrega hoje é suporte de TI: rede e Wi-Fi estáveis, ' +
-        'suporte ao sistema de pedidos e backup. Pedido estruturado e confirmação automática fazem ' +
+      resposta: 'Para restaurante, a PROXITI organiza com guia: backup e acessos organizados e teste simples ' +
+        'de Wi-Fi guiado. Pedido estruturado e confirmação automática fazem ' +
         'parte do piloto em construção.'
     },
     {
       chaves: ['escola', 'creche', 'curso', 'aluno', 'pais', 'professor'],
-      resposta: 'Para escola e creche, o que a PROXITI entrega hoje é suporte de TI: backup dos registros, ' +
-        'organização de acessos e suporte. Comunicação automática com os pais faz parte do piloto em construção.'
+      resposta: 'Para escola e creche, a PROXITI organiza com guia: backup dos registros conferido e acessos ' +
+        'organizados por função. Comunicação automática com os pais faz parte do piloto em construção.'
     },
     {
       chaves: ['oficina', 'mecanica', 'mecânica', 'carro', 'conserto'],
-      resposta: 'Para oficina, o que a PROXITI entrega hoje é suporte de TI: backup dos registros de ' +
-        'serviço, rede estável e suporte. Atualização automática de status faz parte do piloto em construção.'
+      resposta: 'Para oficina, a PROXITI organiza com guia: backup dos registros conferido e inventário ' +
+        'simples de equipamentos e contas. Atualização automática de status faz parte do piloto em construção.'
     },
     {
       chaves: ['e-commerce', 'ecommerce', 'loja virtual', 'loja online', 'venda online'],
-      resposta: 'Para e-commerce de bairro, o que a PROXITI entrega hoje é suporte de TI: backup dos ' +
-        'pedidos, rede estável e suporte. Pedido estruturado e aviso automático fazem parte do piloto ' +
+      resposta: 'Para e-commerce de bairro, a PROXITI organiza com guia: backup dos pedidos conferido, acessos ' +
+        'organizados e atualizações em dia. Pedido estruturado e aviso automático fazem parte do piloto ' +
         'em construção.'
     },
     {
       chaves: ['segmento', 'segmentos', 'meu segmento', 'para quem', 'quais empresas', 'nicho'],
-      resposta: 'A PROXITI atende clínicas e odontologia, contabilidade, advocacia, imobiliárias e corretores, ' +
-        'minimercados, salões e estética, restaurantes, escolas e creches, oficinas e e-commerce de bairro — ' +
-        'com suporte de TI. IA e automação para esses segmentos estão no piloto em construção. Se o seu ' +
-        'segmento não está aqui e você depende de computador, rede e dados todo dia, o diagnóstico ' +
-        'gratuito serve para você também.'
+      resposta: 'A PROXITI atende micro e pequenas empresas em geral — clínicas, advocacia, ' +
+        'imobiliárias, minimercados, salões, restaurantes, escolas, oficinas e e-commerce de bairro, ' +
+        'entre outras — com organização digital guiada. Se o seu segmento não está aqui e você depende ' +
+        'de computador e dados todo dia, a triagem gratuita serve para você também.'
     },
     {
       chaves: ['simulador', 'simular', 'economia', 'payback', 'calcular', 'conta'],
       resposta: 'Tem um simulador que calcula quanto o tempo perdido custa por mês, com os seus números — ' +
         'sem prometer economia. É a página do simulador, ligada na seção de preços. Ou pede a planilha ' +
-        'no diagnóstico gratuito.'
+        'na triagem gratuita.'
     },
     {
       chaves: ['contato', 'telefone', 'whatsapp', 'ligar', 'email', 'e-mail', 'instagram', 'falar', 'humano', 'pessoa', 'atendente de verdade'],
@@ -325,24 +328,26 @@
     },
     {
       chaves: ['horario', 'horário', 'funciona', 'abre', 'fecha', 'aberto', 'atendimento'],
-      resposta: 'Atendimento mediante solicitação — não tem horário fixo de balcão. Chama no WhatsApp ' +
-        '(41) 8823-5598 e a gente combina o melhor horário para você.'
+      resposta: 'O atendimento é assíncrono, em dias úteis e sem promessa imediata: mini-mapa da ' +
+        'triagem em até 2 dias úteis e, no acompanhamento mensal, resposta até o próximo dia útil. ' +
+        'Não há plantão nem urgência. WhatsApp: (41) 8823-5598.'
     },
     {
       chaves: ['quem', 'proxiti', 'empresa', 'voce', 'você', 'sobre'],
-      resposta: 'A PROXITI é suporte de TI e atendimento doméstico em Curitiba: suporte, monitoramento, ' +
-        'backup e segurança — explicados sem jargão. IA e automação estão em construção como piloto.'
+      resposta: 'A PROXITI é organização digital guiada em Curitiba, para pequenas empresas e para ' +
+        'casa: você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra ' +
+        'no seu computador e nunca pedimos sua senha. O piloto de IA no WhatsApp está em construção.'
     },
     {
       chaves: ['duvida', 'dúvida', 'faq', 'pergunta'],
-      resposta: 'Tem uma página só de dúvidas frequentes, com as respostas sobre serviços, preços, piloto e ' +
-        'suporte. Se a sua dúvida não estiver lá, pergunta aqui ou chama no WhatsApp.'
+      resposta: 'Tem uma página só de dúvidas frequentes, com as respostas sobre pacotes guiados, ' +
+        'preços e piloto. Se a sua dúvida não estiver lá, pergunta aqui ou chama no WhatsApp.'
     },
     {
       chaves: ['seguranca', 'segurança', 'golpe', 'senha', 'antivirus', 'antivírus'],
-      resposta: 'Segurança faz parte da base: antivírus, atualizações, senhas e autenticação em duas ' +
-        'etapas configurados do jeito certo — e orientação prática para reconhecer golpes por ' +
-        'mensagem, e-mail e telefone. Em casa, isso entra no atendimento doméstico.'
+      resposta: 'Segurança entra no checklist guiado: antivírus e atualizações conferidos por ' +
+        'evidência, senhas e autenticação em duas etapas orientadas passo a passo — sem você enviar ' +
+        'senha para a gente — e orientação prática contra golpes. Em casa, isso entra no Casa Organizada.'
     }
   ];
 
@@ -350,32 +355,32 @@
   var IA_SECOES = {
     inicio: {
       rotulo: 'Início',
-      dica: 'Você está no começo: o resumo é — suporte de TI, monitoramento e backup, com preço publicado; IA e automação são um piloto em construção.',
-      sugestoes: ['Quanto custa?', 'O que é o piloto de IA?', 'Quero o diagnóstico grátis']
+      dica: 'Você está no começo: o resumo é — você executa com guia, a gente confere e assina o relatório. Ninguém entra no seu computador.',
+      sugestoes: ['Quanto custa?', 'O que é o piloto de IA?', 'Quero a triagem grátis']
     },
     ia: {
       rotulo: 'Serviços',
-      dica: 'Estes são os 3 serviços de TI que a PROXITI entrega hoje. Qual deles parece o seu problema?',
-      sugestoes: ['Quanto custa a TI gerenciada?', 'O que inclui o suporte?', 'O que é o piloto de IA?']
+      dica: 'Estes são os 3 pacotes guiados da PROXITI. Qual deles parece o seu tamanho?',
+      sugestoes: ['Quanto custa o acompanhamento?', 'O que inclui o Raio-X?', 'O que é o piloto de IA?']
     },
     segmentos: {
       rotulo: 'Segmentos',
-      dica: 'Estes são os segmentos que a PROXITI atende com suporte de TI: clínica, contabilidade, advocacia, imobiliária, minimercado, salão, restaurante, escola, oficina e e-commerce de bairro. IA e automação para eles estão no piloto em construção.',
+      dica: 'Micro e pequenas empresas em geral: clínica, advocacia, imobiliária, minimercado, salão, restaurante, escola, oficina e e-commerce de bairro. O formato guiado é o mesmo para todos.',
       sugestoes: ['E para advocacia?', 'E para salão?', 'Meu segmento não está aqui']
     },
     'em-casa': {
       rotulo: 'PROXITI em casa',
-      dica: 'Em casa é orçamento sob medida, após avaliação gratuita de 20 minutos.',
+      dica: 'Em casa é o Casa Organizada: R$ 99, pacote único, com sprint guiado de 7 dias.',
       sugestoes: ['Atendem em casa?', 'Como funciona o backup?', 'Quanto custa em casa?']
     },
     precos: {
       rotulo: 'Preços',
       dica: 'Preço publicado antes da conversa. O piloto de IA ainda não tem preço.',
-      sugestoes: ['Quanto custa tudo?', 'Como funciona o simulador?', 'O que inclui a base?']
+      sugestoes: ['Quanto custa tudo?', 'Como funciona o simulador?', 'O que inclui o acompanhamento?']
     },
     contato: {
       rotulo: 'Contato',
-      dica: 'Chegou no contato: diagnóstico gratuito de 20 minutos, é só preencher o formulário.',
+      dica: 'Chegou no contato: triagem gratuita assíncrona, é só preencher o formulário.',
       sugestoes: ['Como começo?', 'Qual o telefone?', 'Quanto tempo demora?']
     }
   };
@@ -384,18 +389,18 @@
   var IA_PAGINAS = {
     '/servicos/': {
       rotulo: 'Serviços',
-      dica: 'Aqui estão os serviços de TI que a PROXITI entrega hoje — e o piloto de IA em construção.',
-      sugestoes: ['Quanto custa a TI gerenciada?', 'O que inclui a base?', 'O que é o piloto de IA?']
+      dica: 'Aqui estão os pacotes guiados da PROXITI — e o piloto de IA em construção.',
+      sugestoes: ['Quanto custa o acompanhamento?', 'O que inclui o Raio-X?', 'O que é o piloto de IA?']
     },
     '/atendimento/': {
       rotulo: 'Atendimento',
-      dica: 'Aqui você vê a demonstração do piloto de IA, abre um chamado de suporte ou entra na Minha PROXITI.',
+      dica: 'Aqui você vê a demonstração do piloto de IA, abre um chamado ou entra na Minha PROXITI.',
       sugestoes: ['Quero ver a demonstração', 'Como abro um chamado?', 'Qual o telefone?']
     },
     '/simulador/': {
       rotulo: 'Simulador',
       dica: 'O simulador mostra quanto o tempo perdido custa por mês, com os seus números — sem prometer economia.',
-      sugestoes: ['Quanto custa tudo?', 'O que é o piloto de IA?', 'Quero o diagnóstico grátis']
+      sugestoes: ['Quanto custa tudo?', 'O que é o piloto de IA?', 'Quero a triagem grátis']
     },
     '/duvidas/': {
       rotulo: 'Dúvidas',
