@@ -29,7 +29,8 @@ const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
 assert.equal(new Set(ids).size,ids.length,"ID duplicado na área do cliente");
 const dynamic=new Set(["customer-request-dialog","customer-request-form","customer-request-subject",
  "customer-request-description","customer-request-privacy",
- "customer-request-cancel","customer-request-device"]);
+ "customer-request-cancel","customer-request-device","customer-request-type",
+ "customer-request-forecast"]);
 for(const match of js.matchAll(/\bel\(["']([^"']+)["']\)/g))
  assert(ids.includes(match[1])||dynamic.has(match[1]),
   "ID referenciado no JS mas ausente na página: "+match[1]);
@@ -167,7 +168,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261222-3')&&
+ html.includes('minha-proxiti.js?v=20261222-4')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -185,7 +186,7 @@ assert((html.match(/data-customer-view="/g)||[]).length===6&&
  dashboardNav.includes('proxiti-customer-sidebar-v2')&&
  dashboardNav.includes('aria-expanded')&&
  js.includes('function renderHome()')&&
- js.includes('priority.status==="waiting_customer"')&&
+ js.includes('ticketState(priority)')&&js.includes('state.waiting==="customer"')&&
  js.includes('heroAction.onclick=()=>showView("tickets")')&&
  js.includes('nextAction.onclick=()=>void openTicket(priority.id)'),
  "O painel precisa refletir chamados reais, atalhos válidos e navegação acessível");
@@ -225,7 +226,7 @@ assert(html.includes('class="customer-profile-layout"')&&
  "O perfil deve aproveitar a tela, o rodapé alinhar ao shell e os cartões não podem criar vazios artificiais");
 assert(js.includes('"Cadastrar equipamento "')&&
  js.includes('el("customer-device-label").focus()')&&
- js.includes('"ORGANIZE SEU ESPAÇO"')&&
+ js.includes('"COMECE PELA TRIAGEM GRATUITA"')&&js.includes('"Ver equipamentos "')&&
  !js.includes('nextAction.onclick=devices?()=>showView("equipment"):formRequest'),
  "O início sem chamados deve orientar uma ação diferente do CTA de suporte já presente");
 assert(portal.includes("auth-slider-track")&&portal.includes("min-height:540px")&&
@@ -242,7 +243,7 @@ assert(!centralLogin.includes("#customer-auth.auth-shell")&&
  !centralLogin.includes("height:690px"),
  "O login central não pode redefinir a geometria do auth-shell");
 assert(html.includes('id="customer-new-ticket" type="button" class="primary" data-open-customer-request')&&
- (html.match(/data-ticket-filter="/g)||[]).length===4&&
+ (html.match(/data-ticket-filter="/g)||[]).length===5&&
  html.includes('data-ticket-filter="waiting"')&&
  (html.match(/data-metric-view="/g)||[]).length===3&&
  html.includes('data-metric-view="open"')&&
@@ -255,7 +256,7 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
  js.includes('ticketFilter==="waiting"')&&
  js.includes("ticketFilter=\"open\""),
  "Novo chamado global, filtros de atendimentos, métricas clicáveis e equipamento no chamado precisam existir sem novo RPC");
-assert(html.includes('minha-proxiti-v5.css?v=20261222-3')&&
+assert(html.includes('minha-proxiti-v5.css?v=20261222-4')&&
  html.includes('minha-proxiti-theme.js?v=20261208-1')&&
  html.includes('family=Space+Grotesk:wght@500;600;700')&&
  v5css.includes('--font-display:"Space Grotesk"')&&
@@ -370,7 +371,7 @@ assert(js.includes("detectSessionInUrl:true")&&
  js.includes("authReturn.hasSession")&&
  js.includes("db.auth.exchangeCodeForSession(authReturn.code)")&&
  js.includes("cleanAuthUrl()")&&
- js.includes("Este link de acesso expirou ou já foi usado")&&
+ js.includes("Este link de acesso expirou (vale por 1 hora a partir do pedido) ou já foi usado")&&
  js.includes("Peça um link novo abaixo ou entre com a sua senha")&&
  js.includes("(41) 8823-5598"),
  "Retorno do link precisa entrar, limpar a URL e tratar link expirado");
@@ -517,3 +518,78 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    "Lote 1B: conforto.css sem a liberação do portal: "+required);
  console.log("PASS: lote 1B — portal sem rolagem interna no cadastro/confirmação.");
 }
+
+/* Lote 3 cliente/painel (2026-12-22): próximo passo com dono/data,
+   aguardando você/PROXITI desde quando, jornada com etapa/preço,
+   status derivado da conversa, o que falta, tipo+previsão no novo
+   chamado, equipamentos tipo+apelido, avaliação só após resolução,
+   aviso de e-mail onde importa e link direto com validade exata. */
+assert(js.includes('waiting_customer:"Aguardando você"')&&
+ js.includes('"Aguardando PROXITI"')&&
+ html.includes('data-ticket-filter="waiting_proxiti"')&&
+ js.includes('ticketFilter==="waiting_proxiti"')&&
+ js.includes("desde \"+fmt(state.since)")&&
+ js.includes("dono: \"+state.owner"),
+ "Painel precisa dizer aguardando você/PROXITI, desde quando e quem é o dono");
+assert(js.includes("function ticketState(t)")&&
+ js.includes("function addBusinessDays(value,days)")&&
+ js.includes("previsão até \"+fmtDay(due)")&&
+ js.includes("essa data já passou; cobre pelo WhatsApp (41) 8823-5598")&&
+ js.includes("se responder hoje"),
+ "Previsão com data em dias úteis, inclusive atraso declarado");
+assert(js.includes('raiox:{id:"raiox",label:"Raio-X Digital Guiado",price:"R$ 149"')&&
+ js.includes('acompanhamento:{id:"acompanhamento",label:"Acompanhamento Mensal",price:"R$ 249/mês"')&&
+ js.includes('casa:{id:"casa",label:"Casa Organizada",price:"R$ 99"')&&
+ js.includes('triagem:{id:"triagem",label:"Triagem gratuita",price:"sem custo"')&&
+ html.includes('id="customer-next-journey"')&&
+ html.includes('id="customer-schedule-stage"')&&
+ js.includes("Etapa atual: "),
+ "Jornada conectada à oferta com etapa, preço e ação seguinte");
+assert(!js.includes('new:"Novo"')&&
+ js.includes("O servidor ainda marca este chamado como novo, mas já há resposta do Humberto")&&
+ js.includes("vale a conversa, não o rótulo antigo")&&
+ js.includes("async function enrichOpenTickets()"),
+ "Chamado antigo com resposta não mostra Novo cru: status derivado da conversa");
+assert(js.includes("O que falta para as informações ficarem completas:")&&
+ js.includes("evidência para conferir: print ou foto sem senha")&&
+ js.includes("seu aceite ou recusa da proposta #")&&
+ html.includes("“Informações completas” não é condição vaga"),
+ "Previsão lista o que falta: resposta, evidência ou aceite");
+assert(js.includes('id="customer-request-type"')&&
+ js.includes('id="customer-request-forecast"')&&
+ js.includes("Previsão antes de enviar: ")&&
+ js.includes('duvida:{label:"Dúvida"')&&
+ js.includes('"Tipo: "+type.label'),
+ "Novo chamado com tipo e previsão em dias úteis antes de enviar");
+assert(html.indexOf('id="customer-device-category"')<
+ html.indexOf('id="customer-device-label"')&&
+ html.indexOf('id="customer-device-label"')<
+ html.indexOf('id="customer-device-advanced"')&&
+ html.includes("Tipo do equipamento")&&html.includes("Só <strong>tipo e apelido</strong> bastam")&&
+ html.includes("Detalhes opcionais (marca, modelo, observações)")&&
+ js.includes("DEVICE_TYPES[device.category]"),
+ "Equipamentos enxutos: tipo + apelido principais, resto opcional");
+assert(html.includes('id="customer-rating-empty"')&&
+ html.includes('id="customer-rating-form" class="customer-form" hidden')&&
+ html.includes("A avaliação só libera depois que um atendimento for marcado como resolvido ou encerrado")&&
+ js.includes('el("customer-rating-form").hidden=!eligible.length')&&
+ js.includes("A avaliação só libera depois que o atendimento for resolvido ou encerrado."),
+ "Avaliação só após resolução, nunca prematura");
+assert((html.match(/Avisos automáticos por e-mail ainda não estão ligados/g)||[]).length>=4&&
+ js.includes("Avisos automáticos por e-mail ainda não estão ligados: sua decisão fica registrada")&&
+ js.includes("Avisos automáticos por e-mail ainda não estão ligados: depois de enviar"),
+ "Aviso de e-mail desligado onde importa, não só no perfil");
+assert(html.includes("O link vale por 1 hora a partir do pedido e só funciona uma vez")&&
+ html.includes("Não precisa ser o mesmo navegador nem o mesmo aparelho")&&
+ html.includes("Se o link expirar ou já tiver sido usado, peça um novo aqui")&&
+ js.includes("Ele vale por 1 hora a partir deste pedido (até cerca de ")&&
+ js.includes("pode abrir em outro navegador ou aparelho")&&
+ !html.includes("O link vale por pouco tempo"),
+ "Link direto com validade exata, outro aparelho permitido e caminho se expirar");
+assert(v5css.includes(".customer-ticket-state{")&&
+ v5css.includes(".customer-journey{")&&
+ v5css.includes(".customer-request-forecast{")&&
+ v5css.includes(".customer-device-advanced{")&&
+ v5css.includes("@media(max-width:420px)"),
+ "Lote 3 com CSS próprio desktop/mobile, sem poluição");
+console.log("PASS: lote 3 cliente/painel — dono/data, aguardando, jornada, derivado, falta, tipo/previsão, equipamentos, avaliação, e-mail, link 1h.");
