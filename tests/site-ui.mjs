@@ -99,7 +99,7 @@ assert(requests.includes('String(data.get("empresa")||"Não informada")')&&
   "O payload B2B deve incluir empresa, estações e necessidade principal.");
 assert(home.includes('href="/atendimento/?chat=1" data-open-chat'), "O botão de chat precisa ter um destino funcional sem JavaScript.");
 assert(home.includes('id="precos"')&&home.includes("Plano Essencial")===false);
-for(const required of ['name="empresa"','name="cargo"','1-5','6-15','16-30','30+','Backup/Segurança','Computadores lentos/travando','Acessos e senhas desorganizados','Quero organizar minha infraestrutura'])
+for(const required of ['name="empresa"','name="cargo"','1-5','6-15','16-30','30+','Backup e segurança','Computador lento ou travando','Acessos e senhas desorganizados','Quero organizar tudo'])
  assert(home.includes(required),"Página inicial: conteúdo B2B ausente: "+required);
 assert(!/Residências|Residencial|uso pessoal|atendimento em domicílio/i.test(home),"Página inicial ainda apresenta oferta B2C/residencial.");
 assert(!home.includes("/produtos/"),"Página inicial ainda aponta para produtos B2C.");
@@ -128,8 +128,8 @@ assert(duvidas.includes('data-release="2026-12-07.6"'),
   "Dúvidas deve declarar data-release 2026-12-07.6.");
 /* Formulário Empresa/Casa aprovado por Humberto em 2026-12-06 (opção A): rótulos
    de casa, campo de computadores visível para Casa, opção de Wi-Fi. */
-assert(home.includes("Wi-Fi caindo / sinal fraco"),"Página inicial: opção de Wi-Fi ausente no campo de necessidade principal.");
-for(const label of ['data-label-casa="Seu nome"','data-label-casa="E-mail"','data-label-casa="Telefone"','data-label-casa="Quantos computadores em casa"','data-label-casa="O que está acontecendo"','data-label-casa="O quanto isso atrapalha"','data-label-casa="Contexto"'])
+assert(home.includes("Wi-Fi fraco ou caindo"),"Página inicial: opção de Wi-Fi ausente no campo de necessidade principal.");
+for(const label of ['data-label-casa="Seu nome"','data-label-casa="E-mail"','data-label-casa="Telefone"','data-label-casa="Quantos computadores em casa"','data-label-casa="O que você quer organizar"','data-label-casa="O quanto isso atrapalha"','data-label-casa="Contexto"'])
   assert(home.includes(label),"Página inicial: rótulo de casa ausente: "+label);
 assert(!home.includes('<div class="field" data-publico="empresa"><label for="equipamento"'),"Página inicial: campo de computadores não pode ficar oculto para Casa.");
 /* Correção 2026-12-06 (teste interativo): campos [data-publico="empresa"]
@@ -143,7 +143,7 @@ assert(styleCss.includes(".field.field-hidden{display:none!important}"),
   "style.css deve esconder .field.field-hidden.");
 assert(requests.includes('el.classList.toggle("field-hidden",casa)'),
   "site-requests.js deve alternar a classe field-hidden conforme Empresa/Casa.");
-assert(home.includes('site-requests.js?v=20261221-2'),
+assert(home.includes('site-requests.js?v=20261222-1'),
   "Home deve carregar site-requests.js com cache-busting (evita JS antigo em cache).");
 assert(home.includes('data-release="2026-12-07.6"'),
   "Home deve declarar data-release 2026-12-07.6 (rolagem nativa).");
@@ -403,7 +403,7 @@ assert(home.includes('id="ia"'),
    como linha curta (sem teste e sem prazo prometido) e contato reescrito.
    Exemplos com "o que o dono percebe no 1º mês" foram removidos: nada
    daquilo foi observado nem entregue. */
-assert(home.includes("Organização digital guiada para pequenas empresas e usuários domésticos em Curitiba"),
+assert(home.includes("Organização digital guiada em Curitiba — para pequenas empresas e para casa"),
   "Versão honesta 2026-12-07.5: kicker do hero com o posicionamento novo.");
 assert(home.includes("Você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra no seu computador."),
   "Versão honesta 2026-12-07.5: texto do hero com o posicionamento novo.");
@@ -515,7 +515,7 @@ console.log("PROXITI: reestruturação total 2026-12-07.3 — site inteiro + dem
    tema escuro sem grade, assistente compacto no celular, demo compacta no
    PC, grids sem buraco, segmentos, em casa com passos, preços com destaque,
    seletor Empresa/Casa em cards e rodapé com hierarquia. */
-assert(home.includes('id="segmentos"') && home.includes('Quem perde tempo com o repetitivo.'),
+assert(home.includes('id="segmentos"') && home.includes('Para quem a desorganização custa caro.'),
   "V5.1: home deve ter a seção de segmentos.");
 for (const seg of ["Clínicas e odontologia","Advocacia","Imobiliárias e corretores",
   "Minimercados","Salões e estética","Restaurantes","Escolas e creches","Oficinas","E-commerce de bairro"])
@@ -633,6 +633,35 @@ console.log("PROXITI: etapa 5 — entrar sem senha, sem promessa de entrega.");
     "Formulário: confirmação da triagem com prazo em dias úteis.");
 }
 console.log("PROXITI: oferta redesenhada — formato guiado, preços novos e ausência da oferta antiga.");
+
+/* Revisão integral do texto da home (2026-12-22): frase do formato uma
+   vez só, sem CMS sobrescrevendo a home com texto antigo, sem promessa
+   de planilha e assistente/demo sem cauda de automação por segmento. */
+{
+  const FORMATO="Você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra no seu computador.";
+  assert.equal(home.split(FORMATO).length-1,1,
+    "Home: frase do formato deve aparecer uma vez (hero), sem repetição por seção.");
+  assert(!home.includes("data-proxiti-content"),
+    "Home: CMS não pode sobrescrever textos da home (valores antigos no banco).");
+  for(const proibido of ["Nossa equipe analisará","Atendimento mediante solicitação",
+    "Mediante contato","planilha do simulador","Quem perde tempo com o repetitivo",
+    "automações de processos repetitivos","vendas, agenda e atendimento em um só lugar"])
+    assert(!home.includes(proibido),"Home: resíduo da oferta antiga: "+proibido);
+  assert(home.includes("(41) 8823-5598")&&home.includes("wa.me/554188235598"),
+    "Home: telefone/WhatsApp oficiais presentes.");
+  assert(home.includes("Piloto em construção")&&home.includes("sem preço, sem prazo e sem venda"),
+    "Home: piloto declarado sem preço, prazo ou venda.");
+  const futuroHome=read("assets/js/futuro.js"),demoHome=read("assets/js/agente-demo.js");
+  assert(!futuroHome.includes("fazem parte do piloto")&&!futuroHome.includes("faz parte do piloto")&&
+    !futuroHome.includes("O que você quer resolver")&&!futuroHome.includes("pede a planilha")&&
+    !futuroHome.includes("Atendimento mediante solicitação"),
+    "Assistente: sem cauda de automação por segmento, planilha ou atendimento mediante solicitação.");
+  assert(demoHome.includes("Piloto em construção, sem preço, sem prazo e sem venda")&&
+    demoHome.includes("demonstração roteirizada")&&!demoHome.includes("responde na hora"),
+    "Demo: piloto declarado e sem promessa de resposta imediata.");
+  console.log("PROXITI: revisão integral do texto da home (2026-12-22).");
+}
+
 
 /* Etapa 6 — canal da evidência sem promessa: enquanto o anexo no
    portal não estiver liberado na conta, o caminho declarado é o

@@ -45,7 +45,7 @@
   };
 
   var MENSAGEM_ABERTURA =
-    'Olá! Eu sou o agente da Clínica Sorriso. Posso informar horários, ' +
+    'Olá! Eu sou o agente da Clínica Sorriso (fictícia, só nesta demonstração). Posso informar horários, ' +
     'atender emergências, confirmar ou remarcar consultas. ' +
     'Escreva sua mensagem ou toque em uma sugestão abaixo.';
 
@@ -348,8 +348,8 @@
 
     /* Aviso de demonstração — sempre visível. */
     var aviso = el('p', 'agente-demo-aviso',
-      'DEMONSTRAÇÃO · A Clínica Sorriso é fictícia e existe só para mostrar o agente funcionando. ' +
-      'Isto não é o atendimento real da PROXITI.');
+      'DEMONSTRAÇÃO · Piloto em construção, sem preço, sem prazo e sem venda. A Clínica Sorriso ' +
+      'é fictícia e isto não é o atendimento real da PROXITI.');
     raiz.appendChild(aviso);
 
     /* Cabeçalho do chat. */
@@ -362,7 +362,7 @@
     var ponto = el('span', 'agente-demo-ponto-online');
     ponto.setAttribute('aria-hidden', 'true');
     status.appendChild(ponto);
-    status.appendChild(document.createTextNode(' online — responde na hora'));
+    status.appendChild(document.createTextNode(' demonstração roteirizada'));
     cabecalhoTexto.appendChild(status);
     cabecalho.appendChild(avatar);
     cabecalho.appendChild(cabecalhoTexto);
@@ -371,9 +371,9 @@
 
     /* Linha de apresentação (efeito de digitação via efeitos-ia.js). */
     var intro = el('p', 'agente-demo-intro efeito-digitacao',
-      'Veja o agente trabalhando: pergunte, remarque, confirme — ele responde sozinho.');
+      'Veja a ideia funcionando: pergunte, remarque, confirme — na demonstração, ele responde sozinho.');
     intro.setAttribute('data-texto-digitacao',
-      'Veja o agente trabalhando: pergunte, remarque, confirme — ele responde sozinho.');
+      'Veja a ideia funcionando: pergunte, remarque, confirme — na demonstração, ele responde sozinho.');
     raiz.appendChild(intro);
 
     /* Faixa de fluxo da automação: mensagem → resposta → registro. */
