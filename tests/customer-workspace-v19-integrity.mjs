@@ -332,3 +332,13 @@ assert(js.includes("result.email_confirmation_required")&&
  html.includes("(41) 8823-5598"),
  "Sem sessão, o portal precisa pedir a confirmação do e-mail e oferecer reenvio");
 console.log("PASS: etapa 3 — aceite com timestamp/versão e confirmação de e-mail nos dois mundos.");
+
+/* Etapa 4 — notificações: preferência de canal já é salva no perfil, mas
+   aviso automático por e-mail ainda não existe; as confirmações do portal
+   dizem isso em vez de prometer e-mail. */
+assert(js.includes("Ainda não há aviso automático por e-mail")&&
+ js.includes("Sem aviso automático por e-mail por enquanto")&&
+ js.includes("p_channel:el(\"customer-profile-channel\").value")&&
+ html.includes("Avisos automáticos por e-mail ainda não estão ligados"),
+ "Portal precisa salvar o canal preferido sem prometer aviso automático");
+console.log("PASS: etapa 4 — canal preferido salvo, sem promessa de notificação.");

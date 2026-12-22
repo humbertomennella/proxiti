@@ -71,7 +71,7 @@
         try{stash.setItem("proxiti_ticket_"+result.id,JSON.stringify({token:result.access_token,savedAt:Date.now()}));}
         catch{ /* O registro remoto não deve falhar por restrições de armazenamento local. */ }
       }
-      tell("Solicitação "+(isCasa?"para casa":"comercial")+" registrada — chamado #"+result.reference+". Guarde esse número. Quem responde é o Humberto, sozinho: ele trabalha em outro turno das 13h às 21h50 (folgas quarta e sexta). Mensagem enviada de manhã costuma ter retorno no mesmo dia; durante o turno, o retorno vem no próximo período fora dele. Para agilizar, continue no WhatsApp, o canal principal:");
+      tell("Solicitação "+(isCasa?"para casa":"comercial")+" registrada — chamado #"+result.reference+". Guarde esse número: ainda não enviamos confirmação nem aviso por e-mail, então acompanhe pelo WhatsApp ou pelo portal Minha PROXITI. Quem responde é o Humberto, sozinho: ele trabalha em outro turno das 13h às 21h50 (folgas quarta e sexta). Mensagem enviada de manhã costuma ter retorno no mesmo dia; durante o turno, o retorno vem no próximo período fora dele. Para agilizar, continue no WhatsApp, o canal principal:");
       const commercialMessage=isCasa?[
         "Olá! Solicitei uma avaliação inicial de TI da Proxiti para minha casa.",
         "Responsável: "+String(data.get("nome")||""),

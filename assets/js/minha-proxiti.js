@@ -815,7 +815,7 @@ el("customer-schedule-form").addEventListener("submit",async event=>{
    p_modality:el("customer-schedule-modality").value,p_note:el("customer-schedule-note").value}));
   event.currentTarget.reset();initSchedulePicker();
   await reload("Solicitação de horário enviada para "+fmtSchedule(at)+
-   " (Curitiba). Ainda não é reserva garantida: o Humberto confirma depois.");
+   " (Curitiba). Ainda não é reserva garantida: o Humberto confirma depois. Sem aviso automático por e-mail por enquanto — confira a confirmação aqui ou no WhatsApp.");
   showView("schedule");
  }catch(e){notify(err(e),true,"customer-schedule-status");notify(err(e),true);}
  finally{setBusy(false);}
@@ -898,7 +898,7 @@ requestForm.addEventListener("submit",async event=>{
   try{localStorage.setItem("proxiti_ticket_"+r.id,JSON.stringify({
     token:r.access_token,savedAt:Date.now()}));}catch{}
   requestForm.reset();requestSection.hidden=true;
-  await reload("Chamado #"+r.reference+" registrado. A triagem já pode começar.");
+  await reload("Chamado #"+r.reference+" registrado. A triagem já pode começar. Ainda não há aviso automático por e-mail: acompanhe por aqui ou pelo WhatsApp.");
   showView("tickets");void openTicket(r.id);
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });
