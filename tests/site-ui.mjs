@@ -757,3 +757,27 @@ console.log("PROXITI: oferta redesenhada — formato guiado, preços novos e aus
    assert(priv8.includes(required),"Etapa 8: privacidade sem a verdade nova: "+required);
   console.log("PROXITI: etapa 8 — calculadora local, contador agregado próprio e privacidade atualizada.");
 }
+
+/* Etapa visual conforto (2026-12-22): camada única carregada por último
+   em site, atendimento e portal — cantos redondos numa escala só,
+   grafite sem neon, leitura com respiro, toque ≥48px, nada piscando. */
+{
+  const conforto=read("assets/css/conforto.css");
+  assert.equal((conforto.match(/{/g)||[]).length,(conforto.match(/}/g)||[]).length,
+    "conforto.css possui CSS incompleto.");
+  for(const page of [...pages,"minha-proxiti/index.html"]){
+    const html=read(page);
+    const idx=html.indexOf("/assets/css/conforto.css?v=20261222-1");
+    assert(idx>0,page+" não carrega a camada de conforto.");
+    const cssLinks=[...html.matchAll(/href="[^"]+\.css[^"]*"/g)].map(m=>m.index);
+    assert(idx-6===Math.max(...cssLinks),page+": conforto.css precisa ser o último CSS.");
+  }
+  for(const required of ["--cf-r-lg:24px","--cf-r-xl:32px","--paper:#0e131c",
+    "--muted:#a8b8d0","font-size:1.0625rem","min-height:52px",
+    "@media (max-width:760px)","prefers-reduced-motion:reduce",
+    ".futuro-progress{display:none}","overflow-x:clip"])
+   assert(conforto.includes(required),"conforto.css sem: "+required);
+  assert(!/animation:[^;]*infinite/.test(conforto),
+    "conforto.css não pode introduzir animação infinita.");
+  console.log("PROXITI: etapa visual conforto — camada única por último, grafite calmo, cantos redondos, toque grande.");
+}
