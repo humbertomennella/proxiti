@@ -486,7 +486,7 @@ assert(read("404.html").includes("demonstração do piloto"),
   "Versão honesta 2026-12-07.5: 404 sem o novo posicionamento.");
 assert(sitemap.includes("<loc>https://proxiti.com.br/duvidas/</loc><lastmod>2026-12-07</lastmod>")&&
   sitemap.includes("<loc>https://proxiti.com.br/simulador/</loc><lastmod>2026-12-07</lastmod>")&&
-  sitemap.includes("<loc>https://proxiti.com.br/privacidade/</loc><lastmod>2026-12-07</lastmod>")&&
+  sitemap.includes("<loc>https://proxiti.com.br/privacidade/</loc><lastmod>2026-12-21</lastmod>")&&
   sitemap.includes("<loc>https://proxiti.com.br/termos/</loc><lastmod>2026-12-07</lastmod>")&&
   sitemap.includes("<loc>https://proxiti.com.br/contato-seguranca/</loc><lastmod>2026-12-07</lastmod>"),
   "Sitemap: lastmod das páginas reestruturadas deve ser 2026-12-07.");
@@ -554,3 +554,15 @@ assert(futuroJs.includes("segmentos: {") && futuroJs.includes("advocacia") &&
 assert.equal((futuroCss.match(/{/g)||[]).length,(futuroCss.match(/}/g)||[]).length,
   "futuro.css V5.1 possui CSS incompleto.");
 console.log("PROXITI: correção visual V5.1 2026-12-07.5 — 11 pontos do feedback.");
+
+/* Etapa 3 — privacidade: aceite registrado (data/hora/versão) e confirmação
+   de e-mail ditos na política, sem juridiquês; versão atual datada. */
+const priv3=read("privacidade/index.html");
+for(const required of [
+  "esse aceite fica registrado com data, hora e a versão aceita",
+  "podemos enviar um link de confirmação",
+  "o acesso só é liberado depois do clique no link",
+  "Versão atual: 21 de dezembro de 2026",
+  "(41) 8823-5598"])
+ assert(priv3.includes(required),"Etapa 3: privacidade sem registro do aceite/confirmação: "+required);
+console.log("PROXITI: etapa 3 — aceite registrado e confirmação de e-mail na política.");
