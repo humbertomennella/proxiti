@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261221-1')&&
+ html.includes('minha-proxiti.js?v=20261221-2')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -255,7 +255,7 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
  js.includes('ticketFilter==="waiting"')&&
  js.includes("ticketFilter=\"open\""),
  "Novo chamado global, filtros de atendimentos, métricas clicáveis e equipamento no chamado precisam existir sem novo RPC");
-assert(html.includes('minha-proxiti-v5.css?v=20261208-1')&&
+assert(html.includes('minha-proxiti-v5.css?v=20261221-2')&&
  html.includes('minha-proxiti-theme.js?v=20261208-1')&&
  html.includes('family=Space+Grotesk:wght@500;600;700')&&
  v5css.includes('--font-display:"Space Grotesk"')&&
@@ -285,3 +285,26 @@ assert(theme.includes("proxiti-theme-v5")&&
  redesign.includes('html[data-theme="dark"]'),
  "O tema escuro precisa ser o padrão e acompanhar a preferência do site na mesma chave");
 console.log("PASS: Minha PROXITI V19, login separado, seis páginas, chat sem login e rotas protegidas.");
+
+/* Etapa 2 — agendamento realista: dia + slots, janelas do turno/folgas,
+   solicitação (não reserva) e urgência no WhatsApp. Sem datetime-local cru. */
+assert(html.includes('id="customer-schedule-date" type="date"')&&
+ !html.includes('id="customer-schedule-date" type="datetime-local"')&&
+ html.includes('id="customer-schedule-slots"')&&
+ html.includes('id="customer-schedule-window"')&&
+ html.includes('id="customer-schedule-status"')&&
+ html.includes("solicitação de horário")&&
+ html.includes("não uma reserva garantida")&&
+ html.includes("manhãs das 8h às 12h")&&
+ html.includes("das 8h às 18h")&&
+ html.includes("wa.me/554188235598")&&html.includes("(41) 8823-5598")&&
+ js.includes('SCHEDULE_TZ="America/Sao_Paulo"')&&
+ js.includes("scheduleWindow")&&js.includes("scheduleError")&&
+ js.includes("Esse horário já passou")&&
+ js.includes("proxiti_customer_schedule")&&
+ v5css.includes(".customer-schedule-slots button")&&
+ v5css.includes("min-height:48px"),
+ "Agendamento precisa oferecer só as janelas reais, em slots, como solicitação");
+assert(home.includes("manhãs das 8h às 12h")&&home.includes("das 8h às 18h")&&
+ chat.includes("manhãs das 8h às 12h")&&chat.includes("das 8h às 18h"),
+ "Janelas de agendamento também fora do portal (home e atendimento)");

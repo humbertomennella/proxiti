@@ -158,3 +158,20 @@ html[data-theme="light"] .customer-support-popover-head strong span{color:var(--
  background:color-mix(in srgb,var(--surface) 92%,transparent);
  backdrop-filter:blur(12px);
 }
+
+/* Agendamento realista: dia + horários em botões grandes de toque. */
+.customer-schedule-field{display:grid;gap:8px}
+.customer-schedule-field>span{font-size:.81rem;font-weight:680;color:var(--text)}
+.customer-schedule-slots{display:flex;flex-wrap:wrap;gap:8px}
+.customer-schedule-slots button{
+ min-height:48px;min-width:68px;padding:10px 14px;border-radius:10px;
+ border:1px solid var(--control-border);background:var(--control);
+ color:var(--text);font-weight:750;
+}
+.customer-schedule-slots button:hover:not(:disabled){border-color:var(--blue)}
+.customer-schedule-slots button[aria-pressed="true"]{
+ background:var(--neon);border-color:var(--neon);color:#05070d;
+}
+html[data-theme="light"] .customer-schedule-slots button[aria-pressed="true"]{color:#fff}
+.customer-schedule-slots button:disabled{opacity:.45}
+#customer-schedule-status{margin:0}

@@ -582,10 +582,27 @@ try{
  await page.click('[data-customer-shortcut="schedule"]');
  assert.equal(await page.locator('[data-customer-panel="schedule"]').isVisible(),true);
  await page.selectOption("#customer-schedule-ticket","55555555-5555-4555-8555-555555555555");
- const tomorrow=new Date(Date.now()+5*86400000);
- const local=tomorrow.getFullYear()+"-"+String(tomorrow.getMonth()+1).padStart(2,"0")+
-  "-"+String(tomorrow.getDate()).padStart(2,"0")+"T15:00";
- await page.fill("#customer-schedule-date",local);
+ /* Etapa 2: dia + slot dentro da janela real (turno 8h–12h, folga qua/sex
+    8h–18h, Curitiba). Sem slot, o envio é recusado na tela. */
+ await page.click("#customer-schedule-form button[type=submit]");
+ assert.equal(await page.evaluate(()=>window.__customerFixture.schedule.length),0,
+  "Sem horário escolhido, nenhuma solicitação pode ser enviada");
+ assert((await page.textContent("#customer-schedule-status")).includes("Escolha um dia"),
+  "A recusa sem slot precisa ser explicada na tela");
+ const spDay=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",
+  year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()+5*86400000));
+ await page.fill("#customer-schedule-date",spDay);
+ await page.dispatchEvent("#customer-schedule-date","change");
+ const slotHours=await page.evaluate(()=>
+  [...document.querySelectorAll("#customer-schedule-slots button")]
+   .map(b=>Number(b.dataset.scheduleHour)));
+ const weekday=new Date(spDay+"T12:00:00Z").getUTCDay();
+ const expectedHours=(weekday===3||weekday===5)?[8,9,10,11,12,13,14,15,16,17]:[8,9,10,11];
+ assert.deepEqual(slotHours,expectedHours,
+  "Slots devem ser só os da janela real do dia: "+JSON.stringify(slotHours));
+ assert((await page.textContent("#customer-schedule-window")).includes("solicitação"),
+  "A janela precisa deixar claro que é solicitação, não reserva");
+ await page.click('#customer-schedule-slots button[data-schedule-hour="9"]');
  await page.click("#customer-schedule-form button[type=submit]");
  await page.waitForFunction(()=>window.__customerFixture.schedule.length===1);
  assert((await page.textContent("#customer-schedule-list")).includes("Aguardando confirmação"));
