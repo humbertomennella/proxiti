@@ -36,7 +36,7 @@
     if(!form.reportValidity())return;
     const stash=storage();
     const data=new FormData(form),send=form.querySelector('button[type="submit"]');
-    if(!cfg?.url||!cfg?.publishableKey){tell("Sistema temporariamente indisponível. Entre em contato por e-mail.");return;}
+    if(!cfg?.url||!cfg?.publishableKey){tell("Sistema temporariamente indisponível. Chame no WhatsApp (41) 8823-5598.");return;}
     const isCasa=String(data.get("publico")||"empresa")==="casa";
     const body={
       action:"create",source:"form",
@@ -71,7 +71,7 @@
         try{stash.setItem("proxiti_ticket_"+result.id,JSON.stringify({token:result.access_token,savedAt:Date.now()}));}
         catch{ /* O registro remoto não deve falhar por restrições de armazenamento local. */ }
       }
-      tell("Pedido de triagem gratuita registrado — chamado #"+result.reference+". Guarde esse número: ainda não enviamos confirmação nem aviso por e-mail, então acompanhe pelo WhatsApp ou pelo portal Minha PROXITI. O mini-mapa de 1 página chega em até 2 dias úteis (fazemos até 3 triagens gratuitas por semana; se a semana lotar, avisamos e o pedido entra na fila da semana seguinte). Ninguém entra no seu computador e nunca pedimos sua senha. Para agilizar, continue no WhatsApp:");
+      tell("Pedido registrado — chamado #"+result.reference+". Guarde esse número: ainda não enviamos confirmação nem aviso por e-mail. O mini-mapa de 1 página chega em até 2 dias úteis (até 3 triagens por semana; se lotar, avisamos e o pedido entra na fila). Nunca pedimos sua senha. Para agilizar, continue no WhatsApp:");
       const commercialMessage=isCasa?[
         "Olá! Pedi a triagem gratuita assíncrona da PROXITI para minha casa.",
         "Responsável: "+String(data.get("nome")||""),
@@ -98,7 +98,7 @@
       form.reset();updatePublico();
     }catch(error){
       tell((error.message||"Falha de conexão.")+
-        " Se necessário, utilize o e-mail de contato exibido no rodapé.");
+        " Se necessário, chame no WhatsApp (41) 8823-5598.");
     }finally{send.disabled=false;}
   });
 })();

@@ -190,7 +190,7 @@
     'Oi, eu sou a assistente da PROXITI — um atendimento automático com ' +
     'respostas prontas do site, não uma inteligência artificial. Pergunta ' +
     'direto, sem jargão — e sem vergonha: senha "123456" eu já vi, não vou ' +
-    'julgar. O que você quer resolver?';
+    'julgar. O que você quer organizar?';
 
   var IA_TRANSFERENCIA =
     'Isso eu não sei responder com segurança — e prefiro não inventar. ' +
@@ -203,8 +203,7 @@
         'em até 2 dias úteis; Raio-X Digital Guiado por R$ 149 (empresa até 3 estações, 50/50); ' +
         'Acompanhamento Mensal por R$ 249/mês (até 5 estações, vencimento como combinar); ' +
         'Casa Organizada por R$ 99, pagamento único. ' +
-        'Você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra ' +
-        'no seu computador. O piloto de IA no WhatsApp não tem preço — está em construção.'
+        'Você executa com guia; ninguém entra no seu computador.'
     },
     {
       chaves: ['pagamento', 'pix', 'como pago', 'pagar', 'boleto', 'cartão', 'cartao'],
@@ -222,10 +221,9 @@
     },
     {
       chaves: ['agente', 'piloto', 'ia', 'inteligencia artificial', 'automacao', 'automação', 'fluxo'],
-      resposta: 'O agente de IA no WhatsApp e as automações ainda estão em construção como piloto — ' +
-        'não há preço, prazo nem venda por enquanto, e nenhum teste de 7 dias foi executado. ' +
-        'O que existe hoje é uma demonstração roteirizada no topo da página inicial, com uma ' +
-        'clínica fictícia. Quer acompanhar? Entra na lista de interesse pelo WhatsApp.'
+      resposta: 'O agente de IA no WhatsApp é um piloto em construção — sem preço, sem prazo ' +
+        'e sem venda por enquanto. Hoje existe só a demonstração roteirizada no topo da página ' +
+        'inicial, com uma clínica fictícia. Quer acompanhar? Entra na lista de interesse pelo WhatsApp.'
     },
     {
       chaves: ['acompanhamento', 'mensalidade', 'mensal', 'monitoramento', 'backup', 'ti gerenciada', 'suporte'],
@@ -264,8 +262,7 @@
     {
       chaves: ['clinica', 'clínica', 'odontologia', 'dentista'],
       resposta: 'Para clínica odontológica, a PROXITI organiza com guia: backup conferido por evidência, ' +
-        'acessos organizados e atualizações em dia, com relatório assinado. Agente no WhatsApp e ' +
-        'confirmação automática fazem parte do piloto em construção — sem preço e sem prazo por enquanto.'
+        'acessos organizados e atualizações em dia, com relatório assinado pelo Humberto.'
     },
     {
       chaves: ['contabilidade', 'contador', 'contabil', 'certidao', 'certidão'],
@@ -276,47 +273,42 @@
     {
       chaves: ['minimercado', 'mercado', 'mercadinho', 'pdv', 'estoque'],
       resposta: 'Para minimercado, a PROXITI organiza com guia: backup dos dados conferido por evidência e ' +
-        'acessos organizados. PDV parado é urgência e fica fora, com indicação de técnico local. Pedido estruturado e alerta de ruptura fazem ' +
-        'parte do piloto em construção.'
+        'acessos organizados. PDV parado é urgência e fica fora, com indicação de técnico local.'
     },
     {
       chaves: ['advocacia', 'advogado', 'advogada', 'escritorio de advocacia', 'juridico'],
       resposta: 'Para advocacia, a PROXITI organiza com guia: arquivos, backup conferido e acessos ' +
-        'controlados, com plano priorizado por escrito. Triagem de mensagens e lembretes automáticos fazem ' +
-        'parte do piloto em construção.'
+        'controlados, com plano priorizado por escrito.'
     },
     {
       chaves: ['imobiliaria', 'imobiliária', 'corretor', 'corretora', 'imovel', 'imóvel', 'visita'],
       resposta: 'Para imobiliária e corretor, a PROXITI organiza com guia: acessos, arquivos e backup ' +
-        'conferido por evidência. Triagem de leads e agendamento automático fazem parte ' +
-        'do piloto em construção.'
+        'conferido por evidência.'
     },
     {
       chaves: ['salao', 'salão', 'estetica', 'estética', 'beleza', 'barbearia', 'manicure'],
       resposta: 'Para salão e estética, a PROXITI organiza com guia: backup da agenda conferido, senhas e ' +
-        '2FA organizados. Agendamento e confirmação automáticos fazem parte do piloto em construção.'
+        '2FA organizados.'
     },
     {
       chaves: ['restaurante', 'lanchonete', 'pizzaria', 'bar', 'reserva de mesa'],
       resposta: 'Para restaurante, a PROXITI organiza com guia: backup e acessos organizados e teste simples ' +
-        'de Wi-Fi guiado. Pedido estruturado e confirmação automática fazem ' +
-        'parte do piloto em construção.'
+        'de Wi-Fi guiado.'
     },
     {
       chaves: ['escola', 'creche', 'curso', 'aluno', 'pais', 'professor'],
       resposta: 'Para escola e creche, a PROXITI organiza com guia: backup dos registros conferido e acessos ' +
-        'organizados por função. Comunicação automática com os pais faz parte do piloto em construção.'
+        'organizados por função.'
     },
     {
       chaves: ['oficina', 'mecanica', 'mecânica', 'carro', 'conserto'],
       resposta: 'Para oficina, a PROXITI organiza com guia: backup dos registros conferido e inventário ' +
-        'simples de equipamentos e contas. Atualização automática de status faz parte do piloto em construção.'
+        'simples de equipamentos e contas críticas.'
     },
     {
       chaves: ['e-commerce', 'ecommerce', 'loja virtual', 'loja online', 'venda online'],
       resposta: 'Para e-commerce de bairro, a PROXITI organiza com guia: backup dos pedidos conferido, acessos ' +
-        'organizados e atualizações em dia. Pedido estruturado e aviso automático fazem parte do piloto ' +
-        'em construção.'
+        'organizados e atualizações em dia.'
     },
     {
       chaves: ['segmento', 'segmentos', 'meu segmento', 'para quem', 'quais empresas', 'nicho'],
@@ -328,13 +320,12 @@
     {
       chaves: ['simulador', 'simular', 'economia', 'payback', 'calcular', 'conta'],
       resposta: 'Tem um simulador que calcula quanto o tempo perdido custa por mês, com os seus números — ' +
-        'sem prometer economia. É a página do simulador, ligada na seção de preços. Ou pede a planilha ' +
-        'na triagem gratuita.'
+        'sem prometer economia. Ele fica ligado na seção de preços da página inicial.'
     },
     {
       chaves: ['contato', 'telefone', 'whatsapp', 'ligar', 'email', 'e-mail', 'instagram', 'falar', 'humano', 'pessoa', 'atendente de verdade'],
       resposta: 'Telefone e WhatsApp: (41) 8823-5598. E-mail: contato.proxiti@gmail.com. ' +
-        'Instagram: @proxi_ti. Atendimento mediante solicitação — chama no WhatsApp e a gente combina.'
+        'Instagram: @proxi_ti. O atendimento é assíncrono, em dias úteis — sem resposta imediata prometida.'
     },
     {
       chaves: ['horario', 'horário', 'funciona', 'abre', 'fecha', 'aberto', 'atendimento'],
@@ -345,8 +336,8 @@
     {
       chaves: ['quem', 'proxiti', 'empresa', 'voce', 'você', 'sobre'],
       resposta: 'A PROXITI é organização digital guiada em Curitiba, para pequenas empresas e para ' +
-        'casa: você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra ' +
-        'no seu computador e nunca pedimos sua senha. O piloto de IA no WhatsApp está em construção.'
+        'casa: você executa com guia, a gente confere e assina o relatório. Ninguém entra no seu ' +
+        'computador e nunca pedimos sua senha.'
     },
     {
       chaves: ['duvida', 'dúvida', 'faq', 'pergunta'],
@@ -365,7 +356,7 @@
   var IA_SECOES = {
     inicio: {
       rotulo: 'Início',
-      dica: 'Você está no começo: o resumo é — você executa com guia, a gente confere e assina o relatório. Ninguém entra no seu computador.',
+      dica: 'Resumo: você executa com guia, a gente confere e assina o relatório.',
       sugestoes: ['Quanto custa?', 'O que é o piloto de IA?', 'Quero a triagem grátis']
     },
     ia: {
@@ -375,22 +366,22 @@
     },
     segmentos: {
       rotulo: 'Segmentos',
-      dica: 'Micro e pequenas empresas em geral: clínica, advocacia, imobiliária, minimercado, salão, restaurante, escola, oficina e e-commerce de bairro. O formato guiado é o mesmo para todos.',
+      dica: 'Micro e pequenas empresas em geral. O formato guiado é o mesmo para todos.',
       sugestoes: ['E para advocacia?', 'E para salão?', 'Meu segmento não está aqui']
     },
     'em-casa': {
       rotulo: 'PROXITI em casa',
       dica: 'Em casa é o Casa Organizada: R$ 99, pacote único, com sprint guiado de 7 dias.',
-      sugestoes: ['Atendem em casa?', 'Como funciona o backup?', 'Quanto custa em casa?']
+      sugestoes: ['Como funciona em casa?', 'Como funciona o backup?', 'Quanto custa em casa?']
     },
     precos: {
       rotulo: 'Preços',
-      dica: 'Preço publicado antes da conversa. O piloto de IA ainda não tem preço.',
+      dica: 'Preço publicado antes da conversa, com escopo e prazo.',
       sugestoes: ['Quanto custa tudo?', 'Como funciona o simulador?', 'O que inclui o acompanhamento?']
     },
     contato: {
       rotulo: 'Contato',
-      dica: 'Chegou no contato: triagem gratuita assíncrona, é só preencher o formulário.',
+      dica: 'É só preencher o formulário: triagem gratuita, mini-mapa em até 2 dias úteis.',
       sugestoes: ['Como começo?', 'Qual o telefone?', 'Quanto tempo demora?']
     }
   };
