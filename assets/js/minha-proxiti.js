@@ -28,6 +28,27 @@ function updatePasswordHints(){
   node.classList.toggle("is-met",checks[node.dataset.passwordRule]===true);
 }
 const err=error=>safe(error?.message||"Não foi possível concluir a operação.",220);
+/* Privacidade e confirmação de e-mail (etapa 3): o cadastro envia o aceite
+   com data/hora e a versão da política para o servidor gravar (LGPD). Se o
+   servidor antigo recusar os campos novos, o cadastro tenta uma vez sem
+   eles — o aceite marcado (privacy_accepted) continua obrigatório.
+   Confirmação de e-mail: o cliente aceita os dois mundos. Com sessão,
+   entra direto; sem sessão (confirmação pendente), orienta a clicar no
+   link enviado e oferece reenvio, sem travar quem já tinha conta. */
+const PRIVACY_POLICY_VERSION="2026-12-21";
+const emailConfirmationPending=error=>error?.code==="email_not_confirmed"||
+ /email not confirmed/i.test(error?.message||"");
+let pendingConfirmationEmail="";
+function showEmailConfirmation(email,created=false){
+ pendingConfirmationEmail=email||pendingConfirmationEmail;
+ formMode("login");
+ if(pendingConfirmationEmail)el("customer-login-email").value=pendingConfirmationEmail;
+ el("customer-resend-confirmation").hidden=false;
+ notify((created?"Conta criada! Falta confirmar seu e-mail":"Seu e-mail ainda não foi confirmado")+
+  (pendingConfirmationEmail?": enviamos um link para "+pendingConfirmationEmail:"")+
+  ". Clique nele e depois entre aqui. Não achou? Veja spam ou lixo eletrônico.",
+  false,"customer-auth-status");
+}
 /* Agendamento realista (etapa 2): operação solo. Turno Festval 13h–21h50
    seg/ter/qui/sáb/dom; folgas qua/sex. Janelas oferecidas, sempre no
    horário de Curitiba: dias de turno 8h–12h, folgas 8h–18h. Fora disso
@@ -453,8 +474,10 @@ async function authorize(session){
  if(error||!data.user){resetPrivate();return;}
  user=data.user;
  if(!user.email_confirmed_at){
-  showAccess("Não foi possível validar seu acesso.",
-   "Sua conta ainda não está habilitada para login. Use o chat sem login para solicitar ajuda.");
+  showAccess("Confirme seu e-mail para entrar.",
+   "Enviamos um link de confirmação para o e-mail da conta. Clique nele e entre de novo. "+
+   "Não achou? Veja spam ou lixo eletrônico. Se não tiver recebido, chame no WhatsApp (41) 8823-5598 "+
+   "ou use o chat sem login.");
   return;
  }
  try{
@@ -577,13 +600,33 @@ document.querySelector("[data-customer-back]").addEventListener("click",()=>form
 el("customer-login-form").addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!db||!event.currentTarget.reportValidity())return;
  setBusy(true);
+ const email=el("customer-login-email").value.trim().toLowerCase();
  try{
-  const {error}=await db.auth.signInWithPassword({email:el("customer-login-email").value.trim(),
+  const {error}=await db.auth.signInWithPassword({email,
     password:el("customer-login-password").value});
   if(error)throw error;
   el("customer-login-password").value="";
- }catch(e){notify("Não foi possível entrar. Confira seus dados ou recupere a senha.",true,"customer-auth-status");}
+ }catch(e){
+  if(emailConfirmationPending(e))showEmailConfirmation(email);
+  else notify("Não foi possível entrar. Confira seus dados ou recupere a senha.",true,"customer-auth-status");
+ }
  finally{setBusy(false);}
+});
+el("customer-resend-confirmation").addEventListener("click",async()=>{
+ if(busy||!db)return;
+ const email=(pendingConfirmationEmail||el("customer-login-email").value.trim()).toLowerCase();
+ if(!email){notify("Informe seu e-mail para reenviar o link de confirmação.",true,"customer-auth-status");return;}
+ setBusy(true);
+ try{
+  const {error}=await db.auth.resend({type:"signup",email,
+   options:{emailRedirectTo:location.origin+"/minha-proxiti/"}});
+  if(error)throw error;
+  notify("Se a conta ainda aguarda confirmação, enviamos um novo link para "+email+
+   ". Veja também spam ou lixo eletrônico.",false,"customer-auth-status");
+ }catch{
+  notify("Não foi possível reenviar agora. Aguarde alguns minutos e tente de novo, ou chame no WhatsApp (41) 8823-5598.",
+   true,"customer-auth-status");
+ }finally{setBusy(false);}
 });
 el("customer-signup-form").addEventListener("submit",async event=>{
  event.preventDefault();const form=event.currentTarget;
@@ -596,14 +639,28 @@ el("customer-signup-form").addEventListener("submit",async event=>{
  setBusy(true);
  const email=el("customer-signup-email").value.trim().toLowerCase();
  try{
-  const response=await fetch(cfg.url+"/functions/v1/proxiti-support",{
-   method:"POST",headers:{"content-type":"application/json",apikey:cfg.publishableKey},
-   body:JSON.stringify({action:"customer_register",name:el("customer-signup-name").value.trim(),
-    email,password,privacy_accepted:el("customer-signup-privacy").checked,
-    company_website:el("customer-signup-company-website").value})
-  });
-  let result;try{result=await response.json();}
-  catch{throw new Error("O servidor não respondeu corretamente.");}
+  const register=async payload=>{
+   const response=await fetch(cfg.url+"/functions/v1/proxiti-support",{
+    method:"POST",headers:{"content-type":"application/json",apikey:cfg.publishableKey},
+    body:JSON.stringify(payload)
+   });
+   let result;try{result=await response.json();}
+   catch{throw new Error("O servidor não respondeu corretamente.");}
+   return {response,result};
+  };
+  const payload={action:"customer_register",name:el("customer-signup-name").value.trim(),
+   email,password,privacy_accepted:el("customer-signup-privacy").checked,
+   privacy_accepted_at:new Date().toISOString(),
+   privacy_policy_version:PRIVACY_POLICY_VERSION,
+   company_website:el("customer-signup-company-website").value};
+  let {response,result}=await register(payload);
+  if(response.status===400||response.status===422){
+   /* Servidor ainda sem os campos novos pode recusá-los: tenta uma única
+      vez no formato antigo. O aceite marcado continua no payload. */
+   const legacy={...payload};
+   delete legacy.privacy_accepted_at;delete legacy.privacy_policy_version;
+   ({response,result}=await register(legacy));
+  }
   if(response.status===409){
    el("customer-signup-password").value="";
    el("customer-signup-confirm").value="";
@@ -612,12 +669,20 @@ el("customer-signup-form").addEventListener("submit",async event=>{
     true,"customer-auth-status");
    return;
   }
-  if(!response.ok||!result?.ok||!result.login_ready)
+  if(!response.ok||!result?.ok)
    throw new Error(result?.error||"Cadastro não confirmado. Tente novamente.");
-  const {data:login,error:loginError}=await db.auth.signInWithPassword({email,password});
   el("customer-signup-password").value="";
   el("customer-signup-confirm").value="";
+  if(result.email_confirmation_required||result.confirmation_required||
+     result.login_ready===false){
+   /* Conta criada, mas sem sessão: falta clicar no link do e-mail. */
+   form.reset();showEmailConfirmation(email,true);return;
+  }
+  const {data:login,error:loginError}=await db.auth.signInWithPassword({email,password});
   if(loginError||!login?.session){
+   if(emailConfirmationPending(loginError)){
+    form.reset();showEmailConfirmation(email,true);return;
+   }
    formMode("login");el("customer-login-email").value=email;
    notify("Conta criada. Entre com o e-mail e a senha que acabou de escolher.",
      false,"customer-auth-status");return;

@@ -308,3 +308,27 @@ assert(html.includes('id="customer-schedule-date" type="date"')&&
 assert(home.includes("manhãs das 8h às 12h")&&home.includes("das 8h às 18h")&&
  chat.includes("manhãs das 8h às 12h")&&chat.includes("das 8h às 18h"),
  "Janelas de agendamento também fora do portal (home e atendimento)");
+
+/* Etapa 3 — aceite de privacidade gravado + confirmação de e-mail:
+   cadastro envia timestamp/versão (com fallback sem os campos novos se o
+   servidor antigo recusar), e os dois mundos são tratados: com sessão
+   entra; sem sessão pede a confirmação do e-mail, com reenvio. */
+assert(js.includes('PRIVACY_POLICY_VERSION="2026-12-21"')&&
+ js.includes("privacy_accepted_at:new Date().toISOString()")&&
+ js.includes("privacy_policy_version:PRIVACY_POLICY_VERSION")&&
+ js.includes("privacy_accepted:el(\"customer-signup-privacy\").checked")&&
+ js.includes("delete legacy.privacy_accepted_at")&&
+ js.includes("delete legacy.privacy_policy_version"),
+ "Cadastro precisa enviar aceite com data/hora e versão, sem quebrar servidor antigo");
+assert(js.includes("result.email_confirmation_required")&&
+ js.includes("result.login_ready===false")&&
+ js.includes('error?.code==="email_not_confirmed"')&&
+ js.includes("Falta confirmar seu e-mail")&&
+ js.includes("Confirme seu e-mail para entrar.")&&
+ js.includes('db.auth.resend({type:"signup"')&&
+ html.includes('id="customer-resend-confirmation"')&&
+ html.includes("Reenviar e-mail de confirmação")&&
+ html.includes("Se pedirmos a confirmação do e-mail")&&
+ html.includes("(41) 8823-5598"),
+ "Sem sessão, o portal precisa pedir a confirmação do e-mail e oferecer reenvio");
+console.log("PASS: etapa 3 — aceite com timestamp/versão e confirmação de e-mail nos dois mundos.");

@@ -56,9 +56,9 @@
 <label>E-mail<input id="customer-login-email" type="email" required maxlength="254" autocomplete="email" placeholder="voce@exemplo.com"></label>
 <label>Senha<input id="customer-login-password" type="password" required autocomplete="current-password"></label>
 <button class="primary customer-auth-submit" type="submit">Entrar</button>
-<button class="text-button" id="customer-forgot" type="button">Esqueci minha senha</button></form>
+<button class="text-button" id="customer-forgot" type="button">Esqueci minha senha</button><button class="text-button" id="customer-resend-confirmation" type="button" hidden>Reenviar e-mail de confirmação</button></form>
 </section><section class="auth-pane auth-pane-signup" aria-label="Criar conta" aria-hidden="true" inert>
-<form id="customer-signup-form" class="customer-form" hidden><h2>Seu espaço começa aqui.</h2><p>Crie sua conta e deixe o histórico do suporte com a gente. Sua memória agradece.</p>
+<form id="customer-signup-form" class="customer-form" hidden><h2>Seu espaço começa aqui.</h2><p>Crie sua conta e deixe o histórico do suporte com a gente. Sua memória agradece. Se pedirmos a confirmação do e-mail, enviamos um link para você clicar antes de entrar.</p>
 <label>Como podemos chamar você?<input id="customer-signup-name" type="text" minlength="2" maxlength="120" required autocomplete="name"></label>
 <label>E-mail<input id="customer-signup-email" type="email" maxlength="254" required autocomplete="email"></label>
 <label>Senha<input id="customer-signup-password" type="password" minlength="10" maxlength="72" required autocomplete="new-password" aria-describedby="customer-password-help customer-password-rules"></label><p id="customer-password-help" class="customer-password-help">Use uma senha exclusiva, com letra, número e símbolo. Maiúsculas e minúsculas são uma boa dupla.</p><div class="customer-password-rules" id="customer-password-rules" aria-label="Requisitos da senha"><span data-password-rule="length">10 a 72 caracteres</span><span data-password-rule="letter">Letra</span><span data-password-rule="number">Número</span><span data-password-rule="symbol">Símbolo</span><span data-password-rule="case">Maiúscula e minúscula recomendadas</span></div>
