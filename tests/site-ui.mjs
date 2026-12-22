@@ -643,6 +643,8 @@ console.log("PROXITI: oferta redesenhada — formato guiado, preços novos e aus
     "Home: frase do formato deve aparecer uma vez (hero), sem repetição por seção.");
   assert(!home.includes("data-proxiti-content"),
     "Home: CMS não pode sobrescrever textos da home (valores antigos no banco).");
+  assert(!home.includes("site-cms.js")&&!existsSync(new URL("../assets/js/site-cms.js",import.meta.url)),
+    "Home: CMS inerte removido na etapa 9 (sem alvos data-proxiti-content).");
   for(const proibido of ["Nossa equipe analisará","Atendimento mediante solicitação",
     "Mediante contato","planilha do simulador","Quem perde tempo com o repetitivo",
     "automações de processos repetitivos","vendas, agenda e atendimento em um só lugar"])
