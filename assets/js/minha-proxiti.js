@@ -148,11 +148,12 @@ function ticketState(t){
  const since=waiting==="customer"?(lastStaff?.created_at||t.updated_at||t.created_at):
   waiting==="proxiti"?(lastMine?.created_at||t.created_at):
   (lastAny?.created_at||t.updated_at||t.created_at);
- const sinceBasis=waiting==="customer"&&lastStaff?"última mensagem do Humberto":
+ const sinceBasis=waiting==="customer"&&lastStaff?"última mensagem de Humberto · PROXITI":
   waiting==="proxiti"&&lastMine?"sua última mensagem":
   done&&lastAny?"última mensagem da conversa":"abertura do chamado";
- const owner=waiting==="customer"?"você":waiting==="done"?"ninguém":
-  (t.assigned_name||"Humberto · PROXITI");
+ const assigned=t.assigned_name?(t.assigned_name.includes("PROXITI")?
+   t.assigned_name:t.assigned_name+" · PROXITI"):"Humberto · PROXITI";
+ const owner=waiting==="customer"?"você":waiting==="done"?"ninguém":assigned;
  const label=done?(statuses[t.status]||"Encerrado"):
   waiting==="customer"?"Aguardando você":"Aguardando PROXITI";
  let nextAction,dueLabel;
@@ -170,15 +171,14 @@ function ticketState(t){
   nextAction="pagar "+money(acceptedPending[0].cents)+" ("+
    acceptedPending[0].label.split(" — ")[0].toLowerCase()+
    ") e tocar em “Já paguei” na proposta abaixo";
-  dueLabel="sem prazo seu; depois da sua declaração, o Humberto confere no banco e o prazo de "+stage.deliverable+" conta a partir das informações completas";
+  dueLabel="sem prazo seu; após a sua declaração e a conferência no banco, o prazo de "+stage.deliverable+" conta das informações completas";
  }else if(waiting==="customer"){
-  nextAction="responder à mensagem do Humberto neste chamado"+
+  nextAction="responder à mensagem de Humberto · PROXITI neste chamado"+
    (["triagem","raiox","casa"].includes(stage.id)?
     " e enviar a evidência pedida, se houver (print/foto sem senha)":"");
-  const conditional=addBusinessDays(new Date(),stage.slaDays);
-  dueLabel="sem prazo seu; se responder hoje ("+fmtDay(new Date())+
-   "), o retorno ("+stage.deliverable+") fica previsto até "+fmtDay(conditional)+
-   " ("+stage.slaDays+(stage.slaDays===1?" dia útil":" dias úteis")+", seg–sex)";
+  dueLabel="sem prazo seu; o prazo do retorno ("+stage.deliverable+", "+
+   stage.slaDays+(stage.slaDays===1?" dia útil":" dias úteis")+
+   ", seg–sex) começa a contar quando você responder";
  }else{
   nextAction=(t.status==="new"&&!staff.length?"primeira análise do chamado e ":
    staff.length?"analisar sua resposta e entregar ":"entregar ")+stage.deliverable;
@@ -196,8 +196,8 @@ function ticketState(t){
    const pending=acceptedPending;
    if(pending.length)missing.push("pagamento de "+money(pending[0].cents)+
     " ("+pending[0].label.split(" — ")[0].toLowerCase()+
-    ") e tocar em “Já paguei” (dono: você); depois, conferência no banco (dono: Humberto)");
-   else missing.push("conferência do pagamento declarado no banco (dono: Humberto)");
+    ") e tocar em “Já paguei” (dono: você); depois, conferência no banco (dono: Humberto · PROXITI)");
+   else missing.push("conferência do pagamento declarado no banco (dono: Humberto · PROXITI)");
   }
   if(waiting==="customer"&&!issued&&!acceptedPending.length)
    missing.push("sua resposta à mensagem de "+fmtDay(since)+" (dono: você)");
@@ -206,7 +206,7 @@ function ticketState(t){
   if(["triagem","raiox","casa"].includes(stage.id)&&messages&&!hasEvidence&&!accepted&&!issued)
    missing.push("evidência para conferir: print ou foto sem senha, código ou dado pessoal — ou responda dizendo que não tem (dono: você)");
   if(waiting==="proxiti")
-   missing.push("análise e resposta do Humberto (dono: PROXITI) — "+dueLabel);
+   missing.push("análise e resposta de Humberto · PROXITI (dono: Humberto · PROXITI) — "+dueLabel);
   if(waiting==="customer"&&!missing.length)
    missing.push("sua resposta neste chamado (dono: você)");
  }
@@ -214,15 +214,17 @@ function ticketState(t){
   "Atendimento "+(t.status==="resolved"?"resolvido":"encerrado")+
    ". O histórico continua aqui; avaliação só agora, nunca durante.":
   t.status==="new"&&staff.length?
-   "O servidor ainda marca este chamado como novo, mas já há resposta do Humberto em "+
-   fmt(lastStaff.created_at)+" — vale a conversa, não o rótulo antigo.":
+   "Este chamado já tem resposta de Humberto · PROXITI, em "+
+   fmt(lastStaff.created_at)+": o status acima é lido da conversa — "+
+   (waiting==="customer"?"aguardando a sua parte, listada abaixo.":
+    "aguardando Humberto · PROXITI, com a previsão acima."):
   waiting==="customer"?
-   "Humberto respondeu em "+fmt(since)+". O chamado só avança com a sua parte: "+
-   missing[0]+".":
+   "Humberto · PROXITI respondeu em "+fmt(since)+
+   ". O chamado só avança com a sua parte, listada abaixo.":
   staff.length?
-   "Você respondeu em "+fmt(since)+". Falta a análise do Humberto; nada seu pendente além do listado abaixo.":
+   "Você respondeu em "+fmt(since)+". Falta a análise de Humberto · PROXITI; nada seu pendente além do listado abaixo.":
    "Chamado registrado em "+fmt(t.created_at)+", ainda sem primeira resposta. "+
-   "O dono do próximo passo é o Humberto, com a previsão acima.";
+   "Dono do próximo passo: Humberto · PROXITI, com a previsão acima.";
  return {stage,waiting,derived,label,owner,since,sinceBasis,nextAction,
   dueLabel,missing,reading,issued,accepted,hasSummary:!!summary};
 }
@@ -615,12 +617,13 @@ function renderHome(){
   heroAction.onclick=()=>showView("tickets");
   nextStatus.textContent=state.waiting==="customer"?
    "AGUARDANDO VOCÊ — SUA RESPOSTA É O PRÓXIMO PASSO":
-   "AGUARDANDO PROXITI — DONO: HUMBERTO";
+   "AGUARDANDO PROXITI — DONO: HUMBERTO · PROXITI";
   const reference=priority.reference?"Chamado #"+priority.reference:"Seu atendimento";
   nextDescription.textContent=reference+" · "+state.label+" desde "+
    fmt(state.since)+" ("+state.sinceBasis+"). Próximo passo: "+
    state.nextAction+" — dono: "+state.owner+", "+state.dueLabel+".";
-  el("customer-next-journey").textContent=journeyLine(state)+
+  el("customer-next-journey").textContent="Etapa atual: "+state.stage.label+
+   " · "+state.stage.price+"."+
    (state.missing.length?" O que falta: "+state.missing.join("; ")+".":"");
   nextAction.firstChild.textContent=state.waiting==="customer"?
    "Responder ao atendimento ":"Ver atendimento ";
@@ -633,7 +636,7 @@ function renderHome(){
   heroAction.onclick=formRequest;
   nextStatus.textContent="COMECE PELA TRIAGEM GRATUITA";
   el("customer-next-journey").textContent=
-   "Etapa atual: Triagem gratuita · sem custo. Próxima ação: abrir um chamado e contar o caso — dono: você, quando quiser; depois do envio, mini-mapa do Humberto em até 2 dias úteis. Raio-X R$ 149, Casa Organizada R$ 99 e Acompanhamento R$ 249/mês só entram com proposta aceita por você.";
+   "Etapa atual: Triagem gratuita · sem custo. Próxima ação: abrir um chamado e contar o caso — dono: você, quando quiser; depois do envio, dono: Humberto · PROXITI, com mini-mapa em até 2 dias úteis. Pacotes pagos (Raio-X R$ 149, Casa Organizada R$ 99, Acompanhamento R$ 249/mês) só entram com proposta aceita por você.";
   nextDescription.textContent=devices?
    "Seus equipamentos continuam disponíveis. Consulte-os para revisar os dados antes de abrir um chamado.":
    "Cadastre seu equipamento para reunir os detalhes que ajudam no próximo atendimento.";
@@ -688,8 +691,10 @@ function ticketCard(t,compact=false){
  const {state,box}=stateLines(t,compact);
  item.append(badge(state.label,state.waiting==="done"));
  item.append(box);
- if(t.assigned_name&&state.owner!==t.assigned_name)
-  item.append(make("small","Responsável pelo atendimento: "+t.assigned_name));
+ const assignedLabel=t.assigned_name?(t.assigned_name.includes("PROXITI")?
+   t.assigned_name:t.assigned_name+" · PROXITI"):"";
+ if(assignedLabel&&state.owner!==assignedLabel)
+  item.append(make("small","Responsável pelo atendimento: "+assignedLabel));
  const actions=make("div",undefined,"record-actions");
  actions.append(button("Abrir atendimento",()=>void openTicket(t.id)));
  item.append(actions);if(compact)item.classList.add("compact");return item;
@@ -724,9 +729,6 @@ function renderTicketState(t){
   for(const item of state.missing)list.append(make("li",item));
   host.append(list);
  }else host.append(make("p","Nada faltando da sua parte neste chamado."));
- host.append(make("p",
-  "Avisos automáticos por e-mail ainda não estão ligados: a resposta aparece aqui. "+
-  "Para cobrar a previsão, WhatsApp (41) 8823-5598.","customer-email-note"));
 }
 function renderDevices(){
  const host=el("customer-device-list");host.replaceChildren();
@@ -798,7 +800,7 @@ function renderPartners(){
   item.append(badge("Acompanhamento guiado assíncrono"));
   dir.append(item);
  }
- if(!partners.length)empty(dir,"Seu atendimento é direto com o Humberto, sem intermediários.");
+ if(!partners.length)empty(dir,"Seu atendimento é direto com Humberto · PROXITI, sem intermediários.");
  setOptions("customer-preference-ticket",openTickets(),"Escolha um chamado",t=>t.id,
   t=>"#"+t.reference+" · "+t.subject);
  setOptions("customer-preference-partner",partners,"Sem preferência registrada",p=>p.id,p=>p.name+
@@ -870,8 +872,10 @@ async function authorize(session){
  if(error||!data.user){resetPrivate();return;}
  user=data.user;
  if(!user.email_confirmed_at){
-  showAccess("Confirme seu e-mail para entrar.",
-   "Enviamos um link de confirmação para o e-mail da conta. Clique nele e entre de novo. "+
+  showAccess("Falta confirmar seu e-mail para liberar sua área.",
+   "Sua conta existe, mas o e-mail "+(user.email||"da conta")+
+   " ainda não foi confirmado — é essa confirmação que libera a Minha PROXITI. "+
+   "Enviamos um link para esse endereço: clique nele e depois toque em “Tentar novamente” aqui. "+
    "Não achou? Veja spam ou lixo eletrônico. Se não tiver recebido, chame no WhatsApp (41) 8823-5598 "+
    "ou use o chat sem login.");
   return;
@@ -1468,7 +1472,7 @@ el("customer-profile-form").addEventListener("submit",async event=>{
   await read(db.rpc("proxiti_customer_update",{
    p_name:el("customer-profile-name").value,p_phone:el("customer-profile-phone").value,
    p_city:el("customer-profile-city").value,p_channel:el("customer-profile-channel").value}));
-  await reload("Seu perfil foi atualizado. Sem aviso automático por e-mail por enquanto: acompanhe pelo portal ou pelo WhatsApp.");showView("profile");
+  await reload("Seu perfil foi atualizado.");showView("profile");
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });
 el("customer-profile-password").addEventListener("click",async()=>{
@@ -1622,7 +1626,7 @@ el("customer-message-form").addEventListener("submit",async event=>{
   await api("account_reply",{ticket_id:ticket,message:body});
   el("customer-message").value="";messageEvidence.clear();
   await loadConversation();render();
-  notify("Mensagem enviada e registrada neste chamado. Ainda não há aviso automático por e-mail: a resposta do Humberto aparece aqui — dono do próximo passo agora é a PROXITI.");
+  notify("Mensagem enviada e registrada neste chamado. Dono do próximo passo agora: Humberto · PROXITI. Ainda não há aviso automático por e-mail: a resposta aparece aqui.");
  }catch(e){
   if(messageEvidence.pending)
    messageEvidence.setStatus("A evidência subiu, mas a mensagem não foi registrada. Toque em Enviar mensagem de novo — não precisa anexar outra vez.",true);

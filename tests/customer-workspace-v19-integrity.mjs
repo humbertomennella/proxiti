@@ -168,7 +168,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261222-5')&&
+ html.includes('minha-proxiti.js?v=20261222-6')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -324,7 +324,8 @@ assert(js.includes("result.email_confirmation_required")&&
  js.includes("result.login_ready===false")&&
  js.includes('error?.code==="email_not_confirmed"')&&
  js.includes("Falta confirmar seu e-mail")&&
- js.includes("Confirme seu e-mail para entrar.")&&
+ js.includes("Falta confirmar seu e-mail para liberar sua área.")&&
+ js.includes("é essa confirmação que libera a Minha PROXITI")&&
  js.includes('db.auth.resend({type:"signup"')&&
  html.includes('id="customer-resend-confirmation"')&&
  html.includes("Reenviar e-mail de confirmação")&&
@@ -337,7 +338,8 @@ console.log("PASS: etapa 3 — aceite com timestamp/versão e confirmação de e
    aviso automático por e-mail ainda não existe; as confirmações do portal
    dizem isso em vez de prometer e-mail. */
 assert(js.includes("Ainda não há aviso automático por e-mail")&&
- js.includes("Sem aviso automático por e-mail por enquanto")&&
+ js.includes("Sem aviso automático por e-mail: acompanhe por aqui")&&
+ !js.includes("Seu perfil foi atualizado. Sem aviso")&&
  js.includes("p_channel:el(\"customer-profile-channel\").value")&&
  html.includes("Avisos automáticos por e-mail ainda não estão ligados"),
  "Portal precisa salvar o canal preferido sem prometer aviso automático");
@@ -535,7 +537,8 @@ assert(js.includes("function ticketState(t)")&&
  js.includes("function addBusinessDays(value,days)")&&
  js.includes("previsão até \"+fmtDay(due)")&&
  js.includes("essa data já passou; cobre pelo WhatsApp (41) 8823-5598")&&
- js.includes("se responder hoje"),
+ js.includes("começa a contar quando você responder")&&
+ !js.includes("se responder hoje"),
  "Previsão com data em dias úteis, inclusive atraso declarado");
 assert(js.includes('raiox:{id:"raiox",label:"Raio-X Digital Guiado",price:"R$ 149"')&&
  js.includes('acompanhamento:{id:"acompanhamento",label:"Acompanhamento Mensal",price:"R$ 249/mês"')&&
@@ -546,8 +549,8 @@ assert(js.includes('raiox:{id:"raiox",label:"Raio-X Digital Guiado",price:"R$ 14
  js.includes("Etapa atual: "),
  "Jornada conectada à oferta com etapa, preço e ação seguinte");
 assert(!js.includes('new:"Novo"')&&
- js.includes("O servidor ainda marca este chamado como novo, mas já há resposta do Humberto")&&
- js.includes("vale a conversa, não o rótulo antigo")&&
+ !js.includes("O servidor ainda marca")&&
+ js.includes("o status acima é lido da conversa")&&
  js.includes("async function enrichOpenTickets()"),
  "Chamado antigo com resposta não mostra Novo cru: status derivado da conversa");
 assert(js.includes("O que falta para as informações ficarem completas:")&&
@@ -575,7 +578,7 @@ assert(html.includes('id="customer-rating-empty"')&&
  js.includes('el("customer-rating-form").hidden=!eligible.length')&&
  js.includes("A avaliação só libera depois que o atendimento for resolvido ou encerrado."),
  "Avaliação só após resolução, nunca prematura");
-assert((html.match(/Avisos automáticos por e-mail ainda não estão ligados/g)||[]).length>=4&&
+assert((html.match(/Avisos automáticos por e-mail ainda não estão ligados/g)||[]).length===3&&
  js.includes("Avisos automáticos por e-mail ainda não estão ligados: sua decisão fica registrada")&&
  js.includes("Avisos automáticos por e-mail ainda não estão ligados: depois de enviar"),
  "Aviso de e-mail desligado onde importa, não só no perfil");
@@ -593,3 +596,21 @@ assert(v5css.includes(".customer-ticket-state{")&&
  v5css.includes("@media(max-width:420px)"),
  "Lote 3 com CSS próprio desktop/mobile, sem poluição");
 console.log("PASS: lote 3 cliente/painel — dono/data, aguardando, jornada, derivado, falta, tipo/previsão, equipamentos, avaliação, e-mail, link 1h.");
+
+/* Item 7 reavaliação etapa 2 (2026-12-22): textos sem repetição — uma
+   declaração por tela, dono "Humberto · PROXITI", previsão datada
+   aguardando PROXITI e prazo correndo após a resposta do cliente. */
+assert((html.match(/Quem aprova e assina/g)||[]).length===1&&
+ html.includes("Quem aprova e assina é Humberto · PROXITI, sozinho, item a item")&&
+ !html.includes("triagem gratuita, mini-mapa em até 2 dias úteis; Raio-X"),
+ "Aprova/assina uma vez (Prazos) e lista de atendimentos sem repetir prazos por pacote");
+assert(js.includes("AGUARDANDO PROXITI — DONO: HUMBERTO · PROXITI")&&
+ js.includes("depois do envio, dono: Humberto · PROXITI, com mini-mapa em até 2 dias úteis")&&
+ js.includes('t.assigned_name+" · PROXITI"')&&
+ js.includes("Dono do próximo passo agora: Humberto · PROXITI"),
+ "Cartão inicial/próximo passo identifica o dono como Humberto · PROXITI");
+assert(js.includes("previsão até \"+fmtDay(due)")&&
+ js.includes("começa a contar quando você responder")&&
+ !js.includes("O servidor ainda marca"),
+ "Previsão datada aguardando PROXITI; aguardando cliente, prazo após a resposta, sem bastidor");
+console.log("PASS: item 7 etapa 2 — textos enxutos, dono identificado, previsão sem data inventada.");
