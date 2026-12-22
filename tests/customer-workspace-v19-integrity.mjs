@@ -505,7 +505,7 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    altura do painel e o conteúdo inteiro fica visível. */
 {
  const conforto=read("assets/css/conforto.css");
- assert(html.includes("/assets/css/conforto.css?v=20261222-2"),
+ assert(html.includes("/assets/css/conforto.css?v=20261222-3"),
   "Portal precisa carregar a camada de conforto do lote 1B");
  for(const required of [
    "#customer-auth .auth-panel{",

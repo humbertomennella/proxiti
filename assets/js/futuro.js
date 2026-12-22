@@ -200,8 +200,8 @@
     {
       chaves: ['preco', 'preços', 'precos', 'quanto custa', 'qual o valor', 'valor', 'custa quanto', 'tabela'],
       resposta: 'Preço publicado, sem surpresa: triagem gratuita assíncrona, com mini-mapa ' +
-        'em até 2 dias úteis; Raio-X Digital Guiado por R$ 149 (empresa até 3 estações, 50/50); ' +
-        'Acompanhamento Mensal por R$ 249/mês (até 5 estações, vencimento como combinar); ' +
+        'em até 2 dias úteis; Raio-X Digital Guiado por R$ 149 (empresa até 3 computadores, 50/50); ' +
+        'Acompanhamento Mensal por R$ 249/mês (até 5 computadores, vencimento como combinar); ' +
         'Casa Organizada por R$ 99, pagamento único. ' +
         'Você executa com guia; ninguém entra no seu computador.'
     },
@@ -209,26 +209,28 @@
       chaves: ['pagamento', 'pix', 'como pago', 'pagar', 'boleto', 'cartão', 'cartao'],
       resposta: 'Depois que você aceita a proposta no portal, as instruções de pagamento ' +
         'aparecem no chamado. Raio-X: 50% para começar e 50% só na entrega do relatório — ' +
-        'se o relatório atrasar, devolvemos o que foi pago. ' +
+        'se o relatório atrasar, ou se a PROXITI não conseguir executar o combinado, devolvemos o que foi pago. ' +
+        'Antes de pagar, proposta simples por escrito no portal, com escopo, preço e prazo. ' +
+        'Nota fiscal e CNPJ são pendência declarada: se nota é requisito para você, diga antes do aceite. ' +
         'A chave Pix é enviada pelo WhatsApp após o aceite, não fica publicada no site. ' +
         'Você paga, declara no portal ' +
         'e o Humberto confere no banco dele: não há cobrança nem confirmação automática.'
     },
     {
       chaves: ['demo', 'demonstracao', 'demonstração', 'testar o agente'],
-      resposta: 'A demonstração fica no topo da página inicial e em /atendimento/: é roteirizada, ' +
+      resposta: 'A demonstração fica na página inicial, depois dos pacotes, e em /atendimento/, por último: é roteirizada, ' +
         'com a Clínica Sorriso fictícia. Não é o agente real — é para ver a ideia funcionando.'
     },
     {
       chaves: ['agente', 'piloto', 'ia', 'inteligencia artificial', 'automacao', 'automação', 'fluxo'],
       resposta: 'O agente de IA no WhatsApp é um piloto em construção — sem preço, sem prazo ' +
-        'e sem venda por enquanto. Hoje existe só a demonstração roteirizada no topo da página ' +
-        'inicial, com uma clínica fictícia. Quer acompanhar? Entra na lista de interesse pelo WhatsApp.'
+        'e sem venda por enquanto. Hoje existe só a demonstração roteirizada na página ' +
+        'inicial, depois dos pacotes, com uma clínica fictícia. Quer acompanhar? Entra na lista de interesse pelo WhatsApp.'
     },
     {
       chaves: ['acompanhamento', 'mensalidade', 'mensal', 'monitoramento', 'backup', 'ti gerenciada', 'suporte'],
       resposta: 'Não é TI gerenciada nem monitoramento contínuo: é acompanhamento mensal guiado ' +
-        'por R$ 249/mês, até 5 estações. Conferência mensal de backup por evidência, revisão de ' +
+        'por R$ 249/mês, até 5 computadores. Conferência mensal de backup por evidência, revisão de ' +
         'acessos, lembretes de vencimento, relatório de 1 página e suporte por mensagem com ' +
         'resposta até o próximo dia útil. Ninguém entra no seu computador.'
     },
@@ -237,7 +239,7 @@
       resposta: 'Começa pela triagem gratuita assíncrona: questionário guiado, sem ligação ' +
         'obrigatória e sem ninguém entrar no seu computador. Você recebe um mini-mapa de 1 página ' +
         'em até 2 dias úteis, com os 3 riscos principais e o que corrigir primeiro. Fazemos até ' +
-        '3 triagens gratuitas por semana. É só preencher o formulário no fim da página.'
+        '3 triagens gratuitas por semana. Chame no WhatsApp, o canal principal, ou registre pelo formulário no fim da página — a confirmação mostra o protocolo na tela.'
     },
     {
       chaves: ['teste', '7 dias', 'testar', 'experimentar'],
@@ -324,7 +326,7 @@
     },
     {
       chaves: ['contato', 'telefone', 'whatsapp', 'ligar', 'email', 'e-mail', 'instagram', 'falar', 'humano', 'pessoa', 'atendente de verdade'],
-      resposta: 'Telefone e WhatsApp: (41) 8823-5598. E-mail: contato.proxiti@gmail.com. ' +
+      resposta: 'Canal principal: WhatsApp (41) 8823-5598. O formulário registra o pedido com protocolo e o chat é apoio. E-mail real hoje: contato.proxiti@gmail.com (ainda não há caixa no domínio). ' +
         'Instagram: @proxi_ti. O atendimento é assíncrono, em dias úteis — sem resposta imediata prometida.'
     },
     {
@@ -336,13 +338,14 @@
     {
       chaves: ['quem', 'proxiti', 'empresa', 'voce', 'você', 'sobre'],
       resposta: 'A PROXITI é organização digital guiada em Curitiba, para pequenas empresas e para ' +
-        'casa: você executa com guia, a gente confere e assina o relatório. Ninguém entra no seu ' +
-        'computador e nunca pedimos sua senha.'
+        'casa: você executa com guia, a gente confere e assina o relatório. O responsável é o ' +
+        'Humberto Mennella Fernandes Coelho, sozinho; a IA ajuda no bastidor, declarada. ' +
+        'Ninguém entra no seu computador e nunca pedimos sua senha.'
     },
     {
       chaves: ['duvida', 'dúvida', 'faq', 'pergunta'],
       resposta: 'Tem uma página só de dúvidas frequentes, com as respostas sobre pacotes guiados, ' +
-        'preços e piloto. Se a sua dúvida não estiver lá, pergunta aqui ou chama no WhatsApp.'
+        'formato, preços, prazos e pagamento — o piloto, em construção, fica por último. Se a sua dúvida não estiver lá, pergunta aqui ou chama no WhatsApp.'
     },
     {
       chaves: ['seguranca', 'segurança', 'golpe', 'senha', 'antivirus', 'antivírus'],
@@ -357,7 +360,7 @@
     inicio: {
       rotulo: 'Início',
       dica: 'Resumo: você executa com guia, a gente confere e assina o relatório.',
-      sugestoes: ['Quanto custa?', 'O que é o piloto de IA?', 'Quero a triagem grátis']
+      sugestoes: ['Quanto custa?', 'Quero a triagem grátis', 'O que é o piloto de IA?']
     },
     ia: {
       rotulo: 'Serviços',
@@ -381,7 +384,7 @@
     },
     contato: {
       rotulo: 'Contato',
-      dica: 'É só preencher o formulário: triagem gratuita, mini-mapa em até 2 dias úteis.',
+      dica: 'Canal principal: WhatsApp. O formulário registra a triagem com protocolo; mini-mapa em até 2 dias úteis.',
       sugestoes: ['Como começo?', 'Qual o telefone?', 'Quanto tempo demora?']
     }
   };
@@ -390,29 +393,29 @@
   var IA_PAGINAS = {
     '/servicos/': {
       rotulo: 'Serviços',
-      dica: 'Aqui estão os pacotes guiados da PROXITI — e o piloto de IA em construção.',
+      dica: 'Aqui estão os pacotes guiados da PROXITI, com preço e prazo publicados.',
       sugestoes: ['Quanto custa o acompanhamento?', 'O que inclui o Raio-X?', 'O que é o piloto de IA?']
     },
     '/atendimento/': {
       rotulo: 'Atendimento',
-      dica: 'Aqui você vê a demonstração do piloto de IA, abre um chamado ou entra na Minha PROXITI.',
-      sugestoes: ['Quero ver a demonstração', 'Como abro um chamado?', 'Qual o telefone?']
+      dica: 'Canal principal: WhatsApp. O formulário e o portal registram o chamado; o chat é apoio.',
+      sugestoes: ['Como abro um chamado?', 'Qual o telefone?', 'Quero ver a demonstração']
     },
     '/simulador/': {
       rotulo: 'Simulador',
       dica: 'O simulador mostra quanto o tempo perdido custa por mês, com os seus números — sem prometer economia.',
-      sugestoes: ['Quanto custa tudo?', 'O que é o piloto de IA?', 'Quero a triagem grátis']
+      sugestoes: ['Quanto custa tudo?', 'Quero a triagem grátis', 'O que é o piloto de IA?']
     },
     '/duvidas/': {
       rotulo: 'Dúvidas',
       dica: 'Estas são as dúvidas frequentes. Se a sua não estiver aqui, pergunta — ou chama no WhatsApp.',
-      sugestoes: ['Atendem em casa?', 'O que é o piloto de IA?', 'Preciso assinar contrato?']
+      sugestoes: ['Atendem em casa?', 'Preciso assinar contrato?', 'O que é o piloto de IA?']
     }
   };
 
   var IA_CONTEXTO_PADRAO = {
     dica: 'Você está navegando no site da PROXITI — pergunta sobre serviços, preços ou atendimento.',
-    sugestoes: ['Quanto custa?', 'O que é o piloto de IA?', 'Qual o telefone?']
+    sugestoes: ['Quanto custa?', 'Qual o telefone?', 'O que é o piloto de IA?']
   };
 
   function normalizarIA(texto) {

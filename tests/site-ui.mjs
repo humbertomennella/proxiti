@@ -29,7 +29,7 @@ for(const photo of ["assets/photos/hero-canva.svg","assets/photos/cenario-diagno
 }
 const home=read("index.html");
 assert(!home.includes("/assets/photos/hero-canva.svg"), "Reformulação total Parte 02: a imagem de suporte saiu do hero.");
-assert(home.includes("/assets/photos/banana-02-agente-ia.svg"), "Reformulação total Parte 02: o hero usa a foto do agente de IA.");
+assert(home.includes("/assets/photos/banana-10-pme-dashboard.svg")&&!home.includes("/assets/photos/banana-02-agente-ia.svg"), "Lote 2: o hero mostra o pequeno negócio organizado, sem a foto do piloto na primeira tela.");
 assert(!home.includes("/assets/illustrations/diagnostico-proxiti.svg"));
 assert(!home.includes('class="hero-note"'));
 assert(home.includes('<table class="pricing-table"'), "Reformulação total Parte 02: preços em uma só tabela, não em cartões.");
@@ -96,10 +96,10 @@ assert(requests.includes('accept:"application/json"')&&requests.includes('"conte
 assert(requests.includes('String(data.get("empresa")||"Não informada")')&&
   requests.includes('String(data.get("equipamento")||"Não informado")')&&
   requests.includes('String(data.get("area")||"")'),
-  "O payload B2B deve incluir empresa, estações e necessidade principal.");
+  "O payload B2B deve incluir empresa, computadores e necessidade principal.");
 assert(home.includes('href="/atendimento/?chat=1" data-open-chat'), "O botão de chat precisa ter um destino funcional sem JavaScript.");
 assert(home.includes('id="precos"')&&home.includes("Plano Essencial")===false);
-for(const required of ['name="empresa"','name="cargo"','1-5','6-15','16-30','30+','Backup e segurança','Computador lento ou travando','Acessos e senhas desorganizados','Quero organizar tudo'])
+for(const required of ['name="empresa"','<option>1</option>','2-3','4-5','6 ou mais','Backup e segurança','Computador lento ou travando','Acessos e senhas desorganizados','Quero organizar tudo'])
  assert(home.includes(required),"Página inicial: conteúdo B2B ausente: "+required);
 assert(!/Residências|Residencial|uso pessoal|atendimento em domicílio/i.test(home),"Página inicial ainda apresenta oferta B2C/residencial.");
 assert(!home.includes("/produtos/"),"Página inicial ainda aponta para produtos B2C.");
@@ -116,20 +116,22 @@ assert(read("servicos/index.html").includes("PROXITI em casa"),"Serviços: entra
    verificadas lá, não na home. */
 const duvidas=read("duvidas/index.html");
 for(const required of ["Vocês atendem pessoa física, em casa?","Quanto custa o Casa Organizada?",
-  "Preciso assinar contrato mensal?","IA é coisa de empresa grande?","E se a IA responder errado?",
+  "Preciso assinar contrato?","Vocês emitem nota fiscal? Qual é o CNPJ?","Quem responde pela PROXITI?","IA é coisa de empresa grande?","E se a IA responder errado?",
   "E se parar tudo, com urgência?","Meus dados vão para onde?"])
  assert(duvidas.includes(required),"Dúvidas: pergunta ausente: "+required);
-/* Reestruturação total 2026-12-07.3: dúvidas separadas — piloto (IA) antes,
-   atendimento e casa depois; nenhuma pergunta de suporte antes das do piloto. */
-assert(duvidas.indexOf('id="faq-ia"')!==-1&&duvidas.indexOf('id="faq-suporte"')!==-1&&
-  duvidas.indexOf('id="faq-ia"')<duvidas.indexOf('id="faq-suporte"'),
-  "Dúvidas: bloco de compra (IA) deve vir antes do bloco de atendimento.");
+/* Lote 2 (2026-12-22): FAQ começa pelo que ajuda a decidir (formato,
+   preço, prazo, pagamento) e o piloto, em construção, fica por último. */
+assert(duvidas.indexOf('id="faq-formato"')!==-1&&duvidas.indexOf('id="faq-ia"')!==-1&&
+  duvidas.indexOf('id="faq-formato"')<duvidas.indexOf('id="faq-ia"')&&
+  duvidas.indexOf("Quanto custa? Deve ser caro.")<duvidas.indexOf("IA é coisa de empresa grande?")&&
+  duvidas.indexOf("Como eu pago depois de aceitar a proposta?")<duvidas.indexOf("IA é coisa de empresa grande?"),
+  "Dúvidas: formato/preço/pagamento antes do piloto.");
 assert(duvidas.includes('data-release="2026-12-07.6"'),
   "Dúvidas deve declarar data-release 2026-12-07.6.");
 /* Formulário Empresa/Casa aprovado por Humberto em 2026-12-06 (opção A): rótulos
    de casa, campo de computadores visível para Casa, opção de Wi-Fi. */
 assert(home.includes("Wi-Fi fraco ou caindo"),"Página inicial: opção de Wi-Fi ausente no campo de necessidade principal.");
-for(const label of ['data-label-casa="Seu nome"','data-label-casa="E-mail"','data-label-casa="Telefone"','data-label-casa="Quantos computadores em casa"','data-label-casa="O que você quer organizar"','data-label-casa="O quanto isso atrapalha"','data-label-casa="Contexto"'])
+for(const label of ['data-label-casa="Seu nome"','data-label-casa="Telefone"','data-label-casa="Quantos computadores em casa"','data-label-casa="O que você quer organizar"','data-label-casa="Contexto"'])
   assert(home.includes(label),"Página inicial: rótulo de casa ausente: "+label);
 assert(!home.includes('<div class="field" data-publico="empresa"><label for="equipamento"'),"Página inicial: campo de computadores não pode ficar oculto para Casa.");
 /* Correção 2026-12-06 (teste interativo): campos [data-publico="empresa"]
@@ -143,7 +145,7 @@ assert(styleCss.includes(".field.field-hidden{display:none!important}"),
   "style.css deve esconder .field.field-hidden.");
 assert(requests.includes('el.classList.toggle("field-hidden",casa)'),
   "site-requests.js deve alternar a classe field-hidden conforme Empresa/Casa.");
-assert(home.includes('site-requests.js?v=20261222-1'),
+assert(home.includes('site-requests.js?v=20261222-2'),
   "Home deve carregar site-requests.js com cache-busting (evita JS antigo em cache).");
 assert(home.includes('data-release="2026-12-07.6"'),
   "Home deve declarar data-release 2026-12-07.6 (rolagem nativa).");
@@ -172,8 +174,9 @@ assert(requests.includes("Usuário doméstico")&&requests.includes("Triagem grat
   "O formulário deve rotular o chamado doméstico como casa.");
 new Script(requests,{filename:"site-requests.js"});
 assert(requests.includes('String(data.get("empresa")||"Não informada")'));
-assert(requests.includes('String(data.get("cargo")||"Não informado")'));
-assert(requests.includes("Estações de trabalho"));
+assert(!requests.includes('data.get("cargo")')&&!requests.includes('data.get("impacto")'),
+  "Lote 2: formulário enxuto não pede cargo nem impacto.");
+assert(requests.includes("Computadores:")&&!requests.includes("Estações"));
 /* Varredura editorial de todas as páginas HTML publicáveis. */
 function htmlFiles(dir="."){
   return readdirSync(new URL("../"+dir+"/",import.meta.url))
@@ -286,10 +289,11 @@ assert(home.includes('class="hero-voice"'),
   "Redesign 2026-12-06: hero deve ter a linha de voz PROXITI.");
 /* Imagens Banana 2026-12-06 (Gemini + Banana, geradas por Humberto): home usa as
    fotos do agente de IA, dos 3 segmentos, do backup em casa e do painel PME. */
-assert(home.includes("/assets/photos/banana-02-agente-ia.svg") &&
+assert(home.includes("/assets/photos/banana-01-atendimento.svg") &&
   home.includes("/assets/photos/banana-09-backup-casa.svg") &&
-  home.includes("/assets/photos/banana-10-pme-dashboard.svg"),
-  "Imagens Banana 2026-12-06: home deve usar as fotos do agente, backup e PME. As fotos 03/04/05 saíram com a seção de exemplos.");
+  home.includes("/assets/photos/banana-10-pme-dashboard.svg") &&
+  !home.includes("/assets/photos/banana-02-agente-ia.svg"),
+  "Lote 2: home usa atendimento, backup e PME; a foto do piloto saiu da primeira tela.");
 assert(read("atendimento/index.html").includes("/assets/photos/banana-01-atendimento.svg"),
   "Imagens Banana 2026-12-06: atendimento deve usar a foto de atendimento.");
 assert(services.includes("/assets/photos/banana-10-pme-dashboard.svg"),
@@ -329,7 +333,7 @@ for(const required of [
 ]) assert(visualCss.includes(required),
   "Premium visual stylesheet is missing a required design/responsive rule: "+required);
 for(const [path,alt] of [
-  ["assets/illustrations/scenario-performance.svg","Diagnóstico de estações de trabalho"],
+  ["assets/illustrations/scenario-performance.svg","Diagnóstico de computadores"],
   ["assets/illustrations/scenario-network.svg","Infraestrutura de rede empresarial"],
   ["assets/illustrations/scenario-security.svg","Proteção de dados, backup e acessos"]
 ]){
@@ -435,7 +439,7 @@ assert(!services.includes("R$ 2.500–4.000")&&!services.includes("R$ 590–990/
    comercial ou resultado garantido; o telefone (41) 8823-5598 nunca muda. */
 const atendimento=read("atendimento/index.html");
 for(const required of [
-  "Demonstração ou chamado?",
+  "Como falar com a PROXITI?",
   "Ver a demonstração do piloto",
   "Abrir chamado",
   "Minha PROXITI",
@@ -485,7 +489,7 @@ assert(read("404.html").includes("demonstração do piloto"),
 assert(sitemap.includes("<loc>https://proxiti.com.br/duvidas/</loc><lastmod>2026-12-22</lastmod>")&&
   sitemap.includes("<loc>https://proxiti.com.br/simulador/</loc><lastmod>2026-12-22</lastmod>")&&
   sitemap.includes("<loc>https://proxiti.com.br/privacidade/</loc><lastmod>2026-12-22</lastmod>")&&
-  sitemap.includes("<loc>https://proxiti.com.br/termos/</loc><lastmod>2026-12-21</lastmod>")&&
+  sitemap.includes("<loc>https://proxiti.com.br/termos/</loc><lastmod>2026-12-22</lastmod>")&&
   sitemap.includes("<loc>https://proxiti.com.br/contato-seguranca/</loc><lastmod>2026-12-21</lastmod>"),
   "Sitemap: lastmod das páginas alteradas na etapa 8 deve ser 2026-12-22.");
 assert(services.includes('data-release="2026-12-07.6"'),
@@ -502,11 +506,13 @@ for(const page of ["index.html","servicos/index.html","atendimento/index.html",
     page+": promessa de resultado proibida.");
 }
 console.log("PROXITI: home em 6 seções, dúvidas e simulador (2026-12-07.5, versão honesta).");
-/* Demo interativo do agente (reestruturação total 2026-12-07.3): o visitante
-   testa o agente da Clínica Sorriso no hero da home e em /atendimento/. */
+/* Demo interativo do agente: lote 2 tirou a demo do hero — ela monta
+   depois dos pacotes na home e em /atendimento/, sem competir com a oferta. */
 assert(home.includes('/assets/css/efeitos-ia.css')&&home.includes('data-agente-demo')&&
-  home.includes('/assets/js/agente-demo.js')&&home.includes('/assets/js/efeitos-ia.js'),
-  "Demo: home deve montar o agente no hero.");
+  home.includes('/assets/js/agente-demo.js')&&home.includes('/assets/js/efeitos-ia.js')&&
+  home.indexOf('id="agente-demo"')>home.indexOf('id="ia"')&&
+  home.indexOf('id="agente-demo"')>home.indexOf('id="segmentos"')===false,
+  "Demo: home deve montar o agente depois dos pacotes, fora do hero.");
 assert(atendimento.includes('/assets/css/efeitos-ia.css')&&atendimento.includes('data-agente-demo')&&
   atendimento.includes('/assets/js/agente-demo.js'),
   "Demo: /atendimento/ deve montar o agente acima do chat.");
@@ -767,7 +773,7 @@ console.log("PROXITI: oferta redesenhada — formato guiado, preços novos e aus
     "conforto.css possui CSS incompleto.");
   for(const page of [...pages,"minha-proxiti/index.html"]){
     const html=read(page);
-    const idx=html.indexOf("/assets/css/conforto.css?v=20261222-2");
+    const idx=html.indexOf("/assets/css/conforto.css?v=20261222-3");
     assert(idx>0,page+" não carrega a camada de conforto.");
     const cssLinks=[...html.matchAll(/href="[^"]+\.css[^"]*"/g)].map(m=>m.index);
     assert(idx-6===Math.max(...cssLinks),page+": conforto.css precisa ser o último CSS.");
@@ -810,7 +816,75 @@ console.log("PROXITI: oferta redesenhada — formato guiado, preços novos e aus
   assert(home.includes('class="floating-chat"'),
     "Lote 1B: o canal flutuante que fica é o chat real da home.");
   for(const page of [...pages,"minha-proxiti/index.html"])
-   assert(read(page).includes("/assets/css/conforto.css?v=20261222-2"),
+   assert(read(page).includes("/assets/css/conforto.css?v=20261222-3"),
      "Lote 1B: "+page+" sem a versão nova da camada de conforto.");
   console.log("PROXITI: lote 1B — ícone proporcional, preços sem corte, um flutuante, portal sem rolagem interna.");
+}
+
+/* Lote 2 cliente/site (2026-12-22): piloto fora da primeira tela, canais
+   unificados (WhatsApp principal, formulário registro, chat apoio),
+   "computadores" sem jargão, triagem curta com e-mail comum, pagamento
+   claro perto do preço, responsável com nome sem prova inventada e
+   confirmação com protocolo e prazo. */
+{
+  const hero=home.slice(home.indexOf('id="inicio"'),home.indexOf('class="trust-rail"'));
+  assert(!/piloto|agente-demo|banana-02/i.test(hero),
+    "Lote 2: piloto/demo fora da primeira tela (hero).");
+  assert(home.indexOf('id="piloto"')>home.indexOf('id="ia"')&&
+    home.indexOf('id="agente-demo"')>home.indexOf('id="piloto"'),
+    "Lote 2: bloco do piloto e demo depois dos pacotes.");
+  assert(home.includes("Canal principal: WhatsApp")&&
+    home.includes("O formulário registra o pedido com número de chamado")&&
+    home.includes("chat é apoio"),
+    "Lote 2: hierarquia de canais declarada na home.");
+  assert((home.match(/button-accent/g)||[]).length<=6&&
+    !home.includes('button button-secondary" href="/atendimento/?chat=1"'),
+    "Lote 2: sem três CTAs competindo no contato (chat vira link de apoio).");
+  for(const page of [...pages,"minha-proxiti/index.html"])
+    assert(!/estaç/i.test(read(page)),"Lote 2: jargão 'estações' em "+page);
+  for(const js of ["assets/js/futuro.js","assets/js/site-requests.js",
+    "assets/js/agente-demo.js","assets/js/minha-proxiti.js","assets/js/support-thread.js"])
+    assert(!/estaç/i.test(read(js)),"Lote 2: jargão 'estações' em "+js);
+  assert(home.includes("até 3 computadores")&&home.includes("Até 5 computadores")&&
+    services.includes("até 3 computadores")&&duvidas.includes("até 5 computadores"),
+    "Lote 2: computadores no lugar de estações nos preços.");
+  assert(!home.includes('name="cargo"')&&!home.includes('name="impacto"')&&
+    !home.includes("E-mail corporativo")&&
+    home.includes("Vale Gmail, Outlook ou outro e-mail que você usa"),
+    "Lote 2: triagem curta, sem cargo e aceitando e-mail comum.");
+  for(const required of ["50% para começar e 50% na entrega do relatório",
+    "proposta simples por escrito no portal",
+    "Nota fiscal e CNPJ:</strong> pendência declarada",
+    "nenhum CNPJ é publicado porque ainda não há um para publicar",
+    "Se não der para executar:",
+    "não conseguir executar o que foi combinado — devolvemos o que foi pago"])
+    assert(home.includes(required),"Lote 2: pagamento claro perto do preço: "+required);
+  assert(services.includes("Nota fiscal e CNPJ:</strong> pendência declarada")&&
+    duvidas.includes("nenhum CNPJ é publicado")&&
+    termos.includes("Nota fiscal e CNPJ são pendência declarada"),
+    "Lote 2: pendência de nota/CNPJ declarada sem inventar número.");
+  assert(!/\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}/.test(home+services+duvidas+termos),
+    "Lote 2: nenhum CNPJ inventado publicado.");
+  assert(home.includes("Humberto Mennella Fernandes Coelho")&&
+    duvidas.includes("Não publicamos depoimentos nem números de clientes inventados")&&
+    home.includes("ainda não há caixa no domínio")&&
+    home.includes("contato.proxiti@gmail.com")&&
+    !/@proxiti\.com\.br/.test(home+services+duvidas),
+    "Lote 2: responsável com nome, sem prova inventada e e-mail real declarado.");
+  const req2=read("assets/js/site-requests.js");
+  assert(req2.includes("Protocolo: chamado #")&&
+    req2.includes("mini-mapa de 1 página chega em até 2 dias úteis")&&
+    req2.includes("teto de 3 triagens por semana")&&
+    home.includes("número do chamado (protocolo)"),
+    "Lote 2: confirmação pós-formulário com protocolo, prazo e teto.");
+  const atend2=read("atendimento/index.html");
+  assert(atend2.indexOf("CANAL PRINCIPAL")<atend2.indexOf("REGISTRO · CHAMADO")&&
+    atend2.indexOf("REGISTRO · CHAMADO")<atend2.indexOf("PILOTO · DEMONSTRAÇÃO"),
+    "Lote 2: atendimento com WhatsApp primeiro e demo por último.");
+  const futuro2=read("assets/js/futuro.js");
+  assert(!futuro2.includes("topo da página")&&
+    futuro2.includes("depois dos pacotes")&&
+    futuro2.includes("Humberto Mennella Fernandes Coelho"),
+    "Lote 2: assistente sem demo no topo e com responsável nomeado.");
+  console.log("PROXITI: lote 2 cliente/site — piloto fora da primeira tela, canais unificados, computadores, triagem curta, pagamento claro, responsável nomeado, protocolo.");
 }

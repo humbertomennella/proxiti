@@ -16,7 +16,7 @@
     form.querySelectorAll('[data-publico="empresa"]').forEach(el=>{el.hidden=casa;el.classList.toggle("field-hidden",casa);});
     form.querySelectorAll("[data-label-empresa]").forEach(el=>{el.textContent=casa?el.dataset.labelCasa:el.dataset.labelEmpresa;});
     form.querySelectorAll("[data-placeholder-empresa]").forEach(el=>{el.placeholder=casa?el.dataset.placeholderCasa:el.dataset.placeholderEmpresa;});
-    for(const id of ["empresa","cargo"]){
+    for(const id of ["empresa"]){
       const field=form.querySelector("#"+id);
       if(field)field.required=!casa;
     }
@@ -43,10 +43,10 @@
       name:String(data.get("nome")||"").trim(),email:String(data.get("email")||"").trim(),
       phone:String(data.get("telefone")||"").trim(),company_website:String(data.get("company_website")||""),
       customer_type:isCasa?"Usuário doméstico":"Micro ou pequeno negócio",service_type:String(data.get("area")||""),
-      impact:String(data.get("impacto")||""),subject:isCasa?"Triagem gratuita (casa): "+String(data.get("area")||"Organização digital"):"Triagem gratuita: "+String(data.get("empresa")||"Empresa")+" — "+String(data.get("area")||"Organização digital"),
+      impact:"",subject:isCasa?"Triagem gratuita (casa): "+String(data.get("area")||"Organização digital"):"Triagem gratuita: "+String(data.get("empresa")||"Empresa")+" — "+String(data.get("area")||"Organização digital"),
       description:isCasa
-        ?"Pedido: triagem gratuita assíncrona\nPerfil: Usuário doméstico\nPrincipal necessidade: "+String(data.get("area")||"")+"\nComputadores em casa: "+String(data.get("equipamento")||"Não informado")+"\nImpacto: "+String(data.get("impacto")||"")+"\n\nContexto:\n"+String(data.get("sintoma")||"").trim()
-        :"Pedido: triagem gratuita assíncrona\nPerfil: Micro ou pequeno negócio\nEmpresa: "+String(data.get("empresa")||"Não informada")+"\nCargo: "+String(data.get("cargo")||"Não informado")+"\nEstações de trabalho: "+String(data.get("equipamento")||"Não informado")+"\nImpacto: "+String(data.get("impacto")||"")+"\n\nContexto:\n"+String(data.get("sintoma")||"").trim(),
+        ?"Pedido: triagem gratuita assíncrona\nPerfil: Usuário doméstico\nPrincipal necessidade: "+String(data.get("area")||"")+"\nComputadores em casa: "+String(data.get("equipamento")||"Não informado")+"\n\nContexto:\n"+String(data.get("sintoma")||"").trim()
+        :"Pedido: triagem gratuita assíncrona\nPerfil: Micro ou pequeno negócio\nEmpresa: "+String(data.get("empresa")||"Não informada")+"\nComputadores: "+String(data.get("equipamento")||"Não informado")+"\n\nContexto:\n"+String(data.get("sintoma")||"").trim(),
       privacy_accepted:data.get("privacidade")==="on"
     };
     send.disabled=true;tell("Registrando sua solicitação com segurança…");
@@ -71,19 +71,19 @@
         try{stash.setItem("proxiti_ticket_"+result.id,JSON.stringify({token:result.access_token,savedAt:Date.now()}));}
         catch{ /* O registro remoto não deve falhar por restrições de armazenamento local. */ }
       }
-      tell("Pedido registrado — chamado #"+result.reference+". Guarde esse número: ainda não enviamos confirmação nem aviso por e-mail. O mini-mapa de 1 página chega em até 2 dias úteis (até 3 triagens por semana; se lotar, avisamos e o pedido entra na fila). Nunca pedimos sua senha. Para agilizar, continue no WhatsApp:");
+      tell("Pedido registrado. Protocolo: chamado #"+result.reference+" — guarde esse número, ele é a sua confirmação na tela (ainda não enviamos confirmação nem aviso por e-mail). Prazo: o mini-mapa de 1 página chega em até 2 dias úteis, dentro do teto de 3 triagens por semana; se a semana lotar, avisamos e o pedido entra na fila da seguinte. Nunca pedimos sua senha. Para agilizar, continue no WhatsApp citando o protocolo:");
       const commercialMessage=isCasa?[
         "Olá! Pedi a triagem gratuita assíncrona da PROXITI para minha casa.",
         "Responsável: "+String(data.get("nome")||""),
         "Principal necessidade: "+String(data.get("area")||""),
-        "Referência da solicitação: "+String(result.reference||"")
+        "Protocolo (chamado): #"+String(result.reference||"")
       ].join("\n"):[
         "Olá! Pedi a triagem gratuita assíncrona da PROXITI.",
         "Empresa: "+String(data.get("empresa")||""),
-        "Responsável: "+String(data.get("nome")||"")+" ("+String(data.get("cargo")||"")+")",
-        "Estações: "+String(data.get("equipamento")||""),
+        "Responsável: "+String(data.get("nome")||""),
+        "Computadores: "+String(data.get("equipamento")||""),
         "Principal necessidade: "+String(data.get("area")||""),
-        "Referência da solicitação: "+String(result.reference||"")
+        "Protocolo (chamado): #"+String(result.reference||"")
       ].join("\n");
       let whatsappLink=form.querySelector("#triage-whatsapp");
       if(!whatsappLink){
