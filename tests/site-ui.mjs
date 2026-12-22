@@ -566,3 +566,26 @@ for(const required of [
   "(41) 8823-5598"])
  assert(priv3.includes(required),"Etapa 3: privacidade sem registro do aceite/confirmação: "+required);
 console.log("PROXITI: etapa 3 — aceite registrado e confirmação de e-mail na política.");
+
+/* Etapa 4 — notificações: ainda NÃO há aviso automático por e-mail, e o
+   site precisa dizer isso em vez de prometer. Quando o provedor ligar e o
+   teste ponta a ponta passar, estes textos (e este bloco) mudam juntos —
+   lista exata no pacote etapa4-notificacoes.md, Parte F. */
+const requests4=read("assets/js/site-requests.js");
+assert(requests4.includes("ainda não enviamos confirmação nem aviso por e-mail"),
+  "Etapa 4: confirmação do formulário não pode prometer e-mail que não existe.");
+assert(atendimento.includes("Ainda não enviamos aviso por e-mail quando ele responder"),
+  "Etapa 4: chat sem login precisa avisar que não há aviso por e-mail.");
+const portal4=read("minha-proxiti/index.html");
+assert(portal4.includes("Avisos automáticos por e-mail ainda não estão ligados")&&
+ portal4.includes("É por onde o Humberto tenta falar com você primeiro"),
+  "Etapa 4: portal precisa dizer que aviso automático ainda não está ligado e o que o canal preferido significa.");
+const priv4=read("privacidade/index.html");
+assert(priv4.includes("ainda não envia avisos automáticos por e-mail sobre chamados")&&
+ priv4.includes("Os únicos e-mails automáticos são os da conta"),
+  "Etapa 4: privacidade precisa declarar que hoje não há aviso automático de chamado.");
+for(const [name,content] of [["formulário",requests4],["atendimento",atendimento],
+  ["portal",portal4],["privacidade",priv4]])
+ assert(!/você (receberá|vai receber) (um )?(e-mail|aviso)|avisaremos por e-mail|notificaremos/i.test(content),
+  "Etapa 4: "+name+" promete notificação que ainda não existe.");
+console.log("PROXITI: etapa 4 — sem promessa de aviso; textos honestos até o provedor ligar.");
