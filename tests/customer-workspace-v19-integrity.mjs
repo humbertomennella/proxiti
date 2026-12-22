@@ -168,7 +168,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261222-4')&&
+ html.includes('minha-proxiti.js?v=20261222-5')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -313,7 +313,7 @@ assert(home.includes("mini-mapa em até 2 dias úteis")&&
    cadastro envia timestamp/versão (com fallback sem os campos novos se o
    servidor antigo recusar), e os dois mundos são tratados: com sessão
    entra; sem sessão pede a confirmação do e-mail, com reenvio. */
-assert(js.includes('PRIVACY_POLICY_VERSION="2026-12-21"')&&
+assert(js.includes('PRIVACY_POLICY_VERSION="2026-12-22"')&&
  js.includes("privacy_accepted_at:new Date().toISOString()")&&
  js.includes("privacy_policy_version:PRIVACY_POLICY_VERSION")&&
  js.includes("privacy_accepted:el(\"customer-signup-privacy\").checked")&&

@@ -563,13 +563,14 @@ console.log("PROXITI: correção visual V5.1 2026-12-07.5 — 11 pontos do feedb
    de e-mail ditos na política, sem juridiquês; versão atual datada. */
 const priv3=read("privacidade/index.html");
 for(const required of [
-  "esse aceite fica registrado com data, hora e a versão aceita",
+  "o registro permanente desse aceite no servidor está sendo ligado",
+  "não afirmamos um registro que ainda não existe",
   "podemos enviar um link de confirmação",
   "o acesso só é liberado depois do clique no link",
   "Versão atual: 22 de dezembro de 2026",
   "(41) 8823-5598"])
  assert(priv3.includes(required),"Etapa 3: privacidade sem registro do aceite/confirmação: "+required);
-console.log("PROXITI: etapa 3 — aceite registrado e confirmação de e-mail na política.");
+console.log("PROXITI: etapa 3 — aceite enviado com versão 2026-12-22; registro no servidor ainda sendo ligado, dito na política.");
 
 /* Etapa 4 — notificações: ainda NÃO há aviso automático por e-mail, e o
    site precisa dizer isso em vez de prometer. Quando o provedor ligar e o
