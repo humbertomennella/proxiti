@@ -1,0 +1,269 @@
+/**
+ * conforto.css — Etapa visual "conforto" (2026-12-22)
+ * ------------------------------------------------------------------
+ * Camada de polimento carregada POR ÚLTIMO em todas as páginas
+ * (site público, atendimento e portal Minha PROXITI). Não reescreve
+ * as gerações anteriores (style/futuro/efeitos-ia/minha-proxiti-*):
+ * só unifica o que o olho percebe — cantos, espaçamento, tipografia,
+ * contraste, movimento e alvos de toque — sobre a mesma identidade
+ * (grafite escuro, PROXI branco, TI azul, monograma P intacto).
+ *
+ * Decisões de conforto:
+ *  - Grafite de verdade (#0e131c), não quase-preto com neon: o texto
+ *    principal fica em #eef2f8 (16,1:1 sobre a superfície) e o
+ *    secundário em #a8b8d0 (9,0:1) — contraste alto sem brilho
+ *    agressivo. Azul de orientação #7fb0ff (8,2:1).
+ *  - Escala única de raios: 10 / 14 / 18 / 24 / 32 / pílula.
+ *  - Fonte base 17px, entrelinha 1.7, largura de leitura ≤ 68ch.
+ *  - Nada pisca nem flutua: aurora animada, grade técnica, brilho
+ *    varrendo botão, ponto pulsante e flutuação do hero desligados.
+ *    Movimento restante é curto (≤220ms) e some inteiro com
+ *    prefers-reduced-motion.
+ *  - Alvos de toque ≥ 48px no mobile; campo com fonte ≥ 16px para
+ *    o iOS não dar zoom ao focar.
+ *  - Sem poluição: etiqueta de seção vira texto simples (sem pílula
+ *    decorativa), barra de progresso de rolagem sai, códigos e selos
+ *    decorativos perdem o brilho. Nenhum conteúdo honesto sai daqui:
+ *    preço, escopo, piloto e prazos continuam onde estavam.
+ */
+
+:root{
+  --cf-r-xs:10px; --cf-r-sm:14px; --cf-r-md:18px;
+  --cf-r-lg:24px; --cf-r-xl:32px; --cf-r-pill:999px;
+  --cf-ease:200ms cubic-bezier(.22,1,.36,1);
+  --radius-sm:var(--cf-r-sm); --radius-md:var(--cf-r-md);
+  --radius-lg:var(--cf-r-lg); --radius-xl:var(--cf-r-xl);
+  --px-radius-sm:var(--cf-r-sm); --px-radius:var(--cf-r-md);
+  --px-radius-lg:var(--cf-r-lg);
+  --shadow-sm:0 6px 20px rgba(4,8,16,.16);
+  --shadow-md:0 14px 40px rgba(4,8,16,.22);
+  --shadow-lg:0 24px 64px rgba(4,8,16,.30);
+}
+
+/* Grafite confortável (escuro, padrão) */
+[data-theme="dark"]{
+  --paper:#0e131c; --paper-2:#121927;
+  --surface:#171f2e; --surface-soft:#131b29;
+  --ink:#eef2f8; --ink-2:#dfe7f2; --text:#c9d4e6; --muted:#a8b8d0;
+  --line:rgba(168,184,208,.16); --line-strong:rgba(168,184,208,.34);
+  --blue:#7fb0ff; --blue-strong:#a3c4ff; --blue-soft:#1a2a47;
+  --orange:#f2a56b; --orange-soft:#33241a;
+  --green:#5cc79b; --green-soft:#16302a;
+  --neon:#7fb0ff; --neon-2:#9db4e8; --neon-soft:rgba(127,176,255,.12);
+  --glow-blue:transparent; --glow-neon:transparent;
+  /* Portal (tokens próprios) no mesmo grafite */
+  --bg:#0e131c; --surface2:#131b29; --control:#101827;
+  --control-border:rgba(168,184,208,.34); --soft-blue:#1a2a47;
+  --foot:#0b1018; --brand-blue:#7fb0ff; --focus:#7fb0ff;
+  --portal-hero:#121927; --portal-hero-border:rgba(168,184,208,.18);
+  --portal-hero-ink:#eef2f8; --portal-hero-muted:#a8b8d0;
+  --portal-pill:rgba(23,31,46,.85);
+  --px-bg:#0e131c; --px-bg-muted:#121927; --px-surface:#171f2e;
+  --px-surface-soft:#131b29; --px-ink:#eef2f8; --px-text:#c9d4e6;
+  --px-muted:#a8b8d0; --px-line:rgba(168,184,208,.16);
+  --px-line-strong:rgba(168,184,208,.34); --px-blue:#7fb0ff;
+  --px-orange:#f2a56b; --px-shadow:0 14px 40px rgba(4,8,16,.30);
+}
+/* Claro: mesmo sistema, secundário mais escuro p/ leitura fácil */
+[data-theme="light"]{
+  --muted:#4c586c; --text:#2a3648;
+  --shadow-sm:0 6px 20px rgba(11,18,32,.07);
+  --shadow-md:0 14px 40px rgba(11,18,32,.10);
+  --shadow-lg:0 24px 64px rgba(11,18,32,.13);
+  --px-muted:#4c586c;
+}
+
+/* ---------------------------------------------------------------- */
+/* Base: leitura com respiro, sem estouro horizontal                 */
+/* ---------------------------------------------------------------- */
+html,body{overflow-x:clip}
+body{font-size:1.0625rem;line-height:1.7}
+img,video,iframe,svg{max-width:100%}
+pre,table{max-width:100%}
+p{line-height:1.7}
+.section-head p,.hero-copy p,.contact-copy p,.triage-copy p,
+.page-hero p,.support-intro p{max-width:68ch}
+h1,h2,h3,.headline{letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+.hero h1{font-size:clamp(2.5rem,5.2vw,4.4rem)}
+.section-head h2,.headline{font-size:clamp(2rem,4.2vw,3.4rem)}
+/* Título sólido: sem gradiente neon sobre o texto */
+[data-theme="dark"] .hero h1,[data-theme="dark"] .hero h1 span,
+[data-theme="dark"] .page-hero h1,[data-theme="dark"] .page-hero h1 span{
+  background:none;color:var(--ink)}
+[data-theme="dark"] .hero h1 span,[data-theme="dark"] .page-hero h1 span{color:var(--blue)}
+.section{padding-block:clamp(64px,9vw,112px)}
+.section-tight{padding-block:clamp(48px,7vw,80px)}
+.section-head{margin-bottom:clamp(32px,5vw,52px);gap:clamp(20px,4vw,56px)}
+::selection{background:var(--blue-soft);color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* Fundo calmo: sem grade, sem aurora animada, sem barra decorativa */
+[data-theme="dark"] body{
+  background-color:var(--paper);
+  background-image:radial-gradient(56rem 32rem at 85% -12%,rgba(127,176,255,.07),transparent 62%);
+  background-attachment:scroll}
+[data-theme="dark"] body::before,.hero::after{display:none}
+.hero::before{animation:none;opacity:.55}
+.futuro-progress{display:none}
+[data-theme="dark"] .section-soft{background:var(--paper-2)}
+[data-theme="dark"] .section-dark{background:#0b1018}
+
+/* Etiqueta de seção: texto de orientação, não pílula decorativa */
+.section-label,.px-kicker{
+  padding:0;border:0;background:none;color:var(--blue);
+  font-size:.78rem;letter-spacing:.09em}
+.section-label::before,.px-kicker::before{display:none}
+.hero-kicker{border-color:var(--line-strong);background:var(--surface-soft);color:var(--text)}
+.hero-kicker::before{animation:none;box-shadow:none;background:var(--blue)}
+.hero-badge{border-radius:var(--cf-r-md);box-shadow:var(--shadow-md)}
+.hero-badge-dot{animation:none;box-shadow:none}
+.service-code,.segmento-codigo,.pricing-selo{box-shadow:none;opacity:.85}
+
+/* ---------------------------------------------------------------- */
+/* Botões e controles: redondos, grandes, sem brilho varrendo        */
+/* ---------------------------------------------------------------- */
+.button,.px-button,.primary,.secondary,.support-primary,
+.simulador-calcular,.pricing-cta,.header-cta{
+  min-height:52px;padding:14px 24px;border-radius:var(--cf-r-md);
+  font-size:1rem;line-height:1.25;
+  transition:background-color var(--cf-ease),border-color var(--cf-ease),
+    color var(--cf-ease),transform var(--cf-ease),box-shadow var(--cf-ease)}
+.button-primary,.primary,.support-primary,.header-cta{
+  background:#2f6df6;color:#fff;box-shadow:0 8px 24px rgba(47,109,246,.28)}
+.button-primary:hover,.primary:hover,.support-primary:hover,.header-cta:hover{
+  background:#2456d6;box-shadow:0 10px 28px rgba(47,109,246,.32);transform:translateY(-1px)}
+.button-primary::after{display:none}
+.button-accent{background:var(--orange);color:#1c1206;box-shadow:none}
+.button-accent:hover{filter:brightness(1.04);box-shadow:none;transform:translateY(-1px)}
+.button-secondary,.secondary{border:1px solid var(--line-strong);
+  background:var(--surface);color:var(--ink);box-shadow:none}
+[data-theme="dark"] .button-secondary{background:var(--surface)}
+.button-secondary:hover,.secondary:hover{border-color:var(--blue);color:var(--blue);
+  box-shadow:none;transform:translateY(-1px)}
+.button:hover{transform:translateY(-1px)}
+.px-icon-button{width:44px;height:44px;border-radius:var(--cf-r-sm)}
+.tag,.chip{border-radius:var(--cf-r-pill);min-height:34px;padding:7px 14px}
+.desktop-nav a{padding:12px 14px;border-radius:var(--cf-r-sm);font-size:.92rem}
+.brand-mark{border-radius:var(--cf-r-sm)}
+.text-link{min-height:44px}
+
+/* Campos: 52px, fonte 16px+ (sem zoom no iOS), foco claro */
+input:not([type="checkbox"]):not([type="radio"]),select,textarea,.px-field,
+.ia-proxiti-campo{
+  min-height:52px;padding:13px 16px;border-radius:var(--cf-r-sm);
+  font-size:1rem;line-height:1.5}
+textarea{min-height:120px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--blue);outline-offset:2px;border-color:var(--blue)}
+label{line-height:1.5}
+.publico-opcao{border-radius:var(--cf-r-md);min-height:64px}
+.request-consent label{line-height:1.65}
+
+/* ---------------------------------------------------------------- */
+/* Cards e superfícies: raio único, sombra suave, borda discreta     */
+/* ---------------------------------------------------------------- */
+.service-panel,.profile-card,.why-card,.entry-card,.catalog-card,
+.faq-item,.buy-card,.kit-tool-card,.partner-step,.partner-benefit,
+.careers-area,.service-detail,.product-feature,.about-fact,
+.receive-card,.preview-card,.detail-cols>div,.kit-clarity,
+.careers-contact,.partner-panel-visual,.contact-card,.segmento-card,
+.em-casa-passo,.process-step,.px-card,.px-panel,.px-inset,
+.support-card,.support-aside-card,.simulador-form,.simulador-resultado,
+.hero-passos,.hero-visual .agente-demo,.agente-demo{
+  border-radius:var(--cf-r-lg);border:1px solid var(--line);
+  box-shadow:var(--shadow-sm)}
+.service-panel,.profile-card,.why-card,.entry-card,.catalog-card,
+.buy-card,.kit-tool-card,.partner-step,.partner-benefit,.service-detail,
+.product-feature,.receive-card,.preview-card,.contact-card,
+.segmento-card,.em-casa-passo,.support-card,.support-aside-card{
+  padding:clamp(24px,3vw,34px)}
+.faq-item{padding:6px clamp(20px,3vw,28px)}
+.faq-item summary{min-height:52px;display:flex;align-items:center;
+  padding-block:12px;font-size:1.05rem;line-height:1.45;cursor:pointer}
+.hero-visual img,.hero-visual-media img{border-radius:var(--cf-r-lg);
+  border:1px solid var(--line);animation:none}
+.hero-visual .agente-demo{box-shadow:var(--shadow-md)}
+.futuro-brilho::after{display:none}
+.pricing-table{border-radius:var(--cf-r-lg);overflow:hidden}
+.pricing-table td,.pricing-table th{padding:18px 20px;line-height:1.6}
+dialog,[role="dialog"]{border-radius:var(--cf-r-xl)}
+.site-footer a{display:inline-flex;align-items:center;min-height:44px;
+  padding-block:6px;border-radius:var(--cf-r-xs)}
+
+/* Demo do agente: sem borda brilhante nem cursor piscando */
+.agente-demo{box-shadow:var(--shadow-md)}
+.demo-cursor{animation:none;opacity:.6}
+
+/* ---------------------------------------------------------------- */
+/* Chat (assistente flutuante + widget da equipe)                    */
+/* ---------------------------------------------------------------- */
+.ia-proxiti-botao{min-height:56px;border-radius:var(--cf-r-pill);
+  box-shadow:var(--shadow-md)}
+.ia-proxiti-botao-ponto{animation:none;box-shadow:none}
+.ia-proxiti-painel{border-radius:var(--cf-r-xl);box-shadow:var(--shadow-lg)}
+.ia-proxiti-msg{border-radius:var(--cf-r-md);line-height:1.6;font-size:.98rem}
+.ia-proxiti-sugestao{min-height:48px;padding:12px 18px;
+  border-radius:var(--cf-r-pill);font-size:.95rem}
+.ia-proxiti-enviar,.ia-proxiti-fechar{width:48px;height:48px;
+  border-radius:var(--cf-r-sm)}
+.support-widget{border-radius:var(--cf-r-xl);border-color:var(--line-strong);
+  box-shadow:var(--shadow-lg)}
+.support-widget-head button{width:44px;height:44px;border-radius:var(--cf-r-sm)}
+.customer-messages{border-radius:var(--cf-r-md)}
+.bubble{border-radius:var(--cf-r-md);line-height:1.65;font-size:.98rem}
+.support-plain{min-height:44px;border-radius:var(--cf-r-sm);padding:10px 16px}
+.availability{border-radius:var(--cf-r-pill);min-height:40px}
+
+/* ---------------------------------------------------------------- */
+/* Portal Minha PROXITI: mesmo sistema                               */
+/* ---------------------------------------------------------------- */
+#customer-auth .auth-panel,#customer-app article,.customer-card,
+.customer-form,.welcome-hero,.customer-support-popover{
+  border-radius:var(--cf-r-lg);box-shadow:var(--shadow-sm)}
+html[data-theme="dark"] #customer-auth .customer-auth-hero{
+  background:radial-gradient(36rem 22rem at 88% -10%,rgba(127,176,255,.10),transparent 62%),var(--portal-hero)}
+#customer-auth .customer-auth-hero::before{display:none}
+#customer-auth .auth-visual h1 span{color:var(--blue)}
+html[data-theme="dark"] #customer-app .welcome-hero{
+  background:linear-gradient(114deg,#121927,#1a2a47);border-color:var(--line-strong)}
+html[data-theme="dark"] #customer-app .welcome-hero h2 span{color:var(--blue)}
+.primary{background:#2f6df6;border-color:#2f6df6;color:#fff}
+.primary:hover{background:#2456d6;border-color:#2456d6;color:#fff}
+#customer-auth .auth-pane .customer-auth-submit{
+  background:#2f6df6;border-color:#2f6df6;color:#fff;min-height:54px;
+  border-radius:var(--cf-r-md);font-size:1rem}
+#customer-auth .auth-pane .customer-auth-submit:hover{
+  background:#2456d6;border-color:#2456d6;color:#fff;box-shadow:none;transform:none}
+#customer-app button,#customer-auth button{min-height:48px;border-radius:var(--cf-r-sm)}
+#customer-app a,#customer-auth a{border-radius:var(--cf-r-xs)}
+
+/* ---------------------------------------------------------------- */
+/* Mobile: nada apertado, ação principal ao alcance do polegar       */
+/* ---------------------------------------------------------------- */
+@media (max-width:760px){
+  body{font-size:1.0625rem}
+  .container,.px-shell,.support-shell{width:calc(100% - 36px)}
+  .section{padding-block:60px}
+  .hero{padding-bottom:56px}
+  .hero h1{font-size:clamp(2.3rem,10vw,3rem)}
+  .section-head h2,.headline{font-size:clamp(1.85rem,8vw,2.4rem)}
+  .hero-actions{display:grid;grid-template-columns:1fr;gap:12px}
+  .hero-actions .button{width:100%;min-height:56px;font-size:1.05rem}
+  .button,.px-button{min-height:54px}
+  .desktop-nav a,.site-footer a{min-height:48px}
+  .ia-proxiti-painel{border-radius:var(--cf-r-lg)}
+  .support-widget{border-radius:var(--cf-r-lg)}
+  .pricing-table td,.pricing-table th{padding:16px}
+  .service-panel,.profile-card,.why-card,.entry-card,.catalog-card,
+  .buy-card,.kit-tool-card,.segmento-card,.contact-card,
+  .support-card,.support-aside-card{padding:24px 20px}
+}
+@media (hover:none){
+  .button:hover,.service-panel:hover,.profile-card:hover,.entry-card:hover,
+  .catalog-card:hover,.segmento-card:hover{transform:none}
+}
+/* Movimento: quem pede menos, não recebe nenhum */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
