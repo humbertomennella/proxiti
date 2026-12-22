@@ -111,19 +111,33 @@
             </div>
           </div>
           <div class="service-panel reveal">
-            <span class="service-code">COMO USAR</span>
+            <span class="service-code">CALCULADORA</span>
             <div>
-              <h3>Preencha com os seus números</h3>
-              <p>Sem exemplo pronto e sem número inventado: a conta só vale com os dados reais da sua empresa. Na triagem gratuita, você envia os números pelo questionário guiado — quantas horas por mês se perdem, com o quê, e quanto custa cada hora.</p>
-              <p>A planilha de simulação é devolvida preenchida com os dados da sua empresa — peça na triagem gratuita ou pelo WhatsApp.</p>
-              <p><em>Sem promessa de resultado: saber quanto o tempo perdido custa não é garantia de quanto vai ser economizado.</em></p>
+              <h3>Faça a conta agora, com os seus números</h3>
+              <p>Sem exemplo pronto e sem número inventado: a conta só vale com os dados reais da sua empresa ou da sua casa. O resultado aparece na hora, aqui mesmo — sem pedir contato e sem enviar nada para servidor nenhum.</p>
+              <form id="simulador-calculadora" class="simulador-form">
+                <label>Horas perdidas por semana
+                  <input id="simulador-horas" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 3">
+                  <small>Tempo gasto com problema de TI, retrabalho e desorganização, numa semana comum.</small>
+                </label>
+                <label>Custo estimado de cada hora (R$)
+                  <input id="simulador-custo-hora" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 40">
+                  <small>Quanto custa a hora de quem perde esse tempo. Se quiser, inclua encargos — é a sua estimativa.</small>
+                </label>
+                <label>Quantas pessoas perdem esse tempo
+                  <input id="simulador-pessoas" type="text" inputmode="numeric" autocomplete="off" value="1">
+                </label>
+                <button class="button button-accent simulador-calcular" type="submit">Calcular</button>
+              </form>
+              <div id="simulador-resultado" class="simulador-resultado" aria-live="polite" hidden></div>
+              <p><em>Sem promessa de resultado: saber quanto o tempo perdido custa não é garantia de quanto vai ser economizado. É uma estimativa sua, para decidir se vale mapear o problema.</em></p>
             </div>
           </div>
         </div>
         <div class="service-cta reveal">
-          <p>Quer essa conta feita com os seus números? A PROXITI tem uma planilha de simulação: peça na triagem gratuita ou pelo WhatsApp e a gente devolve preenchida com os dados da sua empresa.</p>
-          <a class="button button-accent" href="/#contato">Fazer a conta com os meus números</a>
-          <a class="button button-secondary" href="https://wa.me/554188235598?text=Ol%C3%A1%2C%20quero%20a%20planilha%20do%20simulador%20de%20economia%20da%20PROXITI" target="_blank" rel="noopener noreferrer">Pedir a planilha no WhatsApp</a>
+          <p>Fez a conta e o número incomodou? Na triagem gratuita assíncrona, essa estimativa vira mini-mapa com os 3 riscos principais e o que corrigir primeiro — ou a gente diz que não vale a pena.</p>
+          <a class="button button-accent" href="/#contato">Pedir a triagem gratuita</a>
+          <a class="button button-secondary" id="simulador-whatsapp" href="https://wa.me/554188235598?text=Ol%C3%A1%2C%20fiz%20a%20conta%20no%20simulador%20da%20PROXITI%20e%20quero%20a%20triagem%20gratuita" target="_blank" rel="noopener noreferrer">Levar meu número para o WhatsApp</a>
           <a class="button button-secondary" href="/#precos">Ver os preços publicados</a>
           <p>Como começa: triagem gratuita assíncrona (mini-mapa em até 2 dias úteis) → você executa com guia → a gente confere e assina o relatório.</p>
         </div>
@@ -168,6 +182,8 @@
   </footer>
 
   <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/simulador.js?v=20261222-1" defer></script>
+  <script src="/assets/js/analytics.js?v=20261222-1" defer></script>
   <script src="/assets/js/futuro.js?v=20261221-1" defer></script>
 </body>
 </html>
