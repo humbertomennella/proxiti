@@ -590,8 +590,8 @@ try{
  const prazos=await page.textContent('[data-customer-panel="schedule"]');
  assert(prazos.includes("Prazos de resposta")&&prazos.includes("sessão remota e visita só com escopo, preço e horário aprovados antes")&&
   prazos.includes("relatório em até 2 dias úteis após material completo")&&
-  prazos.includes("Primeira resposta/triagem humana até o próximo dia útil")&&prazos.includes("sem fidelidade"),
-  "Painel precisa declarar triagem humana e prazos com critérios definidos");
+  prazos.includes("Primeira resposta/primeira resposta humana em até 4 horas úteis")&&prazos.includes("sem fidelidade"),
+  "Painel precisa declarar atendimento humano e prazos com critérios definidos");
  await page.click('[data-customer-view="professionals"]');
  await page.selectOption("#customer-preference-ticket","55555555-5555-4555-8555-555555555555");
  await page.selectOption("#customer-preference-partner","11111111-1111-4111-8111-111111111111");

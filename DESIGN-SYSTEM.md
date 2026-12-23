@@ -28,13 +28,13 @@ Tema escuro mantém a mesma hierarquia com grafite `#111713`, petróleo claro e 
 - Cantos editoriais assimétricos: raio maior com um canto curto em cards e imagens.
 - Bordas finas, sombras contidas, linhas de regra e números de seção.
 - Ícones pequenos originais em `assets/icons/proxiti-icons.svg`, traço consistente de 1.7–1.9.
-- Logo oficial preservado em `assets/icons/favicon.svg`; não redesenhar com IA.
+- Ícone oficial em `assets/icons/favicon.svg`: mapa de acessos em forma de araucária — tronco central, ramificações para pessoas/contas/backup e nó laranja queimado de responsável/prioridade sobre azul-petróleo. Sem letra P e sem gradiente genérico. Usar em header, footer, favicon, manifest, portal e cartão.
 
 ## Copy
 
 Primeira dobra precisa dizer o que faz, para quem, onde e como começa. Frase central:
 
-> Continuidade, sem jargão: saber quem acessa, quem é dono, onde está o backup e o que vence. Na organização, o responsável do cliente executa e a PROXITI orienta/confere. No suporte, humano responde e executa remoto, visita ou conserto quando aprovado.
+> Continuidade, sem jargão: saber quem acessa, quem é dono, onde está o backup e o que vence. Na organização, a PROXITI executa os itens técnicos aprovados e a PROXITI orienta/confere. No suporte, humano responde e executa remoto, visita ou conserto quando aprovado.
 
 Proibido prometer empresa segura, monitoramento contínuo, humano 24h, urgência garantida, backup/recuperação garantidos, conformidade jurídica total com LGPD, equipe inventada ou resultado comercial.
 
@@ -65,18 +65,27 @@ Módulo interativo vanilla HTML/CSS/JS integrado à home logo após o hero, sem 
 - A PROXITI se apresenta como empresa, não como pessoa. Usar “Como a PROXITI conduz”, processo, registro e revisão responsável; nome do responsável legal fica em rodapé, privacidade, contrato e formalização quando necessário.
 - Não inventar equipe, funcionários, clientes, depoimentos ou resultados. Experiência real só entra com autorização e contexto; exemplo de relatório é HTML/CSS fictício e identificado como fictício.
 - Público inicial: imobiliárias independentes e escritórios profissionais pequenos de Curitiba, com 3 a 12 pessoas.
-- Essencial de R$ 399/mês, sem fidelidade: 1 revisão programada e até 4 chamados/mês com triagem humana até o próximo dia útil. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente. Remoto/visita à parte, com exemplo de custo total publicado.
+- Essencial de R$ 399/mês, sem fidelidade: 1 revisão programada e até 4 chamados/mês com primeira resposta humana em até 4 horas úteis. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente. 2 remotos simples incluídos; remoto adicional/visita à parte, com exemplo de custo total publicado.
 - Qualificação curta: perfil, nome, empresa, preocupação, aceite de privacidade e WhatsApp OU e-mail. Pessoas e contexto são opcionais. WhatsApp abre conversa com resumo para confirmação do visitante, sem protocolo inventado; e-mail usa a Edge Function existente e gera protocolo.
 - Chat flutuante no mobile é só ícone, respeita safe-area e some nas zonas do Mapa Vivo e do formulário para não cobrir campo, título ou opção.
 
 ## Suporte técnico — 23/12/2026
-- Chamado pelo site apenas para clientes cadastrados, na Minha PROXITI; visitante usa qualificação específica de suporte/conserto. Primeira resposta/triagem humana até o próximo dia útil; operação impedida é priorizada para proposta de horário no mesmo ou próximo dia útil, sujeito à confirmação de agenda. IA apenas apoia orientação breve. Resposta, agendamento e resolução são conceitos separados.
+- Chamado pelo site apenas para clientes cadastrados, na Minha PROXITI; visitante usa qualificação específica de suporte/conserto. Primeira resposta/primeira resposta humana em até 4 horas úteis; operação impedida é priorizada para proposta de horário no mesmo dia útil, com horário confirmado na resposta. IA apenas apoia orientação breve. Resposta, agendamento e resolução são conceitos separados.
 - Escopo: software, configuração, Wi-Fi, impressora, Windows, Linux e formatação. Hardware só em casos isolados após avaliação.
 - Preços “a partir de” publicados na home/serviços; preço final, escopo e horário aprovados antes de remoto/visita. Urgência fora do horário comercial mediante disponibilidade e confirmação prévia, a partir de R$ 299/h; atendimento de madrugada não integra a oferta padrão.
 - Privacidade operacional: consentimento, acesso mínimo, registro, sem senha/código sem necessidade; formatação só com backup confirmado/autorização registrada. Não afirmar conformidade jurídica total com LGPD.
 
 ## Lote máximo honesto — 23/12/2026
-- CTA único: “Pedir qualificação gratuita” (com canal no botão do formulário). Retorno até o próximo dia útil.
-- Hero sem capacidade como escassez; divisão organização guiada × suporte executado na primeira dobra.
+- CTA único: “Pedir qualificação gratuita” (com canal no botão do formulário). Retorno em até 4 horas úteis.
+- Hero sem capacidade como escassez; divisão organização assistida × suporte executado na primeira dobra.
 - Mapa Vivo com cenário específico de canal em celular pessoal; amostra ilustrativa do diagnóstico; custo total do Essencial com exemplo.
 - E-mail em domínio próprio só entra se MX/SPF/DKIM/DMARC e envio/recebimento forem provados; sem isso, Gmail permanece e o bloqueio é registrado.
+
+
+## Lote profundo 23/12/2026
+
+- Hero com três caminhos: organizar acessos/backup, suporte/conserto e diagnóstico.
+- Mapa Vivo com seleção local de sintomas e prioridade personalizada, sem envio ou salvamento de dados.
+- Âncoras com `scroll-margin-top` abaixo do header fixo; linha de urgência da tabela em largura total.
+- Implantação assistida executada pela PROXITI nos itens técnicos aprovados; Essencial com resposta humana em até 4 horas úteis e 2 remotos simples incluídos/mês.
+- Funil único com protocolo real; WhatsApp é canal de resposta/continuação, não etapa obrigatória.

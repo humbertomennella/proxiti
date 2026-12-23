@@ -2,7 +2,7 @@
 
 ## Abertura
 
-“Olá, aqui é a PROXITI. Organizamos acessos, backup, entrada e saída de pessoas e vencimentos para imobiliárias e escritórios pequenos de Curitiba. Na organização, o responsável da empresa executa e a PROXITI orienta/confere. No suporte, humano tria até o próximo dia útil e executa remoto, visita ou conserto quando aprovado. Posso pedir a qualificação gratuita?”
+“Olá, aqui é a PROXITI. Organizamos acessos, backup, entrada e saída de pessoas e vencimentos para imobiliárias e escritórios pequenos de Curitiba. Na organização, a PROXITI executa os itens técnicos aprovados e seu responsável autoriza acessos e decisões. No suporte, humano responde em até 4 horas úteis e executa remoto, visita ou conserto quando aprovado. Posso pedir a qualificação gratuita?”
 
 ## Perguntas
 

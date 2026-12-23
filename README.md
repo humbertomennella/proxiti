@@ -6,13 +6,13 @@ Site da PROXITI: continuidade digital e suporte técnico para imobiliárias inde
 
 ## Oferta de validação aprovada em 23/12/2026
 
-- Qualificação curta e gratuita, com retorno até o próximo dia útil; inclui caminho específico para suporte/conserto de visitante.
+- Qualificação curta e gratuita, com retorno em até 4 horas úteis; inclui caminho específico para suporte/conserto de visitante.
 - Diagnóstico: **R$ 149**, relatório em até 2 dias úteis após material completo; abatido da implantação se contratar em até 7 dias; reembolso se o relatório não for entregue no prazo após material completo.
-- Implantação guiada de 14 dias: **R$ 899** até 5 pessoas; **R$ 1.499** até 12 pessoas.
-- Essencial mensal: **R$ 399/mês, sem fidelidade**, 1 revisão programada e até 4 chamados/mês com triagem humana até o próximo dia útil. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente. Remoto/visita à parte; exemplo Essencial + visita em Curitiba = R$ 598/mês antes de peças/licenças.
-- Capacidade inicial: máximo de **2 implantações/mês** e **5 clientes mensais**, com fila declarada.
+- Implantação assistida de 14 dias: **R$ 899** até 5 pessoas; **R$ 1.499** até 12 pessoas.
+- Essencial mensal: **R$ 399/mês, sem fidelidade**, 1 revisão programada e até 4 chamados/mês com primeira resposta humana em até 4 horas úteis. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente. 2 remotos simples incluídos; remoto adicional/visita à parte; exemplo Essencial + visita em Curitiba = R$ 598/mês antes de peças/licenças.
+- Agenda de atendimento: máximo de **2 implantações/mês** e **5 clientes mensais**, com fila declarada.
 
-Na organização, o responsável do cliente executa; a PROXITI mapeia, orienta e confere evidências. No suporte, humano tria até o próximo dia útil e executa conserto, remoto ou visita com aprovação prévia; IA só apoia orientação breve. Operação impedida é priorizada para proposta de horário no mesmo ou próximo dia útil, sujeito à confirmação de agenda. Resposta/agendamento não são garantia de resolução. Não há humano 24h, urgência garantida ou monitoramento contínuo.
+Na organização, a PROXITI executa os itens técnicos aprovados; a PROXITI mapeia, orienta e confere evidências. No suporte, humano responde em até 4 horas úteis e executa conserto, remoto ou visita com aprovação prévia; IA só apoia orientação breve. Operação impedida é priorizada para proposta de horário no mesmo dia útil, com horário confirmado na resposta. Resposta/agendamento não são garantia de resolução. Não há humano 24h, urgência garantida ou monitoramento contínuo.
 
 A PROXITI ainda não tem CNPJ; a SLU está preparada para abertura no primeiro aceite. Contratação, pagamento e coleta de evidências só depois de formalização, proposta e contrato concluídos. Não publicar CNPJ, nota ou Pix da empresa antes de existirem.
 
@@ -29,7 +29,7 @@ A PROXITI ainda não tem CNPJ; a SLU está preparada para abertura no primeiro a
 
 ## Suporte técnico aprovado — 23/12/2026
 - Escopo: software, configuração, rede Wi-Fi, impressora, Windows, Linux e formatação; hardware só em casos isolados após avaliação.
-- Canal: Minha PROXITI para clientes cadastrados; visitante usa qualificação específica. Triagem humana até o próximo dia útil; IA apenas apoia orientação breve.
+- Canal: Minha PROXITI para clientes cadastrados; visitante usa qualificação específica. Primeira resposta humana em até 4 horas úteis; IA apenas apoia orientação breve.
 - Preços iniciais: remoto 30 min R$ 129; remoto 1h R$ 179; hora remota adicional R$ 149/h; visita Curitiba 1h R$ 199; região metropolitana R$ 249; hora presencial adicional R$ 149/h; formatação sem backup R$ 179; com backup confirmado R$ 249; Wi-Fi/impressora remoto R$ 129 e presencial R$ 229; diagnóstico de hardware R$ 129 abatido se executar; SSD/memória mão de obra R$ 149 + peça; urgência fora do horário comercial mediante disponibilidade e confirmação prévia, a partir de R$ 299/h.
 - Formatação só com backup confirmado/autorização registrada. Remoto/visita com consentimento, acesso mínimo, registro e preço/horário aprovados antes.
 

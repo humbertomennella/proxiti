@@ -58,8 +58,10 @@ try {
   await page.fill("#solicitante-nome", "Pessoa de Teste");
   await page.fill("#empresa", "Escritório Teste");
   await page.fill("#solicitante-telefone", "(41) 99999-0000");
+  await page.fill("#solicitante-email", "teste@example.com");
   await page.selectOption("#area", { label: "Preciso de suporte ou conserto" });
-  assert.equal(await page.locator("#solicitante-email").isDisabled(), true, "WhatsApp escolhido dispensa e-mail");
+  assert.equal(await page.locator("#solicitante-email").isDisabled(), false, "E-mail registra o pedido mesmo com resposta por WhatsApp");
+  assert.equal(await page.locator("#solicitante-telefone").isDisabled(), false, "WhatsApp preferido permanece informado");
   assert.equal(await page.locator("#equipamento").evaluate((el) => el.required), false, "Pessoas é opcional");
   assert.equal(await page.locator("#sintoma").evaluate((el) => el.required), false, "Contexto é opcional");
 
@@ -69,30 +71,21 @@ try {
 
   await page.check('input[name="privacidade"]');
   await page.locator('#pre-diagnostico-form button[type="submit"]').click();
-  await page.waitForFunction(() => document.querySelector("#triage-status")?.textContent.includes("nenhum protocolo foi gerado"));
-  assert.equal(calls.length, 0, "WhatsApp direto não chama a Edge Function nem inventa protocolo");
-  const opened = await page.evaluate(() => window.__openedUrls[0]);
-  assert(opened.startsWith("https://wa.me/554188235598?text="));
-  assert(decodeURIComponent(opened).includes("Principal preocupação: Preciso de suporte ou conserto"));
-  assert(decodeURIComponent(opened).includes("Pessoas que usam as contas: Não informado"));
-
-  await page.locator('input[name="contato_preferido"][value="email"]').check();
-  assert.equal(await page.locator("#solicitante-telefone").isDisabled(), true, "E-mail escolhido dispensa WhatsApp");
-  await page.fill("#solicitante-email", "teste@example.com");
-  await page.locator('#pre-diagnostico-form button[type="submit"]').click();
-  await page.waitForFunction(() => document.querySelector("#triage-status")?.textContent.includes("chamado #99"));
-  assert((await page.locator("#triage-status").textContent()).includes("Retorno até o próximo dia útil"));
-  assert.equal(calls.length, 1);
+  await page.waitForFunction(() => document.querySelector("#triage-status")?.textContent.includes("Protocolo #99"));
+  assert((await page.locator("#triage-status").textContent()).includes("Retorno humano em até 4 horas úteis"));
+  assert.equal(calls.length, 1, "Funil único registra também quando a resposta preferida é WhatsApp");
+  assert.equal(await page.evaluate(() => window.__openedUrls.length), 0, "WhatsApp não é obrigatório para concluir o pedido");
   const body = calls[0];
   assert.equal(body.action, "create");
   assert.equal(body.source, "form");
   assert.equal(body.email, "teste@example.com");
-  assert.equal(body.phone, "");
+  assert.equal(body.phone, "(41) 99999-0000");
   assert.equal(body.customer_type, "Micro ou pequeno negócio");
   assert.equal(body.service_type, "Preciso de suporte ou conserto");
   assert.equal(body.company_website, "");
   assert.equal(body.privacy_accepted, true);
   assert(body.subject.includes("Qualificação PROXITI: Escritório Teste"));
+  assert(body.description.includes("Canal preferido de resposta: WhatsApp"));
   assert(body.description.includes("Segmento: Escritório profissional pequeno"));
   assert(body.description.includes("Pessoas que usam as contas: Não informado"));
   assert(body.description.includes("Contexto:\nNão informado nesta etapa."));
@@ -107,7 +100,7 @@ try {
   assert.equal(await page.locator("#contato #pre-diagnostico-form").count(), 1,
     "Fechar o modal devolve o formulário real para a seção de contato");
   assert.deepEqual(errors, []);
-  console.log("PASS: qualificação curta — WhatsApp direto sem protocolo inventado; e-mail com payload mockado e protocolo, sem criar dado real.");
+  console.log("PASS: funil único — pedido mockado gera protocolo, WhatsApp é canal de resposta e não etapa obrigatória, sem criar dado real.");
 } finally {
   await browser.close();
   await new Promise((done) => server.close(done));

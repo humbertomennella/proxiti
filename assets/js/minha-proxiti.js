@@ -67,22 +67,22 @@ const STAGES={
   deliverable:"primeira resposta e verificação de encaixe"},
  raiox:{id:"raiox",label:"Diagnóstico de continuidade",price:"R$ 149",slaDays:2,
   deliverable:"relatório de riscos priorizados"},
- implantacao:{id:"implantacao",label:"Implantação guiada",price:"R$ 899 ou R$ 1.499",slaDays:10,
-  deliverable:"implantação guiada de 14 dias e relatório final"},
+ implantacao:{id:"implantacao",label:"Implantação assistida",price:"R$ 899 ou R$ 1.499",slaDays:10,
+  deliverable:"implantação assistida de 14 dias e relatório final"},
  acompanhamento:{id:"acompanhamento",label:"Essencial mensal",price:"R$ 399/mês",slaDays:1,
-  deliverable:"revisão programada e triagem humana até o próximo dia útil"},
+  deliverable:"revisão programada e primeira resposta humana em até 4 horas úteis"},
  casa:{id:"casa",label:"Serviço avulso registrado",price:"conforme proposta",slaDays:1,
   deliverable:"resposta do serviço registrado na proposta"}
 };
 const REQUEST_TYPES={
  triagem:{label:"Qualificação gratuita",stage:"triagem",
-  forecast:"resposta sobre o encaixe até o próximo dia útil"},
+  forecast:"resposta sobre o encaixe em até 4 horas úteis"},
  duvida:{label:"Suporte técnico",stage:"duvida",
-  forecast:"triagem humana até o próximo dia útil; operação impedida é priorizada para proposta de horário"},
+  forecast:"primeira resposta humana em até 4 horas úteis; operação impedida é priorizada para proposta de horário"},
  acompanhamento:{label:"Essencial mensal contratado (R$ 399/mês)",stage:"acompanhamento",
-  forecast:"triagem humana até o próximo dia útil; operação impedida é priorizada para proposta de horário"},
+  forecast:"primeira resposta humana em até 4 horas úteis; operação impedida é priorizada para proposta de horário"},
  outro:{label:"Outro",stage:"outro",
-  forecast:"primeira resposta e verificação de encaixe até o próximo dia útil"}
+  forecast:"primeira resposta e verificação de encaixe em até 4 horas úteis"}
 };
 const DEVICE_TYPES={notebook:"Notebook",desktop:"Desktop / computador de mesa",
  router:"Roteador",network:"Equipamento de rede",printer:"Impressora",
@@ -643,7 +643,7 @@ function renderHome(){
   heroAction.onclick=formRequest;
   nextStatus.textContent="COMECE PELA QUALIFICAÇÃO GRATUITA";
   el("customer-next-journey").textContent=
-   "Etapa atual: qualificação gratuita · sem custo. Próxima ação: abrir um chamado e contar o caso — dono: você, quando quiser; depois do envio, dono: PROXITI. Diagnóstico (R$ 149), implantação guiada (R$ 899 ou R$ 1.499) e Essencial (R$ 399/mês) e suporte técnico só entram com proposta e contrato.";
+   "Etapa atual: qualificação gratuita · sem custo. Próxima ação: abrir um chamado e contar o caso — dono: você, quando quiser; depois do envio, dono: PROXITI. Diagnóstico (R$ 149), implantação assistida (R$ 899 ou R$ 1.499) e Essencial (R$ 399/mês) e suporte técnico só entram com proposta e contrato.";
   nextDescription.textContent=devices?
    "Seus equipamentos continuam disponíveis. Consulte-os para revisar os dados antes de abrir um chamado.":
    "Cadastre seu equipamento para reunir os detalhes que ajudam no próximo atendimento.";
@@ -1163,7 +1163,7 @@ function renderQuotes(quotes){
    actions.append(button("Aceitar proposta",()=>void decide(q,"accepted",check)),
     button("Recusar proposta",()=>void decide(q,"declined",check)));
    item.append(label,actions,make("p",
-    "As respostas são publicadas no portal; notificações automáticas por e-mail não fazem parte do serviço atual. Sua decisão fica registrada neste chamado e o próximo passo aparece aqui. Dúvida antes de decidir? Responda na conversa acima ou chame no WhatsApp (41) 8823-5598.",
+    "As respostas são publicadas no portal; acompanhe o andamento por aqui. Sua decisão fica registrada neste chamado e o próximo passo aparece aqui. Dúvida antes de decidir? Responda na conversa acima ou chame no WhatsApp (41) 8823-5598.",
     "customer-email-note"));
   }
   if(q.status==="accepted")item.append(paymentPanel(q));
@@ -1181,8 +1181,8 @@ async function decide(q,decision,check){
   if(activeTicket===ticket){quotesAt.delete(ticket);
    await Promise.all([loadConversation(),loadQuotes(true)]);render();}
   notify(decision==="accepted"?
-   "Proposta aceita. As instruções de pagamento estão logo abaixo dela — nenhum pagamento foi feito ainda. Sem aviso automático por e-mail: acompanhe por aqui.":
-   "Sua decisão foi registrada neste chamado. Sem aviso automático por e-mail: o próximo passo aparece aqui.");
+   "Proposta aceita. As instruções de pagamento estão logo abaixo dela — nenhum pagamento foi feito ainda. Acompanhe o andamento por aqui.":
+   "Sua decisão foi registrada neste chamado. O próximo passo aparece aqui.");
  }catch(e){quotesAt.delete(ticket);notify(err(e),true);await loadQuotes(true);}
 }
 async function useSession(event,session){
@@ -1633,7 +1633,7 @@ el("customer-message-form").addEventListener("submit",async event=>{
   await api("account_reply",{ticket_id:ticket,message:body});
   el("customer-message").value="";messageEvidence.clear();
   await loadConversation();render();
-  notify("Mensagem enviada e registrada neste chamado. Dono do próximo passo agora: PROXITI. Ainda não há aviso automático por e-mail: a resposta aparece aqui.");
+  notify("Mensagem enviada e registrada neste chamado. Dono do próximo passo agora: PROXITI. A resposta fica registrada neste chamado.");
  }catch(e){
   if(messageEvidence.pending)
    messageEvidence.setStatus("A evidência subiu, mas a mensagem não foi registrada. Toque em Enviar mensagem de novo — não precisa anexar outra vez.",true);
@@ -1645,7 +1645,7 @@ requestForm.id="customer-request-form";requestForm.className="customer-form";
 /* Sem escolha de modalidade: o formato é guiado e assíncrono. O campo
    modality continua no payload com o valor já existente ("remote") porque
    o servidor o espera; ele não significa sessão nem acesso à máquina. */
-requestForm.innerHTML='<h2>Vamos registrar o próximo passo.</h2><p>Suporte para cliente cadastrado: triagem humana até o próximo dia útil. IA pode orientar o simples, mas humano decide e executa. Não envie senha ou código sem necessidade; remoto e visita só com preço e horário aprovados antes.</p><label>Tipo do chamado<select id="customer-request-type" required><option value="triagem">Qualificação gratuita — retorno até o próximo dia útil</option><option value="duvida">Suporte técnico — triagem humana até o próximo dia útil</option><option value="acompanhamento">Essencial mensal contratado (R$ 399/mês)</option><option value="outro">Outro — primeira resposta e verificação de encaixe</option></select></label><p id="customer-request-forecast" class="customer-request-forecast" aria-live="polite"></p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Wi-Fi caindo ou acessos de quem saiu"></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="Conte o problema, equipamento e o que já tentou. Sem senha, código ou dado sensível desnecessário."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é conferida pela PROXITI. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o envio de anexo não estiver disponível para sua conta, o chamado é aberto normalmente e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><p class="customer-email-note">As respostas são publicadas no portal; notificações automáticas por e-mail não fazem parte do serviço atual. Depois de enviar, acompanhe a resposta aqui no portal (o chamado mostra dono e previsão). Contato direto pelo WhatsApp (41) 8823-5598.</p><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
+requestForm.innerHTML='<h2>Vamos registrar o próximo passo.</h2><p>Suporte para cliente cadastrado: primeira resposta humana em até 4 horas úteis. IA pode orientar o simples, mas humano decide e executa. Não envie senha ou código sem necessidade; remoto e visita só com preço e horário aprovados antes.</p><label>Tipo do chamado<select id="customer-request-type" required><option value="triagem">Qualificação gratuita — retorno em até 4 horas úteis</option><option value="duvida">Suporte técnico — primeira resposta humana em até 4 horas úteis</option><option value="acompanhamento">Essencial mensal contratado (R$ 399/mês)</option><option value="outro">Outro — primeira resposta e verificação de encaixe</option></select></label><p id="customer-request-forecast" class="customer-request-forecast" aria-live="polite"></p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Wi-Fi caindo ou acessos de quem saiu"></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="Conte o problema, equipamento e o que já tentou. Sem senha, código ou dado sensível desnecessário."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é conferida pela PROXITI. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o envio de anexo não estiver disponível para sua conta, o chamado é aberto normalmente e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><p class="customer-email-note">As respostas são publicadas no portal; acompanhe o andamento por aqui. Depois de enviar, acompanhe a resposta aqui no portal (o chamado mostra dono e previsão). Contato direto pelo WhatsApp (41) 8823-5598.</p><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
 const requestSection=make("section",undefined,"customer-card");requestSection.id="customer-request-dialog";
 requestSection.hidden=true;requestSection.append(requestForm);
 el("customer-ticket-list").before(requestSection);
@@ -1711,7 +1711,7 @@ requestForm.addEventListener("submit",async event=>{
    }
   }
   requestForm.reset();requestEvidence.clear();requestSection.hidden=true;updateRequestForecast();
-  await reload("Chamado #"+r.reference+" registrado ("+type.label+"). Dono do próximo passo: PROXITI, com previsão de "+type.forecast+" — até "+fmtDay(due)+"."+attachNote+" Ainda não há aviso automático por e-mail: acompanhe por aqui ou pelo WhatsApp (41) 8823-5598.");
+  await reload("Chamado #"+r.reference+" registrado ("+type.label+"). Dono do próximo passo: PROXITI, com previsão de "+type.forecast+" — até "+fmtDay(due)+"."+attachNote+" Acompanhe por aqui ou pelo WhatsApp (41) 8823-5598.");
   showView("tickets");void openTicket(r.id);
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });

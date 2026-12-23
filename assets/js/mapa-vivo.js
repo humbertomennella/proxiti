@@ -117,3 +117,38 @@
     window.requestAnimationFrame(() => reveal(initial));
   }
 })();
+
+/* Resumo local por sintomas: nenhum dado é enviado ou salvo. */
+(() => {
+  "use strict";
+  const form = document.querySelector("[data-px-map-symptoms]");
+  if (!form) return;
+  const boxes = [...form.querySelectorAll('input[name="px-symptom"]')];
+  const title = form.querySelector("[data-px-map-result-title]");
+  const text = form.querySelector("[data-px-map-result-text]");
+  const cta = form.querySelector("[data-px-map-result-cta]");
+  const area = document.querySelector("#area");
+
+  function update() {
+    const selected = boxes.filter((box) => box.checked)
+      .sort((a, b) => Number(a.dataset.priority) - Number(b.dataset.priority));
+    if (!selected.length) {
+      title.textContent = "Marque um sintoma para ver o primeiro passo.";
+      text.textContent = "Nenhuma informação sai desta página.";
+      if (cta) cta.removeAttribute("data-px-area");
+      return;
+    }
+    const first = selected[0];
+    const others = selected.length - 1;
+    title.textContent = first.dataset.title;
+    text.textContent = first.dataset.action + (others ? ` Depois, tratamos ${others} ${others === 1 ? "outro ponto marcado" : "outros pontos marcados"} na ordem de risco.` : "");
+    if (cta) cta.dataset.pxArea = first.dataset.area;
+    if (area && first.dataset.area) area.value = first.dataset.area;
+  }
+
+  boxes.forEach((box) => box.addEventListener("change", update));
+  cta?.addEventListener("click", () => {
+    if (area && cta.dataset.pxArea) area.value = cta.dataset.pxArea;
+  });
+  update();
+})();

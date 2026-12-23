@@ -792,3 +792,26 @@ html{scroll-padding-top:92px}
 .photo-strip .image-slot{box-shadow:none}
 .photo-strip .image-slot img{aspect-ratio:16/9.5}
 @media(max-width:640px){.photo-strip{grid-template-columns:1fr}}
+
+/* Lote profundo 23/12/2026 — prints, ícone, hero, funil e SLA. */
+html{scroll-padding-top:96px}
+section[id],article[id],aside[id],figure[id]{scroll-margin-top:96px}
+.brand img{border-radius:13px;box-shadow:0 7px 18px rgb(18 63 60 / .20)}
+.hero-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 4px;max-width:48rem}
+.hero-paths a{display:grid;gap:3px;min-height:104px;padding:15px 16px;border:1px solid var(--line-strong);border-radius:18px 18px 18px 6px;background:color-mix(in srgb,var(--surface) 88%,transparent);color:var(--text);text-decoration:none;transition:transform .18s,border-color .18s,background .18s}
+.hero-paths a:hover{transform:translateY(-2px);border-color:var(--petrol-2);background:var(--surface)}
+.hero-paths span{color:var(--orange-strong);font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.13em}
+.hero-paths strong{color:var(--ink);line-height:1.25}
+.hero-paths small{color:var(--muted);line-height:1.4}
+.support-prices dl div.support-price-wide{grid-column:1/-1;align-items:center;border-right:0;background:color-mix(in srgb,var(--surface-2) 72%,transparent)}
+.support-prices dl div.support-price-wide dt{font-weight:700;color:var(--ink)}
+.support-prices dl div.support-price-wide dd{white-space:normal;max-width:34rem;line-height:1.45}
+.diagnostic-sample{scroll-margin-top:96px}
+.diagnostic-sample-head{padding:24px 28px}
+.diagnostic-findings article{padding:24px 28px}
+.diagnostic-findings dl{gap:10px}
+.diagnostic-findings dd{line-height:1.5}
+.contact-direct a[href^="https://wa.me"]{border-color:color-mix(in srgb,#1f7a4d 45%,var(--line));background:color-mix(in srgb,#1f7a4d 7%,var(--surface))}
+@media(max-width:900px){html{scroll-padding-top:88px}section[id],article[id],aside[id],figure[id]{scroll-margin-top:88px}.hero-paths{grid-template-columns:1fr}.hero-paths a{min-height:0}}
+@media(max-width:560px){.support-prices dl div.support-price-wide{align-items:start}.diagnostic-findings article{padding:20px 18px}.diagnostic-sample-head{padding:21px 19px}}
+@media(prefers-reduced-motion:reduce){.hero-paths a{transition:none}.hero-paths a:hover{transform:none}}
