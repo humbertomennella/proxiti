@@ -34,7 +34,7 @@ Tema escuro mantém a mesma hierarquia com grafite `#111713`, petróleo claro e 
 
 Primeira dobra precisa dizer o que faz, para quem, onde e como começa. Frase central:
 
-> Continuidade, sem jargão: saber quem acessa, quem é dono, onde está o backup e o que vence. Na organização, a PROXITI executa os itens técnicos aprovados e a PROXITI orienta/confere. No suporte, humano responde e executa remoto, visita ou conserto quando aprovado.
+> Continuidade, sem jargão: saber quem acessa, quem é dono, onde está o backup e o que vence. Na organização, a PROXITI executa os itens técnicos aprovados; o cliente aprova acessos e decisões e valida o resultado em cerca de 1–2 horas distribuídas. No suporte, humano responde e executa remoto, visita ou conserto quando aprovado.
 
 Proibido prometer empresa segura, monitoramento contínuo, humano 24h, urgência garantida, backup/recuperação garantidos, conformidade jurídica total com LGPD, equipe inventada ou resultado comercial.
 
@@ -65,8 +65,8 @@ Módulo interativo vanilla HTML/CSS/JS integrado à home logo após o hero, sem 
 - A PROXITI se apresenta como empresa, não como pessoa. Usar “Como a PROXITI conduz”, processo, registro e revisão responsável; nome do responsável legal fica em rodapé, privacidade, contrato e formalização quando necessário.
 - Não inventar equipe, funcionários, clientes, depoimentos ou resultados. Experiência real só entra com autorização e contexto; exemplo de relatório é HTML/CSS fictício e identificado como fictício.
 - Público inicial: imobiliárias independentes e escritórios profissionais pequenos de Curitiba, com 3 a 12 pessoas.
-- Essencial de R$ 399/mês, sem fidelidade: 1 revisão programada e até 4 chamados/mês com primeira resposta humana em até 4 horas úteis. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente. 2 remotos simples incluídos; remoto adicional/visita à parte, com exemplo de custo total publicado.
-- Qualificação curta: perfil, nome, empresa, preocupação, aceite de privacidade e WhatsApp OU e-mail. Pessoas e contexto são opcionais. WhatsApp abre conversa com resumo para confirmação do visitante, sem protocolo inventado; e-mail usa a Edge Function existente e gera protocolo.
+- Essencial de R$ 399/mês, sem fidelidade: 1 revisão programada, IA de apoio, até 4 atendimentos humanos/mês e até 4 sessões remotas simples de até 30 min incluídas, não acumulativas, com primeira resposta humana em até 4 horas úteis. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente. Visita e remoto além do incluído ou mais complexo à parte, com exemplo de custo total publicado.
+- Qualificação curta: nome, empresa, preocupação, e-mail para registro/protocolo e aceite de privacidade; WhatsApp só quando for o canal de resposta. Perfil, tamanho e contexto ficam recolhidos como opcionais. O pedido usa a Edge Function existente e gera protocolo real.
 - Chat flutuante no mobile é só ícone, respeita safe-area e some nas zonas do Mapa Vivo e do formulário para não cobrir campo, título ou opção.
 
 ## Suporte técnico — 23/12/2026
@@ -87,5 +87,11 @@ Módulo interativo vanilla HTML/CSS/JS integrado à home logo após o hero, sem 
 - Hero com três caminhos: organizar acessos/backup, suporte/conserto e diagnóstico.
 - Mapa Vivo com seleção local de sintomas e prioridade personalizada, sem envio ou salvamento de dados.
 - Âncoras com `scroll-margin-top` abaixo do header fixo; linha de urgência da tabela em largura total.
-- Implantação assistida executada pela PROXITI nos itens técnicos aprovados; Essencial com resposta humana em até 4 horas úteis e 2 remotos simples incluídos/mês.
+- Implantação assistida executada pela PROXITI nos itens técnicos aprovados, com 1–2 horas do cliente para aprovações e validações; Essencial com resposta humana em até 4 horas úteis, até 4 atendimentos humanos e até 4 remotos simples incluídos/mês, não acumulativos.
 - Funil único com protocolo real; WhatsApp é canal de resposta/continuação, não etapa obrigatória.
+
+## Coerência comercial — 23/12/2026
+
+- Três caminhos: quem não sabe o tamanho do problema começa pelo diagnóstico; organização é implantação após diagnóstico/proposta; suporte/conserto é atendimento técnico.
+- Amostra do diagnóstico inclui tempo/custo provável, ferramentas/licenças e item não verificado, sempre identificada como fictícia.
+- Responsável técnico: Segurança da Informação pela Bradesco; bootcamp de Cibersegurança DIO/Santander em andamento. Não afirmar ADS concluído, anos de experiência ou clientes inexistentes.

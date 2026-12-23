@@ -3,7 +3,7 @@
 ## Verdade comercial
 
 - [ ] Nichos: imobiliárias independentes e escritórios profissionais pequenos de Curitiba, 3–12 pessoas.
-- [ ] Preços: diagnóstico R$ 149; implantação R$ 899/R$ 1.499; Essencial R$ 399/mês com revisão, IA 24h e até 4 chamados com atendimento humano.
+- [ ] Preços: diagnóstico R$ 149; implantação R$ 899/R$ 1.499; Essencial R$ 399/mês com revisão, IA de apoio, até 4 atendimentos humanos e até 4 remotos simples incluídos, não acumulativos.
 - [ ] Capacidade: 2 implantações/mês e 5 clientes mensais.
 - [ ] Suporte cadastrado com primeira resposta humana em até 4 horas úteis, IA apenas de apoio; visitante com qualificação específica; sem humano 24h, urgência garantida, monitoramento contínuo ou senha desnecessária.
 - [ ] Sem CNPJ/nota/Pix da empresa afirmados antes de existirem.

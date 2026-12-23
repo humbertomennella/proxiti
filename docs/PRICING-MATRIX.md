@@ -8,7 +8,7 @@
 | Diagnóstico | R$ 149 | Relatório em até 2 dias úteis após material completo | Abatido da implantação em até 7 dias; reembolso se atrasar após material completo |
 | Implantação até 5 pessoas | R$ 899 | 14 dias guiados | Cliente executa; PROXITI orienta/confere |
 | Implantação até 12 pessoas | R$ 1.499 | 14 dias guiados | Cliente executa; PROXITI orienta/confere |
-| Essencial mensal | R$ 399/mês | 1 revisão programada e até 4 chamados/mês com primeira resposta humana em até 4 horas úteis | Sem fidelidade; cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente; 2 remotos simples incluídos; remoto adicional/visita à parte |
+| Essencial mensal | R$ 399/mês | 1 revisão programada, IA de apoio, até 4 atendimentos humanos/mês e até 4 sessões remotas simples de até 30 min incluídas, não acumulativas, com primeira resposta humana em até 4 horas úteis | Sem fidelidade; cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente; até 4 remotos simples de até 30 min incluídos/mês, não acumulativos; remoto além do incluído ou mais complexo/visita à parte |
 
 Capacidade: 2 implantações/mês e 5 clientes mensais. Cenário bruto máximo inicial: R$ 3.793/mês antes de impostos, taxas, aquisição e eventual parceiro. Não é lucro.
 
@@ -31,4 +31,4 @@ Revisar preços com horas reais, conversão, impostos, taxas e custo de parceiro
 | SSD/memória mão de obra | R$ 149 + peça | Peça não inclusa |
 | Urgência fora do horário comercial | a partir de R$ 299/h | Mediante disponibilidade e confirmação prévia |
 
-Exemplos de custo total: Essencial com 2 remotos simples incluídos = R$ 399; terceiro remoto simples = R$ 528/mês; Essencial + visita em Curitiba = R$ 598/mês, antes de peças/licenças.
+Exemplos de custo total: Essencial com até 4 remotos simples incluídos = R$ 399/mês; quinto remoto simples = R$ 528/mês; Essencial + visita em Curitiba = R$ 598/mês, antes de peças/licenças. Cofre, backup e licenças de terceiros são cotados e aprovados antes.

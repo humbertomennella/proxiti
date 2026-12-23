@@ -7,7 +7,7 @@
 ## Perguntas
 
 1. É imobiliária independente ou escritório profissional? Quantas pessoas usam as contas?
-2. Quem seria o responsável por executar roteiros e enviar evidências?
+2. Quem aprovaria acessos e decisões e validaria os resultados?
 3. Quando alguém sai, vocês sabem quais acessos encerrar?
 4. O backup já foi testado com restauração? Quem sabe onde ele fica?
 5. Domínio, sistemas e assinaturas têm dono e calendário de vencimento?

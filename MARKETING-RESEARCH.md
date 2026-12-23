@@ -7,7 +7,7 @@ A PROXITI deixou de vender organização digital genérica para microempresa e c
 - Dor preventiva genérica não sustenta preço nem indicação.
 - Cliente pequeno compra problema resolvido; a PROXITI combina continuidade com suporte técnico escalonado, sem prometer urgência garantida.
 - A oferta honesta é mapear riscos, orientar correção e conferir evidências, com PROXITI executa os itens técnicos aprovadosndo.
-- Preço e capacidade precisam caber na operação real de Humberto: diagnóstico R$ 149, implantação R$ 899/R$ 1.499, Essencial R$ 399/mês (revisão + IA 24h + até 4 chamados com atendimento humano; 2 remotos simples incluídos; remoto adicional/visita à parte), teto de 2 implantações/mês e 5 clientes mensais.
+- Preço e capacidade precisam caber na operação real de Humberto: diagnóstico R$ 149, implantação R$ 899/R$ 1.499, Essencial R$ 399/mês (revisão + IA 24h + até 4 atendimentos humanos; até 4 remotos simples de até 30 min incluídos/mês, não acumulativos; remoto além do incluído ou mais complexo/visita à parte), teto de 2 implantações/mês e 5 clientes mensais.
 
 ## Validação
 
