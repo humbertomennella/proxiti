@@ -8,7 +8,7 @@
    "não rastrear" (Do Not Track) do navegador não é contado. */
 (() => {
   "use strict";
-  const PAGES = ["/", "/servicos/", "/duvidas/", "/simulador/", "/atendimento/", "/cartao/"];
+  const PAGES = ["/", "/servicos/", "/duvidas/", "/atendimento/", "/cartao/"];
   try {
     if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
     if (window.top !== window.self) return; /* página embutida não conta de novo */

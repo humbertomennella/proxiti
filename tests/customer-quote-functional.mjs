@@ -40,6 +40,7 @@ try{
   localStorage.setItem("proxiti_ticket_"+ticket,JSON.stringify({token,savedAt:Date.now()}));
  },{ticket,token});
  page=await context.newPage();
+ await page.route("**/rest/v1/rpc/proxiti_pageview",route=>route.abort());
  page.on("pageerror",error=>errors.push(error.message));
  page.on("dialog",dialog=>dialog.accept());
  await page.route("https://qbqfbrbbsvpftmtfhfab.supabase.co/functions/v1/proxiti-support",async route=>{
@@ -109,7 +110,7 @@ try{
  assert.equal(await page.locator("#customer-quotes").count(),0);
  assert.equal(await page.locator(".support-account-invite").isVisible(),false);
  await page.waitForFunction(()=>
-  getComputedStyle(document.querySelector(".support-card")).backgroundColor==="rgb(255, 255, 255)");
+  getComputedStyle(document.querySelector(".support-card")).backgroundColor==="rgb(255, 250, 240)");
  for(const width of [375,430,768,1280]){
   await page.setViewportSize({width,height:850});
   const sizes=await page.evaluate(()=>{
@@ -130,11 +131,11 @@ try{
    borderColor:style.borderTopColor,placeholder:getComputedStyle(field,"::placeholder").color,
    label:getComputedStyle(label).color};
  });
- assert.equal(contrast.background,"rgb(247, 250, 255)");
- assert(parseFloat(contrast.border)>=2&&contrast.borderColor==="rgb(138, 165, 209)",
+ assert.equal(contrast.background,"rgb(248, 243, 232)");
+ assert(parseFloat(contrast.border)>=2&&contrast.borderColor==="rgb(138, 165, 209)"||contrast.borderColor==="rgb(185, 171, 144)",
   "Campo Sua mensagem deve ter borda visível no tema claro: "+JSON.stringify(contrast));
- assert.equal(contrast.placeholder,"rgb(66, 86, 114)");
- assert.equal(contrast.label,"rgb(21, 39, 64)");
+ assert.equal(contrast.placeholder,"rgb(93, 106, 99)");
+ assert.equal(contrast.label,"rgb(23, 32, 29)");
  assert.equal(await page.locator("#close-ticket").innerText(),"Encerrar chamado");
  assert(await page.evaluate(id=>!!localStorage.getItem("proxiti_ticket_"+id),ticket));
  await page.getByRole("button",{name:"Encerrar chamado"}).click();
@@ -201,6 +202,7 @@ try{
   localStorage.setItem("proxiti_ticket_"+ticket,JSON.stringify({token,savedAt:Date.now()}));
  },{ticket,token:wrong});
  const otherPage=await other.newPage();
+ await otherPage.route("**/rest/v1/rpc/proxiti_pageview",route=>route.abort());
  otherPage.on("pageerror",error=>errors.push(error.message));
  await otherPage.route("https://qbqfbrbbsvpftmtfhfab.supabase.co/functions/v1/proxiti-support",route=>{
   if(route.request().method()==="OPTIONS")return route.fulfill({status:204,headers:{

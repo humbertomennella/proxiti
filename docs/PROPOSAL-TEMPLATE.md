@@ -1,56 +1,34 @@
-# Modelo de proposta comercial PROXITI
-**Status:** rascunho. Revisar antes de enviar; não constitui contrato até aceitação nas condições aprovadas.
+# Modelo de proposta PROXITI
+
+**Status:** modelo interno. Não enviar sem preencher escopo, limites, formalização e condições reais.
 
 ## Identificação
-- Número/data/validade: [PREENCHER; validade pendente de política]
-- Cliente e responsável autorizado: [PREENCHER]
-- Contato: [PREENCHER]
-- Entidade contratante e dados fiscais: [PENDENTE DE DEFINIÇÃO]
 
-## 1. Necessidade e objetivo
-- Necessidade relatada: [FATOS INFORMADOS]
-- Constatações verificadas: [EVIDÊNCIAS OU “NÃO VERIFICADO”]
-- Objetivo proposto: [SEM GARANTIA ABSOLUTA]
+- Cliente/empresa: [PREENCHER]
+- Segmento e número de pessoas: [IMOBILIÁRIA/ESCRITÓRIO; QUANTIDADE]
+- Responsável nomeado do cliente: [PREENCHER]
+- Validade da proposta: [PREENCHER]
 
-## 2. Escopo
-| Atividade / entregável | Quantidade / limite | Critério de conclusão |
+## Etapa proposta
+
+- [ ] Diagnóstico — R$ 149; relatório em até 2 dias úteis após material completo.
+- [ ] Implantação guiada de 14 dias — R$ 899 até 5 pessoas / R$ 1.499 até 12 pessoas.
+- [ ] Acompanhamento mensal — R$ 399/mês; limite de chamados: [DECLARAR].
+
+## Entregáveis e evidências
+
+| Item | Responsável | Evidência de conclusão |
 |---|---|---|
-| [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| [PREENCHER] | [PROXITI/CLIENTE] | [PREENCHER] |
 
-## 3. Exclusões e dependências
-- Fora do escopo: [PREENCHER]
-- Dependências do cliente e terceiros: [PREENCHER]
-- Licenças, peças e deslocamento: [PREENCHER]
+## Limites
 
-## 4. Dados, backup e autorização
-- Estado do backup e evidência: [PREENCHER]
-- Responsável pelo backup: [PREENCHER]
-- Acesso necessário e finalidade: [PREENCHER]
-- Autorização técnica: [REGISTRO]
-- Riscos conhecidos e medidas: [PREENCHER]
+Sem urgência, conserto, visita, sessão remota, monitoramento contínuo, senha ou acesso às contas pelo Humberto. Sem garantia de empresa segura, backup/recuperação, conformidade com LGPD ou resultado comercial. Se o cliente não executar as tarefas, a implantação pausa por escrito.
 
-Não iniciar intervenção de risco relevante sem esclarecer backup e obter autorização adequada.
+## Formalização e pagamento
 
-## 5. Preço e condições
-- Serviço/plano na matriz aprovada: [REFERÊNCIA]
-- Valor: R$ [PENDENTE ATÉ APROVAÇÃO]
-- Pagamento, validade e cancelamento: [PENDENTE DE POLÍTICA]
-- Condições fiscais: [CONFORME ENTIDADE E ORIENTAÇÃO CONTÁBIL]
+Contrato, recebimento e nota concluídos antes de cobrar ou coletar evidências. Condições: [PREENCHER SOMENTE COM DADOS REAIS].
 
-## 6. Prazo e garantia
-- Início e prazo estimado: [PREENCHER COM BASE VERIFICÁVEL]
-- Horário/janela: [PREENCHER]
-- SLA: [SOMENTE SE FORMALMENTE APROVADO]
-- Garantia e limitações: [PREENCHER; NÃO PROMETER RECUPERAÇÃO INTEGRAL]
+## Aceite
 
-## 7. Aceite
-- Responsável, cargo e data: [PREENCHER]
-- Decisão: [ACEITA / RECUSADA / REVISÃO SOLICITADA]
-- Evidência do aceite: [PREENCHER]
-
-Aceite comercial não substitui autorização técnica específica. Não iniciar execução antes de confirmar o aceite e as autorizações aplicáveis.
-
-## 8. Fechamento
-Entregar registro do trabalho, validações, pendências e recomendações compatíveis com o serviço.
-
-Não inventar preço, entidade contratante, prazo, SLA, garantia, frequência de backup, retenção, limites de suporte ou condições fiscais. Manter pendências explícitas até aprovação.
+Responsável, data e registro do aceite: [PREENCHER]

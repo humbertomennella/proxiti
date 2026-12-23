@@ -1,66 +1,34 @@
-# Checklist operacional de atendimento PROXITI
-**Status:** rascunho de processo; aprovar antes de usar como procedimento definitivo.
+# Checklist operacional PROXITI
 
-## A. Entrada e triagem
-- [ ] Registrar solicitação em canal autorizado.
-- [ ] Confirmar empresa, contato e pessoa autorizada.
-- [ ] Registrar sintoma, impacto, alcance e início.
-- [ ] Classificar prioridade conforme política aprovada; não inventar SLA.
-- [ ] Identificar risco de perda de dados, indisponibilidade ou incidente.
-- [ ] Não solicitar senhas, códigos MFA ou dados desnecessários.
-- [ ] Confirmar escopo, capacidade e necessidade de fornecedor externo.
+## Qualificação
 
-## B. Diagnóstico e proposta
-- [ ] Separar sintomas, evidências e hipóteses.
-- [ ] Identificar ativos, dependências e licenças.
-- [ ] Avaliar backup antes de intervenção de risco.
-- [ ] Definir escopo, entregáveis, exclusões, riscos e critério de conclusão.
-- [ ] Calcular preço com matriz aprovada.
-- [ ] Obter aceite rastreável e autorização técnica.
-- [ ] Confirmar janela de execução; não iniciar com aprovação essencial pendente.
+- [ ] Segmento e tamanho dentro do foco ou exceção consciente registrada.
+- [ ] Responsável nomeado do cliente identificado.
+- [ ] Urgência/conserto/visita/remoto/fiscal desqualificados.
+- [ ] Nenhuma senha, código ou dado sensível solicitado.
 
-## C. Preparação
-- [ ] Registrar responsável técnico e contato do cliente.
-- [ ] Confirmar acesso mínimo necessário por método seguro.
-- [ ] Registrar estado do backup ou limitação/aceite de risco.
-- [ ] Registrar estado inicial e plano de reversão quando aplicável.
-- [ ] Confirmar licenças, peças, ferramentas e terceiros.
-- [ ] Informar impacto previsto e janela aprovada.
+## Antes de cobrar/coletar evidência
 
-## D. Execução
-- [ ] Executar apenas atividades aprovadas.
-- [ ] Registrar alterações e evidências relevantes.
-- [ ] Interromper e solicitar nova aprovação se escopo ou risco mudar.
-- [ ] Não instalar software não autorizado nem contornar licenciamento.
-- [ ] Registrar desvios e decisões.
+- [ ] Formalização, contrato, recebimento e nota concluídos.
+- [ ] Proposta com escopo, preço, prazo, entregáveis e limites aceita.
+- [ ] Canal de evidências e retenção/exclusão combinados.
+- [ ] Capacidade respeitada: 2 implantações/mês e 5 clientes mensais.
 
-## E. Validação
-- [ ] Executar testes alinhados ao objetivo aprovado.
-- [ ] Guardar evidência do resultado.
-- [ ] Testar restauração quando estiver no escopo.
-- [ ] Registrar testes não realizados e riscos residuais.
-- [ ] Confirmar resultado com cliente quando aplicável.
+## Diagnóstico
 
-## F. Relatório e encerramento
-- [ ] Preencher TECHNICAL-REPORT-TEMPLATE.md.
-- [ ] Registrar trabalho, testes, resultado, pendências e recomendações.
-- [ ] Remover/revogar acessos temporários.
-- [ ] Confirmar custos adicionais somente após aprovação.
-- [ ] Registrar aceite e estado final antes de fechar.
+- [ ] Material completo registrado com data.
+- [ ] Relatório em até 2 dias úteis após material completo.
+- [ ] Riscos priorizados; ausência de evidência marcada como pendente.
 
-## G. Chamados fechados
-O fechamento encerra a conversa daquele chamado. O histórico permanece conforme as regras de retenção e acesso, mas chamados fechados não aceitam novas mensagens. Uma necessidade posterior deve gerar novo chamado vinculado ao anterior, se o sistema permitir.
+## Implantação
 
-## H. Contingência e precisão
-- Se o sistema estiver indisponível, usar apenas canal de contingência aprovado e registrar depois no sistema.
-- WhatsApp aberto não significa mensagem enviada; mensagem enviada não significa chamado registrado; chamado registrado não significa horário confirmado.
-- Não afirmar que serviço, backup ou restauração foi concluído sem evidência.
-- Registrar incidentes de segurança e privacidade conforme procedimento aprovado.
+- [ ] Roteiro por item, dono e evidência esperada.
+- [ ] Cliente executa; PROXITI orienta e confere.
+- [ ] Pausa por escrito se tarefas do cliente não avançarem.
+- [ ] Relatório final: concluído, pendente e risco restante.
 
-## Aprovações pendentes
-- [ ] Prioridades/severidades.
-- [ ] Horário e prazos de resposta.
-- [ ] Contingência para indisponibilidade.
-- [ ] Retenção e encerramento.
-- [ ] Responsabilidade por backup/recuperação.
-- [ ] Escalonamento e tratamento de incidentes.
+## Acompanhamento
+
+- [ ] Revisão programada de acessos, backup, vencimentos e pendências.
+- [ ] Resposta substantiva até o próximo dia útil.
+- [ ] Limite de chamados da proposta respeitado e registrado.

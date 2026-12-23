@@ -5,7 +5,7 @@ const safe=(x,n=300)=>String(x??"").slice(0,n);
 const make=(tag,value,cls)=>{const n=document.createElement(tag);
  if(value!==undefined&&value!==null)n.textContent=String(value);
  if(cls)n.className=cls;return n;};
-const statuses={new:"Registrado",triage:"Em triagem",in_progress:"Em atendimento",
+const statuses={new:"Registrado",triage:"Em qualificação",in_progress:"Em atendimento",
  waiting_customer:"Aguardando você",resolved:"Resolvido",closed:"Encerrado",
  pending:"Aguardando confirmação",reviewed:"Em análise",declined:"Não confirmado",
  cancelled:"Cancelado",issued:"Aguardando sua resposta",accepted:"Aceito"};
@@ -35,7 +35,7 @@ const err=error=>safe(error?.message||"Não foi possível concluir a operação.
    Confirmação de e-mail: o cliente aceita os dois mundos. Com sessão,
    entra direto; sem sessão (confirmação pendente), orienta a clicar no
    link enviado e oferece reenvio, sem travar quem já tinha conta. */
-const PRIVACY_POLICY_VERSION="2026-12-22";
+const PRIVACY_POLICY_VERSION="2026-12-23";
 /* Pagamento após o aceite (etapa 7): sem provedor de pagamento contratado e sem
    confirmação automática. O cliente paga por Pix fora do site, declara
    aqui ("Já paguei") e a declaração entra na conversa do chamado para o
@@ -55,29 +55,34 @@ let conversationMessages=[],currentQuotes=null;
    portal já carrega (dashboard + conversa + propostas do chamado);
    nenhum dado inventado. Dias úteis = segunda a sexta; feriado pode
    empurrar a previsão, e o texto diz isso onde a data aparece. */
+/* IDs internos legados (triagem/raiox/casa) são preservados para não
+   quebrar chamados e propostas antigos; os rótulos públicos são os da
+   oferta de continuidade aprovada em 23/12/2026. */
 const STAGES={
- triagem:{id:"triagem",label:"Triagem gratuita",price:"sem custo",slaDays:2,
-  deliverable:"mini-mapa de 1 página"},
- duvida:{id:"duvida",label:"Dúvida (entra na triagem gratuita)",price:"sem custo",slaDays:1,
+ triagem:{id:"triagem",label:"Qualificação gratuita",price:"sem custo",slaDays:1,
+  deliverable:"resposta sobre o encaixe da empresa"},
+ duvida:{id:"duvida",label:"Dúvida (entra na qualificação)",price:"sem custo",slaDays:1,
   deliverable:"resposta à sua dúvida"},
- outro:{id:"outro",label:"Outro pedido (começa pela triagem gratuita)",price:"sem custo até a proposta",slaDays:2,
-  deliverable:"primeira resposta e triagem do caso"},
- raiox:{id:"raiox",label:"Raio-X Digital Guiado",price:"R$ 149",slaDays:3,
-  deliverable:"relatório assinado e plano de 30 dias"},
- acompanhamento:{id:"acompanhamento",label:"Acompanhamento Mensal",price:"R$ 249/mês",slaDays:1,
-  deliverable:"resposta por mensagem e conferência do mês"},
- casa:{id:"casa",label:"Casa Organizada",price:"R$ 99",slaDays:1,
-  deliverable:"resposta do sprint guiado de 7 dias"}
+ outro:{id:"outro",label:"Outro pedido (começa pela qualificação)",price:"sem custo até a proposta",slaDays:1,
+  deliverable:"primeira resposta e verificação de encaixe"},
+ raiox:{id:"raiox",label:"Diagnóstico de continuidade",price:"R$ 149",slaDays:2,
+  deliverable:"relatório de riscos priorizados"},
+ implantacao:{id:"implantacao",label:"Implantação guiada",price:"R$ 899 ou R$ 1.499",slaDays:10,
+  deliverable:"implantação guiada de 14 dias e relatório final"},
+ acompanhamento:{id:"acompanhamento",label:"Acompanhamento mensal",price:"R$ 399/mês",slaDays:1,
+  deliverable:"revisão programada e resposta substantiva"},
+ casa:{id:"casa",label:"Serviço avulso registrado",price:"conforme proposta",slaDays:1,
+  deliverable:"resposta do serviço registrado na proposta"}
 };
 const REQUEST_TYPES={
- triagem:{label:"Triagem gratuita",stage:"triagem",
-  forecast:"mini-mapa de 1 página em até 2 dias úteis"},
+ triagem:{label:"Qualificação gratuita",stage:"triagem",
+  forecast:"resposta sobre o encaixe até o próximo dia útil"},
  duvida:{label:"Dúvida",stage:"duvida",
-  forecast:"resposta em até 1 dia útil (o próximo dia útil)"},
- acompanhamento:{label:"Acompanhamento mensal (R$ 249/mês)",stage:"acompanhamento",
-  forecast:"resposta em até 1 dia útil (o próximo dia útil)"},
+  forecast:"resposta até o próximo dia útil"},
+ acompanhamento:{label:"Acompanhamento mensal contratado (R$ 399/mês)",stage:"acompanhamento",
+  forecast:"resposta substantiva até o próximo dia útil"},
  outro:{label:"Outro",stage:"outro",
-  forecast:"primeira resposta e triagem em até 2 dias úteis"}
+  forecast:"primeira resposta e verificação de encaixe até o próximo dia útil"}
 };
 const DEVICE_TYPES={notebook:"Notebook",desktop:"Desktop / computador de mesa",
  router:"Roteador",network:"Equipamento de rede",printer:"Impressora",
@@ -101,12 +106,13 @@ function summaryOf(t){
 }
 function stageFromText(text){
  const value=String(text||"").toLowerCase();
+ if(/implanta[cç][aã]o guiada/.test(value))return "implantacao";
  if(/tipo:\s*acompanhamento|acompanhamento mensal/.test(value))return "acompanhamento";
  if(/tipo:\s*d[uú]vida/.test(value))return "duvida";
  if(/tipo:\s*outro/.test(value))return "outro";
- if(/raio[-\s]?x/.test(value))return "raiox";
+ if(/diagn[oó]stico de continuidade|raio[-\s]?x/.test(value))return "raiox";
  if(/casa organizada/.test(value))return "casa";
- if(/tipo:\s*triagem|triagem gratuita/.test(value))return "triagem";
+ if(/qualifica[cç][aã]o|tipo:\s*triagem|triagem gratuita/.test(value))return "triagem";
  return "";
 }
 function stageOf(t,quotes){
@@ -174,7 +180,7 @@ function ticketState(t){
   dueLabel="sem prazo seu; após a sua declaração e a conferência no banco, o prazo de "+stage.deliverable+" conta das informações completas";
  }else if(waiting==="customer"){
   nextAction="responder à mensagem de Humberto · PROXITI neste chamado"+
-   (["triagem","raiox","casa"].includes(stage.id)?
+   (["triagem","raiox","implantacao","casa"].includes(stage.id)?
     " e enviar a evidência pedida, se houver (print/foto sem senha)":"");
   dueLabel="sem prazo seu; o prazo do retorno ("+stage.deliverable+", "+
    stage.slaDays+(stage.slaDays===1?" dia útil":" dias úteis")+
@@ -203,7 +209,7 @@ function ticketState(t){
    missing.push("sua resposta à mensagem de "+fmtDay(since)+" (dono: você)");
   const hasEvidence=(messages||[]).some(m=>m.sender_kind==="customer"&&
    /\[evidencia:/i.test(String(m.body||"")));
-  if(["triagem","raiox","casa"].includes(stage.id)&&messages&&!hasEvidence&&!accepted&&!issued)
+  if(["triagem","raiox","implantacao","casa"].includes(stage.id)&&messages&&!hasEvidence&&!accepted&&!issued)
    missing.push("evidência para conferir: print ou foto sem senha, código ou dado pessoal — ou responda dizendo que não tem (dono: você)");
   if(waiting==="proxiti")
    missing.push("análise e resposta de Humberto · PROXITI (dono: Humberto · PROXITI) — "+dueLabel);
@@ -267,7 +273,8 @@ async function enrichOpenTickets(){
 function quoteKind(q){
  const text=(q.items||[]).map(entry=>(entry.title||"")+" "+(entry.scope||""))
   .join(" ").toLowerCase();
- if(/raio[-\s]?x/.test(text))return "split";
+ if(/implanta[cç][aã]o/.test(text))return "generic";
+ if(/diagn[oó]stico|raio[-\s]?x/.test(text))return "split";
  if(/acompanhamento|mensal/.test(text))return "monthly";
  if(/casa organizada/.test(text))return "single";
  return "generic";
@@ -630,13 +637,13 @@ function renderHome(){
   nextAction.onclick=()=>void openTicket(priority.id);
  }else{
   title.firstChild.textContent="Precisou de ajuda? ";
-  accent.textContent="Você executa com guia, a gente confere.";
+  accent.textContent="Seu responsável executa; a PROXITI confere.";
   description.textContent="Descreva o caso, sem senha, e acompanhe por aqui. Resposta assíncrona, em dias úteis.";
   heroAction.firstChild.textContent="Abrir chamado ";
   heroAction.onclick=formRequest;
-  nextStatus.textContent="COMECE PELA TRIAGEM GRATUITA";
+  nextStatus.textContent="COMECE PELA QUALIFICAÇÃO GRATUITA";
   el("customer-next-journey").textContent=
-   "Etapa atual: Triagem gratuita · sem custo. Próxima ação: abrir um chamado e contar o caso — dono: você, quando quiser; depois do envio, dono: Humberto · PROXITI, com mini-mapa em até 2 dias úteis. Pacotes pagos (Raio-X R$ 149, Casa Organizada R$ 99, Acompanhamento R$ 249/mês) só entram com proposta aceita por você.";
+   "Etapa atual: qualificação gratuita · sem custo. Próxima ação: abrir um chamado e contar o caso — dono: você, quando quiser; depois do envio, dono: Humberto · PROXITI. Diagnóstico (R$ 149), implantação guiada (R$ 899 ou R$ 1.499) e acompanhamento (R$ 399/mês) só entram com proposta e contrato.";
   nextDescription.textContent=devices?
    "Seus equipamentos continuam disponíveis. Consulte-os para revisar os dados antes de abrir um chamado.":
    "Cadastre seu equipamento para reunir os detalhes que ajudam no próximo atendimento.";
@@ -683,7 +690,7 @@ function render(){
  const firstOpen=openTickets()[0];
  el("customer-schedule-stage").textContent=firstOpen?
   journeyLine(ticketState(firstOpen)):
-  "Sua etapa atual: Triagem gratuita · sem custo. Abra um chamado; Raio-X R$ 149, Casa Organizada R$ 99 e Acompanhamento R$ 249/mês só entram com proposta aceita por você.";
+  "Sua etapa atual: qualificação gratuita · sem custo. Abra um chamado; diagnóstico, implantação e acompanhamento só entram com proposta e contrato.";
  renderDevices();renderSchedules();renderPartners();renderLinkChoices();populateRequestDevices();
 }
 function ticketCard(t,compact=false){
@@ -711,7 +718,7 @@ function renderTicketState(t){
   "). Próxima ação: "+state.nextAction+", "+state.dueLabel+".",
   "customer-state-next"));
  const journey=make("ol",undefined,"customer-journey");
- for(const key of ["triagem","raiox","casa","acompanhamento"]){
+ for(const key of ["triagem","raiox","implantacao","acompanhamento"]){
   const stage=STAGES[key],item=make("li");
   const current=state.stage.id===key||
    (key==="triagem"&&["duvida","outro"].includes(state.stage.id));
@@ -1638,7 +1645,7 @@ requestForm.id="customer-request-form";requestForm.className="customer-form";
 /* Sem escolha de modalidade: o formato é guiado e assíncrono. O campo
    modality continua no payload com o valor já existente ("remote") porque
    o servidor o espera; ele não significa sessão nem acesso à máquina. */
-requestForm.innerHTML='<h2>Vamos entender o que aconteceu.</h2><p>Você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra no seu computador e nunca pedimos sua senha. Resposta assíncrona, em dias úteis.</p><label>Tipo do chamado<select id="customer-request-type" required><option value="triagem">Triagem gratuita — mini-mapa em até 2 dias úteis</option><option value="duvida">Dúvida — resposta até o próximo dia útil</option><option value="acompanhamento">Acompanhamento mensal (R$ 249/mês) — resposta até o próximo dia útil</option><option value="outro">Outro — primeira resposta e triagem em até 2 dias úteis</option></select></label><p id="customer-request-forecast" class="customer-request-forecast" aria-live="polite"></p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Backup que ninguém sabe se existe"></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="O que está desorganizado e desde quando? Não informe senhas nem dados sensíveis."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é o que a gente confere. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o anexo ainda não estiver liberado na sua conta, o chamado abre do mesmo jeito e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><p class="customer-email-note">Avisos automáticos por e-mail ainda não estão ligados: depois de enviar, acompanhe a resposta aqui no portal (o chamado mostra dono e previsão). Para cobrar, WhatsApp (41) 8823-5598.</p><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
+requestForm.innerHTML='<h2>Vamos registrar o próximo passo.</h2><p>A PROXITI mapeia riscos, orienta a correção e confere evidências. Seu responsável executa; ninguém pede senha nem entra no seu computador. Resposta assíncrona, em dias úteis.</p><label>Tipo do chamado<select id="customer-request-type" required><option value="triagem">Qualificação gratuita — verificar encaixe</option><option value="duvida">Dúvida — resposta até o próximo dia útil</option><option value="acompanhamento">Acompanhamento mensal contratado (R$ 399/mês)</option><option value="outro">Outro — primeira resposta e verificação de encaixe</option></select></label><p id="customer-request-forecast" class="customer-request-forecast" aria-live="polite"></p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Acessos de quem saiu da empresa"></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="Segmento, tamanho da empresa e o que está desorganizado. Sem senhas nem dados sensíveis."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é o que a gente confere. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o anexo ainda não estiver liberado na sua conta, o chamado abre do mesmo jeito e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><p class="customer-email-note">Avisos automáticos por e-mail ainda não estão ligados: depois de enviar, acompanhe a resposta aqui no portal (o chamado mostra dono e previsão). Para cobrar, WhatsApp (41) 8823-5598.</p><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
 const requestSection=make("section",undefined,"customer-card");requestSection.id="customer-request-dialog";
 requestSection.hidden=true;requestSection.append(requestForm);
 el("customer-ticket-list").before(requestSection);
@@ -1654,8 +1661,8 @@ function updateRequestForecast(){
   " (dias úteis, segunda a sexta; feriado pode empurrar). Dono do próximo passo depois do envio: Humberto · PROXITI. Etapa: "+
   stage.label+" · "+stage.price+
   (type.stage==="acompanhamento"?
-   ". Se você ainda não contratou o acompanhamento, este chamado começa como triagem gratuita e nada é cobrado sem proposta aceita.":
-   ". Pacote pago (Raio-X R$ 149, Casa Organizada R$ 99, Acompanhamento R$ 249/mês) só entra com proposta aceita por você.");
+   ". Se você ainda não contratou o acompanhamento, este chamado começa como qualificação gratuita e nada é cobrado sem proposta e contrato.":
+   ". Serviço pago só entra com proposta e contrato; a qualificação não cobra nada.");
  return {type,stage,due};
 }
 el("customer-request-type").addEventListener("change",updateRequestForecast);

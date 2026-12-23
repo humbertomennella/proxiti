@@ -1,6 +1,5 @@
 (() => {
   "use strict";
-
   const root = document.documentElement;
   const header = document.querySelector(".site-header");
   const themeButton = document.querySelector(".theme-toggle");
@@ -9,33 +8,18 @@
   const mainContent = document.querySelector("main");
   const footer = document.querySelector("footer");
   const year = document.querySelector("#year");
-
   root.classList.remove("no-js");
 
-  const readTheme = () => {
-    try {
-      /* V5.1 (2026-12-07): chave nova para migrar quem salvou "light" antes
-         da V5 — o padrão do site passou a ser o escuro, e a preferência
-         antiga não pode manter o visitante preso no claro. Quem trocar o
-         tema depois da V5 continua com a escolha respeitada. */
-      const saved = localStorage.getItem("proxiti-theme-v5");
-      return saved === "light" || saved === "dark" ? saved : "dark";
-    } catch {
-      return "light";
-    }
-  };
-
   const applyTheme = (theme) => {
-    root.dataset.theme = theme;
+    const next = theme === "dark" ? "dark" : "light";
+    root.dataset.theme = next;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#0b1220" : "#f6f7f9");
-    if (themeButton) {
-      themeButton.setAttribute("aria-label", theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro");
-    }
+    if (meta) meta.setAttribute("content", next === "dark" ? "#111713" : "#f3efe6");
+    themeButton?.setAttribute("aria-label", next === "dark" ? "Ativar tema claro" : "Ativar tema escuro");
   };
-
-  applyTheme(readTheme());
-
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("proxiti-theme-v5"); } catch {}
+  applyTheme(savedTheme === "dark" || savedTheme === "light" ? savedTheme : "light");
   themeButton?.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     applyTheme(next);
@@ -46,7 +30,6 @@
     if (mainContent) mainContent.inert = value;
     if (footer) footer.inert = value;
   };
-
   const closeMenu = ({ returnFocus = false } = {}) => {
     if (!mobilePanel || !menuButton) return;
     const wasOpen = menuButton.getAttribute("aria-expanded") === "true";
@@ -57,7 +40,6 @@
     setInert(false);
     if (returnFocus && wasOpen) menuButton.focus();
   };
-
   const openMenu = () => {
     if (!mobilePanel || !menuButton) return;
     mobilePanel.hidden = false;
@@ -67,47 +49,30 @@
     setInert(true);
     mobilePanel.querySelector("a[href]")?.focus();
   };
-
   menuButton?.addEventListener("click", () => {
-    menuButton.getAttribute("aria-expanded") === "true"
-      ? closeMenu({ returnFocus: true })
-      : openMenu();
+    menuButton.getAttribute("aria-expanded") === "true" ? closeMenu({ returnFocus: true }) : openMenu();
   });
-
-  document.querySelectorAll(".mobile-nav a").forEach((link) => {
+  document.querySelectorAll(".mobile-nav a, .mobile-panel .button").forEach((link) => {
     link.addEventListener("click", () => closeMenu());
   });
-
   document.addEventListener("keydown", (event) => {
-    const isOpen = menuButton?.getAttribute("aria-expanded") === "true";
-    if (event.key === "Escape" && isOpen) {
+    if (event.key === "Escape" && menuButton?.getAttribute("aria-expanded") === "true") {
       event.preventDefault();
       closeMenu({ returnFocus: true });
     }
   });
-
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 1080) closeMenu();
-  });
+  window.addEventListener("resize", () => { if (window.innerWidth > 1080) closeMenu(); });
 
   const updateHeader = () => header?.classList.toggle("scrolled", window.scrollY > 12);
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
 
-  /* Âncoras internas deslizam suave SÓ no clique (2026-12-08).
-     O CSS `scroll-behavior: smooth` no `html` foi removido: medido em
-     navegador real, ele animava a rolagem de roda e de toque — um giro
-     de 800px levava ~500ms para assentar, 12 giros de roda perdiam
-     1200px de entrada e o fling de toque no celular caía pela metade.
-     A rolagem volta a ser nativa (instantânea, com inércia do
-     navegador); só o clique em link interno usa scrollIntoView suave,
-     respeitando prefers-reduced-motion e o scroll-padding-top do CSS. */
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
+      if (link.hasAttribute("data-open-checkup") || link.hasAttribute("data-open-chat")) return;
       const id = link.getAttribute("href").slice(1);
-      if (!id) return;
-      const target = document.getElementById(id);
+      const target = id && document.getElementById(id);
       if (!target) return;
       event.preventDefault();
       target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
@@ -116,39 +81,14 @@
   });
 
   if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "0px 0px -7% 0px", threshold: 0.08 }
-    );
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -7% 0px", threshold: 0.08 });
     document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-
-    const localNavLinks = [...document.querySelectorAll(".desktop-nav a")].filter((a) =>
-      (a.getAttribute("href") || "").startsWith("#")
-    );
-    if (localNavLinks.length) {
-      const navObserver = new IntersectionObserver(
-        (entries) => {
-          const current = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
-          if (!current) return;
-          localNavLinks.forEach((link) => {
-            const active = link.getAttribute("href") === `#${current.target.id}`;
-            link.classList.toggle("active", active);
-            if (active) link.setAttribute("aria-current", "location");
-            else link.removeAttribute("aria-current");
-          });
-        },
-        { rootMargin: "-22% 0px -62% 0px", threshold: [0.01, 0.2, 0.5] }
-      );
-      document.querySelectorAll("main section[id]").forEach((section) => navObserver.observe(section));
-    }
   } else {
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
   }
@@ -161,230 +101,6 @@
       });
     });
   });
-
-  document.querySelectorAll("[data-carousel]").forEach((carousel) => {
-    const viewport = carousel.querySelector(".carousel-viewport");
-    const track = carousel.querySelector(".carousel-track");
-    const slides = [...carousel.querySelectorAll(".carousel-slide")];
-    const prev = carousel.querySelector("[data-carousel-prev]");
-    const next = carousel.querySelector("[data-carousel-next]");
-    const dots = [...carousel.querySelectorAll("[data-carousel-dot]")];
-    if (!viewport || !track || slides.length < 2) return;
-
-    let index = 0;
-    let timer = null;
-
-    let pointerDragging = false;
-    let pointerId = null;
-    let pointerStartX = 0;
-    let pointerCurrentX = 0;
-
-    let touchTracking = false;
-    let touchAxis = null;
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchCurrentX = 0;
-    let touchCurrentY = 0;
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const restoreTransition = () => {
-      track.style.removeProperty("transition");
-    };
-
-    const render = (announce = false) => {
-      restoreTransition();
-      track.style.transform = `translateX(-${index * 100}%)`;
-
-      slides.forEach((slide, i) => {
-        slide.setAttribute("aria-hidden", i === index ? "false" : "true");
-      });
-
-      dots.forEach((dot, i) => {
-        dot.classList.toggle("active", i === index);
-        dot.setAttribute("aria-current", i === index ? "true" : "false");
-      });
-
-      if (announce) {
-        const label = carousel.querySelector(".carousel-status");
-        if (label) label.textContent = `Cenário ${index + 1} de ${slides.length}`;
-      }
-    };
-
-    const go = (newIndex, announce = true) => {
-      index = (newIndex + slides.length) % slides.length;
-      render(announce);
-    };
-
-    const stop = () => {
-      if (timer) window.clearInterval(timer);
-      timer = null;
-    };
-
-    const start = () => {
-      stop();
-      if (reduced) return;
-      timer = window.setInterval(() => go(index + 1, false), 7000);
-    };
-
-    const liveTranslate = (deltaX) => {
-      const width = viewport.clientWidth || 1;
-      const base = -index * width;
-      track.style.transform = `translateX(${base + deltaX}px)`;
-    };
-
-    const swipeThreshold = () => {
-      const width = viewport.clientWidth || 1;
-      return Math.min(84, Math.max(42, width * 0.10));
-    };
-
-    prev?.addEventListener("click", () => {
-      go(index - 1);
-      start();
-    });
-
-    next?.addEventListener("click", () => {
-      go(index + 1);
-      start();
-    });
-
-    dots.forEach((dot, i) => {
-      dot.addEventListener("click", () => {
-        go(i);
-        start();
-      });
-    });
-
-    // Touch dedicado: mais confiável em navegadores móveis do que depender só de PointerEvent.
-    viewport.addEventListener("touchstart", (event) => {
-      if (event.touches.length !== 1) return;
-      if (event.target.closest("button, a")) return;
-
-      const touch = event.touches[0];
-      touchTracking = true;
-      touchAxis = null;
-      touchStartX = touch.clientX;
-      touchStartY = touch.clientY;
-      touchCurrentX = touch.clientX;
-      touchCurrentY = touch.clientY;
-
-      stop();
-      viewport.classList.add("is-dragging");
-      track.style.transition = "none";
-    }, { passive: true });
-
-    viewport.addEventListener("touchmove", (event) => {
-      if (!touchTracking || event.touches.length !== 1) return;
-
-      const touch = event.touches[0];
-      touchCurrentX = touch.clientX;
-      touchCurrentY = touch.clientY;
-
-      const deltaX = touchCurrentX - touchStartX;
-      const deltaY = touchCurrentY - touchStartY;
-
-      if (!touchAxis && (Math.abs(deltaX) > 7 || Math.abs(deltaY) > 7)) {
-        touchAxis = Math.abs(deltaX) > Math.abs(deltaY) * 1.08 ? "x" : "y";
-      }
-
-      if (touchAxis === "x") {
-        event.preventDefault();
-        liveTranslate(deltaX);
-      }
-    }, { passive: false });
-
-    const finishTouch = () => {
-      if (!touchTracking) return;
-
-      const deltaX = touchCurrentX - touchStartX;
-      const horizontal = touchAxis === "x";
-
-      touchTracking = false;
-      touchAxis = null;
-      viewport.classList.remove("is-dragging");
-
-      if (horizontal && Math.abs(deltaX) >= swipeThreshold()) {
-        go(index + (deltaX < 0 ? 1 : -1));
-      } else {
-        render(false);
-      }
-
-      start();
-    };
-
-    viewport.addEventListener("touchend", finishTouch, { passive: true });
-    viewport.addEventListener("touchcancel", finishTouch, { passive: true });
-
-    // Mouse e caneta continuam com Pointer Events; toque fica exclusivamente nos Touch Events.
-    const finishPointerDrag = () => {
-      if (!pointerDragging) return;
-
-      const deltaX = pointerCurrentX - pointerStartX;
-      pointerDragging = false;
-      viewport.classList.remove("is-dragging");
-
-      if (pointerId !== null && viewport.hasPointerCapture?.(pointerId)) {
-        viewport.releasePointerCapture(pointerId);
-      }
-      pointerId = null;
-
-      if (Math.abs(deltaX) >= swipeThreshold()) {
-        go(index + (deltaX < 0 ? 1 : -1));
-      } else {
-        render(false);
-      }
-
-      start();
-    };
-
-    viewport.addEventListener("pointerdown", (event) => {
-      if (event.pointerType === "touch") return;
-      if (event.target.closest("button, a")) return;
-      if (event.pointerType === "mouse" && event.button !== 0) return;
-
-      pointerDragging = true;
-      pointerId = event.pointerId;
-      pointerStartX = event.clientX;
-      pointerCurrentX = event.clientX;
-
-      stop();
-      viewport.classList.add("is-dragging");
-      viewport.setPointerCapture?.(pointerId);
-      track.style.transition = "none";
-    });
-
-    viewport.addEventListener("pointermove", (event) => {
-      if (!pointerDragging || event.pointerId !== pointerId) return;
-      pointerCurrentX = event.clientX;
-      liveTranslate(pointerCurrentX - pointerStartX);
-    });
-
-    viewport.addEventListener("pointerup", (event) => {
-      if (event.pointerId !== pointerId) return;
-      finishPointerDrag();
-    });
-
-    viewport.addEventListener("pointercancel", (event) => {
-      if (event.pointerId !== pointerId) return;
-      finishPointerDrag();
-    });
-
-    viewport.addEventListener("dragstart", (event) => event.preventDefault());
-
-    carousel.addEventListener("mouseenter", stop);
-    carousel.addEventListener("mouseleave", start);
-    carousel.addEventListener("focusin", stop);
-    carousel.addEventListener("focusout", start);
-
-    window.addEventListener("resize", () => {
-      if (!pointerDragging && !touchTracking) render(false);
-    });
-
-    render();
-    start();
-  });
-
-  // A solicitação de atendimento é registrada por site-requests.js.
 
   if (year) year.textContent = new Date().getFullYear();
 })();

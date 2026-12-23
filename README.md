@@ -1,65 +1,42 @@
 # PROXITI
 
-Site institucional e comercial da PROXITI, operação de suporte técnico, redes, backup, organização de acessos e segurança digital preventiva em Curitiba/PR.
+Site da PROXITI: continuidade e controle digital para imobiliárias independentes e escritórios profissionais pequenos de Curitiba, com 3 a 15 pessoas.
 
 **Site:** https://proxiti.com.br/
 
-## Estrutura pública
+## Oferta de validação aprovada em 23/12/2026
 
-- `/` — home comercial, cenários, serviços, processo e pré-diagnóstico.
-- `/servicos/` — escopo detalhado de atuação.
-- `/privacidade/` — política de privacidade.
-- `/termos/` — termos gerais de atendimento.
-- `/.well-known/security.txt` — canal de contato para assuntos de segurança.
+- Qualificação curta e gratuita para verificar encaixe.
+- Diagnóstico: **R$ 149**, relatório em até 2 dias úteis após material completo; abatido da implantação se contratar em até 7 dias; reembolso se o relatório não for entregue no prazo após material completo.
+- Implantação guiada de 14 dias: **R$ 899** até 5 pessoas; **R$ 1.499** até 12 pessoas.
+- Acompanhamento mensal: **R$ 399/mês**, revisão programada e suporte assíncrono em dias úteis. Limite de chamados declarado na proposta antes da assinatura.
+- Capacidade inicial: máximo de **2 implantações/mês** e **5 clientes mensais**, com fila declarada.
 
-## Posicionamento
+A PROXITI mapeia riscos, orienta a correção e confere evidências. Um responsável nomeado do cliente executa dentro das contas da empresa. Não há urgência, conserto, visita técnica, sessão remota, monitoramento contínuo ou pedido de senha.
 
-A comunicação foi estruturada para responder de forma objetiva:
+Humberto ainda não tem CNPJ; a SLU está preparada para abertura no primeiro aceite. Contratação, pagamento e coleta de evidências só depois de formalização, proposta e contrato concluídos. Não publicar CNPJ, nota ou Pix da empresa antes de existirem.
 
-1. o que a PROXITI atende;
-2. quais problemas entram no escopo;
-3. como o atendimento começa;
-4. como escopo e autorização são tratados;
-5. quais serviços não fazem parte da operação atual;
-6. qual é o próximo passo comercial.
+## Estrutura
 
-O site evita métricas, SLAs, depoimentos, garantias e selos que não possam ser comprovados.
+- `/` — posicionamento, preços, limites e qualificação.
+- `/servicos/` — entregáveis e contratação.
+- `/duvidas/` — perguntas frequentes.
+- `/atendimento/` — chat registrado e canais.
+- `/minha-proxiti/` — portal do cliente.
+- `/cartao/` — cartão digital.
+- `/privacidade/`, `/termos/`, `/contato-seguranca/` — documentos públicos.
+- `/simulador/` — rota aposentada com redirecionamento para `/servicos/`.
 
-## Pré-diagnóstico
+## Tecnologia e contratos que não podem quebrar
 
-O formulário da home envia a solicitação para a Edge Function `proxiti-support`, que registra o chamado no Supabase e direciona o cliente à página de acompanhamento. O chat público continua disponível sem login. Não solicitar senhas, códigos de autenticação ou documentos sigilosos no pré-diagnóstico.
+HTML/CSS/JS sem framework, GitHub Pages. Formulário, chat e portal usam a Edge Function `proxiti-support`; não alterar actions, payloads, IDs, chaves de storage ou marcadores sem mudar backend e testes juntos. Testes funcionais devem mockar Supabase/Edge Function e bloquear analytics real.
 
-## Tecnologia
+## Imagens
 
-- HTML semântico;
-- CSS responsivo sem framework;
-- JavaScript sem dependências;
-- carrossel acessível para cenários de atendimento;
-- tema claro/escuro;
-- ilustrações SVG originais;
-- GitHub Pages;
-- sitemap, canonical e metadados;
-- foco visível e `prefers-reduced-motion`.
-
-## Documentação
-
-- `DESIGN-SYSTEM.md` — sistema visual e editorial.
-- `MARKETING-RESEARCH.md` — pesquisa de referências e decisões comerciais.
-- `PUBLICATION-CHECKLIST.md` — checklist de manutenção.
-- `docs/SALES-SCRIPT.md` — roteiro comercial em rascunho.
-- `docs/PROPOSAL-TEMPLATE.md` — modelo de proposta em rascunho.
-- `docs/PRICING-MATRIX.md` — matriz de preços não aprovada.
-- `docs/OPERATIONAL-CHECKLIST.md` — checklist operacional em rascunho.
-- `docs/TECHNICAL-REPORT-TEMPLATE.md` — modelo de relatório técnico em rascunho.
-
-Os documentos em `docs/` são rascunhos para revisão interna. Não representam aprovação de preços, SLA, garantias, condições fiscais ou capacidade operacional.
+As fotos Banana da reformulação ainda não chegaram ao Drive na publicação estrutural. As posições estão marcadas com `data-banana-file` e usam ilustrações SVG originais provisórias. Troca futura: salvar em `assets/photos/` com os nomes previstos, inspecionar, otimizar e trocar apenas o `src` correspondente. Ver `ASSETS.md`.
 
 ## Contato
 
-- Telefone / WhatsApp: **+55 41 8823-5598**
+- Telefone/WhatsApp: **(41) 8823-5598**
 - E-mail: **contato.proxiti@gmail.com**
-- Área principal: **Curitiba/PR**
-
-## Posicionamento comercial atual
-
-A oferta pública está focada em gestão de TI B2B para micro e pequenas empresas. Páginas e links de produtos digitais voltados ao consumidor final foram retirados da navegação pública durante o pivot para MSP.
+- Curitiba/PR

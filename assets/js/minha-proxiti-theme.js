@@ -8,7 +8,7 @@
   const next=theme==="dark"?"dark":"light";
   root.dataset.theme=next;
   const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute("content",next==="dark"?"#05070d":"#f6f7f9");
+  if(meta)meta.setAttribute("content",next==="dark"?"#111713":"#f3efe6");
   button?.setAttribute("aria-label",next==="dark"?"Ativar tema claro":"Ativar tema escuro");
   if(label)label.textContent=next==="dark"?"Tema escuro":"Tema claro";
  };

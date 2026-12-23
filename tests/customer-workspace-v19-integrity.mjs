@@ -128,14 +128,13 @@ assert(customerChatCss.includes('width:min(980px,calc(100vw - 36px))')&&
  customerChatJs.includes('panel.animate([')&&customerChatJs.includes('reduceMotion.matches')&&
  customerChatJs.includes('Promise.allSettled(animations.map'),
  "Uma única regra de janela larga deve contornar os quatro lados e preservar transições");
-assert(html.includes('family=Space+Grotesk:wght@500;600;700')&&
- html.includes('Manrope:wght@400')&&chat.includes('Manrope:wght@400')&&
+assert(html.includes('family=Fraunces')&&html.includes('IBM+Plex+Mono')&&chat.includes('family=Fraunces')&&
  html.includes('id="customer-support-title">Converse com a <span>PROXITI</span></strong><small>Seu acompanhamento, com contexto e continuidade.</small>')&&
  html.includes('family=Inter:wght@400;500;600;700;800')&&
  customerChatCss.includes('.customer-support-popover-head strong span{color:var(--blue)}')&&
  customerChatCss.includes('font-size:clamp(1.6rem,2.5vw,2.15rem)')&&
- chat.includes('Vamos começar seu atendimento.')&&
- composerCss.includes('font-family:"Manrope"')&&
+ chat.includes('Vamos registrar seu caso.')&&
+ composerCss.includes('font-size:16px')&&
  composerCss.includes('font-size:16px;line-height:1.6;')&&
  composerCss.includes('margin:0;padding:0;border:0;border-radius:0;background:transparent;')&&
  composerCss.includes('border:1.5px solid var(--chat-border,var(--line,#58728f))!important'),
@@ -149,8 +148,8 @@ assert(chat.includes('class="support-start-composer-row"')&&
  "Primeira tela deve ter botão Iniciar ao lado da descrição e manter privacidade e envio único");
 assert(chat.includes('class="reply-composer-row"')&&
  chat.includes('id="reply-submit" class="support-primary reply-send"')&&
- chat.includes('support-composer.css?v=20260929-4')&&
- chat.includes('support-thread.js?v=20261221-2')&&
+ chat.includes('support-composer.css?v=20261223-1')&&
+ chat.includes('support-thread.js?v=20261223-1')&&
  composerCss.includes('#customer-reply .reply-composer-row #reply-submit')&&
  chatJs.includes('replyField.addEventListener("keydown"')&&
  chatJs.includes('event.shiftKey')&&chatJs.includes('sendingReply=true'),
@@ -168,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261222-6')&&
+ html.includes('minha-proxiti.js?v=20261223-1')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -226,7 +225,7 @@ assert(html.includes('class="customer-profile-layout"')&&
  "O perfil deve aproveitar a tela, o rodapé alinhar ao shell e os cartões não podem criar vazios artificiais");
 assert(js.includes('"Cadastrar equipamento "')&&
  js.includes('el("customer-device-label").focus()')&&
- js.includes('"COMECE PELA TRIAGEM GRATUITA"')&&js.includes('"Ver equipamentos "')&&
+ js.includes('"COMECE PELA QUALIFICAÇÃO GRATUITA"')&&js.includes('"Ver equipamentos "')&&
  !js.includes('nextAction.onclick=devices?()=>showView("equipment"):formRequest'),
  "O início sem chamados deve orientar uma ação diferente do CTA de suporte já presente");
 assert(portal.includes("auth-slider-track")&&portal.includes("min-height:540px")&&
@@ -258,15 +257,10 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
  "Novo chamado global, filtros de atendimentos, métricas clicáveis e equipamento no chamado precisam existir sem novo RPC");
 assert(html.includes('minha-proxiti-v5.css?v=20261222-4')&&
  html.includes('minha-proxiti-theme.js?v=20261208-1')&&
- html.includes('family=Space+Grotesk:wght@500;600;700')&&
- v5css.includes('--font-display:"Space Grotesk"')&&
- v5css.includes("--bg:#05070d")&&v5css.includes("--neon:#22d3ee")&&
- v5css.includes("--neon:#0891b2")&&
- v5css.includes("--chat-window-outline:#22d3ee")&&
- v5css.includes("--chat-window-outline:#0891b2")&&
- v5css.includes("backdrop-filter:blur(14px)")&&
- !v5css.includes("height:690px"),
- "O portal precisa carregar a camada V5 escura neon com os mesmos tokens do site");
+ html.includes('family=Fraunces')&&
+ html.includes('/assets/css/proxiti-2026.css?v=20261223-1')&&
+ !html.includes('conforto.css'),
+ "O portal precisa carregar a identidade Continuidade 2026 por último, sem a camada antiga de conforto");
 const illustration=read("assets/illustrations/customer-portal-access.svg");
 assert(illustration.startsWith("<svg ")&&illustration.includes("</svg>")&&
  illustration.includes("ACESSO")&&illustration.includes("ATENDIMENTO"),
@@ -275,16 +269,16 @@ assert(!chat.includes('id="customer-quotes"')&&
  !chatJs.includes('call("quotes"')&&!chatJs.includes('call("quote_decision"')&&
  js.includes('api("account_quotes"')&&js.includes('api("account_quote_decision"'),
  "Propostas e decisões não pertencem ao chat público, somente ao cliente autenticado");
-assert(home.includes('class="header-account"')&&home.includes("Entrar ou criar conta"),
+assert(home.includes('href="/minha-proxiti/"')&&home.includes('aria-label="Entrar na Minha PROXITI"'),
  "O site precisa destacar o acesso do cliente no cabeçalho");
-assert(html.includes('class="brand-mark"')&&chat.includes('class="brand-mark"'),
+assert(home.includes('/assets/icons/favicon.svg')&&html.includes('/assets/icons/favicon.svg')&&chat.includes('/assets/icons/favicon.svg'),
  "O site, a Minha PROXITI e o atendimento devem compartilhar o logotipo oficial");
 assert(theme.includes("proxiti-theme-v5")&&
  html.includes('localStorage.getItem("proxiti-theme-v5")')&&
- html.includes('<html lang="pt-BR" data-theme="dark">')&&
+ html.includes('<html lang="pt-BR" data-theme="light">')&&
  !html.includes('localStorage.getItem("proxiti-theme-v3")')&&
  redesign.includes('html[data-theme="dark"]'),
- "O tema escuro precisa ser o padrão e acompanhar a preferência do site na mesma chave");
+ "O tema claro precisa ser o padrão novo e acompanhar a preferência do site na mesma chave");
 console.log("PASS: Minha PROXITI V19, login separado, seis páginas, chat sem login e rotas protegidas.");
 
 /* Oferta redesenhada (2026-12-21): sem sessão para agendar e sem
@@ -292,9 +286,9 @@ console.log("PASS: Minha PROXITI V19, login separado, seis páginas, chat sem lo
    assíncronos; o histórico antigo continua listado, sem modalidade. */
 assert(html.includes("Prazos de resposta")&&
  html.includes("Não há sessão para agendar")&&
- html.includes("mini-mapa de 1 página em até 2 dias úteis")&&
- html.includes("relatório em até 3 dias úteis após as evidências completas")&&
- html.includes("resposta por mensagem até o próximo dia útil")&&
+ html.includes("relatório em até 2 dias úteis após material completo")&&
+ html.includes("implantação guiada de 14 dias")&&
+ html.includes("resposta substantiva até o próximo dia útil")&&
  html.includes('id="customer-schedule-list"')&&
  !html.includes('id="customer-schedule-form"')&&
  !html.includes("Modalidade")&&
@@ -304,8 +298,8 @@ assert(html.includes("Prazos de resposta")&&
  js.includes('modality:"remote"')&&
  js.includes("Registro do formato antigo"),
  "Portal precisa declarar prazos assíncronos, sem agendamento de sessão nem modalidade");
-assert(home.includes("mini-mapa em até 2 dias úteis")&&
- chat.includes("PRAZOS DE RESPOSTA")&&chat.includes("próximo dia útil")&&
+assert(home.includes("Relatório em até 2 dias úteis após material completo")&&
+ chat.includes("PRAZOS E LIMITES")&&chat.includes("próximo dia útil")&&
  !home.includes("manhãs das 8h às 12h")&&!chat.includes("manhãs das 8h às 12h"),
  "Prazos assíncronos também fora do portal (home e atendimento), sem janela de agendamento");
 
@@ -313,7 +307,7 @@ assert(home.includes("mini-mapa em até 2 dias úteis")&&
    cadastro envia timestamp/versão (com fallback sem os campos novos se o
    servidor antigo recusar), e os dois mundos são tratados: com sessão
    entra; sem sessão pede a confirmação do e-mail, com reenvio. */
-assert(js.includes('PRIVACY_POLICY_VERSION="2026-12-22"')&&
+assert(js.includes('PRIVACY_POLICY_VERSION="2026-12-23"')&&
  js.includes("privacy_accepted_at:new Date().toISOString()")&&
  js.includes("privacy_policy_version:PRIVACY_POLICY_VERSION")&&
  js.includes("privacy_accepted:el(\"customer-signup-privacy\").checked")&&
@@ -444,7 +438,7 @@ assert(js.includes('"Primeira metade (50%) — para começar"')&&
  js.includes('"Primeira mensalidade — as seguintes, como combinar"')&&
  js.includes('"Pagamento único — para começar"')&&
  js.includes("Math.round(total/2)"),
- "50/50 do Raio-X, mensalidade como combinar e pacote único precisam estar certos");
+ "Parcelamento legado, mensalidade e pacote único precisam continuar certos para propostas antigas");
 assert(js.includes('"A chave Pix é enviada pelo WhatsApp após o aceite')&&
  js.includes('if(PIX_CONFIG.key){')&&
  js.includes('"Chave Pix — copiar e colar no seu banco"')&&
@@ -507,9 +501,9 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    rolagem interna nem corte — a camada de conforto (última) libera a
    altura do painel e o conteúdo inteiro fica visível. */
 {
- const conforto=read("assets/css/conforto.css");
- assert(html.includes("/assets/css/conforto.css?v=20261222-3"),
-  "Portal precisa carregar a camada de conforto do lote 1B");
+ const conforto=read("assets/css/proxiti-2026.css");
+ assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-1"),
+  "Portal precisa carregar a camada Continuidade 2026");
  for(const required of [
    "#customer-auth .auth-panel{",
    "height:auto;min-height:0;max-height:none;overflow:visible",
@@ -517,7 +511,7 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    "height:auto;overflow:visible",
    ".customer-verify{"])
   assert(conforto.includes(required),
-   "Lote 1B: conforto.css sem a liberação do portal: "+required);
+   "Continuidade 2026 sem a liberação do portal: "+required);
  console.log("PASS: lote 1B — portal sem rolagem interna no cadastro/confirmação.");
 }
 
@@ -540,10 +534,10 @@ assert(js.includes("function ticketState(t)")&&
  js.includes("começa a contar quando você responder")&&
  !js.includes("se responder hoje"),
  "Previsão com data em dias úteis, inclusive atraso declarado");
-assert(js.includes('raiox:{id:"raiox",label:"Raio-X Digital Guiado",price:"R$ 149"')&&
- js.includes('acompanhamento:{id:"acompanhamento",label:"Acompanhamento Mensal",price:"R$ 249/mês"')&&
- js.includes('casa:{id:"casa",label:"Casa Organizada",price:"R$ 99"')&&
- js.includes('triagem:{id:"triagem",label:"Triagem gratuita",price:"sem custo"')&&
+assert(js.includes('raiox:{id:"raiox",label:"Diagnóstico de continuidade",price:"R$ 149"')&&
+ js.includes('implantacao:{id:"implantacao",label:"Implantação guiada",price:"R$ 899 ou R$ 1.499"')&&
+ js.includes('acompanhamento:{id:"acompanhamento",label:"Acompanhamento mensal",price:"R$ 399/mês"')&&
+ js.includes('triagem:{id:"triagem",label:"Qualificação gratuita",price:"sem custo"')&&
  html.includes('id="customer-next-journey"')&&
  html.includes('id="customer-schedule-stage"')&&
  js.includes("Etapa atual: "),
@@ -600,12 +594,11 @@ console.log("PASS: lote 3 cliente/painel — dono/data, aguardando, jornada, der
 /* Item 7 reavaliação etapa 2 (2026-12-22): textos sem repetição — uma
    declaração por tela, dono "Humberto · PROXITI", previsão datada
    aguardando PROXITI e prazo correndo após a resposta do cliente. */
-assert((html.match(/Quem aprova e assina/g)||[]).length===1&&
- html.includes("Quem aprova e assina é Humberto · PROXITI, sozinho, item a item")&&
- !html.includes("triagem gratuita, mini-mapa em até 2 dias úteis; Raio-X"),
- "Aprova/assina uma vez (Prazos) e lista de atendimentos sem repetir prazos por pacote");
+assert(html.includes("Quem conduz e assina o relatório final é Humberto · PROXITI")&&
+ !html.includes("mini-mapa")&&!html.includes("R$ 249"),
+ "Assinatura do relatório declarada e oferta antiga fora do portal");
 assert(js.includes("AGUARDANDO PROXITI — DONO: HUMBERTO · PROXITI")&&
- js.includes("depois do envio, dono: Humberto · PROXITI, com mini-mapa em até 2 dias úteis")&&
+ js.includes("depois do envio, dono: Humberto · PROXITI")&&
  js.includes('t.assigned_name+" · PROXITI"')&&
  js.includes("Dono do próximo passo agora: Humberto · PROXITI"),
  "Cartão inicial/próximo passo identifica o dono como Humberto · PROXITI");
