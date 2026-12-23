@@ -63,7 +63,11 @@
   });
   window.addEventListener("resize", () => { if (window.innerWidth > 1080) closeMenu(); });
 
-  const updateHeader = () => header?.classList.toggle("scrolled", window.scrollY > 12);
+  const floatingChat = document.querySelector(".floating-chat");
+  const updateHeader = () => {
+    header?.classList.toggle("scrolled", window.scrollY > 12);
+    floatingChat?.classList.toggle("is-visible", window.scrollY > 520);
+  };
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
 

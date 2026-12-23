@@ -97,7 +97,7 @@ for (const asset of ["assets/icons/proxiti-icons.svg","assets/illustrations/mapa
 assert(read("ASSETS.md").includes("04_entrega_chaves_acessos.jpg"));
 assert(read("ASSETS.md").includes("05_verificacao_backup_restaurado.jpg"));
 assert(read("ASSETS.md").includes("07_banner_hero_continuidade_1200x630.jpg"));
-for (const asset of ["assets/photos/01-hero-continuidade.svg","assets/photos/02-diagnostico-evidencias.svg","assets/photos/03-implantacao-guiada.svg","assets/photos/04-entrada-saida-acessos.svg","assets/photos/05-backup-restauracao.svg","assets/photos/06-acompanhamento-mensal.svg","assets/photos/07-og-proxiti.svg"]) {
+for (const asset of ["assets/photos/01-hero-continuidade.svg","assets/photos/02-diagnostico-evidencias.svg","assets/photos/03-implantacao-guiada.svg","assets/photos/04-entrada-saida-acessos.svg","assets/photos/05-backup-restauracao.svg","assets/photos/06-acompanhamento-mensal.svg","assets/photos/07-og-proxiti.svg","assets/photos/08-atendimento-assincrono.svg","assets/photos/09-portal-cliente.svg","assets/photos/10-pagina-404.svg","assets/photos/11-textura-araucaria-mapa.svg"]) {
   assert(exists(asset), asset + " ausente");
   const svg = read(asset);
   assert(svg.includes("data:image/jpeg;base64,"), asset + " sem JPEG Banana incorporado");
