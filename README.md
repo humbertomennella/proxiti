@@ -33,7 +33,7 @@ HTML/CSS/JS sem framework, GitHub Pages. Formulário, chat e portal usam a Edge 
 
 ## Imagens
 
-As fotos Banana da reformulação ainda não chegaram ao Drive na publicação estrutural. As posições estão marcadas com `data-banana-file` e usam ilustrações SVG originais provisórias. Troca futura: salvar em `assets/photos/` com os nomes previstos, inspecionar, otimizar e trocar apenas o `src` correspondente. Ver `ASSETS.md`.
+As 7 fotos Banana da pasta **PROXITI REESTRUTURAÇÃO** foram inspecionadas, otimizadas e publicadas em `assets/photos/` como SVG com JPEG incorporado, porque o snapshot GitHub usado nesta publicação aceita somente UTF-8. Os JPG originais permanecem no Drive. Ver `ASSETS.md`.
 
 ## Contato
 

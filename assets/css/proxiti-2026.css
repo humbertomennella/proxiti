@@ -611,3 +611,13 @@ body.px-app .customer-auth-lock{
   .brand{gap:9px}
   .brand-word{font-size:1.18rem}
 }
+
+/* Fotos Banana 2026: proporção real, recorte controlado e pares editoriais. */
+.hero-visual .image-slot img{aspect-ratio:16/10;object-position:center 42%}
+.photo-pair{margin-top:22px}
+.photo-pair .card{padding:18px}
+.photo-pair .image-slot{margin-bottom:22px;box-shadow:none}
+.photo-pair h3{margin-top:0}
+body.px-app .support-illustration img,
+body.px-app .customer-portal-art img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+body.px-app .customer-hero-art img{object-position:center 38%}

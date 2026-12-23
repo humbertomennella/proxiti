@@ -85,16 +85,24 @@ assert(!analytics.includes("/simulador/"));
 for (const bad of ["document.cookie","localStorage","sessionStorage","userAgent","referrer"])
   assert(!analytics.includes(bad), "Analytics não pode usar " + bad);
 
-for (const file of ["01-hero-continuidade.jpg","02-diagnostico-evidencias.jpg","06-acompanhamento-mensal.jpg"])
+for (const file of ["01_reuniao_mapa_acesso_curitiba.jpg","02_diagnostico_digital_mesa.jpg","06_revisao_digital_mensal.jpg"])
   assert(home.includes(`data-banana-file="${file}"`), "Home sem slot " + file);
-assert(servicos.includes('data-banana-file="03-implantacao-guiada.jpg"'));
+assert(servicos.includes('data-banana-file="03_configuracao_seguranca_contas.jpg"'));
+assert(servicos.includes('data-banana-file="04_entrega_chaves_acessos.jpg"'));
+assert(servicos.includes('data-banana-file="05_verificacao_backup_restaurado.jpg"'));
 for (const asset of ["assets/icons/proxiti-icons.svg","assets/illustrations/mapa-continuidade.svg","assets/illustrations/diagnostico-evidencias.svg","assets/illustrations/implantacao-guiada.svg","assets/illustrations/acompanhamento-mensal.svg","assets/og-proxiti.svg"]) {
   assert(exists(asset), asset + " ausente");
   assert(read(asset).includes("<svg"), asset + " não é SVG");
 }
-assert(read("ASSETS.md").includes("04-entrada-saida-acessos.jpg"));
-assert(read("ASSETS.md").includes("05-backup-restauracao.jpg"));
-assert(read("ASSETS.md").includes("07-og-proxiti.jpg"));
+assert(read("ASSETS.md").includes("04_entrega_chaves_acessos.jpg"));
+assert(read("ASSETS.md").includes("05_verificacao_backup_restaurado.jpg"));
+assert(read("ASSETS.md").includes("07_banner_hero_continuidade_1200x630.jpg"));
+for (const asset of ["assets/photos/01-hero-continuidade.svg","assets/photos/02-diagnostico-evidencias.svg","assets/photos/03-implantacao-guiada.svg","assets/photos/04-entrada-saida-acessos.svg","assets/photos/05-backup-restauracao.svg","assets/photos/06-acompanhamento-mensal.svg","assets/photos/07-og-proxiti.svg"]) {
+  assert(exists(asset), asset + " ausente");
+  const svg = read(asset);
+  assert(svg.includes("data:image/jpeg;base64,"), asset + " sem JPEG Banana incorporado");
+  assert(svg.length < 320000, asset + " pesado demais: " + svg.length);
+}
 
 for (const name of ["main.js","chat-widget.js","site-requests.js","checkup-modal.js","analytics.js"])
   new Script(read("assets/js/" + name), { filename: name });
@@ -108,6 +116,6 @@ assert(read(".well-known/security.txt").includes("mailto:contato.proxiti@gmail.c
 for (const page of publicPages) {
   const html = read(page);
   assert(html.includes('rel="canonical"'), page + " sem canonical");
-  assert(html.includes("og-proxiti.svg"), page + " sem OG novo");
+  assert(html.includes("assets/photos/07-og-proxiti.svg"), page + " sem OG Banana");
 }
 console.log("PASS: PROXITI Continuidade 2026 — oferta, limites, formulário, chat, portal, analytics e slots Banana.");
