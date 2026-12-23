@@ -59,3 +59,12 @@ Módulo interativo vanilla HTML/CSS/JS integrado à home logo após o hero, sem 
 - Deve consumir a paleta e a tipografia acima, funcionar desde 320 px, ter alternativa estática legível sem JS e respeitar `prefers-reduced-motion`.
 - Nenhum dado real, senha, métrica inventada ou promessa proibida. Interação apenas demonstrativa/educativa.
 - Código externo só entra depois de auditoria de segurança, acessibilidade, desempenho e copy; nunca publicar código de terceiro sem revisão.
+
+## Voz da empresa e conversão — 23/12/2026
+
+- A PROXITI se apresenta como empresa, não como pessoa. Usar “Como a PROXITI conduz”, processo, registro e revisão responsável; nome do responsável legal fica em rodapé, privacidade, contrato e formalização quando necessário.
+- Não inventar equipe, funcionários, clientes, depoimentos ou resultados. Experiência real só entra com autorização e contexto; exemplo de relatório é HTML/CSS fictício e identificado como fictício.
+- Público inicial: imobiliárias independentes e escritórios profissionais pequenos de Curitiba, com 3 a 12 pessoas.
+- Mensal de R$ 399: 1 revisão programada + até 4 chamados assíncronos/mês, resposta substantiva até o próximo dia útil. Chamado é uma dúvida ou tarefa de organização; sem urgência, visita, remoto ou execução.
+- Qualificação curta: perfil, nome, empresa, preocupação, aceite de privacidade e WhatsApp OU e-mail. Pessoas e contexto são opcionais. WhatsApp abre conversa com resumo para confirmação do visitante, sem protocolo inventado; e-mail usa a Edge Function existente e gera protocolo.
+- Chat flutuante no mobile é só ícone, respeita safe-area e some nas zonas do Mapa Vivo e do formulário para não cobrir campo, título ou opção.

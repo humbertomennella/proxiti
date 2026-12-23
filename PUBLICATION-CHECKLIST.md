@@ -2,8 +2,8 @@
 
 ## Verdade comercial
 
-- [ ] Nichos: imobiliárias independentes e escritórios profissionais pequenos de Curitiba, 3–15 pessoas.
-- [ ] Preços: diagnóstico R$ 149; implantação R$ 899/R$ 1.499; acompanhamento R$ 399/mês.
+- [ ] Nichos: imobiliárias independentes e escritórios profissionais pequenos de Curitiba, 3–12 pessoas.
+- [ ] Preços: diagnóstico R$ 149; implantação R$ 899/R$ 1.499; acompanhamento R$ 399/mês com 1 revisão + até 4 chamados assíncronos/mês.
 - [ ] Capacidade: 2 implantações/mês e 5 clientes mensais.
 - [ ] Sem urgência, conserto, visita, sessão remota, monitoramento 24h ou senha.
 - [ ] Sem CNPJ/nota/Pix da empresa afirmados antes de existirem.

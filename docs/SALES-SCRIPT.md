@@ -2,7 +2,7 @@
 
 ## Abertura
 
-“Olá, aqui é Humberto, da PROXITI. Trabalhamos com continuidade digital para imobiliárias e escritórios pequenos de Curitiba: acessos, backup, entrada e saída de pessoas e vencimentos. A gente mapeia riscos, orienta a correção e confere evidências; um responsável da sua empresa executa. Ninguém pede senha nem entra no computador. Posso verificar se encaixa?”
+“Olá, aqui é a PROXITI. Trabalhamos com continuidade digital para imobiliárias e escritórios pequenos de Curitiba: acessos, backup, entrada e saída de pessoas e vencimentos. A gente mapeia riscos, orienta a correção e confere evidências; um responsável da sua empresa executa. Ninguém pede senha nem entra no computador. Posso verificar se encaixa?”
 
 ## Perguntas
 

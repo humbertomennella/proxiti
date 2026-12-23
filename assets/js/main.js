@@ -64,10 +64,32 @@
   window.addEventListener("resize", () => { if (window.innerWidth > 1080) closeMenu(); });
 
   const floatingChat = document.querySelector(".floating-chat");
+  const chatQuietZones = ["#mapa-vivo", "#contato"]
+    .map((selector) => document.querySelector(selector))
+    .filter(Boolean);
+  let chatQuiet = false;
   const updateHeader = () => {
     header?.classList.toggle("scrolled", window.scrollY > 12);
-    floatingChat?.classList.toggle("is-visible", window.scrollY > 520);
+    floatingChat?.classList.toggle("is-visible", window.scrollY > 520 && !chatQuiet);
+    floatingChat?.classList.toggle("is-compact", window.scrollY > 900);
   };
+  if (floatingChat && "IntersectionObserver" in window && chatQuietZones.length) {
+    const quietObserver = new IntersectionObserver((entries) => {
+      chatQuiet = entries.some((entry) => entry.isIntersecting) ||
+        chatQuietZones.some((zone) => {
+          const rect = zone.getBoundingClientRect();
+          return rect.top < window.innerHeight * 0.82 && rect.bottom > window.innerHeight * 0.18;
+        });
+      updateHeader();
+    }, { rootMargin: "-18% 0px -18% 0px", threshold: 0.01 });
+    chatQuietZones.forEach((zone) => quietObserver.observe(zone));
+  }
+  document.addEventListener("focusin", (event) => {
+    if (event.target.closest?.("#mapa-vivo, #contato, #checkup-modal")) {
+      chatQuiet = true;
+      updateHeader();
+    }
+  });
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
 

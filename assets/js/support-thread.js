@@ -70,7 +70,7 @@
     const item=document.createElement("div");
     item.className="bubble"+(kind==="customer"?" mine":"");
     const meta=document.createElement("small");
-    meta.textContent=(kind==="customer"?"Você":"Humberto · PROXITI")+" · "+
+    meta.textContent=(kind==="customer"?"Você":"PROXITI")+" · "+
       new Date(created).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
     const text=document.createElement("div");text.textContent=body;
     item.append(meta,text);return item;
@@ -79,7 +79,7 @@
     try{
       const result=await call("online"),n=Number(result.online)||0;
       el("online-status").classList.toggle("available",n>0);
-      el("online-status").textContent=n>0?"Humberto por aqui agora · A resposta continua assíncrona, em dias úteis":
+      el("online-status").textContent=n>0?"PROXITI por aqui agora · A resposta continua assíncrona, em dias úteis":
         "Resposta assíncrona, em dias úteis, sem promessa imediata · Sua solicitação fica registrada";
     }catch{el("online-status").textContent="Resposta assíncrona, em dias úteis · Sua solicitação será registrada";}
   }

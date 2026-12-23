@@ -196,3 +196,21 @@ html[data-theme="dark"] .px-map-cta{color:#24130c}
   .px-map-choice[aria-current="true"]{outline:3px solid Highlight;outline-offset:2px}
   .px-map-nodes::before,.px-map-nodes::after{background:CanvasText}
 }
+
+/* Consequência e estados mais perceptíveis sem depender só de cor. */
+.px-map-weak{grid-template-columns:minmax(150px,.28fr) minmax(0,1fr)}
+.px-map-consequence{grid-column:2;margin:0;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--orange) 38%,var(--line));color:var(--ink)!important}
+.px-map-consequence strong{color:var(--px-map-weak-ink)}
+.px-map-node:not(.px-map-node--fragile){opacity:.86}
+.px-map-node:not(.px-map-node--fragile) .px-map-node-title .icon{opacity:.72}
+.px-map-node--fragile{border-left-width:8px;padding-left:17px;transform:translateY(-7px) rotate(-.35deg)}
+.px-map-node--fragile:nth-child(even){transform:translateY(-7px) rotate(.35deg)}
+.px-map-node--fragile .px-map-node-status{box-shadow:0 8px 20px rgb(185 79 36 / .24)}
+@media (max-width:720px){
+  .px-map-weak{grid-template-columns:1fr}
+  .px-map-consequence{grid-column:auto}
+  .px-map-node--fragile,.px-map-node--fragile:nth-child(even){transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .px-map-node--fragile,.px-map-node--fragile:nth-child(even){transform:none}
+}

@@ -148,8 +148,8 @@ assert(chat.includes('class="support-start-composer-row"')&&
  "Primeira tela deve ter botão Iniciar ao lado da descrição e manter privacidade e envio único");
 assert(chat.includes('class="reply-composer-row"')&&
  chat.includes('id="reply-submit" class="support-primary reply-send"')&&
- chat.includes('support-composer.css?v=20261223-1')&&
- chat.includes('support-thread.js?v=20261223-1')&&
+ chat.includes('support-composer.css?v=20261223-2')&&
+ chat.includes('support-thread.js?v=20261223-2')&&
  composerCss.includes('#customer-reply .reply-composer-row #reply-submit')&&
  chatJs.includes('replyField.addEventListener("keydown"')&&
  chatJs.includes('event.shiftKey')&&chatJs.includes('sendingReply=true'),
@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261223-1')&&
+ html.includes('minha-proxiti.js?v=20261223-2')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -258,7 +258,7 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
 assert(html.includes('minha-proxiti-v5.css?v=20261222-4')&&
  html.includes('minha-proxiti-theme.js?v=20261208-1')&&
  html.includes('family=Fraunces')&&
- html.includes('/assets/css/proxiti-2026.css?v=20261223-1')&&
+ html.includes('/assets/css/proxiti-2026.css?v=20261223-2')&&
  !html.includes('conforto.css'),
  "O portal precisa carregar a identidade Continuidade 2026 por último, sem a camada antiga de conforto");
 const illustration=read("assets/illustrations/customer-portal-access.svg");
@@ -502,7 +502,7 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    altura do painel e o conteúdo inteiro fica visível. */
 {
  const conforto=read("assets/css/proxiti-2026.css");
- assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-1"),
+ assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-2"),
   "Portal precisa carregar a camada Continuidade 2026");
  for(const required of [
    "#customer-auth .auth-panel{",
@@ -592,16 +592,16 @@ assert(v5css.includes(".customer-ticket-state{")&&
 console.log("PASS: lote 3 cliente/painel — dono/data, aguardando, jornada, derivado, falta, tipo/previsão, equipamentos, avaliação, e-mail, link 1h.");
 
 /* Item 7 reavaliação etapa 2 (2026-12-22): textos sem repetição — uma
-   declaração por tela, dono "Humberto · PROXITI", previsão datada
+   declaração por tela, dono "PROXITI", previsão datada
    aguardando PROXITI e prazo correndo após a resposta do cliente. */
-assert(html.includes("Quem conduz e assina o relatório final é Humberto · PROXITI")&&
+assert(html.includes("O relatório final passa por revisão responsável da PROXITI")&&
  !html.includes("mini-mapa")&&!html.includes("R$ 249"),
  "Assinatura do relatório declarada e oferta antiga fora do portal");
 assert(js.includes("AGUARDANDO PROXITI — DONO: HUMBERTO · PROXITI")&&
- js.includes("depois do envio, dono: Humberto · PROXITI")&&
+ js.includes("depois do envio, dono: PROXITI")&&
  js.includes('t.assigned_name+" · PROXITI"')&&
- js.includes("Dono do próximo passo agora: Humberto · PROXITI"),
- "Cartão inicial/próximo passo identifica o dono como Humberto · PROXITI");
+ js.includes("Dono do próximo passo agora: PROXITI"),
+ "Cartão inicial/próximo passo identifica o dono como PROXITI");
 assert(js.includes("previsão até \"+fmtDay(due)")&&
  js.includes("começa a contar quando você responder")&&
  !js.includes("O servidor ainda marca"),
