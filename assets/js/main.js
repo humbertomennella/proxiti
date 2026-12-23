@@ -71,6 +71,16 @@
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
 
+  const currentPath = window.location.pathname.replace(/index\.html$/, "");
+  document.querySelectorAll(".desktop-nav a, .mobile-nav a").forEach((link) => {
+    const url = new URL(link.href, window.location.href);
+    const linkPath = url.pathname.replace(/index\.html$/, "");
+    const isCurrent = linkPath === currentPath && (!url.hash || url.hash === window.location.hash);
+    link.classList.toggle("active", isCurrent);
+    if (isCurrent) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
