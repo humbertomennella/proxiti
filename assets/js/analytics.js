@@ -4,8 +4,7 @@
    proxiti_pageview no Supabase da própria PROXITI, que soma +1 no
    total do dia daquela página. Nenhum dado pessoal vai no corpo:
    sem nome, sem e-mail, sem origem, sem navegador.
-   Enquanto a função não for criada no servidor (pacote GPT da etapa 8),
-   a chamada falha em silêncio e nada é registrado. Quem ativa o
+   Função criada e provada no servidor em 23/12/2026. Quem ativa o
    "não rastrear" (Do Not Track) do navegador não é contado. */
 (() => {
   "use strict";
@@ -24,6 +23,6 @@
         apikey: "sb_publishable_bq4mGZ7Ug2i82BrnxEQIJg_GhEQ59P_"
       },
       body: JSON.stringify({ p_page: page })
-    }).catch(() => { /* contador ainda não ligado: silêncio, sem erro na tela */ });
+    }).catch(() => { /* falha de rede: silêncio, sem erro na tela */ });
   } catch { /* analytics nunca pode quebrar a página */ }
 })();
