@@ -1,24 +1,29 @@
-# Assets do projeto PROXITI
+# Assets PROXITI
 
-## Ilustrações originais da operação B2B
+## Marca
 
-- `assets/illustrations/hero-operations.svg` — ambiente técnico com computadores, rede, backup e segurança.
-- `assets/illustrations/scenario-performance.svg` — diagnóstico e manutenção de estações.
-- `assets/illustrations/scenario-network.svg` — conectividade e Wi-Fi empresarial.
-- `assets/illustrations/scenario-security.svg` — backup, acessos e segurança preventiva.
-- `assets/illustrations/diagnostico-proxiti.svg` — ilustração de diagnóstico.
-- `assets/illustrations/customer-portal-access.svg` — acesso ao portal do cliente.
-- `assets/illustrations/parcerias-*.svg` e `assets/illustrations/partner-*.svg` — parceria, capacitação e atuação técnica.
+- `assets/icons/favicon.svg` — logo oficial preservado. Não redesenhar com IA.
+- `assets/icons/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` — ícones do manifesto/sistema.
+- `assets/icons/proxiti-icons.svg` — sprite original de ícones pequenos da reformulação.
 
-Os vetores do site são ilustrações editoriais, não capturas literais de ferramentas ou telas de clientes.
+## Fotos Banana da reformulação
 
-## Marca e compartilhamento
+Fonte: pasta do Google Drive **PROXITI REESTRUTURAÇÃO**, conferida em 23/12/2026. As 7 imagens foram baixadas e inspecionadas visualmente: proporções corretas, telas/documentos abstratos, sem texto legível relevante, logotipos de terceiros, senhas ou dados pessoais. Otimização: JPEG progressivo, metadados removidos, qualidade 80 (OG 84), sem ampliar dimensões.
 
-- `assets/og-proxiti.jpg` — imagem Open Graph 1200 × 630.
-- `assets/icons/favicon.svg` e `assets/icons/favicon.ico` — favicons.
-- `assets/icons/apple-touch-icon.png` — ícone Apple.
-- `assets/icons/icon-192.png`, `icon-512.png` e `icon-maskable-512.png` — ícones do manifesto.
+Como o conector GitHub de snapshot publica somente arquivos UTF-8, cada JPEG otimizado foi incorporado como imagem em um SVG de mesmo enquadramento. O navegador exibe a foto normalmente; os JPG originais permanecem no Drive. Se o repositório passar a aceitar binários por outro fluxo, substituir os wrappers pelos JPG otimizados mantendo os nomes-base.
 
-## Regra visual
+| Arquivo publicado | Origem no Drive | Posição |
+|---|---|---|
+| `assets/photos/01-hero-continuidade.svg` | `01_reuniao_mapa_acesso_curitiba.jpg` (1344×756) | Hero da home, atendimento e login da Minha PROXITI |
+| `assets/photos/02-diagnostico-evidencias.svg` | `02_diagnostico_digital_mesa.jpg` (1152×864) | Home e Serviços/diagnóstico |
+| `assets/photos/03-implantacao-guiada.svg` | `03_configuracao_seguranca_contas.jpg` (1152×864) | Serviços/implantação |
+| `assets/photos/04-entrada-saida-acessos.svg` | `04_entrega_chaves_acessos.jpg` (1152×864) | Serviços/entrada e saída |
+| `assets/photos/05-backup-restauracao.svg` | `05_verificacao_backup_restaurado.jpg` (1152×864) | Serviços/backup |
+| `assets/photos/06-acompanhamento-mensal.svg` | `06_revisao_digital_mensal.jpg` (1152×864) | Home, Serviços/acompanhamento e painel |
+| `assets/photos/07-og-proxiti.svg` | `07_banner_hero_continuidade_1200x630.jpg` (1200×630) | Open Graph/Twitter, com logo oficial e chamada compostos sobre a foto |
 
-Evitar fotografias genéricas de reunião, call center, mãos em teclado, cadeados neon ou “hacker de capuz”. Novas imagens precisam explicar um ambiente, processo ou contexto real de uso.
+As ilustrações SVG originais em `assets/illustrations/` e `assets/og-proxiti.svg` ficam como reserva editorial, fora da vitrine principal.
+
+## Assets antigos
+
+Fotos e ilustrações de ofertas anteriores podem continuar no repositório por histórico, mas não devem voltar à vitrine sem compatibilidade com imobiliárias/escritórios, continuidade digital e limites atuais. Em especial, não reutilizar contabilidade, clínica, minimercado, casa ou agente/demo.

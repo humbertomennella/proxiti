@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark"><head>
+<html lang="pt-BR" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
-<script>try{const saved=localStorage.getItem("proxiti-theme-v5");document.documentElement.dataset.theme=saved==="light"||saved==="dark"?saved:"dark"}catch{document.documentElement.dataset.theme="dark"}</script>
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#05070d">
-<meta name="description" content="Minha PROXITI: seus chamados, equipamentos, prazos de resposta e propostas em um só lugar. Você executa com guia; ninguém entra no seu computador.">
+<script>try{const saved=localStorage.getItem("proxiti-theme-v5");document.documentElement.dataset.theme=saved==="light"||saved==="dark"?saved:"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f3efe6">
+<meta name="description" content="Minha PROXITI: chamados, evidências, equipamentos, prazos e propostas da sua empresa em um só lugar. Ninguém pede senha nem entra no seu computador.">
 <title>MINHA PROXITI | Seu espaço de acompanhamento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
 <link rel="stylesheet" href="/assets/css/minha-proxiti.css?v=20260928-1">
 <link rel="stylesheet" href="/assets/css/minha-proxiti-redesign.css?v=20261206-1">
@@ -19,20 +19,20 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js" defer></script>
 <script src="/assets/js/support-config.js" defer></script>
 <script src="/assets/js/minha-proxiti-theme.js?v=20261208-1" defer></script>
-<script src="/assets/js/minha-proxiti.js?v=20261222-6" defer></script>
+<script src="/assets/js/minha-proxiti.js?v=20261223-1" defer></script>
 <script src="/assets/js/minha-proxiti-navigation.js?v=20260929-2" defer></script>
 <script src="/assets/js/minha-proxiti-chat.js?v=20260929-3" defer></script>
-  <link rel="stylesheet" href="/assets/css/conforto.css?v=20261222-3">
-</head><body>
+  <link rel="stylesheet" href="/assets/css/proxiti-2026.css?v=20261223-1">
+</head><body class="px-app">
 <a class="skip" href="#main">Ir para o conteúdo</a>
 <header class="customer-header">
-<a class="customer-brand brand" href="/minha-proxiti/" aria-label="MINHA PROXITI: permanecer na área do cliente"><span class="brand-mark" aria-hidden="true"><span>P</span></span><span class="brand-name"><span>PROXI</span><span class="brand-ti">TI</span></span></a>
+<a class="customer-brand brand" href="/minha-proxiti/" aria-label="MINHA PROXITI: permanecer na área do cliente"><span class="brand-mark" aria-hidden="true"><img src="/assets/icons/favicon.svg" width="42" height="42" alt=""></span><span class="brand-name"><span class="brand-word">PROXI<span>TI</span></span></span></a>
 <nav class="customer-header-actions" aria-label="Navegação da conta">
 <span class="customer-header-caption"><span class="customer-header-dot" aria-hidden="true"></span>MINHA PROXITI <span class="customer-header-caption-secondary">/ área do cliente</span></span>
 <a class="customer-back customer-explore" href="/" aria-label="Voltar ao site da PROXITI" title="Voltar ao site"><span class="customer-explore-icon" aria-hidden="true">←</span><span class="customer-explore-label">Voltar</span></a>
 <button id="customer-theme-toggle" class="customer-theme-toggle" type="button" aria-label="Ativar tema escuro" title="Alternar tema claro e escuro">
 <svg class="customer-theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20 15.4A8.5 8.5 0 0 1 8.6 4a8.5 8.5 0 1 0 11.4 11.4Z" stroke="currentColor" stroke-width="1.8"/></svg>
-<svg class="customer-theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2" stroke="currentColor" stroke-width="1.8"/></svg><span id="customer-theme-label" class="customer-theme-label">Tema escuro</span>
+<svg class="customer-theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2" stroke="currentColor" stroke-width="1.8"/></svg><span id="customer-theme-label" class="customer-theme-label">Tema claro</span>
 </button>
 </nav></header>
 <main id="main">
@@ -40,11 +40,11 @@
 <div class="auth-visual customer-auth-hero">
 <div class="customer-auth-hero-copy">
 <span class="eyebrow">MINHA PROXITI · SEU ESPAÇO</span>
-<h1>Acompanhamento que <span>confere com você.</span></h1>
-<p>Você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra no seu computador. Chamados, equipamentos e próximos passos reunidos em um só lugar.</p>
+<h1>Seu mapa, <span>com dono e evidência.</span></h1>
+<p>A PROXITI mapeia riscos, orienta a correção e confere evidências. Seu responsável executa dentro das contas da empresa; ninguém pede senha nem entra no seu computador.</p>
 </div>
-<figure class="customer-portal-art"><img src="/assets/illustrations/customer-portal-access.svg" width="800" height="560" alt="Ilustração do portal do cliente PROXITI, com acesso protegido, histórico de atendimento e equipamentos organizados." decoding="async" fetchpriority="high"></figure>
-<div class="auth-points" aria-label="Recursos da sua conta"><span>Histórico de chamados</span><span>Seus equipamentos</span><span>Prazos em dias úteis</span></div>
+<figure class="customer-portal-art"><img src="/assets/photos/01-hero-continuidade.svg" width="1344" height="756" alt="Duas pessoas em imobiliária de Curitiba revisando um mapa de acessos sobre a mesa." decoding="async" fetchpriority="high"></figure>
+<div class="auth-points" aria-label="Recursos da sua conta"><span>Chamados e evidências</span><span>Próximos passos</span><span>Prazos em dias úteis</span></div>
 </div>
 <div class="auth-panel" id="customer-auth-panel" data-auth-mode="login">
 <div class="customer-auth-card-top"><span class="customer-auth-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2 4.5 5v6c0 5 3 8.3 7.5 11 4.5-2.7 7.5-6 7.5-11V5L12 2Z"/><path d="M9 12.5 11.2 15 15.5 9.5" stroke-linecap="round"/></svg></span><span>IDENTIFICAÇÃO SEGURA</span></div>
@@ -90,7 +90,7 @@
 <div id="customer-app" class="customer-app" hidden>
 <aside class="customer-sidebar" id="customer-sidebar" aria-label="Navegação da Minha PROXITI">
 <div class="customer-sidebar-head">
-<a class="sidebar-brand customer-brand brand" href="/minha-proxiti/" aria-label="MINHA PROXITI: ir para minha página" title="Minha página"><span class="brand-mark" aria-hidden="true"><span>P</span></span><span class="sidebar-brand-label"><strong class="brand-name"><span>PROXI</span><span class="brand-ti">TI</span></strong><small>SEU ESPAÇO</small></span></a>
+<a class="sidebar-brand customer-brand brand" href="/minha-proxiti/" aria-label="MINHA PROXITI: ir para minha página" title="Minha página"><span class="brand-mark" aria-hidden="true"><img src="/assets/icons/favicon.svg" width="42" height="42" alt=""></span><span class="sidebar-brand-label"><strong class="brand-name"><span class="brand-word">PROXI<span>TI</span></span></strong><small>SEU ESPAÇO</small></span></a>
 <button id="customer-sidebar-toggle" class="sidebar-collapse" type="button" aria-label="Recolher menu lateral" title="Recolher menu lateral" aria-controls="customer-sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-11-3 3 3 3"/></svg></button>
 <button id="customer-mobile-menu" class="sidebar-mobile-toggle" type="button" aria-controls="customer-account-navigation" aria-expanded="false" aria-label="Abrir menu da conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
 </div>
@@ -114,7 +114,7 @@
 <p id="customer-app-status" class="status" role="status" aria-live="polite"></p>
 <section data-customer-panel="home" aria-labelledby="customer-home-title">
 <div class="customer-home-intro"><div><span class="eyebrow">VISÃO GERAL</span><h1 id="customer-home-title">Seu espaço, <span id="customer-home-first-name">você</span>.</h1><p>Seus atendimentos e próximos passos, em um só lugar.</p></div></div>
-<div class="welcome-hero"><div class="welcome-hero-copy"><span class="eyebrow">SEU ACOMPANHAMENTO</span><h2 id="customer-home-hero-title">Precisou de ajuda? <span id="customer-home-hero-accent">Você executa com guia, a gente confere.</span></h2><p id="customer-home-hero-description">Descreva o caso, sem senha, e acompanhe por aqui. Resposta assíncrona, em dias úteis.</p><button type="button" class="primary" id="customer-home-action">Abrir chamado <span aria-hidden="true">↗</span></button></div><div class="customer-hero-art"><img src="/assets/illustrations/partner-workstation.svg" width="1200" height="760" loading="lazy" alt="Ilustração de acompanhamento guiado da PROXITI."></div></div>
+<div class="welcome-hero"><div class="welcome-hero-copy"><span class="eyebrow">SEU ACOMPANHAMENTO</span><h2 id="customer-home-hero-title">Precisou de ajuda? <span id="customer-home-hero-accent">Seu responsável executa; a PROXITI confere.</span></h2><p id="customer-home-hero-description">Descreva o caso, sem senha, e acompanhe por aqui. Resposta assíncrona, em dias úteis.</p><button type="button" class="primary" id="customer-home-action">Abrir chamado <span aria-hidden="true">↗</span></button></div><div class="customer-hero-art"><img src="/assets/photos/06-acompanhamento-mensal.svg" width="1152" height="864" loading="lazy" alt="Revisão mensal de acessos, backup e vencimentos em escritório de Curitiba."></div></div>
 <div id="customer-home-metrics" class="customer-metrics" aria-label="Resumo da sua conta">
 <article tabindex="0" role="button" data-metric-view="tickets" aria-label="Ver meus atendimentos"><div class="customer-metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h6"/></svg></div><span>Atendimentos</span><strong id="customer-metric-tickets">0</strong><small id="customer-metric-tickets-note">Seu histórico de chamados</small></article>
 <article tabindex="0" role="button" data-metric-view="open" aria-label="Ver atendimentos em andamento"><div class="customer-metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><span>Em andamento</span><strong id="customer-metric-open">0</strong><small id="customer-metric-open-note">Nenhum atendimento aberto</small></article>
@@ -122,13 +122,13 @@
 </div>
 <section class="customer-card customer-next-steps" aria-labelledby="customer-next-title">
 <div class="customer-next-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v7l4 2"/><circle cx="12" cy="12" r="9"/><path d="m17.5 16.5 1.5 1.5"/></svg></div>
-<div class="customer-next-copy"><span class="eyebrow" id="customer-next-status">COMECE POR AQUI</span><h2 id="customer-next-title">Próximos passos</h2><p id="customer-next-description">Quando precisar, abra um chamado e acompanhe cada etapa por aqui.</p><p id="customer-next-journey" class="customer-journey-line">Jornada: Triagem gratuita (sem custo) → Raio-X Digital Guiado (R$ 149) ou Casa Organizada (R$ 99) → Acompanhamento Mensal (R$ 249/mês). Você só paga pacote se aceitar a proposta.</p><p class="customer-email-note"><strong>Avisos automáticos por e-mail ainda não estão ligados:</strong> a resposta aparece aqui. Para cobrar, WhatsApp <a href="https://wa.me/554188235598" target="_blank" rel="noopener noreferrer">(41) 8823-5598</a>.</p></div>
+<div class="customer-next-copy"><span class="eyebrow" id="customer-next-status">COMECE POR AQUI</span><h2 id="customer-next-title">Próximos passos</h2><p id="customer-next-description">Quando precisar, abra um chamado e acompanhe cada etapa por aqui.</p><p id="customer-next-journey" class="customer-journey-line">Jornada: qualificação gratuita → diagnóstico (R$ 149) → implantação guiada de 14 dias (R$ 899 ou R$ 1.499) → acompanhamento mensal (R$ 399/mês). Você só paga depois de proposta e contrato.</p><p class="customer-email-note"><strong>Avisos automáticos por e-mail ainda não estão ligados:</strong> a resposta aparece aqui. Para cobrar, WhatsApp <a href="https://wa.me/554188235598" target="_blank" rel="noopener noreferrer">(41) 8823-5598</a>.</p></div>
 <button type="button" id="customer-next-action" class="secondary">Abrir chamado <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12h14m-6-6 6 6-6 6"/></svg></button>
 </section>
 <div class="two-col customer-home-bottom"><section class="customer-card"><div class="customer-card-heading"><h2>Seus atendimentos recentes</h2><button type="button" class="customer-subtle-action" data-customer-shortcut="tickets">Ver todos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12h14m-6-6 6 6-6 6"/></svg></button></div><div id="customer-home-tickets"></div></section>
 <section class="customer-card customer-tools-card"><h2>Ferramentas da sua conta</h2><p>Equipamentos e prazos de resposta organizados para facilitar os próximos passos.</p>
 <button type="button" class="customer-tool-link" data-customer-shortcut="equipment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span><strong>Meus equipamentos</strong><small>Cadastre ou consulte seus dispositivos.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-<button type="button" class="customer-tool-link" data-customer-shortcut="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h3"/></svg><span><strong>Prazos de resposta</strong><small>Triagem, Raio-X e acompanhamento: os prazos em dias úteis.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<button type="button" class="customer-tool-link" data-customer-shortcut="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h3"/></svg><span><strong>Prazos de resposta</strong><small>Qualificação, diagnóstico, implantação e acompanhamento: prazos em dias úteis.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 </section></div>
 </section>
 <section data-customer-panel="tickets" hidden aria-labelledby="customer-tickets-title">
@@ -165,8 +165,8 @@
 <label>Observações úteis (opcional)<textarea id="customer-device-notes" maxlength="500" rows="2" placeholder="Ex.: sistema operacional e sintoma recorrente."></textarea></label></details>
 <button type="submit" class="primary">Salvar equipamento</button><button id="customer-device-clear" type="button" class="text-button">Limpar formulário</button></form></section>
 <section class="customer-card"><h2>Seus dispositivos</h2><div id="customer-device-list"></div></section></div></section>
-<section data-customer-panel="schedule" hidden aria-labelledby="customer-schedule-title"><div class="section-head"><div><span class="eyebrow">ASSÍNCRONO, EM DIAS ÚTEIS</span><h2 id="customer-schedule-title">Prazos de resposta</h2><p>Não há sessão para agendar: <strong>você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra no seu computador.</strong> Os prazos são assíncronos, em dias úteis e sem promessa imediata. Para urgência e conserto, indicamos técnico local — WhatsApp <a href="https://wa.me/554188235598" target="_blank" rel="noopener noreferrer">(41) 8823-5598</a>.</p></div></div>
-<div class="two-col"><section class="customer-card"><h2>Os prazos, por pacote</h2><p id="customer-schedule-stage" class="customer-journey-line">Sua etapa atual aparece no chamado aberto: triagem gratuita (sem custo), Raio-X R$ 149, Casa Organizada R$ 99 ou Acompanhamento R$ 249/mês.</p><ul><li><strong>Triagem gratuita:</strong> mini-mapa de 1 página em até 2 dias úteis (até 3 triagens gratuitas por semana).</li><li><strong>Raio-X Digital Guiado (R$ 149):</strong> relatório em até 3 dias úteis após as evidências completas; sprint guiado de 7 dias.</li><li><strong>Acompanhamento Mensal (R$ 249/mês):</strong> resposta por mensagem até o próximo dia útil, até 10 chamados por mês.</li><li><strong>Casa Organizada (R$ 99):</strong> sprint guiado de 7 dias por mensagem.</li></ul><p class="customer-help">Quem aprova e assina é Humberto · PROXITI, sozinho, item a item. Não há plantão 24h nem urgência — para emergência, indicamos técnico local.</p></section>
+<section data-customer-panel="schedule" hidden aria-labelledby="customer-schedule-title"><div class="section-head"><div><span class="eyebrow">ASSÍNCRONO, EM DIAS ÚTEIS</span><h2 id="customer-schedule-title">Prazos de resposta</h2><p>Não há sessão para agendar: <strong>seu responsável executa, a PROXITI orienta e confere evidências. Ninguém pede senha nem entra no seu computador.</strong> Os prazos são assíncronos, em dias úteis e sem promessa imediata. Para urgência e conserto, procure técnico local — WhatsApp <a href="https://wa.me/554188235598" target="_blank" rel="noopener noreferrer">(41) 8823-5598</a>.</p></div></div>
+<div class="two-col"><section class="customer-card"><h2>Os prazos, por pacote</h2><p id="customer-schedule-stage" class="customer-journey-line">Sua etapa atual aparece no chamado aberto: qualificação gratuita, diagnóstico R$ 149, implantação guiada ou acompanhamento R$ 399/mês.</p><ul><li><strong>Qualificação gratuita:</strong> verifica encaixe antes de qualquer proposta.</li><li><strong>Diagnóstico (R$ 149):</strong> relatório em até 2 dias úteis após material completo; abatido da implantação se contratar em até 7 dias.</li><li><strong>Implantação guiada:</strong> 14 dias; R$ 899 até 5 pessoas ou R$ 1.499 até 12 pessoas.</li><li><strong>Acompanhamento mensal (R$ 399/mês):</strong> revisão programada e resposta substantiva até o próximo dia útil; limite de chamados na proposta.</li></ul><p class="customer-help">Quem conduz e assina o relatório final é Humberto · PROXITI. Não há plantão 24h nem urgência — para emergência, procure técnico local.</p></section>
 <section class="customer-card"><h2>Registros anteriores</h2><p class="customer-help">Solicitações de horário feitas no formato antigo, se houver, ficam aqui só como histórico — o formato atual é assíncrono, sem sessão.</p><div id="customer-schedule-list"></div></section></div></section>
 <section data-customer-panel="professionals" hidden aria-labelledby="customer-professionals-title"><div class="section-head"><div><span class="eyebrow">ATENDIMENTO DIRETO</span><h2 id="customer-professionals-title">Atendimento e avaliação</h2><p>Seu atendimento é direto com Humberto · PROXITI, sem intermediários. Aqui você avalia atendimentos concluídos.</p></div></div>
 <div class="two-col"><section class="customer-card" id="customer-preference-card" hidden><h2>Preferência para um atendimento</h2><form id="customer-preference-form" class="customer-form">
@@ -211,10 +211,10 @@
 </div></div>
 </main>
 <footer class="customer-footer"><div class="customer-footer-inner">
-<div class="customer-footer-about"><a class="customer-brand brand" href="/minha-proxiti/" aria-label="MINHA PROXITI: permanecer na área do cliente"><span class="brand-mark" aria-hidden="true"><span>P</span></span><span class="brand-name"><span>PROXI</span><span class="brand-ti">TI</span></span></a>
-<p>Você executa com guia, a gente analisa, confere e assina o relatório. Ninguém entra no seu computador.</p></div>
+<div class="customer-footer-about"><a class="customer-brand brand" href="/minha-proxiti/" aria-label="MINHA PROXITI: permanecer na área do cliente"><span class="brand-mark" aria-hidden="true"><img src="/assets/icons/favicon.svg" width="42" height="42" alt=""></span><span class="brand-name"><span class="brand-word">PROXI<span>TI</span></span></span></a>
+<p>Mapeia riscos, orienta a correção e confere evidências. Ninguém pede senha nem entra no seu computador.</p></div>
 <nav aria-label="Links úteis"><a href="/#como-funciona">Como funciona</a><a href="/privacidade/">Privacidade</a><button type="button" id="customer-footer-chat" aria-controls="customer-support-popover" aria-expanded="false">Conversar com a PROXITI</button></nav>
-</div><div class="customer-footer-bottom"><span>PROXITI · Curitiba/PR</span><span>Menos repetição. Mais contexto para resolver.</span></div></footer>
+</div><div class="customer-footer-bottom"><span>PROXITI · Curitiba/PR</span><span>Mapa, dono e evidência.</span></div></footer>
 <div id="customer-chat-overlay" class="customer-chat-overlay" hidden></div>
 <section id="customer-support-popover" class="customer-support-popover" role="dialog" aria-modal="true" aria-labelledby="customer-support-title" hidden>
 <header class="customer-support-popover-head"><div><strong id="customer-support-title">Converse com a <span>PROXITI</span></strong><small>Seu acompanhamento, com contexto e continuidade.</small></div>

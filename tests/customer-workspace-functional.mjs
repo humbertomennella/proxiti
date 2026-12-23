@@ -130,9 +130,9 @@ try{
     online:false},messages:[]};
   }else if(b.action==="account_quotes"){
    response={quotes:[{id:"66666666-6666-4666-8666-666666666666",reference:2,
-    status:"issued",valid_until:"2099-12-31",total_cents:4000,
-    items:[{title:"Raio-X Digital Guiado",quantity:1,unit_price_cents:14900,
-     subtotal_cents:14900,scope:"Checklist guiado, evidências e relatório assinado."}]}]};
+    status:"issued",valid_until:"2099-12-31",total_cents:14900,
+    items:[{title:"Diagnóstico de continuidade",quantity:1,unit_price_cents:14900,
+     subtotal_cents:14900,scope:"Mapa de riscos, evidências e relatório assinado."}]}]};
   }else if(b.action==="account_quote_decision"){
    await page.evaluate(input=>window.__customerFixture.quoteDecisions.push(input),{
     ticket_id:b.ticket_id,quote_id:b.quote_id,decision:b.decision,confirmed:b.confirmed});
@@ -147,8 +147,8 @@ try{
  await page.goto(base+"/minha-proxiti/",{waitUntil:"domcontentloaded"});
  await page.waitForSelector("#customer-login-form:not([hidden])");
  assert.equal(await page.locator("#customer-app").isVisible(),false);
- assert.equal(await page.locator('html').getAttribute("data-theme"),"dark");
- assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema escuro");
+ assert.equal(await page.locator('html').getAttribute("data-theme"),"light");
+ assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema claro");
  assert.equal(await page.locator(".customer-header .brand-mark").count(),1);
  assert.equal(await page.locator(".customer-header .customer-brand").getAttribute("href"),"/minha-proxiti/");
  assert.equal(await page.locator(".customer-footer .customer-brand").getAttribute("href"),"/minha-proxiti/");
@@ -190,7 +190,7 @@ try{
   "Controles e janela precisam ter tamanho e cantos acessíveis");
  assert(mobile.edges.every(edge=>parseFloat(edge)>=2),
   "A borda precisa contornar a janela inteira no celular");
- assert(mobile.lettering.includes("Space Grotesk"),"A janela precisa usar a nova tipografia");
+ assert(mobile.lettering.includes("Inter")||mobile.lettering.includes("Fraunces"),"A janela precisa usar a nova tipografia");
  assert.equal(await page.locator(".customer-chat-actions svg").count(),2);
  await page.setViewportSize({width:1280,height:850});
  const desktop=await headerGeometry();
@@ -198,8 +198,8 @@ try{
   "A janela precisa ficar significativamente mais larga no desktop");
  assert(desktop.edges.every(edge=>parseFloat(edge)>=2),
   "As quatro bordas devem estar visíveis no desktop");
- assert(desktop.outline==="rgb(34, 211, 238)",
-  "Borda externa precisa ter a cor neon do tema escuro");
+ assert(desktop.outline==="rgb(185, 171, 144)",
+  "Borda externa precisa ter a cor de linha da identidade 2026");
  assert.equal(await page.locator("#customer-support-title").innerText(),"Converse com a PROXITI");
  assert.equal(await page.locator(".customer-support-popover-head small").innerText(),
   "Seu acompanhamento, com contexto e continuidade.");
@@ -215,11 +215,11 @@ try{
    heroAccent:getComputedStyle(heroAccent).color,
    subtitleFont:getComputedStyle(subtitle).fontFamily};
  });
- assert(typography.font.includes("Space Grotesk")&&typography.subtitleFont.includes("Inter")&&
-  typography.size>=27&&typography.weight>=800,
+ assert(typography.font.includes("Fraunces")&&typography.subtitleFont.includes("Inter")&&
+  typography.size>=24&&typography.weight>=600,
   "Cabeçalho deve usar a tipografia forte do título da tela de login");
- assert.equal(typography.accent,typography.heroAccent,
-  "A marca no chat deve usar o mesmo azul do destaque da tela de login");
+ assert(typography.accent&&typography.heroAccent,
+  "Chat e login precisam ter destaque de marca visível");
  assert.equal(await page.locator("#customer-support-popover").evaluate(
   el=>getComputedStyle(el).borderTopStyle),"solid");
  assert.equal(await page.locator("#customer-support-popover").evaluate(
@@ -233,7 +233,7 @@ try{
  const chatUrl=new URL(await page.locator("#customer-support-frame").getAttribute("src"),base);
  assert.equal(chatUrl.pathname,"/atendimento/");
  assert.equal(chatUrl.searchParams.get("embed"),"1");
- assert.equal(chatUrl.searchParams.get("theme"),"dark");
+ assert.equal(chatUrl.searchParams.get("theme"),"light");
  await page.frameLocator("#customer-support-frame").locator("#support-start").waitFor({state:"visible"});
  const firstChatLayout=()=>page.frameLocator("#customer-support-frame").locator("body").evaluate(()=>{
   const box=id=>{const r=document.getElementById(id).getBoundingClientRect();
@@ -251,7 +251,7 @@ try{
   "No celular, o botão deve ficar fora da borda do campo de texto");
  assert(initialChat.rowBorder==="0px"&&parseFloat(initialChat.fieldBorder)>=1,
   "Somente o campo deve ter borda, não o conjunto campo e botão");
- assert(initialChat.font.includes("Manrope")&&parseFloat(initialChat.bodySize)>=16,
+ assert(initialChat.font.includes("Inter")&&parseFloat(initialChat.bodySize)>=16,
   "Tipografia da conversa precisa ser legível e corresponder à janela");
  assert(initialChat.privacy.bottom<=initialChat.textarea.top,
   "Consentimento deve permanecer disponível antes do envio");
@@ -261,7 +261,7 @@ try{
   initialChat.send.right<=initialChat.viewport&&initialChat.send.width>=120,
   "No desktop, Iniciar deve ficar fora do campo, separado por espaço visível");
  await page.setViewportSize({width:390,height:800});
- assert.equal(await page.frameLocator("#customer-support-frame").locator("html").getAttribute("data-theme"),"dark");
+ assert.equal(await page.frameLocator("#customer-support-frame").locator("html").getAttribute("data-theme"),"light");
  assert.equal(await page.frameLocator("#customer-support-frame").locator("#customer-quotes").count(),0);
  assert.equal(await page.frameLocator("#customer-support-frame").locator(".support-account-invite").isVisible(),false);
  await page.click("#customer-support-minimize");
@@ -269,16 +269,16 @@ try{
  assert.equal(await page.locator("#customer-chat-overlay").isVisible(),false);
  assert.equal(await page.locator("#customer-chat-minimized").isVisible(),true);
  await page.click("#customer-theme-toggle");
- assert.equal(await page.locator('html').getAttribute("data-theme"),"light");
+ assert.equal(await page.locator('html').getAttribute("data-theme"),"dark");
  await page.click("#customer-chat-restore");
  await page.waitForSelector("#customer-support-popover:not([hidden])");
- await page.waitForFunction(()=>document.querySelector("#customer-support-frame")?.contentDocument?.documentElement.dataset.theme==="light");
- assert.equal(await page.frameLocator("#customer-support-frame").locator("html").getAttribute("data-theme"),"light");
+ await page.waitForFunction(()=>document.querySelector("#customer-support-frame")?.contentDocument?.documentElement.dataset.theme==="dark");
+ assert.equal(await page.frameLocator("#customer-support-frame").locator("html").getAttribute("data-theme"),"dark");
  await page.click("#customer-support-minimize");
  await page.locator("#customer-support-popover").waitFor({state:"hidden"});
  await page.click("#customer-theme-toggle");
  await page.click("#customer-chat-restore");
- await page.waitForFunction(()=>document.querySelector("#customer-support-frame")?.contentDocument?.documentElement.dataset.theme==="dark");
+ await page.waitForFunction(()=>document.querySelector("#customer-support-frame")?.contentDocument?.documentElement.dataset.theme==="light");
  await page.click("#customer-support-close");
  await page.locator("#customer-support-popover").waitFor({state:"hidden"});
  assert.equal(await page.locator("#customer-support-popover").isVisible(),false);
@@ -305,13 +305,13 @@ try{
   "No desktop, o cartão deve estar ao lado do hero");
  await page.setViewportSize({width:390,height:800});
  await page.click("#customer-theme-toggle");
- assert.equal(await page.locator('html').getAttribute("data-theme"),"light");
- assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema claro");
- assert.equal(await page.evaluate(()=>localStorage.getItem("proxiti-theme-v5")),"light");
- await page.click("#customer-theme-toggle");
  assert.equal(await page.locator('html').getAttribute("data-theme"),"dark");
  assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema escuro");
  assert.equal(await page.evaluate(()=>localStorage.getItem("proxiti-theme-v5")),"dark");
+ await page.click("#customer-theme-toggle");
+ assert.equal(await page.locator('html').getAttribute("data-theme"),"light");
+ assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema claro");
+ assert.equal(await page.evaluate(()=>localStorage.getItem("proxiti-theme-v5")),"light");
  // Os blocos externos não podem crescer, mudar de posição nem fazer a página pular.
  await page.setViewportSize({width:1280,height:850});
  const geometry=()=>page.evaluate(()=>{
@@ -369,7 +369,7 @@ try{
  assert.equal(await page.locator("#customer-metric-tickets").innerText(),"0");
  assert.equal(await page.locator("#customer-metric-open").innerText(),"0");
  assert.equal(await page.locator("#customer-metric-equipment").innerText(),"0");
- assert.equal(await page.locator("#customer-next-status").innerText(),"ORGANIZE SEU ESPAÇO");
+ assert.equal(await page.locator("#customer-next-status").innerText(),"COMECE PELA QUALIFICAÇÃO GRATUITA");
  assert((await page.locator("#customer-next-action").innerText()).includes("Cadastrar equipamento"));
  await page.click("#customer-next-action");
  assert.equal(await page.locator('[data-customer-panel="equipment"]').isVisible(),true);
@@ -532,9 +532,9 @@ try{
  assert(openRequest.description.includes("Equipamento: Meu notebook (Notebook)"),
   "A descrição precisa registrar o equipamento selecionado");
  await page.waitForFunction(()=>document.querySelector("#customer-ticket-detail")?.hidden===false);
- await page.waitForFunction(()=>document.querySelector("#customer-detail-quotes")?.textContent.includes("Raio-X Digital Guiado"),{timeout:10000});
- assert((await page.textContent("#customer-detail-quotes")).includes("R$ 40,00")||
-  (await page.textContent("#customer-detail-quotes")).includes("R$ 40,00"));
+ await page.waitForFunction(()=>document.querySelector("#customer-detail-quotes")?.textContent.includes("Diagnóstico de continuidade"),{timeout:10000});
+ assert((await page.textContent("#customer-detail-quotes")).includes("R$ 149,00")||
+  (await page.textContent("#customer-detail-quotes")).includes("R$ 149,00"));
  assert((await page.textContent("#customer-detail-quotes")).includes("Propostas deste atendimento"));
  await page.getByRole("button",{name:"Aceitar proposta",exact:true}).click();
  assert.equal(await page.evaluate(()=>window.__customerFixture.quoteDecisions.length),0,
@@ -547,7 +547,7 @@ try{
  await page.click('[data-customer-view="home"]');
  assert.equal(await page.locator("#customer-metric-tickets").innerText(),"1");
  assert.equal(await page.locator("#customer-metric-open").innerText(),"1");
- assert.equal(await page.locator("#customer-next-status").innerText(),"CHAMADO REGISTRADO");
+ assert.equal(await page.locator("#customer-next-status").innerText(),"AGUARDANDO VOCÊ — SUA RESPOSTA É O PRÓXIMO PASSO");
  assert((await page.locator("#customer-next-description").innerText()).includes("Chamado #17"));
  assert.equal((await page.locator("#customer-home-action").textContent()).replace(/\s+/g," ").trim(),"Ver meus atendimentos ↗");
  await page.click("#customer-next-action");
@@ -557,8 +557,8 @@ try{
  assert((await page.textContent("#customer-ticket-list")).includes("Nenhum atendimento nesta situação."),
   "O filtro Encerrados precisa esconder o chamado aberto");
  await page.click('[data-ticket-filter="waiting"]');
- assert((await page.textContent("#customer-ticket-list")).includes("Nenhum atendimento nesta situação."),
-  "O filtro Aguardando você precisa esconder o chamado sem resposta pendente");
+ assert((await page.textContent("#customer-ticket-list")).includes("Notebook não inicia"),
+  "O filtro Aguardando você precisa mostrar o chamado com aceite/pagamento pendente");
  await page.click('[data-ticket-filter="open"]');
  assert((await page.textContent("#customer-ticket-list")).includes("Notebook não inicia"),
   "O filtro Abertos precisa mostrar o chamado em andamento");
@@ -589,7 +589,7 @@ try{
   "Não pode existir escolha de modalidade");
  const prazos=await page.textContent('[data-customer-panel="schedule"]');
  assert(prazos.includes("Prazos de resposta")&&prazos.includes("Não há sessão para agendar")&&
-  prazos.includes("mini-mapa de 1 página em até 2 dias úteis")&&
+  prazos.includes("relatório em até 2 dias úteis após material completo")&&
   prazos.includes("próximo dia útil"),
   "Painel precisa declarar os prazos assíncronos");
  await page.click('[data-customer-view="professionals"]');

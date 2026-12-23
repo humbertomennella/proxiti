@@ -1,82 +1,18 @@
-# Pesquisa de posicionamento e experiência comercial — setembro de 2026
+# Posicionamento PROXITI — decisão de 23/12/2026
 
-## Objetivo
+A PROXITI deixou de vender organização digital genérica para microempresa e casa. A validação atual é **continuidade e controle digital** para imobiliárias independentes e escritórios profissionais pequenos de Curitiba, com 3 a 15 pessoas.
 
-Revisar o site da PROXITI contra referências atuais de MSP, suporte de TI e serviços de infraestrutura, buscando uma direção profissional sem copiar estruturas, slogans ou claims de concorrentes.
+## Por que mudou
 
-## Referências observadas
+- Dor preventiva genérica não sustenta preço nem indicação.
+- Cliente pequeno compra urgência resolvida; a PROXITI não entrega urgência nem execução remota/presencial.
+- A oferta honesta é mapear riscos, orientar correção e conferir evidências, com responsável do cliente executando.
+- Preço e capacidade precisam caber na operação real de Humberto: diagnóstico R$ 149, implantação R$ 899/R$ 1.499, acompanhamento R$ 399/mês, teto de 2 implantações/mês e 5 clientes mensais.
 
-### Internacionais
+## Validação
 
-- NinjaOne — https://www.ninjaone.com/blog/best-msp-website-examples/
-- NinjaOne — https://www.ninjaone.com/blog/managed-services-websites-design-examples/
-- Dataprise — https://www.dataprise.com/
-- Nielsen Norman Group — https://www.nngroup.com/reports/b2b-websites-usability/
-- Nielsen Norman Group — https://www.nngroup.com/articles/trustworthy-design/
+60 abordagens qualificadas nos dois nichos, 10 conversas com parceiros de indicação, meta mínima de 3 diagnósticos pagos e 1–2 implantações. Se ninguém pagar diagnóstico, revisar nicho, frase e canal antes de construir função nova. Se pagarem mas exigirem execução, parceiro vira pré-requisito formal ou o escopo é recusado.
 
-Padrões úteis:
-- proposta clara no primeiro contato;
-- navegação simples;
-- CTAs específicos;
-- informação suficiente antes do formulário;
-- conteúdo orientado ao problema do cliente;
-- visual profissional como parte da construção de confiança.
+## Não voltar
 
-### Curitiba e região
-
-Foram revisadas páginas de empresas como:
-- NT Consulting;
-- WinSafe;
-- Micros Curitiba;
-- Sekur Tecnologia;
-- Mira Sistemas;
-- Emerson Melo;
-- HDU Info;
-- ZS Informática.
-
-Padrões recorrentes no mercado local:
-- “empresa que não pode parar”;
-- “solução completa”;
-- diagnóstico gratuito;
-- SLA e atendimento 24/7;
-- números de experiência, clientes e chamados;
-- logos de parceiros;
-- linguagem de risco/ameaça em cibersegurança.
-
-## Decisão PROXITI
-
-A PROXITI não deve competir por escala que não possua. Portanto, a comunicação não tenta imitar concorrentes maiores com métricas, SLAs, equipes ou monitoramento que não façam parte da operação.
-
-O diferencial escolhido é **clareza operacional**:
-- escopo compreensível;
-- diagnóstico antes da intervenção;
-- sem serviço automático;
-- limites declarados;
-- pré-diagnóstico local;
-- compra de produto digital sem esconder preço;
-- linguagem orientada a situações reais.
-
-## Jornada comercial
-
-### Entrada 1 — problema atual
-Home → pré-diagnóstico → WhatsApp.
-
-### Entrada 2 — melhoria planejada
-Home → serviços → contexto → WhatsApp.
-
-### Entrada 3 — material de autoatendimento
-Home → produtos → PC Seguro → compra.
-
-## Prova de confiança sem inventar social proof
-
-Até existirem avaliações, cases ou números publicáveis, o site constrói confiança por:
-- qualidade visual;
-- transparência de escopo;
-- contato direto;
-- informação completa;
-- política de privacidade;
-- termos;
-- conteúdo técnico coerente;
-- ausência de claims não comprovados.
-
-Quando houver cases reais, eles podem ser adicionados com autorização e anonimização quando necessária.
+Casa Organizada na vitrine, contabilidade, simulador genérico, demo de agente, métricas inventadas, promessa de segurança/LGPD/backup garantido e equipe de agentes 24h.

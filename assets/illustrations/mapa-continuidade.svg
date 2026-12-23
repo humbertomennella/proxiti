@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+<title id="title">Mapa de continuidade digital da PROXITI</title>
+<desc id="desc">Composição editorial com ramificações de araucária ligando contas, acessos, backup, pessoas e vencimentos.</desc>
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7f1e3"/><stop offset="1" stop-color="#e7ddc9"/></linearGradient>
+  <linearGradient id="petrol" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174f4a"/><stop offset="1" stop-color="#0d322f"/></linearGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" fill="none" stroke="#174f4a" stroke-opacity=".08"/></pattern>
+</defs>
+<rect width="960" height="720" fill="url(#paper)"/>
+<rect width="960" height="720" fill="url(#grid)"/>
+<circle cx="792" cy="112" r="150" fill="#c65a2e" opacity=".14"/>
+<circle cx="120" cy="638" r="190" fill="#174f4a" opacity=".10"/>
+<path d="M480 650V250" stroke="#123f3c" stroke-width="18" stroke-linecap="round"/>
+<path d="M480 300C390 270 318 205 282 112M480 300c90-30 162-95 198-188M480 385c-118-18-210-78-262-164M480 385c118-18 210-78 262-164M480 475c-96-8-178-52-232-124M480 475c96-8 178-52 232-124" fill="none" stroke="#174f4a" stroke-width="9" stroke-linecap="round"/>
+<g fill="#174f4a">
+  <ellipse cx="282" cy="104" rx="74" ry="24" transform="rotate(-28 282 104)"/>
+  <ellipse cx="678" cy="104" rx="74" ry="24" transform="rotate(28 678 104)"/>
+  <ellipse cx="218" cy="214" rx="86" ry="25" transform="rotate(-24 218 214)"/>
+  <ellipse cx="742" cy="214" rx="86" ry="25" transform="rotate(24 742 214)"/>
+  <ellipse cx="248" cy="344" rx="78" ry="23" transform="rotate(-18 248 344)"/>
+  <ellipse cx="712" cy="344" rx="78" ry="23" transform="rotate(18 712 344)"/>
+  <ellipse cx="480" cy="206" rx="92" ry="27"/>
+</g>
+<g font-family="IBM Plex Mono, monospace" font-size="19" letter-spacing="2">
+  <g><rect x="72" y="438" width="190" height="58" rx="29" fill="#fffaf0" stroke="#123f3c" stroke-width="2"/><circle cx="104" cy="467" r="9" fill="#c65a2e"/><text x="126" y="474" fill="#17201d">ACESSOS</text></g>
+  <g><rect x="698" y="438" width="190" height="58" rx="29" fill="#fffaf0" stroke="#123f3c" stroke-width="2"/><circle cx="730" cy="467" r="9" fill="#c65a2e"/><text x="752" y="474" fill="#17201d">BACKUP</text></g>
+  <g><rect x="104" y="548" width="190" height="58" rx="29" fill="url(#petrol)"/><circle cx="136" cy="577" r="9" fill="#f0b27a"/><text x="158" y="584" fill="#fffaf0">PESSOAS</text></g>
+  <g><rect x="666" y="548" width="218" height="58" rx="29" fill="url(#petrol)"/><circle cx="698" cy="577" r="9" fill="#f0b27a"/><text x="720" y="584" fill="#fffaf0">VENCIMENTOS</text></g>
+</g>
+<path d="M262 467h130M568 467h130M294 577h110M556 577h110" stroke="#c65a2e" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+<g><rect x="374" y="612" width="212" height="64" rx="18" fill="#17201d"/><text x="480" y="640" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="17" letter-spacing="3" fill="#f7f1e3">RESPONSÁVEL</text><text x="480" y="664" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" fill="#d8cbb2">executa na empresa</text></g>
+<path d="M64 84h150M64 84v54M896 636H746M896 636v-54" fill="none" stroke="#c65a2e" stroke-width="3"/>
+<text x="64" y="62" font-family="IBM Plex Mono, monospace" font-size="18" letter-spacing="4" fill="#8a3d1d">CURITIBA · MAPA 01</text>
+</svg>

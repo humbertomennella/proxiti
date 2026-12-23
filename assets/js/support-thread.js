@@ -91,7 +91,7 @@
       el("support-lost").hidden=true;
       el("conversation-ref").textContent="CHAMADO #"+data.ticket.reference;
       el("conversation-heading").textContent=data.ticket.subject;
-      const statusNames={new:"Novo",triage:"Em triagem",in_progress:"Em atendimento",
+      const statusNames={new:"Novo",triage:"Em qualificação",in_progress:"Em atendimento",
         waiting_customer:"Aguardando cliente",resolved:"Resolvido",closed:"Encerrado"};
       ticketClosed=data.ticket.status==="closed";
       el("conversation-status").textContent="Situação: "+(statusNames[data.ticket.status]||data.ticket.status)+
