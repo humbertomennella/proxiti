@@ -30,5 +30,5 @@
 ## Acompanhamento
 
 - [ ] Revisão programada de acessos, backup, vencimentos e pendências.
-- [ ] Prazo humano conforme nível do chamado e disponibilidade técnica.
+- [ ] Primeira resposta/triagem humana até o próximo dia útil; operação impedida priorizada para proposta de horário no mesmo ou próximo dia útil, sujeito à confirmação de agenda; estimativa de resolução após a triagem.
 - [ ] Revisão mensal e teto de 4 chamados com triagem humana respeitados e registrados; remoto/visita cobrados à parte.

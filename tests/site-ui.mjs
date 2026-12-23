@@ -10,7 +10,7 @@ const allHtml = [...publicPages, ...appPages, "cartao/index.html", "simulador/in
 
 for (const page of [...publicPages, ...appPages]) {
   const html = read(page);
-  assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-3"), page + " sem camada 2026");
+  assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-4"), page + " sem camada 2026");
   assert(html.includes("family=Fraunces") && html.includes("IBM+Plex+Mono"), page + " sem tipografia nova");
   assert(html.includes("/assets/icons/favicon.svg"), page + " sem logo oficial");
   assert(!html.includes("futuro.js") && !html.includes("efeitos-ia") && !html.includes("agente-demo"), page + " ainda carrega demo/efeitos antigos");
@@ -25,9 +25,12 @@ const termos = read("termos/index.html"), privacidade = read("privacidade/index.
 for (const required of [
   "imobiliárias independentes e escritórios profissionais pequenos de Curitiba",
   "3 a 12 pessoas","1 revisão programada + até 4 chamados por mês com triagem humana",
-  "Como a PROXITI conduz","Exemplo fictício de relatório","Não é cliente, depoimento nem resultado real",
-  "A PROXITI mapeia riscos, orienta a correção e confere evidências",
-  "IA orienta chamados simples 24h","atendimento humano assume e pode executar por sessão remota ou visita aprovada",
+  "Como a PROXITI conduz","Amostra do diagnóstico","Exemplo ilustrativo, com dados fictícios e anonimizados","Os achados variam conforme o material analisado",
+  "Continuidade, sem jargão","Seu responsável executa","Humano assume e executa",
+  "Retorno até o próximo dia útil","primeira resposta/triagem humana do Essencial chega até o próximo dia útil",
+  "Resposta","Agendamento","Resolução","Sem fidelidade: cancele para o ciclo seguinte",
+  "Essencial + remoto simples","R$ 528","Essencial + visita em Curitiba","R$ 598",
+  "Preciso de suporte ou conserto","WhatsApp, Instagram e portal dependem de um corretor",
   "a partir de R$ 129","a partir de R$ 179","a partir de R$ 199","a partir de R$ 249","R$ 149/h","a partir de R$ 299/h",
   "R$ 149","R$ 899","R$ 1.499","R$ 399",
   "2 implantações por mês e 5 clientes mensais",
@@ -36,10 +39,10 @@ for (const required of [
   "(41) 8823-5598","contato.proxiti@gmail.com"
 ]) assert(home.includes(required), "Home sem: " + required);
 for (const required of [
-  "Qualificação curta, para não vender errado",
+  "Qualificação objetiva antes da proposta","Retorno até o próximo dia útil",
   "Implantação guiada: roteiro, execução sua, conferência nossa",
-  "1 revisão programada por mês, IA 24h para pequenos chamados e até 4 chamados por mês com triagem humana",
-  "Formalização antes do pagamento"
+  "R$ 399/mês, sem fidelidade","triagem humana até o próximo dia útil",
+  "Formalização antes do pagamento","Ver amostra ilustrativa do diagnóstico"
 ]) assert(servicos.includes(required), "Serviços sem: " + required);
 assert(duvidas.indexOf('id="faq-formato"') < duvidas.indexOf('id="faq-ia"'));
 for (const required of ["R$ 149","R$ 899","R$ 1.499","R$ 399/mês","fila de espera declarada"])
@@ -94,8 +97,9 @@ assert(!analytics.includes("/simulador/"));
 for (const bad of ["document.cookie","localStorage","sessionStorage","userAgent","referrer"])
   assert(!analytics.includes(bad), "Analytics não pode usar " + bad);
 
-for (const file of ["01_reuniao_mapa_acesso_curitiba.jpg","02_diagnostico_digital_mesa.jpg"])
+for (const file of ["01_reuniao_mapa_acesso_curitiba.jpg"])
   assert(home.includes(`data-banana-file="${file}"`), "Home sem slot " + file);
+assert(servicos.includes('data-banana-file="02_diagnostico_digital_mesa.jpg"'));
 assert(servicos.includes('data-banana-file="03_configuracao_seguranca_contas.jpg"'));
 assert(servicos.includes('data-banana-file="04_entrega_chaves_acessos.jpg"'));
 assert(servicos.includes('data-banana-file="05_verificacao_backup_restaurado.jpg"'));
@@ -116,13 +120,14 @@ for (const asset of ["assets/photos/01-hero-continuidade.svg","assets/photos/02-
 
 for (const required of [
   'id="mapa-vivo"','data-px-map','Mapa Vivo da Continuidade','Uma pessoa saiu',
-  'Não sei quem é dono das contas','Nunca testei o backup','Acesso aberto','Dono desconhecido','Restauração não provada','Consequência prática',
+  'O canal da empresa está no celular de uma pessoa','Nunca testei o backup','Acesso aberto','Canal em conta pessoal','Restauração não provada','Consequência prática',
   'O que a PROXITI mapeia','O que o cliente executa','Evidência de correção',
-  '/assets/css/mapa-vivo.css?v=20261223-2','/assets/js/mapa-vivo.js?v=20261223-2',
-  'href="#contato" data-open-checkup>Pedir qualificação'
+  '/assets/css/mapa-vivo.css?v=20261223-3','/assets/js/mapa-vivo.js?v=20261223-3',
+  'href="#contato" data-open-checkup>Pedir qualificação gratuita'
 ]) assert(home.includes(required), "Mapa Vivo sem: " + required);
 assert(home.indexOf('id="inicio"') < home.indexOf('id="mapa-vivo"'));
-assert(home.indexOf('id="mapa-vivo"') < home.indexOf('id="para-quem"'));
+assert(home.indexOf('id="mapa-vivo"') < home.indexOf('id="sinais"'));
+assert(!home.includes('id="para-quem"') && !home.includes('<strong>2 / mês</strong>'));
 assert((home.match(/class="px-map-scenario"/g) || []).length === 3);
 assert((home.match(/class="px-map-node /g) || []).length === 18);
 const mapaCss = read("assets/css/mapa-vivo.css"), mapaJs = read("assets/js/mapa-vivo.js");
@@ -148,4 +153,14 @@ for (const page of publicPages) {
   assert(html.includes('rel="canonical"'), page + " sem canonical");
   assert(html.includes("assets/photos/07-og-proxiti.svg"), page + " sem OG Banana");
 }
+
+for (const page of [home, servicos, duvidas, termos, atendimento, read("cartao/index.html")]) {
+  for (const bad of ["Verificar encaixe","Começar pela qualificação","Começar a qualificação","prazo humano conforme","conforme nível e disponibilidade","Não atendemos urgência ou conserto","Sem urgência, conserto, visita","se houver técnico","sem promessa vazia","prazo inventado","empurrar pacote","vender errado"])
+    assert(!page.includes(bad), "Coerência quebrada: " + bad);
+}
+assert(home.includes('href="/?necessidade=suporte#contato"'));
+assert(requests.includes('necessidade") === "suporte"') && requests.includes('areaSelect.value = "Preciso de suporte ou conserto"'));
+assert(requests.includes("Pedir qualificação gratuita pelo WhatsApp") && requests.includes("Retorno até o próximo dia útil"));
+assert(termos.includes("não tem fidelidade") && termos.includes("Resposta e agendamento não são garantia de resolução"));
+assert(privacidade.includes("mapa de acessos é tratado como documento sensível"));
 console.log("PASS: PROXITI Continuidade + Suporte 2026 — oferta, preços, limites, formulário, chat, portal, analytics e slots Banana.");

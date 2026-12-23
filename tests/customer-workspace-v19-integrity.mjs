@@ -258,7 +258,7 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
 assert(html.includes('minha-proxiti-v5.css?v=20261222-4')&&
  html.includes('minha-proxiti-theme.js?v=20261208-1')&&
  html.includes('family=Fraunces')&&
- html.includes('/assets/css/proxiti-2026.css?v=20261223-3')&&
+ html.includes('/assets/css/proxiti-2026.css?v=20261223-4')&&
  !html.includes('conforto.css'),
  "O portal precisa carregar a identidade Continuidade 2026 por último, sem a camada antiga de conforto");
 const illustration=read("assets/illustrations/customer-portal-access.svg");
@@ -287,7 +287,7 @@ assert(html.includes("Prazos de resposta")&&
  html.includes("sessão remota e visita só com escopo, preço e horário aprovados antes")&&
  html.includes("relatório em até 2 dias úteis após material completo")&&
  html.includes("implantação guiada de 14 dias")&&
- html.includes("IA 24h para orientação e até 4 chamados/mês com triagem humana")&&
+ html.includes("sem fidelidade")&&html.includes("triagem humana até o próximo dia útil")&&
  html.includes('id="customer-schedule-list"')&&
  !html.includes('id="customer-schedule-form"')&&
  !html.includes("Modalidade")&&
@@ -298,9 +298,9 @@ assert(html.includes("Prazos de resposta")&&
  js.includes("Registro do formato antigo"),
  "Portal precisa declarar suporte com IA/escalonamento, sem formulário genérico de agendamento");
 assert(home.includes("Relatório em até 2 dias úteis após material completo")&&
- chat.includes("PRAZOS E LIMITES")&&chat.includes("IA 24h não é humano 24h")&&
+ chat.includes("PRAZOS E LIMITES")&&chat.includes("Resposta não é resolução")&&
  !home.includes("manhãs das 8h às 12h")&&!chat.includes("manhãs das 8h às 12h"),
- "Limites de suporte também fora do portal, sem promessa de humano 24h");
+ "Limites de suporte também fora do portal, com atendimento fora do horário sujeito a confirmação");
 
 /* Etapa 3 — aceite de privacidade gravado + confirmação de e-mail:
    cadastro envia timestamp/versão (com fallback sem os campos novos se o
@@ -334,7 +334,7 @@ assert(js.includes("Ainda não há aviso automático por e-mail")&&
  js.includes("Sem aviso automático por e-mail: acompanhe por aqui")&&
  !js.includes("Seu perfil foi atualizado. Sem aviso")&&
  js.includes("p_channel:el(\"customer-profile-channel\").value")&&
- html.includes("Avisos automáticos por e-mail ainda não estão ligados"),
+ html.includes("notificações automáticas por e-mail não fazem parte do serviço atual"),
  "Portal precisa salvar o canal preferido sem prometer aviso automático");
 console.log("PASS: etapa 4 — canal preferido salvo, sem promessa de notificação.");
 
@@ -384,7 +384,7 @@ assert(html.includes('id="customer-attach-input" type="file" accept="image/jpeg,
  html.includes("Anexar print ou foto")&&
  html.includes('id="customer-attach-preview"')&&
  html.includes("Não envie senha, código ou documento; oculte dados pessoais no print")&&
- html.includes("Se o anexo ainda não estiver liberado na sua conta")&&
+ html.includes("Se o envio de anexo não estiver disponível para sua conta")&&
  html.includes("(41) 8823-5598"),
  "Conversa do chamado precisa de anexo com orientação de privacidade e caminho honesto");
 assert(js.includes('EVIDENCE_BUCKET="ticket-evidence"')&&
@@ -404,8 +404,8 @@ assert(js.includes("db.storage.from(EVIDENCE_BUCKET)")&&
 assert(js.includes("Evidência anexada: [evidencia:")&&
  js.includes('replace(/\\[evidencia:/gi,"[evidencia :")')&&
  js.includes("evidenceUnavailable(e)")&&
- js.includes("O anexo ainda não está liberado no portal, então nada foi enviado")&&
- js.includes("O anexo ainda não está liberado no portal: envie a imagem pelo WhatsApp"),
+ js.includes("O envio de anexo não está disponível para esta conta; nenhum arquivo foi enviado")&&
+ js.includes("O envio de anexo não está disponível para esta conta: envie a imagem pelo WhatsApp"),
  "Referência estruturada na mensagem, marcador forjado neutralizado e falha graciosa sem bucket");
 assert(js.includes('id="customer-request-attach-input"')&&
  js.includes("Anexar print ou foto (opcional)")&&
@@ -472,7 +472,7 @@ assert(html.includes('id="customer-export-json"')&&
  html.includes('id="customer-delete-request"')&&
  html.includes("Baixar meus dados (JSON)")&&
  html.includes("Solicitar exclusão da minha conta")&&
- html.includes("A exclusão não é imediata nem automática")&&
+ html.includes("conclui a exclusão em até 15 dias")&&
  html.includes("em até 15 dias"),
  "Perfil precisa de exportar dados e solicitar exclusão com prazo declarado");
 assert(js.includes("async function collectExport()")&&
@@ -501,7 +501,7 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    altura do painel e o conteúdo inteiro fica visível. */
 {
  const conforto=read("assets/css/proxiti-2026.css");
- assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-3"),
+ assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-4"),
   "Portal precisa carregar a camada Continuidade 2026");
  for(const required of [
    "#customer-auth .auth-panel{",
@@ -549,7 +549,7 @@ assert(!js.includes('new:"Novo"')&&
 assert(js.includes("O que falta para as informações ficarem completas:")&&
  js.includes("evidência para conferir: print ou foto sem senha")&&
  js.includes("seu aceite ou recusa da proposta #")&&
- html.includes("“Informações completas” não é condição vaga"),
+ html.includes("o chamado lista objetivamente o que precisa ser enviado"),
  "Previsão lista o que falta: resposta, evidência ou aceite");
 assert(js.includes('id="customer-request-type"')&&
  js.includes('id="customer-request-forecast"')&&
@@ -571,9 +571,9 @@ assert(html.includes('id="customer-rating-empty"')&&
  js.includes('el("customer-rating-form").hidden=!eligible.length')&&
  js.includes("A avaliação só libera depois que o atendimento for resolvido ou encerrado."),
  "Avaliação só após resolução, nunca prematura");
-assert((html.match(/Avisos automáticos por e-mail ainda não estão ligados/g)||[]).length===3&&
- js.includes("Avisos automáticos por e-mail ainda não estão ligados: sua decisão fica registrada")&&
- js.includes("Avisos automáticos por e-mail ainda não estão ligados: depois de enviar"),
+assert((html.match(/notificações automáticas por e-mail não fazem parte do serviço atual/g)||[]).length===3&&
+ js.includes("As respostas são publicadas no portal; notificações automáticas por e-mail não fazem parte do serviço atual. Sua decisão fica registrada")&&
+ js.includes("notificações automáticas por e-mail não fazem parte do serviço atual. Depois de enviar"),
  "Aviso de e-mail desligado onde importa, não só no perfil");
 assert(html.includes("O link vale por 1 hora a partir do pedido e só funciona uma vez")&&
  html.includes("Não precisa ser o mesmo navegador nem o mesmo aparelho")&&

@@ -5,7 +5,7 @@
 - [ ] Nichos: imobiliárias independentes e escritórios profissionais pequenos de Curitiba, 3–12 pessoas.
 - [ ] Preços: diagnóstico R$ 149; implantação R$ 899/R$ 1.499; Essencial R$ 399/mês com revisão, IA 24h e até 4 chamados com triagem humana.
 - [ ] Capacidade: 2 implantações/mês e 5 clientes mensais.
-- [ ] Suporte cadastrado com IA 24h e escalonamento humano; sem humano 24h, urgência garantida, monitoramento contínuo ou senha desnecessária.
+- [ ] Suporte cadastrado com triagem humana até o próximo dia útil, IA apenas de apoio; visitante com qualificação específica; sem humano 24h, urgência garantida, monitoramento contínuo ou senha desnecessária.
 - [ ] Sem CNPJ/nota/Pix da empresa afirmados antes de existirem.
 - [ ] Telefone `(41) 8823-5598` e e-mail `contato.proxiti@gmail.com` conferidos.
 

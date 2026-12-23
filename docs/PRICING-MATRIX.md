@@ -4,11 +4,11 @@
 
 | Etapa | Preço | Entrega/prazo | Limite |
 |---|---:|---|---|
-| Qualificação | Grátis | Verificação de encaixe | Não entrega relatório completo |
+| Qualificação | Grátis | Retorno até o próximo dia útil | Não entrega relatório completo nem abre chamado cadastrado |
 | Diagnóstico | R$ 149 | Relatório em até 2 dias úteis após material completo | Abatido da implantação em até 7 dias; reembolso se atrasar após material completo |
 | Implantação até 5 pessoas | R$ 899 | 14 dias guiados | Cliente executa; PROXITI orienta/confere |
 | Implantação até 12 pessoas | R$ 1.499 | 14 dias guiados | Cliente executa; PROXITI orienta/confere |
-| Essencial mensal | R$ 399/mês | 1 revisão programada, IA 24h para orientação e até 4 chamados/mês com triagem humana | Remoto/visita à parte, preço aprovado antes |
+| Essencial mensal | R$ 399/mês | 1 revisão programada e até 4 chamados/mês com triagem humana até o próximo dia útil | Sem fidelidade; cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente; remoto/visita à parte |
 
 Capacidade: 2 implantações/mês e 5 clientes mensais. Cenário bruto máximo inicial: R$ 3.793/mês antes de impostos, taxas, aquisição e eventual parceiro. Não é lucro.
 
@@ -29,4 +29,6 @@ Revisar preços com horas reais, conversão, impostos, taxas e custo de parceiro
 | Wi-Fi/impressora presencial | R$ 229 | Curitiba/região conforme proposta |
 | Diagnóstico de hardware | R$ 129 | Abatido se executar; hardware só caso isolado |
 | SSD/memória mão de obra | R$ 149 + peça | Peça não inclusa |
-| Urgência fora do horário | a partir de R$ 299/h | Sob consulta, somente se houver técnico |
+| Urgência fora do horário comercial | a partir de R$ 299/h | Mediante disponibilidade e confirmação prévia |
+
+Exemplos de custo total: Essencial + remoto simples = R$ 528/mês; Essencial + visita em Curitiba = R$ 598/mês, antes de peças/licenças.

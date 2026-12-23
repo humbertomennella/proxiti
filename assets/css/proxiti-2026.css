@@ -741,3 +741,54 @@ html{scroll-padding-top:92px}
 .support-price-note{margin:0;padding:18px 24px;border-left:4px solid var(--orange);background:var(--surface-2);color:var(--text)}
 @media(max-width:900px){.support-flow{grid-template-columns:1fr}.support-price-head{grid-template-columns:1fr}.support-prices dl{grid-template-columns:1fr}.support-prices dl div:nth-child(odd){border-right:0}}
 @media(max-width:560px){.support-prices dl div{display:grid;gap:4px;padding:15px 18px}.support-prices dd{text-align:left;white-space:normal}.support-price-head{padding:21px 19px}.support-price-note{padding:16px 18px}}
+
+/* Lote máximo honesto 23/12/2026: divisão clara, SLA, amostra e densidade controlada. */
+.hero-division{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 4px;max-width:44rem}
+.hero-division div{padding:17px 18px;border:1px solid var(--line);border-radius:18px 18px 18px 6px;background:color-mix(in srgb,var(--surface) 82%,transparent)}
+.hero-division span{display:block;margin-bottom:7px;color:var(--orange-strong);font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
+.hero-division p{margin:0;font-size:.95rem;line-height:1.55}
+.hero-division strong{color:var(--ink)}
+.sla-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.sla-grid div{padding:20px;border:1px solid var(--line-strong);border-radius:20px 20px 20px 7px;background:var(--surface)}
+.sla-grid span{display:block;color:var(--orange-strong);font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
+.sla-grid strong{display:block;margin:7px 0 6px;color:var(--ink);font-family:var(--font-display);font-size:1.28rem;line-height:1.18}
+.sla-grid p{margin:0;font-size:.93rem;line-height:1.55}
+.visitor-support{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;margin-bottom:24px;padding:22px 24px;border:1px dashed var(--line-strong);border-radius:20px;background:var(--surface-2)}
+.visitor-support strong{color:var(--ink);font-family:var(--font-display);font-size:1.25rem}
+.visitor-support p{margin:5px 0 0}
+.diagnostic-sample{margin:0;overflow:hidden;border:1px solid var(--line-strong);border-radius:30px 30px 30px 10px;background:var(--surface);box-shadow:var(--shadow)}
+.diagnostic-sample-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;padding:26px 28px;background:#123f3c;color:#d8dfd4}
+.diagnostic-sample-head span{display:block;color:#f0b27a;font-family:var(--font-mono);font-size:.74rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
+.diagnostic-sample-head strong{display:block;margin-top:7px;color:#fffaf0;font-family:var(--font-display);font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.15}
+.diagnostic-sample-head p{margin:0;align-self:end}
+.diagnostic-findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.diagnostic-findings article{padding:26px 28px;border-bottom:1px solid var(--line)}
+.diagnostic-findings article:nth-child(odd){border-right:1px solid var(--line)}
+.diagnostic-finding-title span{color:var(--orange-strong);font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.diagnostic-finding-title h3{margin:8px 0 18px;font-size:1.38rem}
+.diagnostic-findings dl{display:grid;gap:12px;margin:0}
+.diagnostic-findings dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px}
+.diagnostic-findings dt{color:var(--muted);font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.diagnostic-findings dd{margin:0;font-size:.94rem;line-height:1.55}
+.diagnostic-sample-note{margin:0;padding:19px 26px;border-left:4px solid var(--orange);background:var(--surface-2)}
+.section{padding:clamp(52px,6.5vw,88px) 0}
+.section-head{margin-bottom:clamp(30px,4vw,48px)}
+@media(max-width:900px){
+  .sla-grid{grid-template-columns:1fr}
+  .diagnostic-sample-head,.diagnostic-findings{grid-template-columns:1fr}
+  .diagnostic-findings article:nth-child(odd){border-right:0}
+  .visitor-support{grid-template-columns:1fr}
+  .visitor-support .button{width:100%}
+}
+@media(max-width:640px){
+  .hero-division{grid-template-columns:1fr}
+  .diagnostic-sample-head,.diagnostic-findings article{padding:21px 19px}
+  .diagnostic-findings dl div{grid-template-columns:1fr;gap:3px}
+  .diagnostic-sample-note{padding:17px 19px}
+  .visitor-support{padding:19px}
+}
+
+.photo-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.photo-strip .image-slot{box-shadow:none}
+.photo-strip .image-slot img{aspect-ratio:16/9.5}
+@media(max-width:640px){.photo-strip{grid-template-columns:1fr}}
