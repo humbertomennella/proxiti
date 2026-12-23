@@ -63,9 +63,23 @@
   });
   window.addEventListener("resize", () => { if (window.innerWidth > 1080) closeMenu(); });
 
-  const updateHeader = () => header?.classList.toggle("scrolled", window.scrollY > 12);
+  const floatingChat = document.querySelector(".floating-chat");
+  const updateHeader = () => {
+    header?.classList.toggle("scrolled", window.scrollY > 12);
+    floatingChat?.classList.toggle("is-visible", window.scrollY > 520);
+  };
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
+
+  const currentPath = window.location.pathname.replace(/index\.html$/, "");
+  document.querySelectorAll(".desktop-nav a, .mobile-nav a").forEach((link) => {
+    const url = new URL(link.href, window.location.href);
+    const linkPath = url.pathname.replace(/index\.html$/, "");
+    const isCurrent = linkPath === currentPath && (!url.hash || url.hash === window.location.hash);
+    link.classList.toggle("active", isCurrent);
+    if (isCurrent) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll('a[href^="#"]').forEach((link) => {

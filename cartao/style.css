@@ -13,7 +13,7 @@ h1,h2,h3{color:var(--ink);font-family:var(--display);line-height:1.05;letter-spa
 h1{margin:.25em 0;font-size:clamp(2.7rem,7vw,5.4rem);font-weight:560}h1 span{color:var(--petrol-2);font-style:italic}.intro p{color:var(--muted);font-size:1.08rem}
 .stage{perspective:1500px;padding:10px 0 8px}.card{position:relative;width:min(880px,100%);aspect-ratio:1.62;margin-inline:auto;transform-style:preserve-3d;cursor:grab;touch-action:pan-y;outline-offset:6px}.card.dragging{cursor:grabbing}
 .face{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:clamp(24px,4.5vw,46px);border:1px solid #b9ab90;border-radius:32px 32px 32px 10px;backface-visibility:hidden;box-shadow:0 30px 80px rgb(23 32 29/.20)}
-.front{background:linear-gradient(135deg,#fffaf0 0%,#f3efe6 58%,#dce5dc 100%)}.front::after{content:"";position:absolute;right:-110px;bottom:-150px;width:360px;height:360px;border:54px solid rgb(18 63 60/.10);border-radius:50%}
+.front{background:linear-gradient(135deg,rgb(255 250 240/.94) 0%,rgb(243 239 230/.90) 58%,rgb(220 229 220/.88) 100%),url("/assets/photos/11-textura-araucaria-mapa.svg") center/cover no-repeat}.front::after{content:"";position:absolute;right:-110px;bottom:-150px;width:360px;height:360px;border:54px solid rgb(18 63 60/.10);border-radius:50%}
 .back{background:linear-gradient(145deg,#174f4a,#0d322f);color:#e8e2d2;transform:rotateY(180deg)}.back h2{color:#fffaf0}
 .card-top,.back-top{display:flex;justify-content:space-between;align-items:flex-start;gap:22px;position:relative;z-index:1}
 .identity{display:flex;align-items:center;gap:14px}.identity img{border-radius:13px}

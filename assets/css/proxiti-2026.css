@@ -621,3 +621,43 @@ body.px-app .customer-auth-lock{
 body.px-app .support-illustration img,
 body.px-app .customer-portal-art img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
 body.px-app .customer-hero-art img{object-position:center 38%}
+
+body.px-app .customer-portal-art img{object-position:center 66%}
+#customer-auth .customer-portal-art{max-width:none;border-radius:26px 26px 26px 8px}
+#customer-auth .customer-portal-art img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 66%}
+
+/* Correção de composição 23/12/2026: hero equilibrado, sem vazio morto. */
+h1{font-size:clamp(2.55rem,4.7vw,4.3rem);line-height:1.03}
+.hero{padding:clamp(42px,5vw,64px) 0 clamp(52px,6vw,76px)}
+.hero-grid{grid-template-columns:minmax(0,.98fr) minmax(380px,1.02fr);gap:clamp(36px,4.5vw,60px);align-items:start}
+.hero-visual{margin-top:6px}
+.hero-visual .image-slot img{aspect-ratio:4/3.15;object-position:center 42%}
+.hero-statement{margin:22px 0}
+.hero-actions{margin-top:24px}
+.hero-meta{margin-top:20px}
+.page-hero{padding:clamp(44px,5.5vw,72px) 0 clamp(40px,5vw,60px)}
+.section{padding:clamp(56px,7vw,96px) 0}
+.floating-chat{opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility .25s}
+.floating-chat.is-visible{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-visual{margin-top:0}
+}
+@media (max-width:560px){
+  h1{font-size:clamp(2.3rem,11.5vw,3.15rem)}
+  .hero{padding-top:36px}
+  .hero-visual .image-slot img{aspect-ratio:4/3.2}
+}
+.hero-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.hero-proof div{padding:16px 14px;border:1px solid var(--line);border-radius:18px 18px 18px 6px;background:color-mix(in srgb,var(--surface) 82%,transparent)}
+.hero-proof strong{display:block;color:var(--ink);font-family:var(--font-display);font-size:1.35rem;line-height:1.1}
+.hero-proof span{display:block;margin-top:4px;color:var(--muted);font-size:.82rem;line-height:1.35}
+@media (max-width:560px){.hero-proof{gap:8px}.hero-proof div{padding:13px 10px}.hero-proof strong{font-size:1.12rem}.hero-proof span{font-size:.74rem}}
+
+/* Conforto e fluidez: header compacto, reveal discreto e leitura controlada. */
+html{scroll-padding-top:92px}
+.header-inner{min-height:72px}
+.reveal{transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
+.desktop-nav a,.mobile-nav a{transition:background .18s ease,color .18s ease}
+.mobile-nav a.active{color:var(--petrol-2)}
+@media (max-width:820px){html{scroll-padding-top:84px}.header-inner{min-height:68px}}
