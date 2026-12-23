@@ -133,7 +133,7 @@ assert(html.includes('family=Fraunces')&&html.includes('IBM+Plex+Mono')&&chat.in
  html.includes('family=Inter:wght@400;500;600;700;800')&&
  customerChatCss.includes('.customer-support-popover-head strong span{color:var(--blue)}')&&
  customerChatCss.includes('font-size:clamp(1.6rem,2.5vw,2.15rem)')&&
- chat.includes('Vamos registrar seu caso.')&&
+ chat.includes('Continue sua conversa registrada.')&&
  composerCss.includes('font-size:16px')&&
  composerCss.includes('font-size:16px;line-height:1.6;')&&
  composerCss.includes('margin:0;padding:0;border:0;border-radius:0;background:transparent;')&&
@@ -149,7 +149,7 @@ assert(chat.includes('class="support-start-composer-row"')&&
 assert(chat.includes('class="reply-composer-row"')&&
  chat.includes('id="reply-submit" class="support-primary reply-send"')&&
  chat.includes('support-composer.css?v=20261223-2')&&
- chat.includes('support-thread.js?v=20261223-3')&&
+ chat.includes('support-thread.js?v=20261223-4')&&
  composerCss.includes('#customer-reply .reply-composer-row #reply-submit')&&
  chatJs.includes('replyField.addEventListener("keydown"')&&
  chatJs.includes('event.shiftKey')&&chatJs.includes('sendingReply=true'),
@@ -258,7 +258,7 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
 assert(html.includes('minha-proxiti-v5.css?v=20261222-4')&&
  html.includes('minha-proxiti-theme.js?v=20261208-1')&&
  html.includes('family=Fraunces')&&
- html.includes('/assets/css/proxiti-2026.css?v=20261223-4')&&
+ html.includes('/assets/css/proxiti-2026.css?v=20261223-5')&&
  !html.includes('conforto.css'),
  "O portal precisa carregar a identidade Continuidade 2026 por último, sem a camada antiga de conforto");
 const illustration=read("assets/illustrations/customer-portal-access.svg");
@@ -286,8 +286,8 @@ console.log("PASS: Minha PROXITI V19, login separado, seis páginas, chat sem lo
 assert(html.includes("Prazos de resposta")&&
  html.includes("sessão remota e visita só com escopo, preço e horário aprovados antes")&&
  html.includes("relatório em até 2 dias úteis após material completo")&&
- html.includes("implantação guiada de 14 dias")&&
- html.includes("sem fidelidade")&&html.includes("triagem humana até o próximo dia útil")&&
+ html.includes("implantação assistida de 14 dias")&&
+ html.includes("sem fidelidade")&&html.includes("primeira resposta humana em até 4 horas úteis")&&
  html.includes('id="customer-schedule-list"')&&
  !html.includes('id="customer-schedule-form"')&&
  !html.includes("Modalidade")&&
@@ -330,11 +330,11 @@ console.log("PASS: etapa 3 — aceite com timestamp/versão e confirmação de e
 /* Etapa 4 — notificações: preferência de canal já é salva no perfil, mas
    aviso automático por e-mail ainda não existe; as confirmações do portal
    dizem isso em vez de prometer e-mail. */
-assert(js.includes("Ainda não há aviso automático por e-mail")&&
- js.includes("Sem aviso automático por e-mail: acompanhe por aqui")&&
+assert(js.includes("A resposta fica registrada neste chamado")&&
+ js.includes("Acompanhe por aqui ou pelo WhatsApp (41) 8823-5598")&&
  !js.includes("Seu perfil foi atualizado. Sem aviso")&&
  js.includes("p_channel:el(\"customer-profile-channel\").value")&&
- html.includes("notificações automáticas por e-mail não fazem parte do serviço atual"),
+ html.includes("acompanhe o andamento por aqui"),
  "Portal precisa salvar o canal preferido sem prometer aviso automático");
 console.log("PASS: etapa 4 — canal preferido salvo, sem promessa de notificação.");
 
@@ -501,7 +501,7 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    altura do painel e o conteúdo inteiro fica visível. */
 {
  const conforto=read("assets/css/proxiti-2026.css");
- assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-4"),
+ assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-5"),
   "Portal precisa carregar a camada Continuidade 2026");
  for(const required of [
    "#customer-auth .auth-panel{",
@@ -534,7 +534,7 @@ assert(js.includes("function ticketState(t)")&&
  !js.includes("se responder hoje"),
  "Previsão com data em dias úteis, inclusive atraso declarado");
 assert(js.includes('raiox:{id:"raiox",label:"Diagnóstico de continuidade",price:"R$ 149"')&&
- js.includes('implantacao:{id:"implantacao",label:"Implantação guiada",price:"R$ 899 ou R$ 1.499"')&&
+ js.includes('implantacao:{id:"implantacao",label:"Implantação assistida",price:"R$ 899 ou R$ 1.499"')&&
  js.includes('acompanhamento:{id:"acompanhamento",label:"Essencial mensal",price:"R$ 399/mês"')&&
  js.includes('triagem:{id:"triagem",label:"Qualificação gratuita",price:"sem custo"')&&
  html.includes('id="customer-next-journey"')&&
@@ -571,9 +571,9 @@ assert(html.includes('id="customer-rating-empty"')&&
  js.includes('el("customer-rating-form").hidden=!eligible.length')&&
  js.includes("A avaliação só libera depois que o atendimento for resolvido ou encerrado."),
  "Avaliação só após resolução, nunca prematura");
-assert((html.match(/notificações automáticas por e-mail não fazem parte do serviço atual/g)||[]).length===3&&
- js.includes("As respostas são publicadas no portal; notificações automáticas por e-mail não fazem parte do serviço atual. Sua decisão fica registrada")&&
- js.includes("notificações automáticas por e-mail não fazem parte do serviço atual. Depois de enviar"),
+assert((html.match(/acompanhe o andamento por aqui/g)||[]).length===3&&
+ js.includes("As respostas são publicadas no portal; acompanhe o andamento por aqui. Sua decisão fica registrada")&&
+ js.includes("acompanhe o andamento por aqui. Depois de enviar"),
  "Aviso de e-mail desligado onde importa, não só no perfil");
 assert(html.includes("O link vale por 1 hora a partir do pedido e só funciona uma vez")&&
  html.includes("Não precisa ser o mesmo navegador nem o mesmo aparelho")&&

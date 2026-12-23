@@ -17,15 +17,14 @@
   const syncContactPreference = () => {
     const chosen = preference();
     form.querySelectorAll("[data-contact-field]").forEach((field) => {
-      const active = field.dataset.contactField === chosen;
-      field.hidden = !active;
+      field.hidden = false;
       field.querySelectorAll("input").forEach((input) => {
-        input.disabled = !active;
-        input.required = active;
-        if (!active) input.setCustomValidity("");
+        input.disabled = false;
+        input.required = field.dataset.contactField === "email" || chosen === "whatsapp";
+        if (!input.required) input.setCustomValidity("");
       });
     });
-    if (submitButton) submitButton.firstChild.textContent = chosen === "whatsapp" ? "Pedir qualificação gratuita pelo WhatsApp " : "Pedir qualificação gratuita por e-mail ";
+    if (submitButton) submitButton.firstChild.textContent = "Registrar pedido e gerar protocolo ";
   };
   form.querySelectorAll('input[name="contato_preferido"]').forEach((radio) => radio.addEventListener("change", syncContactPreference));
   syncContactPreference();
@@ -59,35 +58,6 @@
     const area = String(data.get("area") || "Continuidade digital");
     const pessoas = String(data.get("pessoas") || "Não informado");
     const contexto = String(data.get("sintoma") || "").trim();
-    if (chosenContact === "whatsapp") {
-      const message = [
-        "Olá, PROXITI. Quero pedir a qualificação gratuita.",
-        "Nome: " + String(data.get("nome") || "").trim(),
-        "Empresa: " + empresa,
-        "Segmento: " + segmento,
-        "Pessoas que usam as contas: " + pessoas,
-        "Principal preocupação: " + area,
-        contexto ? "Contexto: " + contexto : "",
-        "Não estou enviando senha nem dado sensível."
-      ].filter(Boolean).join("\n");
-      const url = "https://wa.me/554188235598?text=" + encodeURIComponent(message);
-      const opened = window.open(url, "_blank", "noopener,noreferrer");
-      tell(opened
-        ? "Abrimos o WhatsApp com o resumo da qualificação. Confira e confirme o envio na conversa; nenhum protocolo foi gerado nesta etapa. Retorno até o próximo dia útil."
-        : "O navegador bloqueou a abertura do WhatsApp. Use o link abaixo para enviar o resumo; nenhum protocolo foi gerado nesta etapa. Retorno até o próximo dia útil.");
-      let whatsappLink = form.querySelector("#triage-whatsapp");
-      if (!whatsappLink) {
-        whatsappLink = document.createElement("a");
-        whatsappLink.id = "triage-whatsapp";
-        whatsappLink.className = "button button-secondary";
-        whatsappLink.target = "_blank";
-        whatsappLink.rel = "noopener noreferrer";
-        whatsappLink.textContent = "Abrir resumo no WhatsApp";
-        status.after(whatsappLink);
-      }
-      whatsappLink.href = url;
-      return;
-    }
     const stash = storage();
     if (!cfg?.url || !cfg?.publishableKey) {
       tell("Sistema temporariamente indisponível. Chame no WhatsApp (41) 8823-5598.");
@@ -105,7 +75,8 @@
       impact: "",
       subject: "Qualificação PROXITI: " + empresa + " — " + segmento,
       description:
-        "Pedido: qualificação gratuita (continuidade, suporte ou conserto)\n" +
+        "Pedido: qualificação gratuita (organização, suporte ou conserto)\n" +
+        "Canal preferido de resposta: " + (chosenContact === "whatsapp" ? "WhatsApp" : "E-mail") + "\n" +
         "Segmento: " + segmento + "\n" +
         "Empresa: " + empresa + "\n" +
         "Pessoas que usam as contas: " + pessoas + "\n" +
@@ -134,8 +105,8 @@
         try { stash.setItem("proxiti_ticket_" + result.id, JSON.stringify({ token: result.access_token, savedAt: Date.now() })); }
         catch { /* registro remoto não falha por armazenamento local */ }
       }
-      tell("Qualificação registrada. Protocolo: chamado #" + result.reference +
-        " — guarde esse número. Retorno até o próximo dia útil, dizendo se sua empresa encaixa antes de qualquer proposta. Ainda não enviamos confirmação nem aviso por e-mail. Nunca pedimos sua senha. Para agilizar, continue no WhatsApp citando o protocolo:");
+      tell("Pedido registrado. Protocolo #" + result.reference +
+        " — guarde esse número. Retorno humano em até 4 horas úteis pelo canal escolhido, dizendo se sua empresa encaixa antes de qualquer proposta. Nunca pedimos sua senha.");
       const message = [
         "Olá! Pedi a qualificação gratuita da PROXITI.",
         "Empresa: " + empresa,
@@ -152,7 +123,7 @@
         whatsappLink.className = "button button-secondary";
         whatsappLink.target = "_blank";
         whatsappLink.rel = "noopener noreferrer";
-        whatsappLink.textContent = "Continuar no WhatsApp";
+        whatsappLink.textContent = "Continuar no WhatsApp citando o protocolo";
         status.after(whatsappLink);
       }
       whatsappLink.href = "https://wa.me/554188235598?text=" + encodeURIComponent(message);
@@ -162,6 +133,7 @@
       const whatsappPreference = form.querySelector('input[name="contato_preferido"][value="whatsapp"]');
       if (whatsappPreference) whatsappPreference.checked = true;
       syncContactPreference();
+      if (new URLSearchParams(window.location.search).get("necessidade") === "suporte" && areaSelect) areaSelect.value = "Preciso de suporte ou conserto";
     } catch (error) {
       tell((error.message || "Falha de conexão.") + " Se necessário, chame no WhatsApp (41) 8823-5598.");
     } finally {

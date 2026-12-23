@@ -12,8 +12,8 @@
 ## Etapa proposta
 
 - [ ] Diagnóstico — R$ 149; relatório em até 2 dias úteis após material completo.
-- [ ] Implantação guiada de 14 dias — R$ 899 até 5 pessoas / R$ 1.499 até 12 pessoas.
-- [ ] Essencial mensal — R$ 399/mês, sem fidelidade; 1 revisão programada e até 4 chamados/mês com triagem humana até o próximo dia útil. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo condição escrita diferente. Remoto/visita à parte.
+- [ ] Implantação assistida de 14 dias — R$ 899 até 5 pessoas / R$ 1.499 até 12 pessoas.
+- [ ] Essencial mensal — R$ 399/mês, sem fidelidade; 1 revisão programada e até 4 chamados/mês com primeira resposta humana em até 4 horas úteis. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo condição escrita diferente. 2 remotos simples incluídos; remoto adicional/visita à parte.
 
 ## Entregáveis e evidências
 

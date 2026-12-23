@@ -214,3 +214,20 @@ html[data-theme="dark"] .px-map-cta{color:#24130c}
 @media (prefers-reduced-motion:reduce){
   .px-map-node--fragile,.px-map-node--fragile:nth-child(even){transform:none}
 }
+
+/* Seleção local de sintomas: resumo personalizado sem coleta. */
+.px-map-symptoms{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:18px;margin:28px 0 24px;align-items:stretch}
+.px-map-symptoms fieldset{margin:0;padding:22px;border:1px solid var(--line-strong);border-radius:24px 24px 24px 8px;background:var(--surface)}
+.px-map-symptoms legend{padding:0 8px;color:var(--ink);font-family:var(--font-display);font-size:1.25rem;font-weight:650}
+.px-map-symptom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.px-map-symptom-grid label{display:flex;gap:10px;align-items:flex-start;min-height:64px;padding:14px;border:1px solid var(--line);border-radius:16px 16px 16px 6px;background:var(--surface-2);cursor:pointer;line-height:1.45}
+.px-map-symptom-grid label:has(input:checked){border-color:var(--petrol-2);background:color-mix(in srgb,var(--petrol) 8%,var(--surface));box-shadow:inset 0 0 0 1px var(--petrol-2)}
+.px-map-symptom-grid input{width:20px;height:20px;margin-top:2px;accent-color:var(--petrol);flex:none}
+.px-map-result{display:grid;align-content:center;gap:8px;padding:24px;border-radius:24px 24px 24px 8px;background:#123f3c;color:#d8dfd4}
+.px-map-result-kicker{color:#f0b27a;font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.px-map-result strong{color:#fffaf0;font-family:var(--font-display);font-size:1.45rem;line-height:1.18}
+.px-map-result p{margin:0;line-height:1.55}
+.px-map-result-cta{justify-self:start;margin-top:8px;background:#fffaf0;color:#123f3c}
+@media(max-width:900px){.px-map-symptoms{grid-template-columns:1fr}}
+@media(max-width:560px){.px-map-symptoms fieldset,.px-map-result{padding:19px}.px-map-symptom-grid{grid-template-columns:1fr}.px-map-symptom-grid label{min-height:0}}
+@media(prefers-reduced-motion:reduce){.px-map-symptom-grid label{transition:none}}
