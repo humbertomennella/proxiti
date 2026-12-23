@@ -10,6 +10,10 @@
   const phoneInput = form.querySelector("#solicitante-telefone");
   const submitButton = form.querySelector('button[type="submit"]');
   const preference = () => form.querySelector('input[name="contato_preferido"]:checked')?.value || "whatsapp";
+  const areaSelect = form.querySelector("#area");
+  if (areaSelect && new URLSearchParams(window.location.search).get("necessidade") === "suporte") {
+    areaSelect.value = "Preciso de suporte ou conserto";
+  }
   const syncContactPreference = () => {
     const chosen = preference();
     form.querySelectorAll("[data-contact-field]").forEach((field) => {
@@ -21,7 +25,7 @@
         if (!active) input.setCustomValidity("");
       });
     });
-    if (submitButton) submitButton.firstChild.textContent = chosen === "whatsapp" ? "Enviar pelo WhatsApp " : "Pedir qualificação gratuita ";
+    if (submitButton) submitButton.firstChild.textContent = chosen === "whatsapp" ? "Pedir qualificação gratuita pelo WhatsApp " : "Pedir qualificação gratuita por e-mail ";
   };
   form.querySelectorAll('input[name="contato_preferido"]').forEach((radio) => radio.addEventListener("change", syncContactPreference));
   syncContactPreference();
@@ -57,7 +61,7 @@
     const contexto = String(data.get("sintoma") || "").trim();
     if (chosenContact === "whatsapp") {
       const message = [
-        "Olá, PROXITI. Quero verificar se minha empresa encaixa na qualificação gratuita.",
+        "Olá, PROXITI. Quero pedir a qualificação gratuita.",
         "Nome: " + String(data.get("nome") || "").trim(),
         "Empresa: " + empresa,
         "Segmento: " + segmento,
@@ -69,8 +73,8 @@
       const url = "https://wa.me/554188235598?text=" + encodeURIComponent(message);
       const opened = window.open(url, "_blank", "noopener,noreferrer");
       tell(opened
-        ? "Abrimos o WhatsApp com o resumo da qualificação. Confira e confirme o envio na conversa; nenhum protocolo foi gerado nesta etapa."
-        : "O navegador bloqueou a abertura do WhatsApp. Use o link abaixo para enviar o resumo; nenhum protocolo foi gerado nesta etapa.");
+        ? "Abrimos o WhatsApp com o resumo da qualificação. Confira e confirme o envio na conversa; nenhum protocolo foi gerado nesta etapa. Retorno até o próximo dia útil."
+        : "O navegador bloqueou a abertura do WhatsApp. Use o link abaixo para enviar o resumo; nenhum protocolo foi gerado nesta etapa. Retorno até o próximo dia útil.");
       let whatsappLink = form.querySelector("#triage-whatsapp");
       if (!whatsappLink) {
         whatsappLink = document.createElement("a");
@@ -101,7 +105,7 @@
       impact: "",
       subject: "Qualificação PROXITI: " + empresa + " — " + segmento,
       description:
-        "Pedido: qualificação gratuita para diagnóstico de continuidade digital\n" +
+        "Pedido: qualificação gratuita (continuidade, suporte ou conserto)\n" +
         "Segmento: " + segmento + "\n" +
         "Empresa: " + empresa + "\n" +
         "Pessoas que usam as contas: " + pessoas + "\n" +
@@ -131,7 +135,7 @@
         catch { /* registro remoto não falha por armazenamento local */ }
       }
       tell("Qualificação registrada. Protocolo: chamado #" + result.reference +
-        " — guarde esse número. A resposta é assíncrona, em dias úteis, e diz se sua empresa encaixa antes de qualquer proposta. Ainda não enviamos confirmação nem aviso por e-mail. Nunca pedimos sua senha. Para agilizar, continue no WhatsApp citando o protocolo:");
+        " — guarde esse número. Retorno até o próximo dia útil, dizendo se sua empresa encaixa antes de qualquer proposta. Ainda não enviamos confirmação nem aviso por e-mail. Nunca pedimos sua senha. Para agilizar, continue no WhatsApp citando o protocolo:");
       const message = [
         "Olá! Pedi a qualificação gratuita da PROXITI.",
         "Empresa: " + empresa,

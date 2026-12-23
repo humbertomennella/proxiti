@@ -44,7 +44,8 @@ try {
     });
   });
 
-  await page.goto(base + "/", { waitUntil: "domcontentloaded" });
+  await page.goto(base + "/?necessidade=suporte", { waitUntil: "domcontentloaded" });
+  assert.equal(await page.locator("#area").inputValue(), "Preciso de suporte ou conserto", "Visitante de suporte entra com preocupação pré-selecionada");
   await page.locator('[data-open-checkup]').first().click();
   await page.waitForFunction(() => document.querySelector("#checkup-modal")?.open === true);
   assert.equal(await page.locator("#checkup-modal #pre-diagnostico-form").count(), 1);
@@ -57,7 +58,7 @@ try {
   await page.fill("#solicitante-nome", "Pessoa de Teste");
   await page.fill("#empresa", "Escritório Teste");
   await page.fill("#solicitante-telefone", "(41) 99999-0000");
-  await page.selectOption("#area", { label: "Entrada e saída de funcionários" });
+  await page.selectOption("#area", { label: "Preciso de suporte ou conserto" });
   assert.equal(await page.locator("#solicitante-email").isDisabled(), true, "WhatsApp escolhido dispensa e-mail");
   assert.equal(await page.locator("#equipamento").evaluate((el) => el.required), false, "Pessoas é opcional");
   assert.equal(await page.locator("#sintoma").evaluate((el) => el.required), false, "Contexto é opcional");
@@ -72,7 +73,7 @@ try {
   assert.equal(calls.length, 0, "WhatsApp direto não chama a Edge Function nem inventa protocolo");
   const opened = await page.evaluate(() => window.__openedUrls[0]);
   assert(opened.startsWith("https://wa.me/554188235598?text="));
-  assert(decodeURIComponent(opened).includes("Principal preocupação: Entrada e saída de funcionários"));
+  assert(decodeURIComponent(opened).includes("Principal preocupação: Preciso de suporte ou conserto"));
   assert(decodeURIComponent(opened).includes("Pessoas que usam as contas: Não informado"));
 
   await page.locator('input[name="contato_preferido"][value="email"]').check();
@@ -80,6 +81,7 @@ try {
   await page.fill("#solicitante-email", "teste@example.com");
   await page.locator('#pre-diagnostico-form button[type="submit"]').click();
   await page.waitForFunction(() => document.querySelector("#triage-status")?.textContent.includes("chamado #99"));
+  assert((await page.locator("#triage-status").textContent()).includes("Retorno até o próximo dia útil"));
   assert.equal(calls.length, 1);
   const body = calls[0];
   assert.equal(body.action, "create");
@@ -87,7 +89,7 @@ try {
   assert.equal(body.email, "teste@example.com");
   assert.equal(body.phone, "");
   assert.equal(body.customer_type, "Micro ou pequeno negócio");
-  assert.equal(body.service_type, "Entrada e saída de funcionários");
+  assert.equal(body.service_type, "Preciso de suporte ou conserto");
   assert.equal(body.company_website, "");
   assert.equal(body.privacy_accepted, true);
   assert(body.subject.includes("Qualificação PROXITI: Escritório Teste"));
@@ -101,7 +103,7 @@ try {
   assert(await page.evaluate(() => !!localStorage.getItem("proxiti_ticket_00000000-0000-4000-8000-000000000999")));
 
   await page.keyboard.press("Escape");
-  await page.waitForFunction(() => document.querySelector("#checkup-modal")?.open === false);
+  await page.waitForFunction(() => document.querySelector("#checkup-modal")?.open === false && document.querySelector("#contato #pre-diagnostico-form"));
   assert.equal(await page.locator("#contato #pre-diagnostico-form").count(), 1,
     "Fechar o modal devolve o formulário real para a seção de contato");
   assert.deepEqual(errors, []);

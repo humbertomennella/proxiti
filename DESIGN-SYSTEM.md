@@ -34,7 +34,7 @@ Tema escuro mantém a mesma hierarquia com grafite `#111713`, petróleo claro e 
 
 Primeira dobra precisa dizer o que faz, para quem, onde e como começa. Frase central:
 
-> A PROXITI mapeia riscos, orienta a correção e confere evidências. Para clientes cadastrados, a IA orienta chamados simples 24h; atendimento humano assume remoto, visita e conserto quando o caso passa de orientação.
+> Continuidade, sem jargão: saber quem acessa, quem é dono, onde está o backup e o que vence. Na organização, o responsável do cliente executa e a PROXITI orienta/confere. No suporte, humano responde e executa remoto, visita ou conserto quando aprovado.
 
 Proibido prometer empresa segura, monitoramento contínuo, humano 24h, urgência garantida, backup/recuperação garantidos, conformidade jurídica total com LGPD, equipe inventada ou resultado comercial.
 
@@ -65,12 +65,18 @@ Módulo interativo vanilla HTML/CSS/JS integrado à home logo após o hero, sem 
 - A PROXITI se apresenta como empresa, não como pessoa. Usar “Como a PROXITI conduz”, processo, registro e revisão responsável; nome do responsável legal fica em rodapé, privacidade, contrato e formalização quando necessário.
 - Não inventar equipe, funcionários, clientes, depoimentos ou resultados. Experiência real só entra com autorização e contexto; exemplo de relatório é HTML/CSS fictício e identificado como fictício.
 - Público inicial: imobiliárias independentes e escritórios profissionais pequenos de Curitiba, com 3 a 12 pessoas.
-- Essencial de R$ 399: 1 revisão programada, IA 24h para orientação e até 4 chamados/mês com triagem humana. Remoto/visita cobrados à parte pelos preços iniciais publicados e aprovados antes.
+- Essencial de R$ 399/mês, sem fidelidade: 1 revisão programada e até 4 chamados/mês com triagem humana até o próximo dia útil. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente. Remoto/visita à parte, com exemplo de custo total publicado.
 - Qualificação curta: perfil, nome, empresa, preocupação, aceite de privacidade e WhatsApp OU e-mail. Pessoas e contexto são opcionais. WhatsApp abre conversa com resumo para confirmação do visitante, sem protocolo inventado; e-mail usa a Edge Function existente e gera protocolo.
 - Chat flutuante no mobile é só ícone, respeita safe-area e some nas zonas do Mapa Vivo e do formulário para não cobrir campo, título ou opção.
 
 ## Suporte técnico — 23/12/2026
-- Suporte pelo site apenas para clientes cadastrados, na Minha PROXITI. IA 24h faz primeira leitura e orienta pequenos chamados; complexidade escala para humano conforme nível e disponibilidade.
+- Chamado pelo site apenas para clientes cadastrados, na Minha PROXITI; visitante usa qualificação específica de suporte/conserto. Primeira resposta/triagem humana até o próximo dia útil; operação impedida é priorizada para proposta de horário no mesmo ou próximo dia útil, sujeito à confirmação de agenda. IA apenas apoia orientação breve. Resposta, agendamento e resolução são conceitos separados.
 - Escopo: software, configuração, Wi-Fi, impressora, Windows, Linux e formatação. Hardware só em casos isolados após avaliação.
-- Preços “a partir de” publicados na home/serviços; preço final, escopo e horário aprovados antes de remoto/visita. Urgência fora do horário sob consulta a partir de R$ 299/h se houver técnico; madrugada não é garantida.
+- Preços “a partir de” publicados na home/serviços; preço final, escopo e horário aprovados antes de remoto/visita. Urgência fora do horário comercial mediante disponibilidade e confirmação prévia, a partir de R$ 299/h; atendimento de madrugada não integra a oferta padrão.
 - Privacidade operacional: consentimento, acesso mínimo, registro, sem senha/código sem necessidade; formatação só com backup confirmado/autorização registrada. Não afirmar conformidade jurídica total com LGPD.
+
+## Lote máximo honesto — 23/12/2026
+- CTA único: “Pedir qualificação gratuita” (com canal no botão do formulário). Retorno até o próximo dia útil.
+- Hero sem capacidade como escassez; divisão organização guiada × suporte executado na primeira dobra.
+- Mapa Vivo com cenário específico de canal em celular pessoal; amostra ilustrativa do diagnóstico; custo total do Essencial com exemplo.
+- E-mail em domínio próprio só entra se MX/SPF/DKIM/DMARC e envio/recebimento forem provados; sem isso, Gmail permanece e o bloqueio é registrado.

@@ -2,7 +2,7 @@
 
 ## Abertura
 
-“Olá, aqui é a PROXITI. Trabalhamos com continuidade digital para imobiliárias e escritórios pequenos de Curitiba: acessos, backup, entrada e saída de pessoas e vencimentos. A gente mapeia riscos, orienta a correção e confere evidências. Para cliente cadastrado, a IA orienta chamados simples 24h e o humano assume remoto, visita ou conserto quando necessário. Posso verificar se encaixa?”
+“Olá, aqui é a PROXITI. Organizamos acessos, backup, entrada e saída de pessoas e vencimentos para imobiliárias e escritórios pequenos de Curitiba. Na organização, o responsável da empresa executa e a PROXITI orienta/confere. No suporte, humano tria até o próximo dia útil e executa remoto, visita ou conserto quando aprovado. Posso pedir a qualificação gratuita?”
 
 ## Perguntas
 
