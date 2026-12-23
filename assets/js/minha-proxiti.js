@@ -1066,7 +1066,7 @@ function evidenceFigure(path){
 }
 function bubble(m){
  const item=make("div",undefined,"customer-bubble"+(m.sender_kind==="customer"?" mine":""));
- item.append(make("small",(m.sender_kind==="customer"?"Você":"Humberto · PROXITI")+" · "+fmt(m.created_at)));
+ item.append(make("small",(m.sender_kind==="customer"?"Você":m.sender_kind==="muse"?"Assistente PROXITI — resposta automática":"Humberto · PROXITI")+" · "+fmt(m.created_at)));
  const body=String(m.body||"");
  EVIDENCE_MARKER.lastIndex=0;
  const paths=[...body.matchAll(EVIDENCE_MARKER)].map(match=>match[1]);
@@ -1548,7 +1548,7 @@ async function exportData(format){
      t.created_at||"","",""]);
     for(const m of t.mensagens||[])
      rows.push(["mensagem",t.reference,t.subject,"",m.created_at||"",
-      m.sender_kind==="customer"?"Você":"Humberto · PROXITI",m.body||""]);
+      m.sender_kind==="customer"?"Você":m.sender_kind==="muse"?"Assistente PROXITI — resposta automática":"Humberto · PROXITI",m.body||""]);
    }
    downloadFile("proxiti-chamados-e-mensagens-"+exportStamp()+".csv",
     "\ufeff"+rows.map(row=>row.map(cell).join(";")).join("\r\n"),"text/csv;charset=utf-8");
