@@ -755,7 +755,7 @@ console.log("PROXITI: oferta redesenhada — formato guiado, preços novos e aus
    "Etapa 8: contador só com a página, sem cookie/identificador/terceiro.");
   for(const required of ["contador de visitas próprio","sem cookie de rastreamento",
     "Não guarda nome, e-mail, endereço IP, navegador",
-    "enquanto isso não acontece, nenhuma visita é registrada",
+    "totais agregados por página e dia","não armazena IP, user-agent, origem ou identificadores",
     "Não usamos Google Analytics",
     "calculadora do simulador roda só no seu navegador",
     "Meu perfil → Seus dados","em até 15 dias",
