@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/css/proxiti-2026.css?v=20261223-1">
+<link rel="stylesheet" href="/assets/css/mapa-vivo.css?v=20261223-1">
 <script>try{var t=localStorage.getItem("proxiti-theme-v5");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"PROXITI","url":"https://proxiti.com.br/","description":"Continuidade e controle digital para imobiliárias independentes e escritórios profissionais pequenos de Curitiba.","areaServed":{"@type":"City","name":"Curitiba"},"telephone":"+55 41 8823-5598","email":"contato.proxiti@gmail.com","founder":{"@type":"Person","name":"Humberto Mennella Fernandes Coelho"},"makesOffer":[{"@type":"Offer","name":"Diagnóstico de continuidade digital","price":"149","priceCurrency":"BRL"},{"@type":"Offer","name":"Implantação guiada até 5 pessoas","price":"899","priceCurrency":"BRL"},{"@type":"Offer","name":"Implantação guiada até 12 pessoas","price":"1499","priceCurrency":"BRL"},{"@type":"Offer","name":"Acompanhamento mensal","price":"399","priceCurrency":"BRL"}]}
@@ -92,6 +93,198 @@
           <div><strong>14 dias</strong><span>implantação guiada</span></div>
           <div><strong>2 / mês</strong><span>capacidade inicial</span></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section px-map-section" id="mapa-vivo" aria-labelledby="px-map-titulo">
+    <div class="container">
+      <div class="px-map-module" data-px-map>
+        <header class="px-map-header reveal">
+          <div>
+            <span class="eyebrow">Mapa Vivo da Continuidade</span>
+            <h2 class="px-map-title" id="px-map-titulo">Escolha uma situação. Veja onde a empresa pode travar.</h2>
+          </div>
+          <div class="px-map-header-copy">
+            <p class="lead">Para imobiliárias e escritórios de 3 a 15 pessoas. A PROXITI mapeia riscos, orienta a correção e confere evidências. O responsável do cliente executa.</p>
+            <p class="px-map-notice"><strong>Exemplos hipotéticos:</strong> este mapa não analisa nem monitora sua empresa. Não pedimos senhas, não entramos em computadores e não atendemos urgência, conserto ou visita.</p>
+          </div>
+        </header>
+
+        <nav class="px-map-chooser" aria-label="Escolha um cenário do Mapa Vivo">
+          <p class="px-map-chooser-label" id="px-map-chooser-label">Qual situação parece mais próxima da sua empresa?</p>
+          <ul class="px-map-chooser-list" aria-labelledby="px-map-chooser-label">
+            <li><a class="px-map-choice" href="#px-map-saida" data-px-map-target="saida" aria-controls="px-map-saida"><span>01</span>Uma pessoa saiu</a></li>
+            <li><a class="px-map-choice" href="#px-map-donos" data-px-map-target="donos" aria-controls="px-map-donos"><span>02</span>Não sei quem é dono das contas</a></li>
+            <li><a class="px-map-choice" href="#px-map-backup" data-px-map-target="backup" aria-controls="px-map-backup"><span>03</span>Nunca testei o backup</a></li>
+          </ul>
+        </nav>
+        <p class="px-map-status" role="status" aria-live="polite" aria-atomic="true"></p>
+
+        <article class="px-map-scenario" id="px-map-saida" data-px-map-scenario="saida" aria-labelledby="px-map-saida-titulo" tabindex="-1">
+      <div class="px-map-scenario-head"><h3 class="px-map-scenario-title" id="px-map-saida-titulo">Uma pessoa saiu</h3><p class="px-map-position">Cenário 1 de 3</p></div>
+      <section class="px-map-weak">
+        <h4>Ponto frágil</h4>
+        <p>A saída aconteceu, mas acessos, equipamentos e tarefas podem continuar ligados a quem saiu.</p>
+      </section>
+      <section class="px-map-view">
+        <h4 class="px-map-view-title">Mapa do cenário</h4>
+        <ul class="px-map-nodes">
+          <li class="px-map-node px-map-node--pessoas px-map-node--fragile">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-people"></use></svg><strong>Pessoas</strong></p>
+            <p class="px-map-node-status">Ponto de atenção</p>
+            <p>Quem saiu, quem assume cada tarefa e quem decide.</p>
+          </li>
+          <li class="px-map-node px-map-node--contas px-map-node--fragile">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-account"></use></svg><strong>Contas</strong></p>
+            <p class="px-map-node-status">Ponto de atenção</p>
+            <p>Contas usadas, administradas ou recuperadas pela pessoa.</p>
+          </li>
+          <li class="px-map-node px-map-node--dispositivos">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-compass"></use></svg><strong>Dispositivos</strong></p>
+            <p class="px-map-node-status">Ligação a conferir</p>
+            <p>Equipamentos entregues, pendentes ou pessoais usados no trabalho.</p>
+          </li>
+          <li class="px-map-node px-map-node--arquivos">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-evidence"></use></svg><strong>Arquivos</strong></p>
+            <p class="px-map-node-status">Ligação a conferir</p>
+            <p>Arquivos que só essa pessoa sabia localizar.</p>
+          </li>
+          <li class="px-map-node px-map-node--backup">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-backup"></use></svg><strong>Backup</strong></p>
+            <p class="px-map-node-status">Ligação a conferir</p>
+            <p>Cópias que dependiam da conta ou do aparelho dela.</p>
+          </li>
+          <li class="px-map-node px-map-node--vencimentos">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-calendar"></use></svg><strong>Vencimentos</strong></p>
+            <p class="px-map-node-status">Ligação a conferir</p>
+            <p>Cobranças e renovações avisadas apenas a ela.</p>
+          </li>
+        </ul>
+      </section>
+      <dl class="px-map-plan">
+        <div class="px-map-step"><dt>O que a PROXITI mapeia</dt><dd>Lista os vínculos entre a pessoa, contas, equipamentos, arquivos e tarefas, e orienta a ordem das correções.</dd></div>
+        <div class="px-map-step"><dt>O que o cliente executa</dt><dd>Define substitutos, transfere arquivos e responsabilidades, revisa recuperações de conta, revoga acessos e recolhe equipamentos.</dd></div>
+        <div class="px-map-step"><dt>Evidência de correção</dt><dd>Registro datado com cada vínculo, novo responsável e situação, além da confirmação, sem segredos visíveis, de que os acessos listados foram revogados.</dd></div>
+      </dl>
+      <nav class="px-map-controls" aria-label="Navegação do cenário Uma pessoa saiu">
+        <a class="px-map-prev" href="#px-map">Voltar à escolha</a>
+        <a class="px-map-next" href="#px-map-donos">Avançar: Não sei quem é dono das contas</a>
+      </nav>
+    </article>
+
+        <article class="px-map-scenario" id="px-map-donos" data-px-map-scenario="donos" aria-labelledby="px-map-donos-titulo" tabindex="-1">
+      <div class="px-map-scenario-head"><h3 class="px-map-scenario-title" id="px-map-donos-titulo">Não sei quem é dono das contas</h3><p class="px-map-position">Cenário 2 de 3</p></div>
+      <section class="px-map-weak">
+        <h4>Ponto frágil</h4>
+        <p>Sem um titular e um meio de recuperação definidos pela empresa, o negócio pode perder o controle de uma conta essencial.</p>
+      </section>
+      <section class="px-map-view">
+        <h4 class="px-map-view-title">Mapa do cenário</h4>
+        <ul class="px-map-nodes">
+          <li class="px-map-node px-map-node--pessoas">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-people"></use></svg><strong>Pessoas</strong></p>
+            <p class="px-map-node-status">Ligação a conferir</p>
+            <p>Quem decide, quem administra e quem pode substituir.</p>
+          </li>
+          <li class="px-map-node px-map-node--contas px-map-node--fragile">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-account"></use></svg><strong>Contas</strong></p>
+            <p class="px-map-node-status">Ponto de atenção</p>
+            <p>E-mail, domínio, armazenamento, redes sociais e sistemas do negócio.</p>
+          </li>
+          <li class="px-map-node px-map-node--dispositivos">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-compass"></use></svg><strong>Dispositivos</strong></p>
+            <p class="px-map-node-status">Ligação a conferir</p>
+            <p>Aparelhos usados para confirmar entradas ou recuperar contas.</p>
+          </li>
+          <li class="px-map-node px-map-node--arquivos">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-evidence"></use></svg><strong>Arquivos</strong></p>
+            <p class="px-map-node-status">Ligação a conferir</p>
+            <p>Arquivos guardados em contas pessoais ou sem titular claro.</p>
+          </li>
+          <li class="px-map-node px-map-node--backup">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-backup"></use></svg><strong>Backup</strong></p>
+            <p class="px-map-node-status">Ligação a conferir</p>
+            <p>Quem controla a conta onde ficam as cópias.</p>
+          </li>
+          <li class="px-map-node px-map-node--vencimentos px-map-node--fragile">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-calendar"></use></svg><strong>Vencimentos</strong></p>
+            <p class="px-map-node-status">Ponto de atenção</p>
+            <p>Domínios e assinaturas, com quem paga e quem recebe os avisos.</p>
+          </li>
+        </ul>
+      </section>
+      <dl class="px-map-plan">
+        <div class="px-map-step"><dt>O que a PROXITI mapeia</dt><dd>Monta o inventário de contas, titulares, responsáveis e formas de recuperação, sem registrar senhas ou códigos.</dd></div>
+        <div class="px-map-step"><dt>O que o cliente executa</dt><dd>Confirma a titularidade em cada serviço, corrige e-mails e telefones de recuperação e nomeia um responsável e um substituto.</dd></div>
+        <div class="px-map-step"><dt>Evidência de correção</dt><dd>Inventário datado e demonstração pelo cliente, com dados sensíveis ocultos, de titular, recuperação e responsáveis em cada conta crítica.</dd></div>
+      </dl>
+      <nav class="px-map-controls" aria-label="Navegação do cenário Não sei quem é dono das contas">
+        <a class="px-map-prev" href="#px-map-saida">Voltar: Uma pessoa saiu</a>
+        <a class="px-map-next" href="#px-map-backup">Avançar: Nunca testei o backup</a>
+      </nav>
+    </article>
+
+        <article class="px-map-scenario" id="px-map-backup" data-px-map-scenario="backup" aria-labelledby="px-map-backup-titulo" tabindex="-1">
+      <div class="px-map-scenario-head"><h3 class="px-map-scenario-title" id="px-map-backup-titulo">Nunca testei o backup</h3><p class="px-map-position">Cenário 3 de 3</p></div>
+      <section class="px-map-weak">
+        <h4>Ponto frágil</h4>
+        <p>Uma cópia que nunca foi restaurada ainda não demonstrou que permite recuperar o que o negócio precisa.</p>
+      </section>
+      <section class="px-map-view">
+        <h4 class="px-map-view-title">Mapa do cenário</h4>
+        <ul class="px-map-nodes">
+          <li class="px-map-node px-map-node--pessoas">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-people"></use></svg><strong>Pessoas</strong></p>
+            <p class="px-map-node-status">Ligação a conferir</p>
+            <p>Quem executa o teste e quem confirma se o arquivo serve.</p>
+          </li>
+          <li class="px-map-node px-map-node--contas">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-account"></use></svg><strong>Contas</strong></p>
+            <p class="px-map-node-status">Ligação a conferir</p>
+            <p>Conta que controla o serviço ou o local da cópia.</p>
+          </li>
+          <li class="px-map-node px-map-node--dispositivos">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-compass"></use></svg><strong>Dispositivos</strong></p>
+            <p class="px-map-node-status">Ligação a conferir</p>
+            <p>Origem dos arquivos e destino separado para a restauração.</p>
+          </li>
+          <li class="px-map-node px-map-node--arquivos px-map-node--fragile">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-evidence"></use></svg><strong>Arquivos</strong></p>
+            <p class="px-map-node-status">Ponto de atenção</p>
+            <p>Quais pastas e documentos são essenciais para trabalhar.</p>
+          </li>
+          <li class="px-map-node px-map-node--backup px-map-node--fragile">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-backup"></use></svg><strong>Backup</strong></p>
+            <p class="px-map-node-status">Ponto de atenção</p>
+            <p>Onde está a cópia, de quando é e o que ficou de fora.</p>
+          </li>
+          <li class="px-map-node px-map-node--vencimentos">
+            <p class="px-map-node-title"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-calendar"></use></svg><strong>Vencimentos</strong></p>
+            <p class="px-map-node-status">Ligação a conferir</p>
+            <p>Plano, licença ou capacidade que podem interromper novas cópias.</p>
+          </li>
+        </ul>
+      </section>
+      <dl class="px-map-plan">
+        <div class="px-map-step"><dt>O que a PROXITI mapeia</dt><dd>Identifica o que precisa ser copiado, onde as cópias ficam e quais arquivos entram em um teste de restauração.</dd></div>
+        <div class="px-map-step"><dt>O que o cliente executa</dt><dd>Restaura uma amostra em local separado, sem sobrescrever os originais, abre os arquivos e corrige as falhas encontradas.</dd></div>
+        <div class="px-map-step"><dt>Evidência de correção</dt><dd>Registro do teste com data, responsável, data da cópia, arquivos restaurados, resultado da abertura e pendências. O resultado vale para a amostra testada.</dd></div>
+      </dl>
+      <nav class="px-map-controls" aria-label="Navegação do cenário Nunca testei o backup">
+        <a class="px-map-prev" href="#px-map-donos">Voltar: Não sei quem é dono das contas</a>
+        <a class="px-map-next" href="#px-map-qualificacao">Avançar: qualificação</a>
+      </nav>
+    </article>
+
+        <aside class="px-map-qualification" id="px-map-qualificacao" aria-labelledby="px-map-qualificacao-titulo" tabindex="-1">
+          <div>
+            <span class="px-map-qualification-kicker">Próximo passo</span>
+            <h3 id="px-map-qualificacao-titulo">Quem na sua empresa pode executar as correções?</h3>
+            <p>A qualificação verifica se o trabalho da PROXITI se aplica ao seu caso. Não envie senhas, códigos ou arquivos.</p>
+          </div>
+          <a class="button px-map-cta" href="#contato" data-open-checkup>Pedir qualificação <svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-arrow"></use></svg></a>
+        </aside>
       </div>
     </div>
   </section>
@@ -399,6 +592,7 @@
     </div>
   </div>
 </footer><script src="/assets/js/main.js?v=20261223-1" defer></script>
+<script src="/assets/js/mapa-vivo.js?v=20261223-1" defer></script>
 <script src="/assets/js/support-config.js" defer></script>
 <script src="/assets/js/site-requests.js?v=20261223-1" defer></script>
 <script src="/assets/js/checkup-modal.js?v=20261223-1" defer></script>
