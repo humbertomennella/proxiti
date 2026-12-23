@@ -54,6 +54,8 @@ try {
     window.__openedUrls = [];
     window.open = (url) => { window.__openedUrls.push(String(url)); return {}; };
   });
+  assert.equal(await page.locator(".form-optional").evaluate((el) => el.open), false, "Detalhes opcionais começam recolhidos");
+  await page.locator(".form-optional summary").click();
   await page.locator('input[name="segmento"][value="Escritório profissional pequeno"]').check();
   await page.fill("#solicitante-nome", "Pessoa de Teste");
   await page.fill("#empresa", "Escritório Teste");
@@ -62,6 +64,10 @@ try {
   await page.selectOption("#area", { label: "Preciso de suporte ou conserto" });
   assert.equal(await page.locator("#solicitante-email").isDisabled(), false, "E-mail registra o pedido mesmo com resposta por WhatsApp");
   assert.equal(await page.locator("#solicitante-telefone").isDisabled(), false, "WhatsApp preferido permanece informado");
+  await page.locator('input[name="contato_preferido"][value="email"]').check();
+  assert.equal(await page.locator('[data-contact-field="whatsapp"]').isHidden(), true, "E-mail escolhido recolhe o WhatsApp");
+  assert.equal(await page.locator("#solicitante-telefone").evaluate((el) => el.required), false, "WhatsApp não é obrigatório para resposta por e-mail");
+  await page.locator('input[name="contato_preferido"][value="whatsapp"]').check();
   assert.equal(await page.locator("#equipamento").evaluate((el) => el.required), false, "Pessoas é opcional");
   assert.equal(await page.locator("#sintoma").evaluate((el) => el.required), false, "Contexto é opcional");
 

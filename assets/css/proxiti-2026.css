@@ -815,3 +815,11 @@ section[id],article[id],aside[id],figure[id]{scroll-margin-top:96px}
 @media(max-width:900px){html{scroll-padding-top:88px}section[id],article[id],aside[id],figure[id]{scroll-margin-top:88px}.hero-paths{grid-template-columns:1fr}.hero-paths a{min-height:0}}
 @media(max-width:560px){.support-prices dl div.support-price-wide{align-items:start}.diagnostic-findings article{padding:20px 18px}.diagnostic-sample-head{padding:21px 19px}}
 @media(prefers-reduced-motion:reduce){.hero-paths a{transition:none}.hero-paths a:hover{transform:none}}
+
+.form-optional{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--surface) 72%,transparent)}
+.form-optional summary{cursor:pointer;color:var(--ink);font-weight:700;min-height:44px;display:flex;align-items:center;gap:.5rem}
+.form-optional summary span{color:var(--muted);font-weight:560;font-size:.92rem}
+.form-optional-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+.form-optional-grid .field-full{grid-column:1/-1}
+.diagnostic-unverified{margin:0 22px 14px;padding:16px 18px;border-left:4px solid var(--orange);background:var(--surface-2);color:var(--text)}
+@media(max-width:700px){.form-optional-grid{grid-template-columns:1fr}.diagnostic-unverified{margin-inline:14px}}

@@ -17,10 +17,11 @@
   const syncContactPreference = () => {
     const chosen = preference();
     form.querySelectorAll("[data-contact-field]").forEach((field) => {
-      field.hidden = false;
+      const isWhatsapp = field.dataset.contactField === "whatsapp";
+      field.hidden = isWhatsapp && chosen !== "whatsapp";
       field.querySelectorAll("input").forEach((input) => {
-        input.disabled = false;
-        input.required = field.dataset.contactField === "email" || chosen === "whatsapp";
+        input.disabled = field.hidden;
+        input.required = !field.hidden;
         if (!input.required) input.setCustomValidity("");
       });
     });

@@ -31,4 +31,4 @@
 
 - [ ] Revisão programada de acessos, backup, vencimentos e pendências.
 - [ ] Primeira resposta/primeira resposta humana em até 4 horas úteis; operação impedida priorizada para proposta de horário no mesmo dia útil, com horário confirmado na resposta; estimativa de resolução após a triagem.
-- [ ] Revisão mensal e teto de 4 chamados com atendimento humano respeitados e registrados; remoto/visita cobrados à parte.
+- [ ] Revisão mensal, teto de 4 atendimentos humanos e até 4 remotos simples incluídos respeitados e registrados; visita e remoto além do incluído ou mais complexo cobrados à parte.

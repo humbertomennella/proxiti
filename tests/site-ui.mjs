@@ -24,12 +24,12 @@ const home = read("index.html"), servicos = read("servicos/index.html"), duvidas
 const termos = read("termos/index.html"), privacidade = read("privacidade/index.html");
 for (const required of [
   "imobiliárias e escritórios de 3 a 12 pessoas em Curitiba",
-  "3 a 12 pessoas","1 revisão programada + até 4 chamados por mês","2 sessões remotas simples de até 30 min incluídas por mês",
+  "3 a 12 pessoas","1 revisão programada + até 4 atendimentos humanos por mês","até 4 sessões remotas simples de até 30 min incluídas por mês, não acumulativas",
   "Como a PROXITI conduz","Amostra do diagnóstico","Exemplo ilustrativo, com dados fictícios e anonimizados","Os achados variam conforme o material analisado",
-  "Organizar acessos e backup","Suporte ou conserto","Diagnóstico de R$ 149","A PROXITI executa os itens técnicos aprovados","Seu tempo estimado: 1–2 horas para aprovações",
+  "Não sabe o tamanho do problema?","Comece pelo diagnóstico de R$ 149","Organizar acessos e backup","Implantação após diagnóstico e proposta","Suporte ou conserto","A PROXITI executa os itens técnicos aprovados","Seu tempo estimado: 1–2 horas para aprovações e validações","Tempo e custo provável","Ferramentas prováveis","Item não verificado neste exemplo","Segurança da Informação pela Bradesco","bootcamp de Cibersegurança DIO/Santander em andamento",
   "Retorno em até 4 horas úteis","primeira resposta humana em até 4 horas úteis","segunda a sexta, das 9h às 18h",
   "Resposta","Agendamento","Resolução","Sem fidelidade: cancele para o ciclo seguinte",
-  "Essencial com revisão e 2 remotos simples incluídos","R$ 528","R$ 598","teto aprovado antes",
+  "Essencial com revisão e até 4 remotos simples incluídos","quinto remoto simples","R$ 528","R$ 598","teto de preço",
   "Preciso de suporte ou conserto","WhatsApp, Instagram e portal dependem de um corretor",
   "a partir de R$ 129","a partir de R$ 179","a partir de R$ 199","a partir de R$ 249","R$ 149/h","a partir de R$ 299/h",
   "R$ 149","R$ 899","R$ 1.499","R$ 399",
@@ -41,7 +41,7 @@ for (const required of [
 for (const required of [
   "Qualificação objetiva antes da proposta","Retorno em até 4 horas úteis",
   "Implantação assistida: a PROXITI executa, você aprova.",
-  "R$ 399/mês, sem fidelidade","primeira resposta humana em até 4 horas úteis",
+  "R$ 399/mês, sem fidelidade","Primeira resposta humana em até 4 horas úteis",
   "Formalização antes do pagamento","Ver amostra ilustrativa do diagnóstico"
 ]) assert(servicos.includes(required), "Serviços sem: " + required);
 assert(duvidas.indexOf('id="faq-formato"') < duvidas.indexOf('id="faq-ia"'));
@@ -50,7 +50,7 @@ for (const required of ["R$ 149","R$ 899","R$ 1.499","R$ 399/mês","fila de espe
 assert(privacidade.includes("contador próprio e agregado"));
 assert(privacidade.includes("assistente automático faz primeira leitura")); assert(privacidade.includes("acesso mínimo"));
 
-const forbiddenPublic = ["Casa Organizada","Raio-X Digital","R$ 99","mini-mapa","triagem gratuita assíncrona","Clínica Sorriso","demonstração do piloto","88235-5598","implantação guiada","próximo dia útil","Seu responsável executa","Ainda não enviamos aviso por e-mail","fase de validação","se houver técnico"];
+const forbiddenPublic = ["2 sessões remotas simples","2 remotos simples incluídos","terceiro remoto simples","3–5 horas da empresa","2–3 horas de revisão","executar os roteiros","executar as tarefas combinadas","executado pela empresa","feito pela empresa","executa os itens técnicos aprovados o roteiro","primeira resposta/primeira resposta","Casa Organizada","Raio-X Digital","R$ 99","mini-mapa","triagem gratuita assíncrona","Clínica Sorriso","demonstração do piloto","88235-5598","implantação guiada","próximo dia útil","Seu responsável executa","Ainda não enviamos aviso por e-mail","fase de validação","se houver técnico"];
 for (const page of allHtml) {
   const html = read(page);
   for (const bad of forbiddenPublic) assert(!html.includes(bad), page + " ainda promove oferta antiga: " + bad);
@@ -62,7 +62,7 @@ for (const page of [home, servicos, duvidas, termos]) {
 }
 assert(home.includes('name="contato_preferido"') && home.includes('value="whatsapp"') && home.includes('value="email"'));
 assert(home.includes('id="sintoma" name="sintoma" maxlength="1800" placeholder=') && !home.includes('id="sintoma" name="sintoma" minlength'));
-assert(home.includes('id="equipamento" name="pessoas">') && home.includes('(opcional)'));
+assert(home.includes('class="field field-full form-optional"') && home.includes("Detalhes opcionais") && home.includes('id="equipamento" name="pessoas">'));
 assert(read("simulador/index.html").includes("url=/servicos/"));
 assert(!read("sitemap.xml").includes("/simulador/"));
 assert(!read("sitemap.xml").includes("/minha-proxiti/"));
@@ -123,7 +123,7 @@ for (const required of [
   'O canal da empresa está no celular de uma pessoa','Nunca testei o backup','Acesso aberto','Canal em conta pessoal','Restauração não provada','Consequência prática',
   'O que a PROXITI faz','O que seu responsável aprova','Evidência de correção','data-px-map-symptoms','Marque o que acontece hoje','Sua prioridade',
   '/assets/css/mapa-vivo.css?v=20261223-4','/assets/js/mapa-vivo.js?v=20261223-4',
-  'href="#contato" data-open-checkup>Pedir qualificação gratuita'
+  'href="#contato" data-open-checkup>Registrar pedido gratuito'
 ]) assert(home.includes(required), "Mapa Vivo sem: " + required);
 assert(home.indexOf('id="inicio"') < home.indexOf('id="mapa-vivo"'));
 assert(home.indexOf('id="mapa-vivo"') < home.indexOf('id="sinais"'));
@@ -164,4 +164,5 @@ assert(requests.includes('necessidade") === "suporte"') && requests.includes('ar
 assert(requests.includes("Registrar pedido e gerar protocolo") && requests.includes("Retorno humano em até 4 horas úteis") && requests.includes("Canal preferido de resposta"));
 assert(termos.includes("não tem fidelidade") && termos.includes("Resposta e agendamento não são garantia de resolução"));
 assert(privacidade.includes("mapa de acessos é tratado como documento sensível"));
-console.log("PASS: PROXITI lote profundo — implantação assistida, SLA 4h úteis, funil com protocolo, Mapa por sintomas, ícone e oferta coerente.");
+assert((home.match(/Pedir qualificação gratuita/g) || []).length <= 6, "Home com CTAs repetidos demais");
+console.log("PASS: PROXITI coerência 6,7 — implantação assistida, Essencial com 4 remotos incluídos, formulário curto, amostra completa e oferta única.");
