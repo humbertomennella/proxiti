@@ -34,9 +34,9 @@ Tema escuro mantém a mesma hierarquia com grafite `#111713`, petróleo claro e 
 
 Primeira dobra precisa dizer o que faz, para quem, onde e como começa. Frase central:
 
-> A PROXITI mapeia riscos, orienta a correção e confere evidências. Seu responsável executa dentro das contas da empresa; ninguém pede senha nem entra no seu computador. Não atendemos urgência, conserto ou visita técnica.
+> A PROXITI mapeia riscos, orienta a correção e confere evidências. Para clientes cadastrados, a IA orienta chamados simples 24h; atendimento humano assume remoto, visita e conserto quando o caso passa de orientação.
 
-Proibido prometer empresa segura, monitoramento 24h, suporte completo, urgência resolvida, backup/recuperação garantidos, conformidade com LGPD, equipe de agentes 24h ou resultado comercial.
+Proibido prometer empresa segura, monitoramento contínuo, humano 24h, urgência garantida, backup/recuperação garantidos, conformidade jurídica total com LGPD, equipe inventada ou resultado comercial.
 
 ## Imagens
 
@@ -65,6 +65,12 @@ Módulo interativo vanilla HTML/CSS/JS integrado à home logo após o hero, sem 
 - A PROXITI se apresenta como empresa, não como pessoa. Usar “Como a PROXITI conduz”, processo, registro e revisão responsável; nome do responsável legal fica em rodapé, privacidade, contrato e formalização quando necessário.
 - Não inventar equipe, funcionários, clientes, depoimentos ou resultados. Experiência real só entra com autorização e contexto; exemplo de relatório é HTML/CSS fictício e identificado como fictício.
 - Público inicial: imobiliárias independentes e escritórios profissionais pequenos de Curitiba, com 3 a 12 pessoas.
-- Mensal de R$ 399: 1 revisão programada + até 4 chamados assíncronos/mês, resposta substantiva até o próximo dia útil. Chamado é uma dúvida ou tarefa de organização; sem urgência, visita, remoto ou execução.
+- Essencial de R$ 399: 1 revisão programada, IA 24h para orientação e até 4 chamados/mês com triagem humana. Remoto/visita cobrados à parte pelos preços iniciais publicados e aprovados antes.
 - Qualificação curta: perfil, nome, empresa, preocupação, aceite de privacidade e WhatsApp OU e-mail. Pessoas e contexto são opcionais. WhatsApp abre conversa com resumo para confirmação do visitante, sem protocolo inventado; e-mail usa a Edge Function existente e gera protocolo.
 - Chat flutuante no mobile é só ícone, respeita safe-area e some nas zonas do Mapa Vivo e do formulário para não cobrir campo, título ou opção.
+
+## Suporte técnico — 23/12/2026
+- Suporte pelo site apenas para clientes cadastrados, na Minha PROXITI. IA 24h faz primeira leitura e orienta pequenos chamados; complexidade escala para humano conforme nível e disponibilidade.
+- Escopo: software, configuração, Wi-Fi, impressora, Windows, Linux e formatação. Hardware só em casos isolados após avaliação.
+- Preços “a partir de” publicados na home/serviços; preço final, escopo e horário aprovados antes de remoto/visita. Urgência fora do horário sob consulta a partir de R$ 299/h se houver técnico; madrugada não é garantida.
+- Privacidade operacional: consentimento, acesso mínimo, registro, sem senha/código sem necessidade; formatação só com backup confirmado/autorização registrada. Não afirmar conformidade jurídica total com LGPD.
