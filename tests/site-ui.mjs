@@ -10,12 +10,12 @@ const allHtml = [...publicPages, ...appPages, "cartao/index.html", "simulador/in
 
 for (const page of [...publicPages, ...appPages]) {
   const html = read(page);
-  assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-1"), page + " sem camada 2026");
+  assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-2"), page + " sem camada 2026");
   assert(html.includes("family=Fraunces") && html.includes("IBM+Plex+Mono"), page + " sem tipografia nova");
   assert(html.includes("/assets/icons/favicon.svg"), page + " sem logo oficial");
   assert(!html.includes("futuro.js") && !html.includes("efeitos-ia") && !html.includes("agente-demo"), page + " ainda carrega demo/efeitos antigos");
 }
-assert(read("cartao/index.html").includes('style.css?v=20261223-1'));
+assert(read("cartao/index.html").includes('style.css?v=20261223-2'));
 assert(read("assets/css/proxiti-2026.css").includes("--petrol:#123f3c"));
 assert(read("assets/css/proxiti-2026.css").includes("prefers-reduced-motion"));
 assert(read("assets/css/proxiti-2026.css").includes("[hidden]{display:none!important}"));
@@ -24,6 +24,8 @@ const home = read("index.html"), servicos = read("servicos/index.html"), duvidas
 const termos = read("termos/index.html"), privacidade = read("privacidade/index.html");
 for (const required of [
   "imobiliárias independentes e escritórios profissionais pequenos de Curitiba",
+  "3 a 12 pessoas","1 revisão programada + até 4 chamados assíncronos por mês",
+  "Como a PROXITI conduz","Exemplo fictício de relatório","Não é cliente, depoimento nem resultado real",
   "A PROXITI mapeia riscos, orienta a correção e confere evidências",
   "ninguém pede senha nem entra no seu computador",
   "Não atendemos urgência, conserto ou visita técnica",
@@ -36,7 +38,7 @@ for (const required of [
 for (const required of [
   "Qualificação curta, para não vender errado",
   "Implantação guiada: roteiro, execução sua, conferência nossa",
-  "Limite de chamados declarado na proposta antes da assinatura",
+  "1 revisão programada por mês e até 4 chamados assíncronos",
   "Formalização antes do pagamento"
 ]) assert(servicos.includes(required), "Serviços sem: " + required);
 assert(duvidas.indexOf('id="faq-formato"') < duvidas.indexOf('id="faq-ia"'));
@@ -51,6 +53,13 @@ for (const page of allHtml) {
   for (const bad of forbiddenPublic) assert(!html.includes(bad), page + " ainda promove oferta antiga: " + bad);
 }
 assert(!home.includes("/simulador/") && !servicos.includes("/simulador/"));
+for (const page of [home, servicos, duvidas, termos]) {
+  assert(!page.includes("3 a 15 pessoas") && !page.includes("Limite de chamados declarado"), "Público/mensal antigo ainda publicado");
+  assert(!page.includes("Humberto conduz") && !page.includes("Quem conduz"), "Marca personalizada em Humberto");
+}
+assert(home.includes('name="contato_preferido"') && home.includes('value="whatsapp"') && home.includes('value="email"'));
+assert(home.includes('id="sintoma" name="sintoma" maxlength="1800" placeholder=') && !home.includes('id="sintoma" name="sintoma" minlength'));
+assert(home.includes('id="equipamento" name="pessoas">') && home.includes('(opcional)'));
 assert(read("simulador/index.html").includes("url=/servicos/"));
 assert(!read("sitemap.xml").includes("/simulador/"));
 assert(!read("sitemap.xml").includes("/minha-proxiti/"));
@@ -85,11 +94,12 @@ assert(!analytics.includes("/simulador/"));
 for (const bad of ["document.cookie","localStorage","sessionStorage","userAgent","referrer"])
   assert(!analytics.includes(bad), "Analytics não pode usar " + bad);
 
-for (const file of ["01_reuniao_mapa_acesso_curitiba.jpg","02_diagnostico_digital_mesa.jpg","06_revisao_digital_mensal.jpg"])
+for (const file of ["01_reuniao_mapa_acesso_curitiba.jpg","02_diagnostico_digital_mesa.jpg"])
   assert(home.includes(`data-banana-file="${file}"`), "Home sem slot " + file);
 assert(servicos.includes('data-banana-file="03_configuracao_seguranca_contas.jpg"'));
 assert(servicos.includes('data-banana-file="04_entrega_chaves_acessos.jpg"'));
 assert(servicos.includes('data-banana-file="05_verificacao_backup_restaurado.jpg"'));
+assert(servicos.includes('data-banana-file="06_revisao_digital_mensal.jpg"'));
 for (const asset of ["assets/icons/proxiti-icons.svg","assets/illustrations/mapa-continuidade.svg","assets/illustrations/diagnostico-evidencias.svg","assets/illustrations/implantacao-guiada.svg","assets/illustrations/acompanhamento-mensal.svg","assets/og-proxiti.svg"]) {
   assert(exists(asset), asset + " ausente");
   assert(read(asset).includes("<svg"), asset + " não é SVG");
@@ -106,9 +116,9 @@ for (const asset of ["assets/photos/01-hero-continuidade.svg","assets/photos/02-
 
 for (const required of [
   'id="mapa-vivo"','data-px-map','Mapa Vivo da Continuidade','Uma pessoa saiu',
-  'Não sei quem é dono das contas','Nunca testei o backup','Ponto de atenção',
+  'Não sei quem é dono das contas','Nunca testei o backup','Acesso aberto','Dono desconhecido','Restauração não provada','Consequência prática',
   'O que a PROXITI mapeia','O que o cliente executa','Evidência de correção',
-  '/assets/css/mapa-vivo.css?v=20261223-1','/assets/js/mapa-vivo.js?v=20261223-1',
+  '/assets/css/mapa-vivo.css?v=20261223-2','/assets/js/mapa-vivo.js?v=20261223-2',
   'href="#contato" data-open-checkup>Pedir qualificação'
 ]) assert(home.includes(required), "Mapa Vivo sem: " + required);
 assert(home.indexOf('id="inicio"') < home.indexOf('id="mapa-vivo"'));

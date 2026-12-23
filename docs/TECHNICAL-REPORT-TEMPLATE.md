@@ -5,7 +5,7 @@
 - Cliente/empresa: [PREENCHER]
 - Etapa: [DIAGNÓSTICO/IMPLANTAÇÃO/ACOMPANHAMENTO]
 - Período e responsável do cliente: [PREENCHER]
-- Responsável PROXITI: Humberto Mennella Fernandes Coelho
+- Responsável pela revisão: PROXITI
 
 ## Resumo honesto
 
@@ -26,4 +26,4 @@ Conclusão só pelo que a evidência mostra. Ausência de evidência = pendente/
 
 ## Assinatura
 
-Humberto · PROXITI — [DATA]
+PROXITI — [DATA]

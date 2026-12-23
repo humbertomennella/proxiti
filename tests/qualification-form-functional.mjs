@@ -49,32 +49,51 @@ try {
   await page.waitForFunction(() => document.querySelector("#checkup-modal")?.open === true);
   assert.equal(await page.locator("#checkup-modal #pre-diagnostico-form").count(), 1);
 
+  await page.evaluate(() => {
+    window.__openedUrls = [];
+    window.open = (url) => { window.__openedUrls.push(String(url)); return {}; };
+  });
   await page.locator('input[name="segmento"][value="Escritório profissional pequeno"]').check();
   await page.fill("#solicitante-nome", "Pessoa de Teste");
   await page.fill("#empresa", "Escritório Teste");
-  await page.fill("#solicitante-email", "teste@example.com");
   await page.fill("#solicitante-telefone", "(41) 99999-0000");
-  await page.selectOption("#equipamento", { label: "6 a 12 pessoas" });
   await page.selectOption("#area", { label: "Entrada e saída de funcionários" });
-  await page.fill("#sintoma", "Quando alguém sai, não sabemos quais acessos precisam ser encerrados.");
+  assert.equal(await page.locator("#solicitante-email").isDisabled(), true, "WhatsApp escolhido dispensa e-mail");
+  assert.equal(await page.locator("#equipamento").evaluate((el) => el.required), false, "Pessoas é opcional");
+  assert.equal(await page.locator("#sintoma").evaluate((el) => el.required), false, "Contexto é opcional");
 
   await page.locator('#pre-diagnostico-form button[type="submit"]').click();
   assert.equal(calls.length, 0, "Sem aceite de privacidade não pode enviar");
+  assert.equal(await page.evaluate(() => window.__openedUrls.length), 0);
 
   await page.check('input[name="privacidade"]');
+  await page.locator('#pre-diagnostico-form button[type="submit"]').click();
+  await page.waitForFunction(() => document.querySelector("#triage-status")?.textContent.includes("nenhum protocolo foi gerado"));
+  assert.equal(calls.length, 0, "WhatsApp direto não chama a Edge Function nem inventa protocolo");
+  const opened = await page.evaluate(() => window.__openedUrls[0]);
+  assert(opened.startsWith("https://wa.me/554188235598?text="));
+  assert(decodeURIComponent(opened).includes("Principal preocupação: Entrada e saída de funcionários"));
+  assert(decodeURIComponent(opened).includes("Pessoas que usam as contas: Não informado"));
+
+  await page.locator('input[name="contato_preferido"][value="email"]').check();
+  assert.equal(await page.locator("#solicitante-telefone").isDisabled(), true, "E-mail escolhido dispensa WhatsApp");
+  await page.fill("#solicitante-email", "teste@example.com");
   await page.locator('#pre-diagnostico-form button[type="submit"]').click();
   await page.waitForFunction(() => document.querySelector("#triage-status")?.textContent.includes("chamado #99"));
   assert.equal(calls.length, 1);
   const body = calls[0];
   assert.equal(body.action, "create");
   assert.equal(body.source, "form");
+  assert.equal(body.email, "teste@example.com");
+  assert.equal(body.phone, "");
   assert.equal(body.customer_type, "Micro ou pequeno negócio");
   assert.equal(body.service_type, "Entrada e saída de funcionários");
   assert.equal(body.company_website, "");
   assert.equal(body.privacy_accepted, true);
   assert(body.subject.includes("Qualificação PROXITI: Escritório Teste"));
   assert(body.description.includes("Segmento: Escritório profissional pequeno"));
-  assert(body.description.includes("Pessoas que usam as contas: 6 a 12 pessoas"));
+  assert(body.description.includes("Pessoas que usam as contas: Não informado"));
+  assert(body.description.includes("Contexto:\nNão informado nesta etapa."));
   assert(!body.description.includes("mini-mapa"));
   const whatsapp = await page.locator("#triage-whatsapp").getAttribute("href");
   assert(whatsapp.startsWith("https://wa.me/554188235598?text="));
@@ -86,7 +105,7 @@ try {
   assert.equal(await page.locator("#contato #pre-diagnostico-form").count(), 1,
     "Fechar o modal devolve o formulário real para a seção de contato");
   assert.deepEqual(errors, []);
-  console.log("PASS: qualificação gratuita com modal, payload mockado, protocolo e WhatsApp sem criar dado real.");
+  console.log("PASS: qualificação curta — WhatsApp direto sem protocolo inventado; e-mail com payload mockado e protocolo, sem criar dado real.");
 } finally {
   await browser.close();
   await new Promise((done) => server.close(done));

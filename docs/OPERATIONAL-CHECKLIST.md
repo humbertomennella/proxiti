@@ -31,4 +31,4 @@
 
 - [ ] Revisão programada de acessos, backup, vencimentos e pendências.
 - [ ] Resposta substantiva até o próximo dia útil.
-- [ ] Limite de chamados da proposta respeitado e registrado.
+- [ ] Revisão mensal e teto de 4 chamados assíncronos respeitados e registrados.

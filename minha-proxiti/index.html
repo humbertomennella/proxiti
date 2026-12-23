@@ -19,10 +19,10 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js" defer></script>
 <script src="/assets/js/support-config.js" defer></script>
 <script src="/assets/js/minha-proxiti-theme.js?v=20261208-1" defer></script>
-<script src="/assets/js/minha-proxiti.js?v=20261223-1" defer></script>
+<script src="/assets/js/minha-proxiti.js?v=20261223-2" defer></script>
 <script src="/assets/js/minha-proxiti-navigation.js?v=20260929-2" defer></script>
 <script src="/assets/js/minha-proxiti-chat.js?v=20260929-3" defer></script>
-  <link rel="stylesheet" href="/assets/css/proxiti-2026.css?v=20261223-1">
+  <link rel="stylesheet" href="/assets/css/proxiti-2026.css?v=20261223-2">
 </head><body class="px-app">
 <a class="skip" href="#main">Ir para o conteúdo</a>
 <header class="customer-header">
@@ -166,9 +166,9 @@
 <button type="submit" class="primary">Salvar equipamento</button><button id="customer-device-clear" type="button" class="text-button">Limpar formulário</button></form></section>
 <section class="customer-card"><h2>Seus dispositivos</h2><div id="customer-device-list"></div></section></div></section>
 <section data-customer-panel="schedule" hidden aria-labelledby="customer-schedule-title"><div class="section-head"><div><span class="eyebrow">ASSÍNCRONO, EM DIAS ÚTEIS</span><h2 id="customer-schedule-title">Prazos de resposta</h2><p>Não há sessão para agendar: <strong>seu responsável executa, a PROXITI orienta e confere evidências. Ninguém pede senha nem entra no seu computador.</strong> Os prazos são assíncronos, em dias úteis e sem promessa imediata. Para urgência e conserto, procure técnico local — WhatsApp <a href="https://wa.me/554188235598" target="_blank" rel="noopener noreferrer">(41) 8823-5598</a>.</p></div></div>
-<div class="two-col"><section class="customer-card"><h2>Os prazos, por pacote</h2><p id="customer-schedule-stage" class="customer-journey-line">Sua etapa atual aparece no chamado aberto: qualificação gratuita, diagnóstico R$ 149, implantação guiada ou acompanhamento R$ 399/mês.</p><ul><li><strong>Qualificação gratuita:</strong> verifica encaixe antes de qualquer proposta.</li><li><strong>Diagnóstico (R$ 149):</strong> relatório em até 2 dias úteis após material completo; abatido da implantação se contratar em até 7 dias.</li><li><strong>Implantação guiada:</strong> 14 dias; R$ 899 até 5 pessoas ou R$ 1.499 até 12 pessoas.</li><li><strong>Acompanhamento mensal (R$ 399/mês):</strong> revisão programada e resposta substantiva até o próximo dia útil; limite de chamados na proposta.</li></ul><p class="customer-help">Quem conduz e assina o relatório final é Humberto · PROXITI. Não há plantão 24h nem urgência — para emergência, procure técnico local.</p></section>
+<div class="two-col"><section class="customer-card"><h2>Os prazos, por pacote</h2><p id="customer-schedule-stage" class="customer-journey-line">Sua etapa atual aparece no chamado aberto: qualificação gratuita, diagnóstico R$ 149, implantação guiada ou acompanhamento R$ 399/mês.</p><ul><li><strong>Qualificação gratuita:</strong> verifica encaixe antes de qualquer proposta.</li><li><strong>Diagnóstico (R$ 149):</strong> relatório em até 2 dias úteis após material completo; abatido da implantação se contratar em até 7 dias.</li><li><strong>Implantação guiada:</strong> 14 dias; R$ 899 até 5 pessoas ou R$ 1.499 até 12 pessoas.</li><li><strong>Acompanhamento mensal (R$ 399/mês):</strong> 1 revisão programada + até 4 chamados assíncronos/mês e resposta substantiva até o próximo dia útil.</li></ul><p class="customer-help">O relatório final passa por revisão responsável da PROXITI antes do envio. Não há plantão 24h nem urgência — para emergência, procure técnico local.</p></section>
 <section class="customer-card"><h2>Registros anteriores</h2><p class="customer-help">Solicitações de horário feitas no formato antigo, se houver, ficam aqui só como histórico — o formato atual é assíncrono, sem sessão.</p><div id="customer-schedule-list"></div></section></div></section>
-<section data-customer-panel="professionals" hidden aria-labelledby="customer-professionals-title"><div class="section-head"><div><span class="eyebrow">ATENDIMENTO DIRETO</span><h2 id="customer-professionals-title">Atendimento e avaliação</h2><p>Seu atendimento é direto com Humberto · PROXITI, sem intermediários. Aqui você avalia atendimentos concluídos.</p></div></div>
+<section data-customer-panel="professionals" hidden aria-labelledby="customer-professionals-title"><div class="section-head"><div><span class="eyebrow">ATENDIMENTO DIRETO</span><h2 id="customer-professionals-title">Atendimento e avaliação</h2><p>Seu atendimento é direto com a PROXITI, sem intermediários. Aqui você avalia atendimentos concluídos.</p></div></div>
 <div class="two-col"><section class="customer-card" id="customer-preference-card" hidden><h2>Preferência para um atendimento</h2><form id="customer-preference-form" class="customer-form">
 <label>Chamado<select id="customer-preference-ticket" required></select></label>
 <label>Preferência de atendimento<select id="customer-preference-partner"><option value="">Sem preferência registrada</option></select></label>
@@ -187,7 +187,7 @@
 <label>E-mail da conta<input id="customer-profile-email" readonly autocomplete="email"></label>
 <label>Telefone (opcional)<input id="customer-profile-phone" maxlength="40" autocomplete="tel"></label>
 <label>Cidade (opcional)<input id="customer-profile-city" maxlength="120" autocomplete="address-level2"></label>
-<label>Canal preferido<select id="customer-profile-channel"><option value="email">E-mail</option><option value="whatsapp">WhatsApp</option><option value="phone">Telefone</option></select><small>É por onde Humberto · PROXITI tenta falar com você primeiro. <strong>Avisos automáticos por e-mail ainda não estão ligados</strong> — acompanhe pelo portal ou pelo WhatsApp.</small></label>
+<label>Canal preferido<select id="customer-profile-channel"><option value="email">E-mail</option><option value="whatsapp">WhatsApp</option><option value="phone">Telefone</option></select><small>É por onde a PROXITI tenta falar com você primeiro. <strong>Avisos automáticos por e-mail ainda não estão ligados</strong> — acompanhe pelo portal ou pelo WhatsApp.</small></label>
 </div><button type="submit" class="primary">Salvar perfil</button></form>
 </section>
 <section class="customer-card customer-profile-security" aria-labelledby="customer-profile-security-title"><div class="customer-security-heading"><span class="customer-security-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4v5c0 5-3.2 7.8-8 9-4.8-1.2-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg></span><h2 id="customer-profile-security-title">Segurança da conta</h2></div>
@@ -202,7 +202,7 @@
 <button id="customer-export-json" class="primary" type="button">Baixar meus dados (JSON)</button>
 <button id="customer-export-csv" class="secondary" type="button">Baixar chamados e mensagens (CSV)</button>
 </div>
-<p class="customer-data-delete">Quer encerrar a conta? A exclusão não é imediata nem automática: ao solicitar, o pedido fica registrado num chamado, o Humberto confirma com você e apaga a conta e os dados em até 15 dias, salvo o que a lei obriga a guardar (por exemplo, registros de pagamento). Antes de pedir, baixe a cópia dos seus dados acima.</p>
+<p class="customer-data-delete">Quer encerrar a conta? A exclusão não é imediata nem automática: ao solicitar, o pedido fica registrado num chamado, a PROXITI confirma com você e apaga a conta e os dados em até 15 dias, salvo o que a lei obriga a guardar (por exemplo, registros de pagamento). Antes de pedir, baixe a cópia dos seus dados acima.</p>
 <div class="record-actions">
 <button id="customer-delete-request" class="secondary" type="button">Solicitar exclusão da minha conta</button>
 </div>

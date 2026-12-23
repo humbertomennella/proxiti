@@ -6,6 +6,25 @@
   const cfg = window.PROXITI_SUPPORT;
   const endpoint = cfg?.url + "/functions/v1/proxiti-support";
   const tell = (msg) => { if (status) status.textContent = msg; };
+  const emailInput = form.querySelector("#solicitante-email");
+  const phoneInput = form.querySelector("#solicitante-telefone");
+  const submitButton = form.querySelector('button[type="submit"]');
+  const preference = () => form.querySelector('input[name="contato_preferido"]:checked')?.value || "whatsapp";
+  const syncContactPreference = () => {
+    const chosen = preference();
+    form.querySelectorAll("[data-contact-field]").forEach((field) => {
+      const active = field.dataset.contactField === chosen;
+      field.hidden = !active;
+      field.querySelectorAll("input").forEach((input) => {
+        input.disabled = !active;
+        input.required = active;
+        if (!active) input.setCustomValidity("");
+      });
+    });
+    if (submitButton) submitButton.firstChild.textContent = chosen === "whatsapp" ? "Enviar pelo WhatsApp " : "Pedir qualificação gratuita ";
+  };
+  form.querySelectorAll('input[name="contato_preferido"]').forEach((radio) => radio.addEventListener("change", syncContactPreference));
+  syncContactPreference();
 
   function storage() {
     for (const getStorage of [() => window.localStorage, () => window.sessionStorage]) {
@@ -21,18 +40,55 @@
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
-    const stash = storage();
-    const data = new FormData(form);
-    const send = form.querySelector('button[type="submit"]');
-    if (!cfg?.url || !cfg?.publishableKey) {
-      tell("Sistema temporariamente indisponível. Chame no WhatsApp (41) 8823-5598.");
-      return;
+    syncContactPreference();
+    const chosenContact = preference();
+    if (chosenContact === "whatsapp" && phoneInput) {
+      const digits = phoneInput.value.replace(/\D/g, "");
+      phoneInput.setCustomValidity(digits.length >= 10 && digits.length <= 13 ? "" : "Informe um WhatsApp válido com DDD.");
     }
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const send = submitButton;
+    if (data.get("company_website")) return;
     const segmento = String(data.get("segmento") || "Outro pequeno negócio");
     const empresa = String(data.get("empresa") || "Empresa não informada").trim();
     const area = String(data.get("area") || "Continuidade digital");
     const pessoas = String(data.get("pessoas") || "Não informado");
+    const contexto = String(data.get("sintoma") || "").trim();
+    if (chosenContact === "whatsapp") {
+      const message = [
+        "Olá, PROXITI. Quero verificar se minha empresa encaixa na qualificação gratuita.",
+        "Nome: " + String(data.get("nome") || "").trim(),
+        "Empresa: " + empresa,
+        "Segmento: " + segmento,
+        "Pessoas que usam as contas: " + pessoas,
+        "Principal preocupação: " + area,
+        contexto ? "Contexto: " + contexto : "",
+        "Não estou enviando senha nem dado sensível."
+      ].filter(Boolean).join("\n");
+      const url = "https://wa.me/554188235598?text=" + encodeURIComponent(message);
+      const opened = window.open(url, "_blank", "noopener,noreferrer");
+      tell(opened
+        ? "Abrimos o WhatsApp com o resumo da qualificação. Confira e confirme o envio na conversa; nenhum protocolo foi gerado nesta etapa."
+        : "O navegador bloqueou a abertura do WhatsApp. Use o link abaixo para enviar o resumo; nenhum protocolo foi gerado nesta etapa.");
+      let whatsappLink = form.querySelector("#triage-whatsapp");
+      if (!whatsappLink) {
+        whatsappLink = document.createElement("a");
+        whatsappLink.id = "triage-whatsapp";
+        whatsappLink.className = "button button-secondary";
+        whatsappLink.target = "_blank";
+        whatsappLink.rel = "noopener noreferrer";
+        whatsappLink.textContent = "Abrir resumo no WhatsApp";
+        status.after(whatsappLink);
+      }
+      whatsappLink.href = url;
+      return;
+    }
+    const stash = storage();
+    if (!cfg?.url || !cfg?.publishableKey) {
+      tell("Sistema temporariamente indisponível. Chame no WhatsApp (41) 8823-5598.");
+      return;
+    }
     const body = {
       action: "create",
       source: "form",
@@ -50,7 +106,7 @@
         "Empresa: " + empresa + "\n" +
         "Pessoas que usam as contas: " + pessoas + "\n" +
         "Principal preocupação: " + area + "\n\n" +
-        "Contexto:\n" + String(data.get("sintoma") || "").trim(),
+        "Contexto:\n" + (contexto || "Não informado nesta etapa."),
       privacy_accepted: data.get("privacidade") === "on"
     };
     send.disabled = true;
@@ -99,6 +155,9 @@
       form.reset();
       const firstSegment = form.querySelector('input[name="segmento"]');
       if (firstSegment) firstSegment.checked = true;
+      const whatsappPreference = form.querySelector('input[name="contato_preferido"][value="whatsapp"]');
+      if (whatsappPreference) whatsappPreference.checked = true;
+      syncContactPreference();
     } catch (error) {
       tell((error.message || "Falha de conexão.") + " Se necessário, chame no WhatsApp (41) 8823-5598.");
     } finally {
