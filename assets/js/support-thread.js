@@ -79,9 +79,9 @@
     try{
       const result=await call("online"),n=Number(result.online)||0;
       el("online-status").classList.toggle("available",n>0);
-      el("online-status").textContent=n>0?"PROXITI por aqui agora · A resposta continua assíncrona, em dias úteis":
-        "Resposta assíncrona, em dias úteis, sem promessa imediata · Sua solicitação fica registrada";
-    }catch{el("online-status").textContent="Resposta assíncrona, em dias úteis · Sua solicitação será registrada";}
+      el("online-status").textContent=n>0?"PROXITI por aqui agora · Qualificação registrada; suporte técnico é no portal":
+        "Qualificação registrada · Suporte técnico 24h por IA é para cliente cadastrado no portal";
+    }catch{el("online-status").textContent="Qualificação registrada · Suporte técnico é na Minha PROXITI";}
   }
   async function refresh(){
     if(!ticketId||!token||document.hidden)return;

@@ -10,7 +10,7 @@ const allHtml = [...publicPages, ...appPages, "cartao/index.html", "simulador/in
 
 for (const page of [...publicPages, ...appPages]) {
   const html = read(page);
-  assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-2"), page + " sem camada 2026");
+  assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-3"), page + " sem camada 2026");
   assert(html.includes("family=Fraunces") && html.includes("IBM+Plex+Mono"), page + " sem tipografia nova");
   assert(html.includes("/assets/icons/favicon.svg"), page + " sem logo oficial");
   assert(!html.includes("futuro.js") && !html.includes("efeitos-ia") && !html.includes("agente-demo"), page + " ainda carrega demo/efeitos antigos");
@@ -24,11 +24,11 @@ const home = read("index.html"), servicos = read("servicos/index.html"), duvidas
 const termos = read("termos/index.html"), privacidade = read("privacidade/index.html");
 for (const required of [
   "imobiliárias independentes e escritórios profissionais pequenos de Curitiba",
-  "3 a 12 pessoas","1 revisão programada + até 4 chamados assíncronos por mês",
+  "3 a 12 pessoas","1 revisão programada + até 4 chamados por mês com triagem humana",
   "Como a PROXITI conduz","Exemplo fictício de relatório","Não é cliente, depoimento nem resultado real",
   "A PROXITI mapeia riscos, orienta a correção e confere evidências",
-  "ninguém pede senha nem entra no seu computador",
-  "Não atendemos urgência, conserto ou visita técnica",
+  "IA orienta chamados simples 24h","atendimento humano assume e pode executar por sessão remota ou visita aprovada",
+  "a partir de R$ 129","a partir de R$ 179","a partir de R$ 199","a partir de R$ 249","R$ 149/h","a partir de R$ 299/h",
   "R$ 149","R$ 899","R$ 1.499","R$ 399",
   "2 implantações por mês e 5 clientes mensais",
   "Relatório em até 2 dias úteis após material completo",
@@ -38,16 +38,16 @@ for (const required of [
 for (const required of [
   "Qualificação curta, para não vender errado",
   "Implantação guiada: roteiro, execução sua, conferência nossa",
-  "1 revisão programada por mês e até 4 chamados assíncronos",
+  "1 revisão programada por mês, IA 24h para pequenos chamados e até 4 chamados por mês com triagem humana",
   "Formalização antes do pagamento"
 ]) assert(servicos.includes(required), "Serviços sem: " + required);
 assert(duvidas.indexOf('id="faq-formato"') < duvidas.indexOf('id="faq-ia"'));
 for (const required of ["R$ 149","R$ 899","R$ 1.499","R$ 399/mês","fila de espera declarada"])
   assert(termos.includes(required), "Termos sem: " + required);
 assert(privacidade.includes("contador próprio e agregado"));
-assert(privacidade.includes("Não há equipe de agentes 24 horas"));
+assert(privacidade.includes("assistente automático faz primeira leitura")); assert(privacidade.includes("acesso mínimo"));
 
-const forbiddenPublic = ["Casa Organizada","Raio-X Digital","R$ 249","R$ 99","mini-mapa","triagem gratuita assíncrona","Clínica Sorriso","demonstração do piloto","88235-5598"];
+const forbiddenPublic = ["Casa Organizada","Raio-X Digital","R$ 99","mini-mapa","triagem gratuita assíncrona","Clínica Sorriso","demonstração do piloto","88235-5598"];
 for (const page of allHtml) {
   const html = read(page);
   for (const bad of forbiddenPublic) assert(!html.includes(bad), page + " ainda promove oferta antiga: " + bad);
@@ -148,4 +148,4 @@ for (const page of publicPages) {
   assert(html.includes('rel="canonical"'), page + " sem canonical");
   assert(html.includes("assets/photos/07-og-proxiti.svg"), page + " sem OG Banana");
 }
-console.log("PASS: PROXITI Continuidade 2026 — oferta, limites, formulário, chat, portal, analytics e slots Banana.");
+console.log("PASS: PROXITI Continuidade + Suporte 2026 — oferta, preços, limites, formulário, chat, portal, analytics e slots Banana.");

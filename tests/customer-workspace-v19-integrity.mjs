@@ -149,7 +149,7 @@ assert(chat.includes('class="support-start-composer-row"')&&
 assert(chat.includes('class="reply-composer-row"')&&
  chat.includes('id="reply-submit" class="support-primary reply-send"')&&
  chat.includes('support-composer.css?v=20261223-2')&&
- chat.includes('support-thread.js?v=20261223-2')&&
+ chat.includes('support-thread.js?v=20261223-3')&&
  composerCss.includes('#customer-reply .reply-composer-row #reply-submit')&&
  chatJs.includes('replyField.addEventListener("keydown"')&&
  chatJs.includes('event.shiftKey')&&chatJs.includes('sendingReply=true'),
@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261223-2')&&
+ html.includes('minha-proxiti.js?v=20261223-3')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -258,7 +258,7 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
 assert(html.includes('minha-proxiti-v5.css?v=20261222-4')&&
  html.includes('minha-proxiti-theme.js?v=20261208-1')&&
  html.includes('family=Fraunces')&&
- html.includes('/assets/css/proxiti-2026.css?v=20261223-2')&&
+ html.includes('/assets/css/proxiti-2026.css?v=20261223-3')&&
  !html.includes('conforto.css'),
  "O portal precisa carregar a identidade Continuidade 2026 por último, sem a camada antiga de conforto");
 const illustration=read("assets/illustrations/customer-portal-access.svg");
@@ -281,14 +281,13 @@ assert(theme.includes("proxiti-theme-v5")&&
  "O tema claro precisa ser o padrão novo e acompanhar a preferência do site na mesma chave");
 console.log("PASS: Minha PROXITI V19, login separado, seis páginas, chat sem login e rotas protegidas.");
 
-/* Oferta redesenhada (2026-12-21): sem sessão para agendar e sem
-   modalidade para escolher. O painel "schedule" virou prazos de resposta
-   assíncronos; o histórico antigo continua listado, sem modalidade. */
+/* Suporte aprovado (2026-12-23): sem formulário genérico de agendamento
+   nem modalidade solta; remoto/visita são confirmados no chamado. */
 assert(html.includes("Prazos de resposta")&&
- html.includes("Não há sessão para agendar")&&
+ html.includes("sessão remota e visita só com escopo, preço e horário aprovados antes")&&
  html.includes("relatório em até 2 dias úteis após material completo")&&
  html.includes("implantação guiada de 14 dias")&&
- html.includes("resposta substantiva até o próximo dia útil")&&
+ html.includes("IA 24h para orientação e até 4 chamados/mês com triagem humana")&&
  html.includes('id="customer-schedule-list"')&&
  !html.includes('id="customer-schedule-form"')&&
  !html.includes("Modalidade")&&
@@ -297,11 +296,11 @@ assert(html.includes("Prazos de resposta")&&
  !js.includes("customer-request-modality")&&
  js.includes('modality:"remote"')&&
  js.includes("Registro do formato antigo"),
- "Portal precisa declarar prazos assíncronos, sem agendamento de sessão nem modalidade");
+ "Portal precisa declarar suporte com IA/escalonamento, sem formulário genérico de agendamento");
 assert(home.includes("Relatório em até 2 dias úteis após material completo")&&
- chat.includes("PRAZOS E LIMITES")&&chat.includes("próximo dia útil")&&
+ chat.includes("PRAZOS E LIMITES")&&chat.includes("IA 24h não é humano 24h")&&
  !home.includes("manhãs das 8h às 12h")&&!chat.includes("manhãs das 8h às 12h"),
- "Prazos assíncronos também fora do portal (home e atendimento), sem janela de agendamento");
+ "Limites de suporte também fora do portal, sem promessa de humano 24h");
 
 /* Etapa 3 — aceite de privacidade gravado + confirmação de e-mail:
    cadastro envia timestamp/versão (com fallback sem os campos novos se o
@@ -502,7 +501,7 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    altura do painel e o conteúdo inteiro fica visível. */
 {
  const conforto=read("assets/css/proxiti-2026.css");
- assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-2"),
+ assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-3"),
   "Portal precisa carregar a camada Continuidade 2026");
  for(const required of [
    "#customer-auth .auth-panel{",
@@ -536,7 +535,7 @@ assert(js.includes("function ticketState(t)")&&
  "Previsão com data em dias úteis, inclusive atraso declarado");
 assert(js.includes('raiox:{id:"raiox",label:"Diagnóstico de continuidade",price:"R$ 149"')&&
  js.includes('implantacao:{id:"implantacao",label:"Implantação guiada",price:"R$ 899 ou R$ 1.499"')&&
- js.includes('acompanhamento:{id:"acompanhamento",label:"Acompanhamento mensal",price:"R$ 399/mês"')&&
+ js.includes('acompanhamento:{id:"acompanhamento",label:"Essencial mensal",price:"R$ 399/mês"')&&
  js.includes('triagem:{id:"triagem",label:"Qualificação gratuita",price:"sem custo"')&&
  html.includes('id="customer-next-journey"')&&
  html.includes('id="customer-schedule-stage"')&&
@@ -555,9 +554,9 @@ assert(js.includes("O que falta para as informações ficarem completas:")&&
 assert(js.includes('id="customer-request-type"')&&
  js.includes('id="customer-request-forecast"')&&
  js.includes("Previsão antes de enviar: ")&&
- js.includes('duvida:{label:"Dúvida"')&&
+ js.includes('duvida:{label:"Suporte técnico"')&&
  js.includes('"Tipo: "+type.label'),
- "Novo chamado com tipo e previsão em dias úteis antes de enviar");
+ "Novo chamado com tipo e previsão de suporte antes de enviar");
 assert(html.indexOf('id="customer-device-category"')<
  html.indexOf('id="customer-device-label"')&&
  html.indexOf('id="customer-device-label"')<

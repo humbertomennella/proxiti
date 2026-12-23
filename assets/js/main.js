@@ -64,7 +64,7 @@
   window.addEventListener("resize", () => { if (window.innerWidth > 1080) closeMenu(); });
 
   const floatingChat = document.querySelector(".floating-chat");
-  const chatQuietZones = ["#mapa-vivo", "#contato"]
+  const chatQuietZones = ["#mapa-vivo", "#suporte-tecnico", "#contato"]
     .map((selector) => document.querySelector(selector))
     .filter(Boolean);
   let chatQuiet = false;
@@ -85,7 +85,7 @@
     chatQuietZones.forEach((zone) => quietObserver.observe(zone));
   }
   document.addEventListener("focusin", (event) => {
-    if (event.target.closest?.("#mapa-vivo, #contato, #checkup-modal")) {
+    if (event.target.closest?.("#mapa-vivo, #suporte-tecnico, #contato, #checkup-modal")) {
       chatQuiet = true;
       updateHeader();
     }

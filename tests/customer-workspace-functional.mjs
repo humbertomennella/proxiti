@@ -581,17 +581,17 @@ try{
  await page.click('[data-customer-view="home"]');
  await page.click('[data-customer-shortcut="schedule"]');
  assert.equal(await page.locator('[data-customer-panel="schedule"]').isVisible(),true);
- /* Oferta redesenhada: sem formulário de agendamento nem modalidade;
-    o painel declara os prazos assíncronos em dias úteis. */
+ /* Suporte aprovado: sem formulário genérico de agendamento/modalidade;
+    remoto/visita são confirmados no chamado com preço aprovado. */
  assert.equal(await page.locator("#customer-schedule-form").count(),0,
   "Não pode existir formulário de agendamento de sessão");
  assert.equal(await page.locator("#customer-schedule-modality").count(),0,
   "Não pode existir escolha de modalidade");
  const prazos=await page.textContent('[data-customer-panel="schedule"]');
- assert(prazos.includes("Prazos de resposta")&&prazos.includes("Não há sessão para agendar")&&
+ assert(prazos.includes("Prazos de resposta")&&prazos.includes("sessão remota e visita só com escopo, preço e horário aprovados antes")&&
   prazos.includes("relatório em até 2 dias úteis após material completo")&&
-  prazos.includes("próximo dia útil"),
-  "Painel precisa declarar os prazos assíncronos");
+  prazos.includes("IA faz a primeira leitura e orienta o simples 24h"),
+  "Painel precisa declarar IA 24h e escalonamento humano");
  await page.click('[data-customer-view="professionals"]');
  await page.selectOption("#customer-preference-ticket","55555555-5555-4555-8555-555555555555");
  await page.selectOption("#customer-preference-partner","11111111-1111-4111-8111-111111111111");

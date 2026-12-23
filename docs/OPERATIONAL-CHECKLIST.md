@@ -4,7 +4,7 @@
 
 - [ ] Segmento e tamanho dentro do foco ou exceção consciente registrada.
 - [ ] Responsável nomeado do cliente identificado.
-- [ ] Urgência/conserto/visita/remoto/fiscal desqualificados.
+- [ ] Suporte cadastrado: IA orienta o simples; humano, remoto e visita só com escopo/preço/horário aprovados. Fiscal e urgência garantida fora.
 - [ ] Nenhuma senha, código ou dado sensível solicitado.
 
 ## Antes de cobrar/coletar evidência
@@ -30,5 +30,5 @@
 ## Acompanhamento
 
 - [ ] Revisão programada de acessos, backup, vencimentos e pendências.
-- [ ] Resposta substantiva até o próximo dia útil.
-- [ ] Revisão mensal e teto de 4 chamados assíncronos respeitados e registrados.
+- [ ] Prazo humano conforme nível do chamado e disponibilidade técnica.
+- [ ] Revisão mensal e teto de 4 chamados com triagem humana respeitados e registrados; remoto/visita cobrados à parte.

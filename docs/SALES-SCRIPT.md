@@ -2,7 +2,7 @@
 
 ## Abertura
 
-“Olá, aqui é a PROXITI. Trabalhamos com continuidade digital para imobiliárias e escritórios pequenos de Curitiba: acessos, backup, entrada e saída de pessoas e vencimentos. A gente mapeia riscos, orienta a correção e confere evidências; um responsável da sua empresa executa. Ninguém pede senha nem entra no computador. Posso verificar se encaixa?”
+“Olá, aqui é a PROXITI. Trabalhamos com continuidade digital para imobiliárias e escritórios pequenos de Curitiba: acessos, backup, entrada e saída de pessoas e vencimentos. A gente mapeia riscos, orienta a correção e confere evidências. Para cliente cadastrado, a IA orienta chamados simples 24h e o humano assume remoto, visita ou conserto quando necessário. Posso verificar se encaixa?”
 
 ## Perguntas
 
@@ -11,11 +11,11 @@
 3. Quando alguém sai, vocês sabem quais acessos encerrar?
 4. O backup já foi testado com restauração? Quem sabe onde ele fica?
 5. Domínio, sistemas e assinaturas têm dono e calendário de vencimento?
-6. O problema é urgência/conserto ou organização de continuidade?
+6. O problema é continuidade, suporte técnico ou os dois?
 
 ## Desqualificar sem rodeio
 
-Urgência, conserto, visita, sessão remota, rede física e fiscal estão fora. Não prometer segurança, LGPD, backup garantido ou resultado comercial.
+Suporte é para cliente cadastrado; visita só Curitiba/região; urgência não é garantida. Não prometer segurança, conformidade jurídica total com LGPD, backup garantido ou resultado comercial.
 
 ## Próximo passo
 

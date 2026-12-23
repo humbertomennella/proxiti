@@ -13,7 +13,7 @@
 
 - [ ] Diagnóstico — R$ 149; relatório em até 2 dias úteis após material completo.
 - [ ] Implantação guiada de 14 dias — R$ 899 até 5 pessoas / R$ 1.499 até 12 pessoas.
-- [ ] Acompanhamento mensal — R$ 399/mês; 1 revisão programada + até 4 chamados assíncronos/mês; resposta substantiva até o próximo dia útil.
+- [ ] Essencial mensal — R$ 399/mês; 1 revisão programada, IA 24h para orientação e até 4 chamados/mês com triagem humana. Remoto/visita à parte pelos preços iniciais publicados.
 
 ## Entregáveis e evidências
 
@@ -23,7 +23,7 @@
 
 ## Limites
 
-Sem urgência, conserto, visita, sessão remota, monitoramento contínuo, senha ou acesso às contas pela PROXITI. Sem garantia de empresa segura, backup/recuperação, conformidade com LGPD ou resultado comercial. Se o cliente não executar as tarefas, a implantação pausa por escrito.
+Sem humano 24h, urgência garantida, monitoramento contínuo ou suporte ilimitado. Remoto/visita só com consentimento, acesso mínimo, registro e preço/horário aprovados. Sem garantia de empresa segura, backup/recuperação, conformidade jurídica total com LGPD ou resultado comercial. Se o cliente não executar as tarefas, a implantação pausa por escrito.
 
 ## Formalização e pagamento
 
