@@ -50,12 +50,12 @@ Fotos Banana previstas em `ASSETS.md`. Enquanto não chegam, usar apenas SVG ori
 - `prefers-reduced-motion` desliga movimento não essencial.
 - Conteúdo essencial nunca só em imagem.
 
-## Módulo-assinatura futuro: Mapa Vivo da Continuidade
+## Módulo-assinatura: Mapa Vivo da Continuidade
 
-Espaço reservado para um módulo interativo vanilla HTML/CSS/JS, sem framework e sem colisão com o site atual:
+Módulo interativo vanilla HTML/CSS/JS integrado à home logo após o hero, sem framework e sem colisão com o site atual. A base conceitual veio do Claude gratuito e foi auditada/corrigida antes da publicação:
 
 - Prefixo obrigatório de classes, ids e variáveis locais: `px-map-`.
-- Ponto de integração previsto: seção própria logo após o hero da home, sem substituir formulário, chat ou conteúdo essencial.
+- Ponto de integração: seção própria logo após o hero da home, sem substituir formulário, chat ou conteúdo essencial. Arquivos: `assets/css/mapa-vivo.css` e `assets/js/mapa-vivo.js`.
 - Deve consumir a paleta e a tipografia acima, funcionar desde 320 px, ter alternativa estática legível sem JS e respeitar `prefers-reduced-motion`.
 - Nenhum dado real, senha, métrica inventada ou promessa proibida. Interação apenas demonstrativa/educativa.
-- Código externo, se Humberto trouxer de outra IA, só entra depois de auditoria de segurança, acessibilidade, desempenho e copy; nunca publicar código de terceiro sem revisão.
+- Código externo só entra depois de auditoria de segurança, acessibilidade, desempenho e copy; nunca publicar código de terceiro sem revisão.

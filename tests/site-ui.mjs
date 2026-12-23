@@ -104,7 +104,27 @@ for (const asset of ["assets/photos/01-hero-continuidade.svg","assets/photos/02-
   assert(svg.length < 320000, asset + " pesado demais: " + svg.length);
 }
 
-for (const name of ["main.js","chat-widget.js","site-requests.js","checkup-modal.js","analytics.js"])
+for (const required of [
+  'id="mapa-vivo"','data-px-map','Mapa Vivo da Continuidade','Uma pessoa saiu',
+  'Não sei quem é dono das contas','Nunca testei o backup','Ponto de atenção',
+  'O que a PROXITI mapeia','O que o cliente executa','Evidência de correção',
+  '/assets/css/mapa-vivo.css?v=20261223-1','/assets/js/mapa-vivo.js?v=20261223-1',
+  'href="#contato" data-open-checkup>Pedir qualificação'
+]) assert(home.includes(required), "Mapa Vivo sem: " + required);
+assert(home.indexOf('id="inicio"') < home.indexOf('id="mapa-vivo"'));
+assert(home.indexOf('id="mapa-vivo"') < home.indexOf('id="para-quem"'));
+assert((home.match(/class="px-map-scenario"/g) || []).length === 3);
+assert((home.match(/class="px-map-node /g) || []).length === 18);
+const mapaCss = read("assets/css/mapa-vivo.css"), mapaJs = read("assets/js/mapa-vivo.js");
+for (const bad of ["body:has","html:has","scroll-behavior",".px-map-page"])
+  assert(!mapaCss.includes(bad), "Mapa Vivo CSS global proibido: " + bad);
+for (const bad of ["fetch(","XMLHttpRequest","eval(","innerHTML","localStorage","sessionStorage","document.cookie"])
+  assert(!mapaJs.includes(bad), "Mapa Vivo JS proibido: " + bad);
+assert(mapaCss.includes("prefers-reduced-motion") && mapaCss.includes("forced-colors"));
+assert(mapaJs.includes("aria-current") && mapaJs.includes("hashchange") && mapaJs.includes("role=\"status\"") === false);
+assert(home.includes('role="status" aria-live="polite"'));
+
+for (const name of ["main.js","mapa-vivo.js","chat-widget.js","site-requests.js","checkup-modal.js","analytics.js"])
   new Script(read("assets/js/" + name), { filename: name });
 assert(read("assets/js/main.js").includes('localStorage.getItem("proxiti-theme-v5")'));
 assert(!read("assets/js/main.js").includes("data-carousel"));
