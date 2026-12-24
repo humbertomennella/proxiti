@@ -65,7 +65,7 @@ Módulo interativo vanilla HTML/CSS/JS integrado à home logo após o hero, sem 
 - A PROXITI se apresenta como empresa, não como pessoa. Usar “Como a PROXITI conduz”, processo, registro e revisão responsável; nome do responsável legal fica em rodapé, privacidade, contrato e formalização quando necessário.
 - Não inventar equipe, funcionários, clientes, depoimentos ou resultados. Experiência real só entra com autorização e contexto; exemplo de relatório é HTML/CSS fictício e identificado como fictício.
 - Público inicial: imobiliárias independentes e escritórios profissionais pequenos de Curitiba, com 3 a 12 pessoas.
-- Essencial de R$ 399/mês, sem fidelidade: 1 revisão programada, IA de apoio, até 4 atendimentos humanos/mês e até 4 sessões remotas simples de até 30 min incluídas, não acumulativas, com primeira resposta humana em até 4 horas úteis. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente. Visita e remoto além do incluído ou mais complexo à parte, com exemplo de custo total publicado.
+- Essencial de R$ 399/mês, sem fidelidade: 1 revisão programada, IA de apoio, até 4 atendimentos humanos/mês; quando um exige remoto simples, usa uma das até 4 sessões de até 30 min incluídas, não acumulativas, com primeira resposta humana em até 4 horas úteis. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente. Visita e remoto além do incluído ou mais complexo à parte, com exemplo de custo total publicado.
 - Qualificação curta: nome, empresa, preocupação, e-mail para registro/protocolo e aceite de privacidade; WhatsApp só quando for o canal de resposta. Perfil, tamanho e contexto ficam recolhidos como opcionais. O pedido usa a Edge Function existente e gera protocolo real.
 - Chat flutuante no mobile é só ícone, respeita safe-area e some nas zonas do Mapa Vivo e do formulário para não cobrir campo, título ou opção.
 
@@ -95,3 +95,10 @@ Módulo interativo vanilla HTML/CSS/JS integrado à home logo após o hero, sem 
 - Três caminhos: quem não sabe o tamanho do problema começa pelo diagnóstico; organização é implantação após diagnóstico/proposta; suporte/conserto é atendimento técnico.
 - Amostra do diagnóstico inclui tempo/custo provável, ferramentas/licenças e item não verificado, sempre identificada como fictícia.
 - Responsável técnico: Segurança da Informação pela Bradesco; bootcamp de Cibersegurança DIO/Santander em andamento. Não afirmar ADS concluído, anos de experiência ou clientes inexistentes.
+
+## Lote completo — 23/12/2026
+- Três caminhos com preço e próximo passo: diagnóstico R$ 149; implantação R$ 899/R$ 1.499 após diagnóstico/proposta; suporte avulso com remoto a partir de R$ 129 e visita em Curitiba a partir de R$ 199.
+- Diagnóstico abatido em até 15 dias. Implantação: relógio de 14 dias após proposta aceita, agenda e acessos mínimos; pausa por aprovação atrasada registrada com novo prazo.
+- Essencial: até 4 atendimentos humanos/mês; quando um exige remoto simples, usa uma das até 4 sessões incluídas. Resposta humana em até 4 horas úteis; descumprimento pela PROXITI gera 1 remoto simples adicional no ciclo. Sábado/noite/feriado sem plantão garantido, com solicitação registrável e execução só após disponibilidade, horário e teto confirmados.
+- Mapa Vivo ordena todos os sintomas em “Resolver agora” ou “Reduzir risco”, sem coleta. Amostra do diagnóstico tem leitura resumida, detalhe expansível e pilha mensal provável como estimativa a cotar.
+- Formulário sem perfil pré-marcado e com erro inline por campo. FAQ independente, âncoras abaixo do header, no-JS visível e ícone araucária/mapa reforçado para tamanhos pequenos.

@@ -258,7 +258,7 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
 assert(html.includes('minha-proxiti-v5.css?v=20261222-4')&&
  html.includes('minha-proxiti-theme.js?v=20261208-1')&&
  html.includes('family=Fraunces')&&
- html.includes('/assets/css/proxiti-2026.css?v=20261223-5')&&
+ html.includes('/assets/css/proxiti-2026.css?v=20261223-6')&&
  !html.includes('conforto.css'),
  "O portal precisa carregar a identidade Continuidade 2026 por último, sem a camada antiga de conforto");
 const illustration=read("assets/illustrations/customer-portal-access.svg");
@@ -275,7 +275,7 @@ assert(home.includes('/assets/icons/favicon.svg')&&html.includes('/assets/icons/
  "O site, a Minha PROXITI e o atendimento devem compartilhar o logotipo oficial");
 assert(theme.includes("proxiti-theme-v5")&&
  html.includes('localStorage.getItem("proxiti-theme-v5")')&&
- html.includes('<html lang="pt-BR" data-theme="light">')&&
+ html.includes('<html lang="pt-BR" class="no-js" data-theme="light">')&&
  !html.includes('localStorage.getItem("proxiti-theme-v3")')&&
  redesign.includes('html[data-theme="dark"]'),
  "O tema claro precisa ser o padrão novo e acompanhar a preferência do site na mesma chave");
@@ -501,7 +501,7 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    altura do painel e o conteúdo inteiro fica visível. */
 {
  const conforto=read("assets/css/proxiti-2026.css");
- assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-5"),
+ assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-6"),
   "Portal precisa carregar a camada Continuidade 2026");
  for(const required of [
    "#customer-auth .auth-panel{",

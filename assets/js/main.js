@@ -111,7 +111,9 @@
       const target = id && document.getElementById(id);
       if (!target) return;
       event.preventDefault();
-      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      const headerHeight = header?.getBoundingClientRect().height || 0;
+      const top = window.scrollY + target.getBoundingClientRect().top - headerHeight - 18;
+      window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? "auto" : "smooth" });
       history.replaceState(null, "", `#${id}`);
     });
   });
@@ -129,14 +131,15 @@
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
   }
 
-  document.querySelectorAll(".faq-item").forEach((item) => {
-    item.addEventListener("toggle", () => {
-      if (!item.open) return;
-      document.querySelectorAll(".faq-item[open]").forEach((other) => {
-        if (other !== item) other.open = false;
-      });
-    });
-  });
+  // FAQ: cada resposta abre e fecha de forma independente e previsível.
 
+  const initialHashTarget = window.location.hash && document.getElementById(window.location.hash.slice(1));
+  if (initialHashTarget) {
+    window.requestAnimationFrame(() => {
+      const headerHeight = header?.getBoundingClientRect().height || 0;
+      const top = window.scrollY + initialHashTarget.getBoundingClientRect().top - headerHeight - 18;
+      window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+    });
+  }
   if (year) year.textContent = new Date().getFullYear();
 })();

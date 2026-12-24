@@ -13,7 +13,7 @@
 
 - [ ] Diagnóstico — R$ 149; relatório em até 2 dias úteis após material completo.
 - [ ] Implantação assistida de 14 dias — R$ 899 até 5 pessoas / R$ 1.499 até 12 pessoas.
-- [ ] Essencial mensal — R$ 399/mês, sem fidelidade; 1 revisão programada, IA de apoio, até 4 atendimentos humanos/mês e até 4 sessões remotas simples de até 30 min incluídas, não acumulativas, com primeira resposta humana em até 4 horas úteis. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo condição escrita diferente. Visita e remoto além do incluído ou mais complexo à parte, com teto aprovado antes.
+- [ ] Essencial mensal — R$ 399/mês, sem fidelidade; 1 revisão programada, IA de apoio, até 4 atendimentos humanos/mês; quando um exige remoto simples, usa uma das até 4 sessões de até 30 min incluídas, não acumulativas, com primeira resposta humana em até 4 horas úteis. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo condição escrita diferente. Visita e remoto além do incluído ou mais complexo à parte, com teto aprovado antes.
 
 ## Entregáveis e evidências
 

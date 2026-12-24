@@ -231,3 +231,24 @@ html[data-theme="dark"] .px-map-cta{color:#24130c}
 @media(max-width:900px){.px-map-symptoms{grid-template-columns:1fr}}
 @media(max-width:560px){.px-map-symptoms fieldset,.px-map-result{padding:19px}.px-map-symptom-grid{grid-template-columns:1fr}.px-map-symptom-grid label{min-height:0}}
 @media(prefers-reduced-motion:reduce){.px-map-symptom-grid label{transition:none}}
+
+/* Ordenação explícita e resumo completo */
+.px-map-mode{border:0;padding:0;margin:0 0 18px}
+.px-map-mode legend{margin-bottom:10px;color:var(--ink);font-weight:760}
+.px-map-mode-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.px-map-mode-options label{display:flex;gap:12px;align-items:flex-start;min-height:64px;padding:15px 17px;border:1px solid var(--line-strong);border-radius:18px 18px 18px 6px;background:var(--px-map-panel);cursor:pointer}
+.px-map-mode-options label:has(input:checked){border-color:var(--petrol-2);background:var(--petrol-soft);box-shadow:inset 0 0 0 1px var(--petrol-2)}
+.px-map-mode-options input{width:21px;height:21px;margin-top:2px;flex:none;accent-color:#174f4a}
+.px-map-mode-options span{display:grid;gap:2px}.px-map-mode-options strong{color:var(--ink)}.px-map-mode-options small{color:var(--muted);line-height:1.4}
+.px-map-result-list{display:grid;gap:9px;margin:16px 0;padding-left:1.25rem;color:var(--text);line-height:1.5}
+.px-map-result-list strong{color:var(--ink)}
+.px-map-result-note{margin:12px 0 0;color:var(--muted);font-size:.94rem;line-height:1.5}
+.px-map-symptom-grid label{min-height:64px}
+@media(max-width:700px){.px-map-mode-options{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.px-map-mode-options label{transition:none}}
+.px-map-symptoms{grid-template-areas:"mode mode" "symptoms result";align-items:start}
+.px-map-mode{grid-area:mode;padding:0!important;border:0!important;background:transparent!important}
+.px-map-symptoms>fieldset:not(.px-map-mode){grid-area:symptoms}
+.px-map-result{grid-area:result;align-content:start}
+.px-map-result-list{color:#e7eadf}.px-map-result-list strong{color:#fffaf0}.px-map-result-note{color:#cbd8cf}
+@media(max-width:900px){.px-map-symptoms{grid-template-areas:"mode" "symptoms" "result"}}

@@ -19,4 +19,4 @@ Suporte é para cliente cadastrado; visita só Curitiba/região; urgência não 
 
 ## Próximo passo
 
-Se encaixar: diagnóstico de R$ 149, relatório em até 2 dias úteis após material completo, abatido da implantação contratada em até 7 dias. Contratação e pagamento só depois de formalização, proposta e contrato.
+Se encaixar: diagnóstico de R$ 149, relatório em até 2 dias úteis após material completo, abatido da implantação contratada em até 15 dias. Contratação e pagamento só depois de formalização, proposta e contrato.

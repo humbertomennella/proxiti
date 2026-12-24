@@ -46,3 +46,4 @@ body.flat .face:not([inert]){position:relative;min-height:480px;gap:16px}body.fl
 @media(max-width:760px){header,main,footer{width:calc(100% - 28px)}.intro{padding-top:44px;text-align:left}.card{aspect-ratio:.78}.face{padding:24px}.front-copy h2,.back h2{font-size:2.15rem}.steps p{font-size:.88rem}.info-grid,.contact{grid-template-columns:1fr}.contact .text-link{display:block;margin:16px 0 0}.quiet{padding-inline:13px}}
 @media(max-width:420px){.wordmark{font-size:1.22rem}.edition{display:none}.card{aspect-ratio:.72}.front-copy p{font-size:.94rem}.promise{font-size:1.12rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+a{min-height:44px}
