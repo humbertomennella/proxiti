@@ -13,7 +13,7 @@
 
 - [ ] Diagnóstico — R$ 149; relatório em até 2 dias úteis após material completo.
 - [ ] Implantação assistida de 14 dias — R$ 899 até 5 pessoas / R$ 1.499 até 12 pessoas.
-- [ ] Essencial mensal — R$ 399/mês, sem fidelidade; revisão mensal de 45–60 minutos em janela fixa, relatório de 1 página em até 2 dias úteis, IA de apoio, até 4 atendimentos humanos/mês; quando um exige remoto simples, usa uma das até 4 sessões de até 30 min incluídas, não acumulativas, com primeira resposta humana em até 4 horas úteis. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo condição escrita diferente. Visita e remoto além do incluído ou mais complexo à parte, com teto aprovado antes.
+- [ ] Essencial mensal — R$ 399/mês, sem fidelidade; revisão mensal de 45–60 minutos em janela fixa, relatório de 1 página em até 2 dias úteis, IA de apoio, 4 créditos mensais de atendimento remoto simples de até 30 min, não acumulativos, com atendimento 24h todos os dias e confirmação humana pelo nível do caso. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo condição escrita diferente. Visita e remoto além dos créditos ou mais complexo à parte, com teto aprovado antes.
 
 ## Entregáveis e evidências
 
@@ -23,7 +23,7 @@
 
 ## Limites
 
-Sem humano 24h, urgência garantida, monitoramento contínuo ou suporte ilimitado. Remoto/visita só com consentimento, acesso mínimo, registro e preço/horário aprovados. Sem garantia de empresa segura, backup/recuperação, conformidade jurídica total com LGPD ou resultado comercial. Implantação: 14 dias corridos após contrato, responsável, agenda, lista inicial, titulares, acessos mínimos sem entrega de senha e janela do teste de backup. Atraso essencial do cliente acima de 1 dia útil pausa o relógio com registro e novo prazo.
+Atendimento 24h todos os dias com confirmação pelo nível do caso; sem humano instantâneo garantido, resolução garantida, monitoramento contínuo ou suporte ilimitado. Remoto/visita só com consentimento, acesso mínimo, registro e preço/horário aprovados. Sem garantia de empresa segura, backup/recuperação, conformidade jurídica total com LGPD ou resultado comercial. Implantação: 14 dias corridos após contrato, responsável, agenda, lista inicial, titulares, acessos mínimos sem entrega de senha e janela do teste de backup. Atraso essencial do cliente acima de 1 dia útil pausa o relógio com registro e novo prazo.
 
 ## Formalização e pagamento
 

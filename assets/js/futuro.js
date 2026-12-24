@@ -333,7 +333,7 @@
       chaves: ['horario', 'horário', 'funciona', 'abre', 'fecha', 'aberto', 'atendimento'],
       resposta: 'O atendimento é assíncrono, em dias úteis e sem promessa imediata: mini-mapa da ' +
         'triagem em até 2 dias úteis e, no acompanhamento mensal, resposta até o próximo dia útil. ' +
-        'Não há plantão nem urgência. WhatsApp: (41) 8823-5598.'
+        'Atendimento 24h, todos os dias, com confirmação humana pelo nível do caso. WhatsApp: (41) 8823-5598.'
     },
     {
       chaves: ['quem', 'proxiti', 'empresa', 'voce', 'você', 'sobre'],

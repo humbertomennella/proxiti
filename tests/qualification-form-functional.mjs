@@ -57,18 +57,28 @@ try {
   await page.uncheck('input[name="px-symptom"][value="canal-pessoal"]');
   await page.uncheck('input[name="px-symptom"][value="backup"]');
   assert.equal(await page.locator("#sintoma").inputValue(), "", "Desmarcar limpa só o contexto gerado pelo Mapa");
+  await page.check('input[name="px-symptom"][value="canal-pessoal"]');
+  await page.check('input[name="px-symptom"][value="backup"]');
+  assert.equal(await page.locator("#map-context-summary").isVisible(), true, "Prioridades ficam visíveis no formulário");
+  assert((await page.locator("#map-context-list").textContent()).includes("Canal da empresa em conta pessoal"));
+  assert((await page.locator("#map-context-list").textContent()).includes("Backup sem restauração provada"));
+  await page.locator('[data-px-map-result-cta]').first().click();
+  await page.waitForFunction(() => location.hash === "#contato");
+  assert.equal(await page.locator("#checkup-modal").count(), 0, "Mapa vai direto ao formulário, sem diálogo intermediário");
+  assert.equal(await page.locator("#contato #pre-diagnostico-form").count(), 1);
   await page.evaluate(() => { document.querySelector(".form-optional").open = false; });
-  await page.locator('[data-open-checkup]').first().click();
-  await page.waitForFunction(() => document.querySelector("#checkup-modal")?.open === true);
-  assert.equal(await page.locator("#checkup-modal #pre-diagnostico-form").count(), 1);
 
   await page.evaluate(() => {
     window.__openedUrls = [];
     window.open = (url) => { window.__openedUrls.push(String(url)); return {}; };
   });
-  assert.equal(await page.locator(".form-optional").evaluate((el) => el.open), false, "Detalhes opcionais começam recolhidos");
+  assert.equal(await page.locator(".form-optional").evaluate((el) => el.open), false, "Detalhes opcionais podem ser recolhidos sem perder o resumo do Mapa");
+  await page.waitForTimeout(1200); // rolagem suave até o formulário assenta antes de interagir
+  await page.locator(".form-optional summary").scrollIntoViewIfNeeded();
   await page.locator(".form-optional summary").click();
-  await page.locator('input[name="segmento"][value="Escritório profissional pequeno"]').check();
+  await page.waitForFunction(() => document.querySelector(".form-optional")?.open === true);
+  await page.locator('label.segment-option:has(input[name="segmento"][value="Escritório profissional pequeno"])').click();
+  assert.equal(await page.locator('input[name="segmento"][value="Escritório profissional pequeno"]').isChecked(), true, "Segmento marca pelo rótulo visível");
   await page.fill("#solicitante-nome", "Pessoa de Teste");
   await page.fill("#empresa", "Escritório Teste");
   await page.fill("#solicitante-telefone", "(41) 99999-0000");
@@ -114,7 +124,7 @@ try {
   assert(body.description.includes("Canal preferido de resposta: WhatsApp"));
   assert(body.description.includes("Segmento: Escritório profissional pequeno"));
   assert(body.description.includes("Pessoas que usam as contas: Não informado"));
-  assert(body.description.includes("Contexto:\nNão informado nesta etapa."));
+  assert(body.description.includes("Prioridades marcadas no Mapa Vivo:"));
   assert(!body.description.includes("mini-mapa"));
   const whatsapp = await page.locator("#triage-whatsapp").getAttribute("href");
   assert(whatsapp.startsWith("https://wa.me/554188235598?text="));
@@ -127,7 +137,7 @@ try {
   await page.fill("#solicitante-email", "");
   await page.selectOption("#area", { label: "Preciso de suporte ou conserto" });
   assert.equal(await page.locator("#solicitante-email").evaluate((el) => el.required), false, "WhatsApp não exige e-mail");
-  assert((await page.locator('#pre-diagnostico-form button[type="submit"]').textContent()).includes("Continuar no WhatsApp"));
+  assert((await page.locator('#pre-diagnostico-form button[type="submit"]').textContent()).includes("Abrir conversa no WhatsApp com resumo"));
   await page.check('input[name="privacidade"]');
   await page.locator('#pre-diagnostico-form button[type="submit"]').click();
   await page.waitForFunction(() => window.__openedUrls.length === 1);
@@ -136,10 +146,8 @@ try {
   assert(decodeURIComponent(await page.evaluate(() => window.__openedUrls[0])).includes("(não é protocolo)"));
   assert((await page.locator("#triage-status").textContent()).includes("não é protocolo"));
 
-  await page.keyboard.press("Escape");
-  await page.waitForFunction(() => document.querySelector("#checkup-modal")?.open === false && document.querySelector("#contato #pre-diagnostico-form"));
   assert.equal(await page.locator("#contato #pre-diagnostico-form").count(), 1,
-    "Fechar o modal devolve o formulário real para a seção de contato");
+    "Formulário final permanece na seção de contato");
   assert.deepEqual(errors, []);
   console.log("PASS: Mapa→formulário, protocolo com e-mail e WhatsApp sem e-mail com referência local, sem criar dado real.");
 } finally {

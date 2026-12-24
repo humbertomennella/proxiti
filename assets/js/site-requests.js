@@ -65,8 +65,8 @@
     if (submitButton) {
       const hasEmail = Boolean(emailInput?.value.trim());
       submitButton.firstChild.textContent = chosen === "whatsapp" && !hasEmail
-        ? "Continuar no WhatsApp "
-        : "Registrar pedido e gerar protocolo ";
+        ? "Abrir conversa no WhatsApp com resumo "
+        : "Enviar pedido e gerar protocolo ";
     }
   };
   form.querySelectorAll('input[name="contato_preferido"]').forEach((radio) => radio.addEventListener("change", syncContactPreference));
@@ -117,7 +117,7 @@
         "Principal preocupação: " + area,
         "Contexto: " + (contexto || "Não informado nesta etapa.")
       ].join("\n");
-      tell("Abrindo o WhatsApp com o resumo. Referência local " + reference + " — não é protocolo. Retorno humano em até 4 horas úteis.");
+      tell("Abrindo a conversa no WhatsApp com o resumo. Referência local " + reference + " — não é protocolo. Retorno humano em até 4 horas úteis com encaixe, próximo início, preço/teto aplicável e o que falta.");
       window.open("https://wa.me/554188235598?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
       return;
     }
@@ -167,8 +167,8 @@
         try { stash.setItem("proxiti_ticket_" + result.id, JSON.stringify({ token: result.access_token, savedAt: Date.now() })); }
         catch { /* registro remoto não falha por armazenamento local */ }
       }
-      tell("Pedido registrado. Protocolo #" + result.reference +
-        " — guarde esse número. Retorno humano em até 4 horas úteis pelo canal escolhido, dizendo se sua empresa encaixa antes de qualquer proposta. Nunca pedimos sua senha.");
+      tell("Pedido enviado e registrado. Protocolo #" + result.reference +
+        " — guarde esse número. Retorno humano em até 4 horas úteis pelo canal escolhido, com encaixe, próximo início, preço/teto aplicável e o que falta. Nunca pedimos sua senha.");
       const message = [
         "Olá! Pedi a qualificação gratuita da PROXITI.",
         "Empresa: " + empresa,
@@ -185,11 +185,13 @@
         whatsappLink.className = "button button-secondary";
         whatsappLink.target = "_blank";
         whatsappLink.rel = "noopener noreferrer";
-        whatsappLink.textContent = "Continuar no WhatsApp citando o protocolo";
+        whatsappLink.textContent = "Abrir conversa no WhatsApp citando o protocolo";
         status.after(whatsappLink);
       }
       whatsappLink.href = "https://wa.me/554188235598?text=" + encodeURIComponent(message);
       form.reset();
+      const mapSummary = document.querySelector("#map-context-summary");
+      if (mapSummary) mapSummary.hidden = true;
       validatedFields.forEach((input) => setError(input, ""));
       const whatsappPreference = form.querySelector('input[name="contato_preferido"][value="whatsapp"]');
       if (whatsappPreference) whatsappPreference.checked = true;

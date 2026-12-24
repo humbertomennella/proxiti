@@ -588,9 +588,9 @@ try{
  assert.equal(await page.locator("#customer-schedule-modality").count(),0,
   "Não pode existir escolha de modalidade");
  const prazos=await page.textContent('[data-customer-panel="schedule"]');
- assert(prazos.includes("Prazos de resposta")&&prazos.includes("sessão remota e visita só com escopo, preço e horário aprovados antes")&&
+ assert(prazos.includes("Prazos de resposta")&&prazos.includes("remoto e visita só com horário e teto aprovados")&&prazos.includes("Agora")&&prazos.includes("2 horas corridas")&&
   prazos.includes("relatório em até 2 dias úteis após material completo")&&
-  prazos.includes("Primeira resposta humana em até 4 horas úteis")&&prazos.includes("sem fidelidade"),
+  prazos.includes("Atendimento 24h, todos os dias")&&prazos.includes("sem fidelidade"),
   "Painel precisa declarar atendimento humano e prazos com critérios definidos");
  await page.click('[data-customer-view="professionals"]');
  await page.selectOption("#customer-preference-ticket","55555555-5555-4555-8555-555555555555");
