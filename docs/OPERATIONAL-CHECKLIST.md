@@ -4,7 +4,7 @@
 
 - [ ] Segmento e tamanho dentro do foco ou exceção consciente registrada.
 - [ ] Responsável nomeado do cliente identificado.
-- [ ] Suporte cadastrado: IA orienta o simples; humano, remoto e visita só com escopo/preço/horário aprovados. Fiscal e urgência garantida fora.
+- [ ] Suporte cadastrado: IA orienta o simples; humano, remoto e visita só com escopo/preço/horário aprovados. Fiscal fora; urgência segue níveis Agora/Hoje/Pode esperar.
 - [ ] Nenhuma senha, código ou dado sensível solicitado.
 
 ## Antes de cobrar/coletar evidência
@@ -30,5 +30,5 @@
 ## Acompanhamento
 
 - [ ] Revisão mensal de 45–60 min em janela fixa; relatório de 1 página em até 2 dias úteis; amostra de restauração a cada 3 meses.
-- [ ] Primeira resposta humana em até 4 horas úteis; operação impedida priorizada para proposta de horário no mesmo dia útil, com horário confirmado na resposta; estimativa de resolução após a triagem.
-- [ ] Revisão mensal, teto de 4 atendimentos humanos e até 4 remotos simples incluídos respeitados e registrados; visita e remoto além do incluído ou mais complexo cobrados à parte.
+- [ ] Confirmação humana pelo nível: Agora até 2h corridas qualquer dia/hora; Hoje até 4h corridas das 7h às 23h todos os dias; Pode esperar até 4h úteis; estimativa de resolução após a triagem.
+- [ ] Revisão mensal, 4 créditos remotos mensais e 4 créditos remotos mensais respeitados e registrados; visita e remoto além dos créditos ou mais complexo cobrados à parte.

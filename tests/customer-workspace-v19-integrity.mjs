@@ -258,7 +258,7 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
 assert(html.includes('minha-proxiti-v5.css?v=20261222-4')&&
  html.includes('minha-proxiti-theme.js?v=20261208-1')&&
  html.includes('family=Fraunces')&&
- html.includes('/assets/css/proxiti-2026.css?v=20261223-7')&&
+ html.includes('/assets/css/proxiti-2026.css?v=20261223-8')&&
  !html.includes('conforto.css'),
  "O portal precisa carregar a identidade Continuidade 2026 por último, sem a camada antiga de conforto");
 const illustration=read("assets/illustrations/customer-portal-access.svg");
@@ -284,10 +284,10 @@ console.log("PASS: Minha PROXITI V19, login separado, seis páginas, chat sem lo
 /* Suporte aprovado (2026-12-23): sem formulário genérico de agendamento
    nem modalidade solta; remoto/visita são confirmados no chamado. */
 assert(html.includes("Prazos de resposta")&&
- html.includes("sessão remota e visita só com escopo, preço e horário aprovados antes")&&
+ html.includes("remoto e visita só com horário e teto aprovados")&&
  html.includes("relatório em até 2 dias úteis após material completo")&&
  html.includes("implantação assistida de 14 dias")&&
- html.includes("sem fidelidade")&&html.includes("primeira resposta humana em até 4 horas úteis")&&
+ html.includes("sem fidelidade")&&html.includes("Atendimento 24h, todos os dias")&&
  html.includes('id="customer-schedule-list"')&&
  !html.includes('id="customer-schedule-form"')&&
  !html.includes("Modalidade")&&
@@ -501,7 +501,7 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    altura do painel e o conteúdo inteiro fica visível. */
 {
  const conforto=read("assets/css/proxiti-2026.css");
- assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-7"),
+ assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-8"),
   "Portal precisa carregar a camada Continuidade 2026");
  for(const required of [
    "#customer-auth .auth-panel{",

@@ -129,7 +129,10 @@
   const text = form.querySelector("[data-px-map-result-text]");
   const list = form.querySelector("[data-px-map-result-list]");
   const note = form.querySelector("[data-px-map-result-note]");
-  const cta = form.querySelector("[data-px-map-result-cta]");
+  const ctas = [...document.querySelectorAll("[data-px-map-result-cta]")];
+  const cta = ctas[0];
+  const summary = document.querySelector("#map-context-summary");
+  const summaryList = document.querySelector("#map-context-list");
   const area = document.querySelector("#area");
   const context = document.querySelector("#sintoma");
   const optionalDetails = context?.closest("details");
@@ -144,7 +147,9 @@
       text.textContent = "Nenhuma informação sai desta página.";
       if (list) { list.hidden = true; list.replaceChildren(); }
       if (note) note.hidden = true;
-      if (cta) cta.removeAttribute("data-px-area");
+      ctas.forEach((item) => item.removeAttribute("data-px-area"));
+      if (summary) summary.hidden = true;
+      if (summaryList) summaryList.replaceChildren();
       if (context?.dataset.pxMapGenerated === "true") {
         context.value = "";
         delete context.dataset.pxMapGenerated;
@@ -172,8 +177,16 @@
         : "Ordem por impacto imediato: primeiro o que travou; depois os riscos que podem repetir o problema.";
       note.hidden = false;
     }
-    if (cta) cta.dataset.pxArea = first.dataset.area;
+    ctas.forEach((item) => { item.dataset.pxArea = first.dataset.area; });
     if (area && first.dataset.area) area.value = first.dataset.area;
+    if (summary && summaryList) {
+      summaryList.replaceChildren(...selected.map((box) => {
+        const item = document.createElement("li");
+        item.textContent = `${box.dataset.title} — ${box.dataset.severity}`;
+        return item;
+      }));
+      summary.hidden = false;
+    }
     if (context && (!context.value.trim() || context.dataset.pxMapGenerated === "true")) {
       context.value = "Prioridades marcadas no Mapa Vivo: " + selected.map((box, index) => `${index + 1}. ${box.dataset.title}`).join("; ") + ".";
       context.dataset.pxMapGenerated = "true";
@@ -183,8 +196,10 @@
 
   boxes.forEach((box) => box.addEventListener("change", update));
   modes.forEach((mode) => mode.addEventListener("change", update));
-  cta?.addEventListener("click", () => {
-    if (area && cta.dataset.pxArea) area.value = cta.dataset.pxArea;
-  });
+  ctas.forEach((item) => item.addEventListener("click", () => {
+    update();
+    if (area && item.dataset.pxArea) area.value = item.dataset.pxArea;
+    window.setTimeout(() => document.querySelector("#solicitante-nome")?.focus({ preventScroll: true }), 450);
+  }));
   update();
 })();
