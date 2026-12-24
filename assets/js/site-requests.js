@@ -9,7 +9,7 @@
   const emailInput = form.querySelector("#solicitante-email");
   const phoneInput = form.querySelector("#solicitante-telefone");
   const submitButton = form.querySelector('button[type="submit"]');
-  const preference = () => form.querySelector('input[name="contato_preferido"]:checked')?.value || "whatsapp";
+  const preference = () => form.querySelector('input[name="contato_preferido"]:checked')?.value || "email";
   const areaSelect = form.querySelector("#area");
   const errorFor = (input) => input?.id ? form.querySelector("#" + input.id + "-error") : form.querySelector("#privacidade-error");
   const setError = (input, message = "") => {
@@ -100,7 +100,7 @@
     if (data.get("company_website")) return;
     const segmento = String(data.get("segmento") || "Outro pequeno negócio");
     const empresa = String(data.get("empresa") || "Empresa não informada").trim();
-    const area = String(data.get("area") || "Quero mapear tudo");
+    const area = String(data.get("area") || "Quero organizar tudo");
     const pessoas = String(data.get("pessoas") || "Não informado");
     const contexto = String(data.get("sintoma") || "").trim();
     const stash = storage();
@@ -167,7 +167,7 @@
         try { stash.setItem("proxiti_ticket_" + result.id, JSON.stringify({ token: result.access_token, savedAt: Date.now() })); }
         catch { /* registro remoto não falha por armazenamento local */ }
       }
-      tell("Pedido registrado. Protocolo #" + result.reference +
+      tell((chosenContact === "whatsapp" ? "Pedido registrado antes do WhatsApp. " : "Pedido registrado. ") + "Protocolo #" + result.reference +
         " — guarde esse número. Urgência segue Agora/Hoje; pedido comum recebe resposta até o próximo dia útil pelo canal escolhido. Nunca pedimos sua senha.");
       const message = [
         "Olá! Registrei um pedido na PROXITI.",
@@ -193,8 +193,10 @@
       const mapSummary = document.querySelector("#map-context-summary");
       if (mapSummary) mapSummary.hidden = true;
       validatedFields.forEach((input) => setError(input, ""));
-      const whatsappPreference = form.querySelector('input[name="contato_preferido"][value="whatsapp"]');
-      if (whatsappPreference) whatsappPreference.checked = true;
+      const emailPreference = form.querySelector('input[name="contato_preferido"][value="email"]');
+      if (emailPreference) emailPreference.checked = true;
+      const areaField = form.querySelector("#area-field");
+      if (areaField) areaField.hidden = false;
       syncContactPreference();
       if (new URLSearchParams(window.location.search).get("necessidade") === "suporte" && areaSelect) areaSelect.value = "Preciso de suporte ou conserto";
     } catch (error) {

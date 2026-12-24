@@ -1,4 +1,4 @@
-/* Mapa Vivo da Continuidade — interação progressiva, sem rede nem coleta.
+/* Conferência rápida de organização — interação progressiva, sem rede nem coleta.
    Base do Claude gratuito, auditada e corrigida para a home PROXITI. */
 (() => {
   "use strict";
@@ -134,6 +134,9 @@
   const ctas = [...document.querySelectorAll("[data-px-map-result-cta]")];
   const summary = document.querySelector("#map-context-summary");
   const summaryList = document.querySelector("#map-context-list");
+  const mainConcern = document.querySelector("#map-main-concern");
+  const areaField = document.querySelector("#area-field");
+  const editArea = document.querySelector("#map-edit-area");
   const area = document.querySelector("#area");
   const context = document.querySelector("#sintoma");
   const optionalDetails = context?.closest("details");
@@ -151,6 +154,8 @@
 
   function clearCopiedContext() {
     if (summary) summary.hidden = true;
+    if (mainConcern) mainConcern.textContent = "";
+    if (areaField) areaField.hidden = false;
     if (summaryList) summaryList.replaceChildren();
     if (context?.dataset.pxMapGenerated === "true") {
       context.value = "";
@@ -166,6 +171,8 @@
       return;
     }
     if (area && selected[0].dataset.area) area.value = selected[0].dataset.area;
+    if (mainConcern) mainConcern.textContent = selected[0].dataset.area || selected[0].dataset.title;
+    if (areaField) areaField.hidden = true;
     if (summary && summaryList) {
       summaryList.replaceChildren(...selected.map((box) => {
         const item = document.createElement("li");
@@ -175,7 +182,7 @@
       summary.hidden = false;
     }
     if (context && (!context.value.trim() || context.dataset.pxMapGenerated === "true")) {
-      context.value = "Prioridades marcadas no Mapa Vivo: " +
+      context.value = "Problemas marcados na conferência rápida: " +
         selected.map((box, index) => `${index + 1}. ${box.dataset.title}`).join("; ") + ".";
       context.dataset.pxMapGenerated = "true";
       if (optionalDetails) optionalDetails.open = true;
@@ -195,7 +202,7 @@
       return;
     }
     const first = selected[0];
-    title.textContent = "Primeira chave · " + first.dataset.title;
+    title.textContent = "Primeira prioridade · " + first.dataset.title;
     text.textContent = first.dataset.action;
     if (effort) {
       effort.textContent = first.dataset.effort || "";
@@ -232,5 +239,9 @@
     if (area && item.dataset.pxArea) area.value = item.dataset.pxArea;
     window.setTimeout(() => document.querySelector("#solicitante-nome")?.focus({ preventScroll: true }), 450);
   }));
+  editArea?.addEventListener("click", () => {
+    if (areaField) areaField.hidden = false;
+    area?.focus();
+  });
   update();
 })();

@@ -1,41 +1,90 @@
 # PROXITI
 
-Site da PROXITI — campanha **“As chaves são suas”**: acessos, backup e suporte técnico para imobiliárias independentes e escritórios profissionais pequenos de Curitiba, com 3 a 12 pessoas. Frase de abertura: **“A empresa é sua. As chaves também.”**
+**A PROXITI organiza a tecnologia da sua empresa e resolve os problemas técnicos quando eles aparecem.**
+
+Site da PROXITI para imobiliárias independentes e escritórios profissionais pequenos de Curitiba, com 3 a 12 pessoas. Linguagem simples, dois lados separados — o visitante escolhe a porta certa logo na entrada:
+
+1. **“Quero organizar minha empresa”** — consultoria.
+2. **“Preciso de suporte técnico”** — suporte executado pela PROXITI.
 
 **Site:** https://proxiti.com.br/
+**Telefone/WhatsApp:** (41) 8823-5598
 
-## Oferta de validação aprovada em 23/12/2026
+## Decisão de 23/12/2026 — dois lados, linguagem simples
 
-- Primeira conversa curta e gratuita, registrada na hora e dentro do atendimento 24h: urgência segue Agora/Hoje; pedido comum recebe resposta até o próximo dia útil.
-- Diagnóstico: **R$ 149**, relatório em até 2 dias úteis após material completo; abatido da implantação se contratar em até 15 dias; reembolso se o relatório não for entregue no prazo após material completo.
-- Implantação assistida de 14 dias: **R$ 899** até 5 pessoas; **R$ 1.499** até 12 pessoas.
-- Essencial mensal: **R$ 399/mês, sem fidelidade**, revisão mensal de 45–60 minutos com relatório de 1 página, IA de apoio delimitada, 4 créditos remotos de até 30 min com 1 acumulável para o ciclo seguinte (teto de 5 disponíveis e aviso 7 dias antes de expirar), atendimento 24h todos os dias e confirmação humana pelo nível do caso. Cancelamento para o ciclo seguinte, sem reembolso proporcional do ciclo iniciado; créditos e revisão do ciclo pago valem até o último dia. Visita e remoto além dos créditos ou mais complexo à parte; quinto remoto simples = R$ 528/mês e Essencial + visita em Curitiba = R$ 598/mês, antes de peças/licenças.
-- Agenda de atendimento: máximo de **2 implantações/mês** e **5 clientes mensais**, janela aberta para janeiro de 2027 (atualizado em 23/12/2026); a resposta informa data exata do próximo início ou posição na fila, sem reserva antes da proposta aceita.
+Humberto aprovou reescrever o site inteiro em linguagem simples, com consultoria e suporte técnico separados. A campanha antiga “As chaves são suas” e o jargão “continuidade digital” foram **aposentados** nessa data por confundirem o próprio dono; não voltam à vitrine, ao marketing nem ao roteiro de venda. O histórico anterior fica registrado como aposentado no fim deste arquivo.
 
-Na organização, a PROXITI executa os itens técnicos aprovados; a PROXITI mapeia, orienta e confere evidências. No suporte 24h, todos os dias, a IA orienta o simples na hora; o humano confirma pelo nível do caso e executa conserto, remoto ou visita com horário e teto aprovados. Confirmação, agendamento e resolução são separados; resolução recebe estimativa após a triagem. Não há humano instantâneo garantido nem monitoramento contínuo.
+## Lado 1 — Consultoria: organizar a tecnologia da empresa
 
-A PROXITI ainda não tem CNPJ; a SLU está preparada para abertura no primeiro aceite. Contratação, pagamento e coleta de evidências só depois de formalização, proposta e contrato concluídos. Não publicar CNPJ, nota ou Pix da empresa antes de existirem.
+- **Diagnóstico — R$ 149.** Relatório em até 2 dias úteis após o material completo chegar. Se a empresa contratar a organização em até 15 dias, os R$ 149 são abatidos do valor dela.
+- **Organização (implantação) — 14 dias corridos.** **R$ 899** para empresas de até 5 pessoas; **R$ 1.499** para até 12 pessoas. O prazo só começa depois de: contrato assinado, responsável nomeado na empresa, agenda combinada, lista inicial do que existe, titulares de cada conta definidos, acessos mínimos liberados **sem entrega de senha** e janela combinada para testar o backup. Se a empresa atrasar algo essencial por mais de 1 dia útil, o relógio pausa e um novo prazo é combinado e registrado. A PROXITI executa os itens técnicos aprovados; a empresa aprova as decisões e valida o resultado, com tempo estimado de 1–2 horas no total ao longo dos 14 dias.
+- **Essencial — R$ 399/mês.** Revisão mensal de 45–60 minutos, relatório de 1 página em até 2 dias úteis, IA fazendo a primeira leitura dos pedidos e 4 créditos de atendimento remoto simples de até 30 minutos por mês. Um crédito não usado acumula para o mês seguinte, com teto de 5 créditos disponíveis e aviso 7 dias antes de qualquer crédito expirar. Cancelar não corta o ciclo já pago: revisão e créditos valem até o último dia dele.
 
-## Estrutura
+Exemplo concreto: numa imobiliária, organizar significa saber quem usa o WhatsApp da empresa, onde ficam os arquivos dos imóveis, quem entra e sai de cada sistema e se o backup realmente volta quando precisa. Num escritório, significa contas com dono, vencimentos de domínio e assinaturas com responsável e um jeito combinado de receber e desligar pessoas.
 
-- `/` — campanha, Mapa Vivo, decisão, preços, limites e formulário.
-- `/servicos/` — entregáveis e contratação.
-- `/duvidas/` — perguntas frequentes.
+## Lado 2 — Suporte técnico: a PROXITI resolve o problema
+
+Manutenção, configuração, Windows e Linux, Wi-Fi/rede/impressora, instalação de programas, atendimento remoto quando o problema permite e visita em Curitiba e região. Formatação só com backup confirmado. Problema de hardware (peça) só depois de avaliação, caso a caso.
+
+Preços **a partir de**:
+
+| Serviço | Preço |
+|---|---:|
+| Remoto até 30 min | R$ 129 |
+| Remoto até 1h | R$ 179 |
+| Hora adicional (remota ou presencial) | R$ 149 |
+| Visita em Curitiba | R$ 199 |
+| Visita na região metropolitana | R$ 249 |
+| Formatação com backup confirmado | R$ 249 |
+| Wi-Fi/impressora remoto | R$ 129 |
+| Wi-Fi/impressora presencial | R$ 229 |
+| Diagnóstico de hardware (abatido se executar o conserto) | R$ 129 |
+| Troca de SSD/memória (mão de obra; peça à parte) | R$ 149 + peça |
+| Urgência, mediante disponibilidade e confirmação prévia | a partir de R$ 299/h |
+
+Detalhe completo em `docs/PRICING-MATRIX.md`.
+
+## Atendimento 24h, todos os dias
+
+A IA faz a primeira leitura do pedido a qualquer hora. Depois, um humano confirma o caso — confirmação **não** é resolução: é dizer o que entendeu, quem cuida, qual o próximo passo e quando.
+
+- **Agora:** confirmação humana em até 2h corridas, qualquer dia e hora.
+- **Hoje:** confirmação humana em até 4h corridas, das 7h às 23h, todos os dias.
+- **Pode esperar:** confirmação humana em até 4h úteis, de segunda a sexta, das 9h às 18h.
+
+Não há humano instantâneo garantido nem monitoramento contínuo da empresa. Preço e horário de qualquer execução são aprovados antes de começar.
+
+## Formalização
+
+A PROXITI ainda não tem CNPJ. Formalização, proposta e contrato vêm **antes** de cobrar qualquer valor e antes de coletar evidências da empresa. Não publicar CNPJ, nota ou Pix da empresa antes de existirem. Sem clientes, depoimentos ou provas inventados em nenhum canal.
+
+Capacidade inicial declarada: máximo de 2 organizações/mês e 5 clientes mensais no Essencial; a resposta informa a data do próximo início ou a posição na fila, sem reserva antes da proposta aceita.
+
+## Estrutura do site
+
+- `/` — frase central, as duas portas, preços dos dois lados, atendimento 24h e formulário.
+- `/servicos/` — consultoria e suporte técnico, separados, com preços e condições.
+- `/duvidas/` — perguntas frequentes em linguagem comum.
 - `/atendimento/` — chat registrado e canais.
 - `/minha-proxiti/` — portal do cliente.
 - `/cartao/` — cartão digital.
 - `/privacidade/`, `/termos/`, `/contato-seguranca/` — documentos públicos.
 - `/simulador/` — rota aposentada com redirecionamento para `/servicos/`.
 
-## Suporte técnico aprovado — 23/12/2026
-- Escopo: software, configuração, rede Wi-Fi, impressora, Windows, Linux e formatação; hardware só em casos isolados após avaliação.
-- Canal: Minha PROXITI para clientes cadastrados; visitante usa formulário ou WhatsApp, também dentro da porta 24h. Atendimento 24h, todos os dias; IA orienta o simples e humano confirma pelo nível do caso.
-- Preços iniciais: remoto 30 min R$ 129; remoto 1h R$ 179; hora remota adicional R$ 149/h; visita Curitiba 1h R$ 199; região metropolitana R$ 249; hora presencial adicional R$ 149/h; formatação de equipamento novo/vazio R$ 179 com aceite de risco; com dados e backup confirmado R$ 249; Wi-Fi/impressora remoto R$ 129 e presencial R$ 229; diagnóstico de hardware R$ 129 abatido se executar; SSD/memória mão de obra R$ 149 + peça; execução urgente imediata a partir de R$ 299/h, com teto típico de 2h a partir de R$ 598 e aprovação antes.
-- Equipamento com dados só é formatado com backup confirmado/autorização registrada; novo/vazio exige aceite de risco. Remoto/visita com consentimento, acesso mínimo, registro e preço/horário aprovados antes.
+## Documentos internos
+
+- `docs/MARKETING-SYSTEM.md` — marketing em torno das duas portas.
+- `docs/SALES-SCRIPT.md` — roteiro de conversa separado por lado.
+- `docs/PROPOSAL-TEMPLATE.md` — modelo de proposta separado por lado.
+- `docs/PRICING-MATRIX.md` — preços conferidos e organizados por lado.
+- `docs/OPERATIONAL-CHECKLIST.md` — operação e bloqueios reais antes de vender.
+- `docs/TECHNICAL-REPORT-TEMPLATE.md` — modelo de relatório.
+- `MARKETING-RESEARCH.md` — estudo de concorrência (dados mantidos; conclusões atualizadas em 23/12/2026).
+- `DESIGN-SYSTEM.md`, `ASSETS.md`, `PUBLICATION-CHECKLIST.md` — visual, imagens e publicação.
 
 ## Tecnologia e contratos que não podem quebrar
 
-HTML/CSS/JS sem framework, GitHub Pages. Formulário, chat e portal usam a Edge Function `proxiti-support`; não alterar actions, payloads, IDs, chaves de storage ou marcadores sem mudar backend e testes juntos. Testes funcionais devem mockar Supabase/Edge Function e bloquear analytics real.
+HTML/CSS/JS sem framework, GitHub Pages. Formulário, chat e portal usam a Edge Function `proxiti-support`; não alterar actions, payloads, IDs, identificadores de storage ou marcadores sem mudar backend e testes juntos. Testes funcionais devem mockar Supabase/Edge Function e bloquear analytics real.
 
 ## Imagens
 
@@ -47,7 +96,6 @@ As 11 fotos Banana da pasta **PROXITI REESTRUTURAÇÃO** foram inspecionadas, ot
 - E-mail operacional/jurídico: **contato.proxiti@gmail.com** (contato principal do site: formulário e WhatsApp)
 - Curitiba/PR
 
-Implantação assistida: a PROXITI executa os itens técnicos aprovados; o cliente aprova acessos e decisões e valida resultados, com tempo estimado de 1–2 horas distribuídas em 14 dias. Cofre, backup e licenças de terceiros são cotados e aprovados antes.
+## Histórico aposentado (não usar)
 
-## Lote campanha + objeções 7,9 — 23/12/2026
-Hero reconstruído com a campanha “As chaves são suas”, Mapa Vivo como produto-espetáculo, atendimento 24h sem recuo percebido, primeiro mês somado por porte, amostra do relatório mensal, 1 crédito acumulável com aviso, linha do tempo dos 14 dias, preços agrupados por necessidade, formulário com âncora `#formulario` e repetição home×Serviços reduzida.
+Até 23/12/2026 a oferta foi apresentada com a campanha “As chaves são suas”, o Mapa Vivo como peça central e regras internas dos lotes 7,9 e 8,3 (hero de campanha, formulário após o Mapa, demonstração do Essencial por ciclo fictício, compensações por atraso de confirmação e pilhas de ferramentas ilustrativas). Tudo isso foi aposentado pela decisão de dois lados em linguagem simples registrada acima. Condições comerciais daquela fase que não estão repetidas neste README não valem mais até serem reaprovadas e escritas aqui.

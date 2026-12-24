@@ -10,7 +10,7 @@ const allHtml = [...publicPages, ...appPages, "cartao/index.html", "simulador/in
 
 for (const page of [...publicPages, ...appPages]) {
   const html = read(page);
-  assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-9"), page + " sem camada 2026");
+  assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-11"), page + " sem camada 2026");
   assert(html.includes("family=Fraunces") && html.includes("IBM+Plex+Mono"), page + " sem tipografia nova");
   assert(html.includes("/assets/icons/favicon.svg"), page + " sem logo oficial");
   assert(!html.includes("futuro.js") && !html.includes("efeitos-ia") && !html.includes("agente-demo"), page + " ainda carrega demo/efeitos antigos");
@@ -23,32 +23,39 @@ assert(read("assets/css/proxiti-2026.css").includes("[hidden]{display:none!impor
 const home = read("index.html"), servicos = read("servicos/index.html"), duvidas = read("duvidas/index.html");
 const termos = read("termos/index.html"), privacidade = read("privacidade/index.html");
 for (const required of [
-  "As chaves são suas","A empresa é sua.","As chaves também.","Ver onde estão minhas chaves","Parou hoje ou quer não parar de novo?","imobiliárias e escritórios de 3 a 12 pessoas","3 a 12 pessoas","Revisão mensal de 45–60 min da PROXITI","Um crédito não usado pode acumular para o ciclo seguinte","aviso 7 dias antes de expirar",
-  "Como a PROXITI conduz","Amostra do diagnóstico","Exemplo ilustrativo, com dados fictícios e anonimizados","Os achados variam conforme o material analisado",
-  "Diagnóstico de R$ 149","Implantação em 14 dias","Parou hoje","Não parar de novo","Critério rápido","A PROXITI executa os itens técnicos aprovados","Seu tempo estimado: 1–2 horas para aprovações e validações","Tempo e custo provável","Ferramentas prováveis","Item não verificado neste exemplo","curso de Segurança da Informação da Bradesco, concluído","bootcamp de Cibersegurança DIO/Santander está em andamento",
-  "Atendimento 24h, todos os dias","Curitiba aberta. Empresa no comando.","Agora","Hoje","Pode esperar","próximo dia útil","Primeiro mês típico, somado","R$ 1.298–1.378","R$ 1.978–2.078","R$ 2.078–2.218",
-  "confirmação humana","Confirmação não é resolução","estimativa após a triagem","Sem fidelidade: cancele para o ciclo seguinte",
-  "Essencial de R$ 399/mês","R$ 598","teto antes de executar",
+  "A PROXITI organiza a tecnologia da sua empresa","e resolve os problemas técnicos quando eles aparecem.",
+  "Quero organizar minha empresa","Preciso de suporte técnico",'id="consultoria"','id="suporte-tecnico"',
+  "1 · Consultoria","2 · Suporte técnico","Organizar a empresa antes que a bagunça vire prejuízo.","Problema técnico? A PROXITI resolve.",
+  "imobiliárias independentes e escritórios profissionais pequenos","3 a 12 pessoas",
+  "Diagnóstico — R$ 149","Organização em 14 dias","Acompanhamento mensal — R$ 399/mês",
+  "Revisão mensal de 45–60 min da PROXITI","1 crédito não usado acumula para o ciclo seguinte","aviso 7 dias antes de expirar",
+  "Como a PROXITI trabalha","Exemplo do diagnóstico","Exemplo com dados fictícios","Os problemas encontrados variam conforme as informações da sua empresa",
+  "A PROXITI executa os itens técnicos aprovados","cerca de 1 a 2 horas distribuídas nos 14 dias","Tempo e custo provável","Ferramentas prováveis","Item não verificado neste exemplo",
+  "curso de Segurança da Informação da Bradesco","bootcamp de Cibersegurança DIO/Santander está em andamento",
+  "Atendimento 24h, todos os dias","Agora","Hoje","Pode esperar","próximo dia útil","Primeiro mês, somado","R$ 1.333–1.378","R$ 1.988–2.078","R$ 2.088–2.228",
+  "confirmação humana","Confirmação não é resolução","Sem fidelidade: cancele para o ciclo seguinte",
+  "Plano mensal Essencial","R$ 399<small>/mês</small>","R$ 598","teto de preço aprovado",
   "Preciso de suporte ou conserto","WhatsApp, Instagram e portal dependem de um corretor",
-  "a partir de R$ 129","a partir de R$ 199","Execução urgente imediata","R$ 299/h",
+  "a partir de R$ 129","a partir de R$ 199","mediante disponibilidade e confirmação prévia","R$ 299/h",
   "R$ 149","R$ 899","R$ 1.499","R$ 399",
-  "Relatório em até 2 dias úteis após material completo",
-  "abatido da implantação se contratar em até 15 dias",
-  "(41) 8823-5598","id=\"formulario\"","Abrir WhatsApp com este resumo","Registra o pedido e gera protocolo"
+  "relatório com os problemas em ordem de prioridade, em até 2 dias úteis após o material completo",
+  "abatido da organização se contratar em até 15 dias",
+  "(41) 8823-5598",'id="formulario"',"Registrar pedido e gerar protocolo"
 ]) assert(home.includes(required), "Home sem: " + required);
 for (const required of [
-  "Você conta. A PROXITI responde com caminho e preço.","registro na hora","Linha do tempo da implantação de 14 dias","Dias 1–2","Dias 12–14","Amostra fictícia","Relatório mensal do Essencial — 1 página","Parou agora","Rede e impressão","Equipamento","Urgência 24h","quinto remoto simples","R$ 528","a partir de R$ 179","a partir de R$ 249","R$ 149/h",
-  "Implantação assistida: a PROXITI executa, você aprova.",
-  "R$ 399/mês, sem fidelidade","Atendimento 24h, todos os dias","confirmação humana pelo nível do caso",
-  "Formalização antes do pagamento","Ver amostra ilustrativa do diagnóstico"
+  "Dois serviços diferentes. Você escolhe o que precisa.","1 · Consultoria: organizar a empresa","2 · Suporte técnico: resolver o problema",
+  "Diagnóstico: saber onde está o risco.","Organização em 14 dias: a PROXITI faz, você aprova.",
+  "relatório de 1 página","R$ 528","R$ 598","a partir de R$ 179","a partir de R$ 249","R$ 149/h",
+  "R$ 399/mês, sem fidelidade","Atendimento 24h, todos os dias",
+  "Formalização","Ver amostra ilustrativa do diagnóstico"
 ]) assert(servicos.includes(required), "Serviços sem: " + required);
 assert(duvidas.indexOf('id="faq-formato"') < duvidas.indexOf('id="faq-ia"'));
-for (const required of ["R$ 149","R$ 899","R$ 1.499","R$ 399/mês","Janela aberta para janeiro de 2027","15 dias","1 remoto simples adicional"])
+for (const required of ["R$ 149","R$ 899","R$ 1.499","R$ 399/mês","Janela aberta para janeiro de 2027","15 dias","crédito automático de R$ 100"])
   assert(termos.includes(required), "Termos sem: " + required);
 assert(privacidade.includes("contador próprio e agregado"));
-assert(privacidade.includes("assistente automático faz primeira leitura")); assert(privacidade.includes("acesso mínimo"));
+assert(privacidade.includes("A IA faz a primeira leitura do pedido")); assert(privacidade.includes("Só pedimos o necessário"));
 
-const forbiddenPublic = ["atendimentos humanos","sessões de até 30 min incluídas","remotos simples incluídos","não somam 8 interações","R$ 479–649","cenário enxuto","cenário completo","sem plantão garantido","plantão garantido","plantão humano","Não prometemos humano 24h","Sábado, das 9h às 18h","confirmação ou negativa","próximo dia útil. Em horário comercial","Primeira resposta humana em até 4 horas úteis","sem urgência garantida","urgência garantida","data-open-checkup","checkup-modal","2 sessões remotas simples","2 remotos simples incluídos","terceiro remoto simples","3–5 horas da empresa","2–3 horas de revisão","executar os roteiros","executar as tarefas combinadas","executado pela empresa","feito pela empresa","executa os itens técnicos aprovados o roteiro","primeira resposta/primeira resposta","Casa Organizada","Raio-X Digital","R$ 99","mini-mapa","triagem gratuita assíncrona","Clínica Sorriso","demonstração do piloto","88235-5598","implantação guiada","Seu responsável executa","Ainda não enviamos aviso por e-mail","fase de validação","se houver técnico","não acumulativos","segunda a sexta, das 9h às 18h","fora do horário comercial","Pedir qualificação gratuita","Quando alguém sai, a empresa não pode sair junto"];
+const forbiddenPublic = ["sessões de até 30 min incluídas","não somam 8 interações","R$ 479–649","cenário enxuto","cenário completo","sem plantão garantido","plantão garantido","plantão humano","Não prometemos humano 24h","Sábado, das 9h às 18h","confirmação ou negativa","próximo dia útil. Em horário comercial","Primeira resposta humana em até 4 horas úteis","sem urgência garantida","urgência garantida","data-open-checkup","checkup-modal","2 sessões remotas simples","2 remotos simples incluídos","terceiro remoto simples","3–5 horas da empresa","2–3 horas de revisão","executar os roteiros","executar as tarefas combinadas","executado pela empresa","feito pela empresa","executa os itens técnicos aprovados o roteiro","primeira resposta/primeira resposta","Casa Organizada","Raio-X Digital","R$ 99","mini-mapa","triagem gratuita assíncrona","Clínica Sorriso","demonstração do piloto","88235-5598","implantação guiada","Seu responsável executa","Ainda não enviamos aviso por e-mail","fase de validação","se houver técnico","não acumulativos","fora do horário comercial","Pedir qualificação gratuita","Quando alguém sai, a empresa não pode sair junto","As chaves são suas","continuidade digital","Curitiba aberta. Empresa no comando.","Mapa Vivo","implantação assistida","Implantação assistida"];
 for (const page of allHtml) {
   const html = read(page);
   for (const bad of forbiddenPublic) assert(!html.includes(bad), page + " ainda promove oferta antiga: " + bad);
@@ -99,16 +106,16 @@ assert(!home.includes('data-banana-file="01_reuniao_mapa_acesso_curitiba.jpg"'),
 assert(read("assets/css/proxiti-2026.css").includes("11-textura-araucaria-mapa.svg"), "Textura araucária fora da campanha");
 assert(servicos.includes('data-banana-file="02_diagnostico_digital_mesa.jpg"'));
 assert(servicos.includes('data-banana-file="03_configuracao_seguranca_contas.jpg"'));
-assert(servicos.includes('data-banana-file="04_entrega_chaves_acessos.jpg"'));
+assert(servicos.includes('data-banana-file="04_entrada_saida_acessos.jpg"'));
 assert(servicos.includes('data-banana-file="05_verificacao_backup_restaurado.jpg"'));
 assert(servicos.includes('data-banana-file="06_revisao_digital_mensal.jpg"'));
 for (const asset of ["assets/icons/proxiti-icons.svg","assets/illustrations/mapa-continuidade.svg","assets/illustrations/diagnostico-evidencias.svg","assets/illustrations/implantacao-guiada.svg","assets/illustrations/acompanhamento-mensal.svg","assets/og-proxiti.svg"]) {
   assert(exists(asset), asset + " ausente");
   assert(read(asset).includes("<svg"), asset + " não é SVG");
 }
-assert(read("ASSETS.md").includes("04_entrega_chaves_acessos.jpg"));
+assert(read("ASSETS.md").includes("04-entrada-saida-acessos.svg"));
 assert(read("ASSETS.md").includes("05_verificacao_backup_restaurado.jpg"));
-assert(read("ASSETS.md").includes("07_banner_hero_continuidade_1200x630.jpg"));
+assert(read("ASSETS.md").includes("07-og-proxiti"));
 for (const asset of ["assets/photos/01-hero-continuidade.svg","assets/photos/02-diagnostico-evidencias.svg","assets/photos/03-implantacao-guiada.svg","assets/photos/04-entrada-saida-acessos.svg","assets/photos/05-backup-restauracao.svg","assets/photos/06-acompanhamento-mensal.svg","assets/photos/07-og-proxiti.svg","assets/photos/08-atendimento-assincrono.svg","assets/photos/09-portal-cliente.svg","assets/photos/10-pagina-404.svg","assets/photos/11-textura-araucaria-mapa.svg"]) {
   assert(exists(asset), asset + " ausente");
   const svg = read(asset);
@@ -117,14 +124,14 @@ for (const asset of ["assets/photos/01-hero-continuidade.svg","assets/photos/02-
 }
 
 for (const required of [
-  'id="mapa-vivo"','data-px-map','Mapa Vivo · As chaves são suas','Uma pessoa saiu',
+  'id="mapa-vivo"','data-px-map','Confira em 1 minuto','O que está desorganizado na sua empresa?','Uma pessoa saiu',
   'O canal da empresa está no celular de uma pessoa','Nunca testei o backup','Acesso aberto','Canal em conta pessoal','Restauração não provada','Consequência prática',
-  'O que a PROXITI faz','O que seu responsável aprova','Evidência de correção','data-px-map-symptoms','Quem está com as chaves da sua empresa?','Sua prioridade',
-  '/assets/css/mapa-vivo.css?v=20261223-8','/assets/js/mapa-vivo.js?v=20261223-8',
+  'O que a PROXITI faz','O que seu responsável aprova','Evidência de correção','data-px-map-symptoms','Sua prioridade',
+  '/assets/css/mapa-vivo.css?v=20261223-10','/assets/js/mapa-vivo.js?v=20261223-10',
   'href="#formulario" data-px-map-result-cta>Levar minhas prioridades ao formulário'
-]) assert(home.includes(required), "Mapa Vivo sem: " + required);
-assert(home.indexOf('id="inicio"') < home.indexOf('id="mapa-vivo"'));
-assert(home.indexOf('id="mapa-vivo"') < home.indexOf('id="como-funciona"')); assert(!home.includes('id="sinais"'));
+]) assert(home.includes(required), "Conferência rápida sem: " + required);
+assert(home.indexOf('id="inicio"') < home.indexOf('id="consultoria"') && home.indexOf('id="consultoria"') < home.indexOf('id="suporte-tecnico"'));
+assert(home.indexOf('id="suporte-tecnico"') < home.indexOf('id="mapa-vivo"') && home.indexOf('id="mapa-vivo"') < home.indexOf('id="contato"')); assert(!home.includes('id="sinais"'));
 assert(!home.includes('id="para-quem"') && !home.includes('<strong>2 / mês</strong>'));
 assert((home.match(/class="px-map-scenario"/g) || []).length === 3);
 assert((home.match(/class="px-map-node /g) || []).length === 18);
@@ -161,14 +168,14 @@ assert(home.includes('href="/?necessidade=suporte#formulario"'));
 assert(requests.includes('necessidade") === "suporte"') && requests.includes('areaSelect.value = "Preciso de suporte ou conserto"'));
 assert(requests.includes("Abrir WhatsApp com este resumo") && requests.includes("Registrar pedido e gerar protocolo") && requests.includes("Referência local desta conversa") && requests.includes("não é protocolo") && requests.includes("pedido comum recebe resposta até o próximo dia útil") && requests.includes("Canal preferido de resposta"));
 assert(termos.includes("não tem fidelidade") && termos.includes("Resposta e agendamento não são garantia de resolução"));
-assert(privacidade.includes("mapa de acessos é tratado como documento sensível"));
+assert(privacidade.includes("lista de acessos e equipamentos da sua empresa é tratada como documento sensível"));
 assert(!home.includes("Pedir qualificação gratuita"), "CTA genérico voltou"); assert((home.match(/Falar com a PROXITI/g) || []).length <= 7, "Home com CTAs repetidos demais");
-for (const required of ["Resolver agora","Reduzir risco","data-px-map-result-list","Leitura em 20 segundos","Pilha mensal provável","Ver os 4 achados","1 remoto simples adicional","14 dias corridos após contrato aceito"])
+for (const required of ["Resolver agora","Reduzir risco","data-px-map-result-list","Leitura em 20 segundos","Ferramentas mensais prováveis","Ver os 4 achados","crédito automático de R$ 100","14 dias corridos após contrato aceito"])
   assert(home.includes(required), "Home lote completo sem: " + required);
-for (const required of ["Atendimento 24h, todos os dias","confirmação humana até 2h corridas","teto típico de 2 horas a partir de","Janela aberta para janeiro de 2027","atualizado em 23/12/2026","Até 5 pessoas","6 a 12 pessoas","CRM e arquivos pesados","R$ 399–479/mês","R$ 479–579/mês","R$ 579–719/mês","Parou hoje","Não parar de novo","Registra o pedido e gera protocolo","Abrir WhatsApp com este resumo","curso de Segurança da Informação da Bradesco, concluído","bootcamp de Cibersegurança DIO/Santander está em andamento","Curitiba aberta. Empresa no comando."])
+for (const required of ["Atendimento 24h, todos os dias","confirmação humana em até 2h corridas","teto típico de 2 horas a partir de","Até 5 pessoas","6 a 12 pessoas","CRM e arquivos pesados","R$ 434–479/mês","R$ 489–579/mês","R$ 589–719/mês","Agenda aberta para janeiro de 2027","atualizado em 23/12/2026","Registrar pedido e gerar protocolo","curso de Segurança da Informação da Bradesco","bootcamp de Cibersegurança DIO/Santander está em andamento"])
   assert(home.includes(required), "Home lote final sem: " + required);
-for (const required of ["O que a revisão mensal entrega","45–60 minutos de trabalho da PROXITI","relatório de 1 página no portal em até 2 dias úteis","Atendimento 24h, todos os dias","confirmação humana em até 2h corridas","Hoje","até 4h corridas, das 7h às 23h","Janela aberta para janeiro de 2027","Formatação de equipamento novo ou vazio"])
-  assert(servicos.includes(required), "Serviços lote final sem: " + required);
+for (const required of ["45–60 minutos de trabalho da PROXITI","relatório de 1 página em até 2 dias úteis","Atendimento 24h, todos os dias","janela aberta para janeiro de 2027","Formatação só com backup confirmado"])
+  assert(servicos.includes(required), "Serviços linguagem simples sem: " + required);
 assert(duvidas.includes('id="faq-revisao"') && duvidas.includes('id="faq-agenda"'));
 for (const page of allHtml) {
   const html = read(page);
@@ -183,7 +190,7 @@ assert(mapaJs.includes("priorityRisco") && mapaJs.includes("priorityAgora") && m
 assert(!read("assets/js/main.js").includes('other.open = false'), "FAQ voltou a fechar respostas vizinhas");
 
 assert(!home.includes("hero-paths") && !home.includes("hero-proof"), "Hero burocrático voltou");
-assert(home.indexOf('id="inicio"') < home.indexOf('id="mapa-vivo"') && home.indexOf('id="mapa-vivo"') < home.indexOf('id="por-onde-comecar"'));
+assert(home.indexOf('id="inicio"') < home.indexOf('id="consultoria"') && home.indexOf('id="consultoria"') < home.indexOf('id="suporte-tecnico"') && home.indexOf('id="suporte-tecnico"') < home.indexOf('id="mapa-vivo"'));
 assert(servicos.includes('id="relatorio-mensal"') && servicos.includes('id="precos-avulsos"'));
 assert(!home.includes("support-prices"), "Tabela completa voltou duplicada na home");
 assert(mapaJs.includes("copiedToForm") && mapaJs.includes("data-effort") === false && home.includes("data-effort="));
@@ -192,4 +199,12 @@ for (const page of [home, servicos, duvidas, termos, atendimento, portal]) {
   assert(!page.includes("não acumulativos"), "Regra antiga de créditos voltou");
   assert(!page.includes("fora do horário comercial"), "Recuo percebido do 24h voltou");
 }
-console.log("PASS: campanha As chaves são suas, 24h todos os dias, primeiro mês somado, crédito acumulável, Mapa→formulário no clique e preços por necessidade.");
+for (const required of ["Diagnóstico de organização R$ 149","abatido da organização se contratar em até 15 dias","Confirmação não é resolução","crédito automático de R$ 100","primeira hora perde o acréscimo de urgência","Um problema encontrado vira tarefa com responsável e data","Sem Essencial","Com Essencial","Bitwarden","Google Workspace","Backblaze","Os 14 dias começam quando está tudo pronto para começar","Exemplo fictício · dados inventados","Recomendado: e-mail","Problema principal já preenchido pela conferência acima"])
+  assert(home.includes(required), "Home linguagem simples sem: " + required);
+assert(home.includes('value="email" checked'), "E-mail/protocolo deve ser padrão");
+assert(read("assets/css/proxiti-2026.css").includes("@media(min-width:821px) and (max-width:1180px)"), "Nav desktop some em notebook");
+for (const required of ["crédito automático de R$ 100","R$ 934–1.819","R$ 1.333–2.228"])
+  assert(servicos.includes(required), "Serviços linguagem simples sem: " + required);
+assert(duvidas.includes('id="faq-contingencia"') && duvidas.includes('id="faq-ferramentas"'));
+assert(termos.includes("crédito automático de R$ 100"));
+console.log("PASS: linguagem simples, duas portas (consultoria × suporte), preços, formulário, Essencial, 24h com compensação e contingência.");

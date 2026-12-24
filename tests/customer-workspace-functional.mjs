@@ -202,7 +202,7 @@ try{
   "Borda externa precisa ter a cor de linha da identidade 2026");
  assert.equal(await page.locator("#customer-support-title").innerText(),"Converse com a PROXITI");
  assert.equal(await page.locator(".customer-support-popover-head small").innerText(),
-  "Seu acompanhamento, com contexto e continuidade.");
+  "Atendimento 24h, todos os dias.");
  const typography=await page.evaluate(()=>{
   const title=document.getElementById("customer-support-title");
   const accent=title.querySelector("span");
