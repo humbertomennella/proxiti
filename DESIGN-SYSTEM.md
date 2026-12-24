@@ -65,15 +65,15 @@ Módulo interativo vanilla HTML/CSS/JS integrado à home logo após o hero, sem 
 - A PROXITI se apresenta como empresa, não como pessoa. Usar “Como a PROXITI conduz”, processo, registro e revisão responsável; nome do responsável legal fica em rodapé, privacidade, contrato e formalização quando necessário.
 - Não inventar equipe, funcionários, clientes, depoimentos ou resultados. Experiência real só entra com autorização e contexto; exemplo de relatório é HTML/CSS fictício e identificado como fictício.
 - Público inicial: imobiliárias independentes e escritórios profissionais pequenos de Curitiba, com 3 a 12 pessoas.
-- Essencial de R$ 399/mês, sem fidelidade: 1 revisão programada, IA de apoio, até 4 atendimentos humanos/mês; quando um exige remoto simples, usa uma das até 4 sessões de até 30 min incluídas, não acumulativas, com primeira resposta humana em até 4 horas úteis. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente. Visita e remoto além do incluído ou mais complexo à parte, com exemplo de custo total publicado.
-- Qualificação curta: nome, empresa, preocupação, e-mail para registro/protocolo e aceite de privacidade; WhatsApp só quando for o canal de resposta. Perfil, tamanho e contexto ficam recolhidos como opcionais. O pedido usa a Edge Function existente e gera protocolo real.
+- Essencial de R$ 399/mês, sem fidelidade: revisão mensal de 45–60 minutos com relatório de 1 página, IA de apoio, até 4 atendimentos humanos/mês; quando um exige remoto simples, usa uma das até 4 sessões de até 30 min incluídas, não acumulativas, com primeira resposta humana em até 4 horas úteis. Cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente. Visita e remoto além do incluído ou mais complexo à parte, com exemplo de custo total publicado.
+- Qualificação curta: nome, empresa, preocupação, canal e aceite. WhatsApp pede só o número, com e-mail opcional; com e-mail, Edge Function gera protocolo; só WhatsApp abre conversa com resumo e referência local nomeada, sem fingir protocolo.
 - Chat flutuante no mobile é só ícone, respeita safe-area e some nas zonas do Mapa Vivo e do formulário para não cobrir campo, título ou opção.
 
 ## Suporte técnico — 23/12/2026
-- Chamado pelo site apenas para clientes cadastrados, na Minha PROXITI; visitante usa qualificação específica de suporte/conserto. Primeira resposta/primeira resposta humana em até 4 horas úteis; operação impedida é priorizada para proposta de horário no mesmo dia útil, com horário confirmado na resposta. IA apenas apoia orientação breve. Resposta, agendamento e resolução são conceitos separados.
+- Chamado pelo site apenas para clientes cadastrados, na Minha PROXITI; visitante usa qualificação específica de suporte/conserto. Primeira resposta humana em até 4 horas úteis; operação impedida é priorizada para proposta de horário no mesmo dia útil, com horário confirmado na resposta. IA apenas apoia orientação breve. Resposta, agendamento e resolução são conceitos separados.
 - Escopo: software, configuração, Wi-Fi, impressora, Windows, Linux e formatação. Hardware só em casos isolados após avaliação.
 - Preços “a partir de” publicados na home/serviços; preço final, escopo e horário aprovados antes de remoto/visita. Urgência fora do horário comercial mediante disponibilidade e confirmação prévia, a partir de R$ 299/h; atendimento de madrugada não integra a oferta padrão.
-- Privacidade operacional: consentimento, acesso mínimo, registro, sem senha/código sem necessidade; formatação só com backup confirmado/autorização registrada. Não afirmar conformidade jurídica total com LGPD.
+- Privacidade operacional: consentimento, acesso mínimo, registro, sem senha/código sem necessidade; equipamento com dados só formatado com backup confirmado/autorização; novo/vazio com aceite de risco. Não afirmar conformidade jurídica total com LGPD.
 
 ## Lote máximo honesto — 23/12/2026
 - CTA único: “Pedir qualificação gratuita” (com canal no botão do formulário). Retorno em até 4 horas úteis.
@@ -102,3 +102,9 @@ Módulo interativo vanilla HTML/CSS/JS integrado à home logo após o hero, sem 
 - Essencial: até 4 atendimentos humanos/mês; quando um exige remoto simples, usa uma das até 4 sessões incluídas. Resposta humana em até 4 horas úteis; descumprimento pela PROXITI gera 1 remoto simples adicional no ciclo. Sábado/noite/feriado sem plantão garantido, com solicitação registrável e execução só após disponibilidade, horário e teto confirmados.
 - Mapa Vivo ordena todos os sintomas em “Resolver agora” ou “Reduzir risco”, sem coleta. Amostra do diagnóstico tem leitura resumida, detalhe expansível e pilha mensal provável como estimativa a cotar.
 - Formulário sem perfil pré-marcado e com erro inline por campo. FAQ independente, âncoras abaixo do header, no-JS visível e ícone araucária/mapa reforçado para tamanhos pequenos.
+
+## Lote final 10/10 — 23/12/2026
+- Sábado sem plantão inventado: urgência registrável com impacto/canal/retorno; execução só após disponibilidade, horário e teto confirmados, a partir de R$ 299/h; sem confirmação, prioridade no próximo dia útil.
+- Revisão mensal definida: 45–60 min da PROXITI, 15–30 min do cliente, checklist de acessos/titulares/backup/vencimentos, relatório de 1 página em até 2 dias úteis e amostra de restauração trimestral.
+- Custo total ilustrativo com ferramentas: R$ 399–479/mês enxuto e R$ 479–649/mês completo, sempre identificado como orçamento a cotar.
+- Mapa alimenta preocupação e contexto visível do formulário, sem repetir a primeira prioridade na lista. Agenda/capacidade consultável na qualificação, sem escassez falsa.

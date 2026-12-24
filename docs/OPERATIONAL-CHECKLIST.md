@@ -23,12 +23,12 @@
 ## Implantação
 
 - [ ] Roteiro por item, dono e evidência esperada.
-- [ ] Cliente executa; PROXITI orienta e confere.
-- [ ] Pausa por escrito se tarefas do cliente não avançarem.
+- [ ] PROXITI executa itens técnicos aprovados; cliente aprova acessos/decisões e valida.
+- [ ] Critérios de início registrados; atraso essencial do cliente acima de 1 dia útil pausa o relógio com novo prazo.
 - [ ] Relatório final: concluído, pendente e risco restante.
 
 ## Acompanhamento
 
-- [ ] Revisão programada de acessos, backup, vencimentos e pendências.
-- [ ] Primeira resposta/primeira resposta humana em até 4 horas úteis; operação impedida priorizada para proposta de horário no mesmo dia útil, com horário confirmado na resposta; estimativa de resolução após a triagem.
+- [ ] Revisão mensal de 45–60 min em janela fixa; relatório de 1 página em até 2 dias úteis; amostra de restauração a cada 3 meses.
+- [ ] Primeira resposta humana em até 4 horas úteis; operação impedida priorizada para proposta de horário no mesmo dia útil, com horário confirmado na resposta; estimativa de resolução após a triagem.
 - [ ] Revisão mensal, teto de 4 atendimentos humanos e até 4 remotos simples incluídos respeitados e registrados; visita e remoto além do incluído ou mais complexo cobrados à parte.

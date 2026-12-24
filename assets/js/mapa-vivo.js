@@ -131,6 +131,8 @@
   const note = form.querySelector("[data-px-map-result-note]");
   const cta = form.querySelector("[data-px-map-result-cta]");
   const area = document.querySelector("#area");
+  const context = document.querySelector("#sintoma");
+  const optionalDetails = context?.closest("details");
 
   function update() {
     const mode = modes.find((item) => item.checked)?.value || "agora";
@@ -143,16 +145,20 @@
       if (list) { list.hidden = true; list.replaceChildren(); }
       if (note) note.hidden = true;
       if (cta) cta.removeAttribute("data-px-area");
+      if (context?.dataset.pxMapGenerated === "true") {
+        context.value = "";
+        delete context.dataset.pxMapGenerated;
+      }
       return;
     }
     const first = selected[0];
     title.textContent = "1º · " + first.dataset.title;
     text.textContent = first.dataset.action;
     if (list) {
-      list.replaceChildren(...selected.map((box, index) => {
+      list.replaceChildren(...selected.slice(1).map((box, index) => {
         const item = document.createElement("li");
         const strong = document.createElement("strong");
-        strong.textContent = `${index + 1}. ${box.dataset.title}`;
+        strong.textContent = `${index + 2}. ${box.dataset.title}`;
         const span = document.createElement("span");
         span.textContent = ` — ${box.dataset.severity}. ${box.dataset.action}`;
         item.append(strong, span);
@@ -168,6 +174,11 @@
     }
     if (cta) cta.dataset.pxArea = first.dataset.area;
     if (area && first.dataset.area) area.value = first.dataset.area;
+    if (context && (!context.value.trim() || context.dataset.pxMapGenerated === "true")) {
+      context.value = "Prioridades marcadas no Mapa Vivo: " + selected.map((box, index) => `${index + 1}. ${box.dataset.title}`).join("; ") + ".";
+      context.dataset.pxMapGenerated = "true";
+      if (optionalDetails) optionalDetails.open = true;
+    }
   }
 
   boxes.forEach((box) => box.addEventListener("change", update));
