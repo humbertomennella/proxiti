@@ -104,6 +104,13 @@
   });
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const alignHashTarget = (target, behavior = "auto") => {
+    if (!target) return;
+    const headerHeight = header?.getBoundingClientRect().height || 0;
+    const top = window.scrollY + target.getBoundingClientRect().top - headerHeight - 18;
+    window.scrollTo({ top: Math.max(0, top), behavior });
+    updateHeader();
+  };
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
       if (link.hasAttribute("data-open-checkup") || link.hasAttribute("data-open-chat")) return;
@@ -111,9 +118,7 @@
       const target = id && document.getElementById(id);
       if (!target) return;
       event.preventDefault();
-      const headerHeight = header?.getBoundingClientRect().height || 0;
-      const top = window.scrollY + target.getBoundingClientRect().top - headerHeight - 18;
-      window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? "auto" : "smooth" });
+      alignHashTarget(target, reducedMotion ? "auto" : "smooth");
       history.replaceState(null, "", `#${id}`);
     });
   });
@@ -133,13 +138,28 @@
 
   // FAQ: cada resposta abre e fecha de forma independente e previsível.
 
-  const initialHashTarget = window.location.hash && document.getElementById(window.location.hash.slice(1));
-  if (initialHashTarget) {
-    window.requestAnimationFrame(() => {
-      const headerHeight = header?.getBoundingClientRect().height || 0;
-      const top = window.scrollY + initialHashTarget.getBoundingClientRect().top - headerHeight - 18;
-      window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
-    });
+  let hashAlignmentActive = Boolean(window.location.hash);
+  const stopHashAlignment = () => { hashAlignmentActive = false; };
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((eventName) => {
+    window.addEventListener(eventName, stopHashAlignment, { passive: true, once: true });
+  });
+  const alignCurrentHash = () => {
+    if (!hashAlignmentActive || !window.location.hash) return;
+    alignHashTarget(document.getElementById(window.location.hash.slice(1)));
+  };
+  if (hashAlignmentActive) {
+    window.requestAnimationFrame(alignCurrentHash);
+    window.addEventListener("load", alignCurrentHash, { once: true });
+    document.fonts?.ready.then(alignCurrentHash).catch(() => {});
+    window.setTimeout(alignCurrentHash, 350);
+    window.setTimeout(alignCurrentHash, 1000);
+    window.setTimeout(stopHashAlignment, 1400);
   }
+  window.addEventListener("hashchange", () => {
+    hashAlignmentActive = true;
+    window.requestAnimationFrame(alignCurrentHash);
+    window.setTimeout(alignCurrentHash, 350);
+    window.setTimeout(stopHashAlignment, 900);
+  });
   if (year) year.textContent = new Date().getFullYear();
 })();
