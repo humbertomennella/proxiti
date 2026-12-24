@@ -252,3 +252,9 @@ html[data-theme="dark"] .px-map-cta{color:#24130c}
 .px-map-result{grid-area:result;align-content:start}
 .px-map-result-list{color:#e7eadf}.px-map-result-list strong{color:#fffaf0}.px-map-result-note{color:#cbd8cf}
 @media(max-width:900px){.px-map-symptoms{grid-template-areas:"mode" "symptoms" "result"}}
+
+/* Campanha: esforço/custo do primeiro passo e numeração sem duplicidade */
+.px-map-effort{margin:14px 0;padding:14px 16px;border-left:4px solid #f0b27a;background:rgb(255 250 240 / .1);color:#fffaf0;font-weight:700;line-height:1.55}
+.px-map-result-list{padding-left:1.45rem}
+.px-map-result-list li{margin:.65rem 0;line-height:1.55}
+.px-map-result-list li::marker{color:#f0b27a;font-family:var(--font-mono);font-weight:700}

@@ -31,17 +31,17 @@ Fontes: lwtechinformatica.com.br/planos; superti360.com.br/empresa-de-ti-parana;
 
 ## Posicionamento PROXITI
 
-**Frase-mãe:** Quando alguém sai, a empresa não pode sair junto.
+**Campanha-mãe:** “As chaves são suas” — **A empresa é sua. As chaves também.** Assinatura: “Curitiba aberta. Empresa no comando.” A cena da saída entra como prova do problema, não como manchete.
 
-**Promessa central:** a PROXITI mantém a empresa de pé quando pessoas entram, saem ou algo para — acessos mapeados, backup provado, vencimentos com dono e atendimento 24h, todos os dias, com preço e teto aprovados antes de executar.
+**Promessa central:** o dono continua no comando quando pessoas entram, saem ou algo para — acessos mapeados, backup provado, vencimentos com dono e atendimento 24h, todos os dias, com preço e teto aprovados antes de executar.
 
-**Para quem:** imobiliárias independentes e escritórios profissionais de 3 a 12 pessoas em Curitiba e região metropolitana. Fora disso, a qualificação diz não com educação e indica o caminho.
+**Para quem:** imobiliárias independentes e escritórios profissionais de 3 a 12 pessoas em Curitiba e região metropolitana. Fora disso, a primeira conversa diz não com educação e indica o caminho.
 
 **Contra o quê:** contra o improviso que só aparece na saída, na invasão ou no sábado em que tudo para; contra plano por máquina com fidelidade; contra "suporte ilimitado" sem prazo escrito.
 
-**Provas demonstráveis (sem inventar cliente):** Mapa Vivo interativo, amostra de diagnóstico identificada como fictícia, tabela de preços pública, níveis de urgência com prazo e teto, agenda com data de atualização, relatório de revisão de 1 página como formato publicado, protocolo em todo pedido.
+**Provas demonstráveis (sem inventar cliente):** Mapa Vivo interativo com esforço/custo do primeiro passo, amostras fictícias identificadas de diagnóstico e relatório mensal, primeiro mês somado por porte, preços agrupados por necessidade, níveis de urgência com prazo e teto, agenda com data de atualização e protocolo quando o pedido é registrado com e-mail.
 
-**Preço no mapa do mercado:** diagnóstico R$ 149 (abaixo da auditoria básica local de R$ 500, acima do diagnóstico avulso de R$ 80 porque entrega relatório priorizado); Essencial R$ 399/mês fechado, sem fidelidade — abaixo dos R$ 590–990 dos planos locais comparáveis e sem multiplicar por máquina; urgência fora do comercial a partir de R$ 299/h, dentro da faixa especializada local de R$ 300–600/h publicada pela Proactus.
+**Preço no mapa do mercado:** diagnóstico R$ 149 (abaixo da auditoria básica local de R$ 500, acima do diagnóstico avulso de R$ 80 porque entrega relatório priorizado); Essencial R$ 399/mês fechado, sem fidelidade — abaixo dos R$ 590–990 dos planos locais comparáveis e sem multiplicar por máquina; execução urgente imediata a partir de R$ 299/h, dentro da faixa especializada local de R$ 300–600/h publicada pela Proactus.
 
 ## Validação
 

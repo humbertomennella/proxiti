@@ -30,4 +30,4 @@ As ilustrações SVG originais em `assets/illustrations/` e `assets/og-proxiti.s
 
 ## Assets antigos
 
-Fotos e ilustrações de ofertas anteriores podem continuar no repositório por histórico, mas não devem voltar à vitrine sem compatibilidade com imobiliárias/escritórios, continuidade digital e limites atuais. Em especial, não reutilizar contabilidade, clínica, minimercado, casa ou agente/demo.
+Fotos e ilustrações de ofertas anteriores podem continuar no repositório por histórico, mas não devem voltar à vitrine sem compatibilidade com imobiliárias/escritórios, campanha “As chaves são suas” e limites atuais. Em especial, não reutilizar contabilidade, clínica, minimercado, casa ou agente/demo.

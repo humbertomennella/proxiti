@@ -1,6 +1,6 @@
 # Checklist operacional PROXITI
 
-## Qualificação
+## Primeira conversa
 
 - [ ] Segmento e tamanho dentro do foco ou exceção consciente registrada.
 - [ ] Responsável nomeado do cliente identificado.
@@ -30,5 +30,5 @@
 ## Acompanhamento
 
 - [ ] Revisão mensal de 45–60 min em janela fixa; relatório de 1 página em até 2 dias úteis; amostra de restauração a cada 3 meses.
-- [ ] Confirmação humana pelo nível: Agora até 2h corridas qualquer dia/hora; Hoje até 4h corridas das 7h às 23h todos os dias; Pode esperar até 4h úteis; estimativa de resolução após a triagem.
+- [ ] Confirmação humana pelo nível: Agora até 2h corridas qualquer dia/hora; Hoje até 4h corridas das 7h às 23h todos os dias; Pode esperar até o próximo dia útil; estimativa de resolução após a triagem.
 - [ ] Revisão mensal, 4 créditos remotos mensais e 4 créditos remotos mensais respeitados e registrados; visita e remoto além dos créditos ou mais complexo cobrados à parte.

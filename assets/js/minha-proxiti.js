@@ -5,7 +5,7 @@ const safe=(x,n=300)=>String(x??"").slice(0,n);
 const make=(tag,value,cls)=>{const n=document.createElement(tag);
  if(value!==undefined&&value!==null)n.textContent=String(value);
  if(cls)n.className=cls;return n;};
-const statuses={new:"Registrado",triage:"Em qualificação",in_progress:"Em atendimento",
+const statuses={new:"Registrado",triage:"Em análise",in_progress:"Em atendimento",
  waiting_customer:"Aguardando você",resolved:"Resolvido",closed:"Encerrado",
  pending:"Aguardando confirmação",reviewed:"Em análise",declined:"Não confirmado",
  cancelled:"Cancelado",issued:"Aguardando sua resposta",accepted:"Aceito"};
@@ -59,11 +59,11 @@ let conversationMessages=[],currentQuotes=null;
    quebrar chamados e propostas antigos; os rótulos públicos são os da
    oferta de continuidade aprovada em 23/12/2026. */
 const STAGES={
- triagem:{id:"triagem",label:"Qualificação gratuita",price:"sem custo",slaDays:1,
+ triagem:{id:"triagem",label:"Primeira conversa gratuita",price:"sem custo",slaDays:1,
   deliverable:"resposta sobre o encaixe da empresa"},
  duvida:{id:"duvida",label:"Suporte técnico",price:"sem custo",slaDays:1,
   deliverable:"resposta à sua dúvida"},
- outro:{id:"outro",label:"Outro pedido (começa pela qualificação)",price:"sem custo até a proposta",slaDays:1,
+ outro:{id:"outro",label:"Outro pedido (começa pela primeira conversa)",price:"sem custo até a proposta",slaDays:1,
   deliverable:"primeira resposta e verificação de encaixe"},
  raiox:{id:"raiox",label:"Diagnóstico de continuidade",price:"R$ 149",slaDays:2,
   deliverable:"relatório de riscos priorizados"},
@@ -75,14 +75,14 @@ const STAGES={
   deliverable:"resposta do serviço registrado na proposta"}
 };
 const REQUEST_TYPES={
- triagem:{label:"Qualificação gratuita",stage:"triagem",
-  forecast:"resposta sobre o encaixe em até 4 horas úteis"},
+ triagem:{label:"Primeira conversa gratuita",stage:"triagem",
+  forecast:"registro na hora; urgência Agora/Hoje, pedido comum até o próximo dia útil"},
  duvida:{label:"Suporte técnico",stage:"duvida",
   forecast:"atendimento 24h, todos os dias; confirmação humana pelo nível do caso (Agora até 2h corridas; Hoje até 4h corridas)"},
  acompanhamento:{label:"Essencial mensal contratado (R$ 399/mês)",stage:"acompanhamento",
   forecast:"atendimento 24h, todos os dias; confirmação humana pelo nível do caso (Agora até 2h corridas; Hoje até 4h corridas)"},
  outro:{label:"Outro",stage:"outro",
-  forecast:"primeira resposta e verificação de encaixe em até 4 horas úteis"}
+  forecast:"registro na hora; confirmação humana pelo nível do caso"}
 };
 const DEVICE_TYPES={notebook:"Notebook",desktop:"Desktop / computador de mesa",
  router:"Roteador",network:"Equipamento de rede",printer:"Impressora",
@@ -643,7 +643,7 @@ function renderHome(){
   heroAction.onclick=formRequest;
   nextStatus.textContent="COMECE PELA QUALIFICAÇÃO GRATUITA";
   el("customer-next-journey").textContent=
-   "Etapa atual: qualificação gratuita · sem custo. Próxima ação: abrir um chamado e contar o caso — dono: você, quando quiser; depois do envio, dono: PROXITI. Diagnóstico (R$ 149), implantação assistida (R$ 899 ou R$ 1.499) e Essencial (R$ 399/mês) e suporte técnico só entram com proposta e contrato.";
+   "Etapa atual: primeira conversa gratuita · sem custo. Próxima ação: abrir um chamado e contar o caso — dono: você, quando quiser; depois do envio, dono: PROXITI. Diagnóstico (R$ 149), implantação assistida (R$ 899 ou R$ 1.499) e Essencial (R$ 399/mês) e suporte técnico só entram com proposta e contrato.";
   nextDescription.textContent=devices?
    "Seus equipamentos continuam disponíveis. Consulte-os para revisar os dados antes de abrir um chamado.":
    "Cadastre seu equipamento para reunir os detalhes que ajudam no próximo atendimento.";
@@ -690,7 +690,7 @@ function render(){
  const firstOpen=openTickets()[0];
  el("customer-schedule-stage").textContent=firstOpen?
   journeyLine(ticketState(firstOpen)):
-  "Sua etapa atual: qualificação gratuita · sem custo. Abra um chamado; diagnóstico, implantação e acompanhamento só entram com proposta e contrato.";
+  "Sua etapa atual: primeira conversa gratuita · sem custo. Abra um chamado; diagnóstico, implantação e acompanhamento só entram com proposta e contrato.";
  renderDevices();renderSchedules();renderPartners();renderLinkChoices();populateRequestDevices();
 }
 function ticketCard(t,compact=false){
@@ -1645,7 +1645,7 @@ requestForm.id="customer-request-form";requestForm.className="customer-form";
 /* Sem escolha de modalidade: o formato é guiado e assíncrono. O campo
    modality continua no payload com o valor já existente ("remote") porque
    o servidor o espera; ele não significa sessão nem acesso à máquina. */
-requestForm.innerHTML='<h2>Vamos registrar o próximo passo.</h2><p>Suporte para cliente cadastrado, 24h, todos os dias: a IA orienta o simples na hora; o humano confirma pelo nível do caso, decide e executa com horário e teto aprovados. Não envie senha ou código sem necessidade; remoto e visita só com preço e horário aprovados antes.</p><label>Tipo do chamado<select id="customer-request-type" required><option value="triagem">Qualificação gratuita — retorno em até 4 horas úteis</option><option value="duvida">Suporte técnico — primeira resposta humana em até 4 horas úteis</option><option value="acompanhamento">Essencial mensal contratado (R$ 399/mês)</option><option value="outro">Outro — primeira resposta e verificação de encaixe</option></select></label><p id="customer-request-forecast" class="customer-request-forecast" aria-live="polite"></p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Wi-Fi caindo ou acessos de quem saiu"></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="Conte o problema, equipamento e o que já tentou. Sem senha, código ou dado sensível desnecessário."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é conferida pela PROXITI. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o envio de anexo não estiver disponível para sua conta, o chamado é aberto normalmente e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><p class="customer-email-note">As respostas são publicadas no portal; acompanhe o andamento por aqui. Depois de enviar, acompanhe a resposta aqui no portal (o chamado mostra dono e previsão). Contato direto pelo WhatsApp (41) 8823-5598.</p><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
+requestForm.innerHTML='<h2>Vamos registrar o próximo passo.</h2><p>Suporte para cliente cadastrado, 24h, todos os dias: a IA orienta o simples na hora; o humano confirma pelo nível do caso, decide e executa com horário e teto aprovados. Não envie senha ou código sem necessidade; remoto e visita só com preço e horário aprovados antes.</p><label>Tipo do chamado<select id="customer-request-type" required><option value="triagem">Primeira conversa gratuita — registro na hora</option><option value="duvida">Suporte técnico — confirmação humana pelo nível do caso</option><option value="acompanhamento">Essencial mensal contratado (R$ 399/mês)</option><option value="outro">Outro — primeira resposta e verificação de encaixe</option></select></label><p id="customer-request-forecast" class="customer-request-forecast" aria-live="polite"></p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Wi-Fi caindo ou acessos de quem saiu"></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="Conte o problema, equipamento e o que já tentou. Sem senha, código ou dado sensível desnecessário."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é conferida pela PROXITI. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o envio de anexo não estiver disponível para sua conta, o chamado é aberto normalmente e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><p class="customer-email-note">As respostas são publicadas no portal; acompanhe o andamento por aqui. Depois de enviar, acompanhe a resposta aqui no portal (o chamado mostra dono e previsão). Contato direto pelo WhatsApp (41) 8823-5598.</p><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
 const requestSection=make("section",undefined,"customer-card");requestSection.id="customer-request-dialog";
 requestSection.hidden=true;requestSection.append(requestForm);
 el("customer-ticket-list").before(requestSection);
@@ -1661,8 +1661,8 @@ function updateRequestForecast(){
   " (dias úteis, segunda a sexta; feriado pode empurrar). Dono do próximo passo depois do envio: PROXITI. Etapa: "+
   stage.label+" · "+stage.price+
   (type.stage==="acompanhamento"?
-   ". Se você ainda não contratou o acompanhamento, este chamado começa como qualificação gratuita e nada é cobrado sem proposta e contrato.":
-   ". Serviço pago só entra com proposta e contrato; a qualificação não cobra nada.");
+   ". Se você ainda não contratou o acompanhamento, este chamado começa como primeira conversa gratuita e nada é cobrado sem proposta e contrato.":
+   ". Serviço pago só entra com proposta e contrato; a primeira conversa não cobra nada.");
  return {type,stage,due};
 }
 el("customer-request-type").addEventListener("change",updateRequestForecast);

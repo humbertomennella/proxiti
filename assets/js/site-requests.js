@@ -65,8 +65,8 @@
     if (submitButton) {
       const hasEmail = Boolean(emailInput?.value.trim());
       submitButton.firstChild.textContent = chosen === "whatsapp" && !hasEmail
-        ? "Abrir conversa no WhatsApp com resumo "
-        : "Enviar pedido e gerar protocolo ";
+        ? "Abrir WhatsApp com este resumo "
+        : "Registrar pedido e gerar protocolo ";
     }
   };
   form.querySelectorAll('input[name="contato_preferido"]').forEach((radio) => radio.addEventListener("change", syncContactPreference));
@@ -100,7 +100,7 @@
     if (data.get("company_website")) return;
     const segmento = String(data.get("segmento") || "Outro pequeno negócio");
     const empresa = String(data.get("empresa") || "Empresa não informada").trim();
-    const area = String(data.get("area") || "Continuidade digital");
+    const area = String(data.get("area") || "Quero mapear tudo");
     const pessoas = String(data.get("pessoas") || "Não informado");
     const contexto = String(data.get("sintoma") || "").trim();
     const stash = storage();
@@ -108,7 +108,7 @@
     if (chosenContact === "whatsapp" && !email) {
       const reference = "PX-" + new Date().toISOString().slice(0, 10).replaceAll("-", "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
       const message = [
-        "Olá! Quero pedir a qualificação gratuita da PROXITI.",
+        "Olá! Quero falar com a PROXITI sobre a minha empresa.",
         "Referência local desta conversa: " + reference + " (não é protocolo)",
         "Empresa: " + empresa,
         "Segmento: " + segmento,
@@ -117,7 +117,7 @@
         "Principal preocupação: " + area,
         "Contexto: " + (contexto || "Não informado nesta etapa.")
       ].join("\n");
-      tell("Abrindo a conversa no WhatsApp com o resumo. Referência local " + reference + " — não é protocolo. Retorno humano em até 4 horas úteis com encaixe, próximo início, preço/teto aplicável e o que falta.");
+      tell("Abrindo o WhatsApp com este resumo. Referência local " + reference + " — não é protocolo. Urgência segue Agora/Hoje; pedido comum recebe resposta até o próximo dia útil.");
       window.open("https://wa.me/554188235598?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
       return;
     }
@@ -135,9 +135,9 @@
       customer_type: "Micro ou pequeno negócio",
       service_type: area,
       impact: "",
-      subject: "Qualificação PROXITI: " + empresa + " — " + segmento,
+      subject: "Pedido PROXITI: " + empresa + " — " + segmento,
       description:
-        "Pedido: qualificação gratuita (organização, suporte ou conserto)\n" +
+        "Pedido gratuito (organização, suporte ou conserto)\n" +
         "Canal preferido de resposta: " + (chosenContact === "whatsapp" ? "WhatsApp" : "E-mail") + "\n" +
         "Segmento: " + segmento + "\n" +
         "Empresa: " + empresa + "\n" +
@@ -147,7 +147,7 @@
       privacy_accepted: data.get("privacidade") === "on"
     };
     send.disabled = true;
-    tell("Registrando sua qualificação com segurança…");
+    tell("Registrando seu pedido com segurança…");
     try {
       const response = await fetch(endpoint, {
         method: "POST",
@@ -162,15 +162,15 @@
       let result = null;
       try { result = JSON.parse(responseText); } catch { /* erro tratado abaixo */ }
       if (!response.ok) throw new Error(result?.error || "Serviço indisponível (HTTP " + response.status + ").");
-      if (!result?.id || !result?.access_token) throw new Error(result?.error || "Resposta inválida ao registrar a qualificação.");
+      if (!result?.id || !result?.access_token) throw new Error(result?.error || "Resposta inválida ao registrar o pedido.");
       if (stash) {
         try { stash.setItem("proxiti_ticket_" + result.id, JSON.stringify({ token: result.access_token, savedAt: Date.now() })); }
         catch { /* registro remoto não falha por armazenamento local */ }
       }
-      tell("Pedido enviado e registrado. Protocolo #" + result.reference +
-        " — guarde esse número. Retorno humano em até 4 horas úteis pelo canal escolhido, com encaixe, próximo início, preço/teto aplicável e o que falta. Nunca pedimos sua senha.");
+      tell("Pedido registrado. Protocolo #" + result.reference +
+        " — guarde esse número. Urgência segue Agora/Hoje; pedido comum recebe resposta até o próximo dia útil pelo canal escolhido. Nunca pedimos sua senha.");
       const message = [
-        "Olá! Pedi a qualificação gratuita da PROXITI.",
+        "Olá! Registrei um pedido na PROXITI.",
         "Empresa: " + empresa,
         "Segmento: " + segmento,
         "Responsável: " + String(data.get("nome") || ""),
@@ -185,7 +185,7 @@
         whatsappLink.className = "button button-secondary";
         whatsappLink.target = "_blank";
         whatsappLink.rel = "noopener noreferrer";
-        whatsappLink.textContent = "Abrir conversa no WhatsApp citando o protocolo";
+        whatsappLink.textContent = "Abrir WhatsApp citando o protocolo";
         status.after(whatsappLink);
       }
       whatsappLink.href = "https://wa.me/554188235598?text=" + encodeURIComponent(message);

@@ -79,9 +79,9 @@
     try{
       const result=await call("online"),n=Number(result.online)||0;
       el("online-status").classList.toggle("available",n>0);
-      el("online-status").textContent=n>0?"PROXITI por aqui agora · retorno humano em até 4 horas úteis":
-        "Pedido registrado com protocolo · retorno humano em até 4 horas úteis";
-    }catch{el("online-status").textContent="Pedido registrado com protocolo · retorno humano em até 4 horas úteis";}
+      el("online-status").textContent=n>0?"PROXITI por aqui agora · confirmação humana pelo nível do caso":
+        "Pedido registrado com protocolo · confirmação humana pelo nível do caso";
+    }catch{el("online-status").textContent="Pedido registrado com protocolo · confirmação humana pelo nível do caso";}
   }
   async function refresh(){
     if(!ticketId||!token||document.hidden)return;
@@ -91,7 +91,7 @@
       el("support-lost").hidden=true;
       el("conversation-ref").textContent="CHAMADO #"+data.ticket.reference;
       el("conversation-heading").textContent=data.ticket.subject;
-      const statusNames={new:"Novo",triage:"Em qualificação",in_progress:"Em atendimento",
+      const statusNames={new:"Novo",triage:"Em análise",in_progress:"Em atendimento",
         waiting_customer:"Aguardando cliente",resolved:"Resolvido",closed:"Encerrado"};
       ticketClosed=data.ticket.status==="closed";
       el("conversation-status").textContent="Situação: "+(statusNames[data.ticket.status]||data.ticket.status)+
