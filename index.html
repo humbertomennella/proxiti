@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="light" data-release="2026-12-23.4">
+<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-23.5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/css/proxiti-2026.css?v=20261223-5">
-<link rel="stylesheet" href="/assets/css/mapa-vivo.css?v=20261223-4">
+<link rel="stylesheet" href="/assets/css/proxiti-2026.css?v=20261223-6">
+<link rel="stylesheet" href="/assets/css/mapa-vivo.css?v=20261223-5">
 <script>try{var t=localStorage.getItem("proxiti-theme-v5");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"PROXITI","url":"https://proxiti.com.br/","description":"Organização de acessos, backup, entrada e saída de pessoas e vencimentos, com suporte técnico humano para imobiliárias independentes e escritórios profissionais pequenos de Curitiba, com 3 a 12 pessoas.","areaServed":{"@type":"City","name":"Curitiba"},"telephone":"+55 41 8823-5598","email":"contato.proxiti@gmail.com","makesOffer":[{"@type":"Offer","name":"Diagnóstico de continuidade digital","price":"149","priceCurrency":"BRL"},{"@type":"Offer","name":"Implantação assistida até 5 pessoas","price":"899","priceCurrency":"BRL"},{"@type":"Offer","name":"Implantação assistida até 12 pessoas","price":"1499","priceCurrency":"BRL"},{"@type":"Offer","name":"Essencial mensal","price":"399","priceCurrency":"BRL"},{"@type":"Offer","name":"Sessão remota simples até 30 minutos","price":"129","priceCurrency":"BRL"},{"@type":"Offer","name":"Visita técnica em Curitiba até 1 hora","price":"199","priceCurrency":"BRL"}]}
@@ -73,9 +73,9 @@
         <h1 id="hero-title">Acessos, backup e <em>suporte técnico</em> para sua empresa não travar.</h1>
         <p class="lead">Para imobiliárias e escritórios de 3 a 12 pessoas em Curitiba: organizamos quem acessa o quê, provamos o backup e assumimos o suporte quando algo para.</p>
         <nav class="hero-paths" aria-label="Escolha por onde começar">
-          <a href="#amostra-diagnostico"><span>01</span><strong>Não sabe o tamanho do problema?</strong><small>Comece pelo diagnóstico de R$ 149</small></a>
-          <a href="#mapa-vivo"><span>02</span><strong>Organizar acessos e backup</strong><small>Implantação após diagnóstico e proposta</small></a>
-          <a href="/?necessidade=suporte#contato"><span>03</span><strong>Suporte ou conserto</strong><small>Atendimento técnico com próximo passo em até 4 horas úteis</small></a>
+          <a href="#amostra-diagnostico"><span>01</span><strong>Não sabe o tamanho do problema?</strong><small>Diagnóstico de R$ 149 · relatório priorizado em até 2 dias úteis</small></a>
+          <a href="#precos"><span>02</span><strong>Organizar acessos e backup</strong><small>Implantação de R$ 899 ou R$ 1.499 após diagnóstico e proposta</small></a>
+          <a href="/?necessidade=suporte#contato"><span>03</span><strong>Suporte ou conserto</strong><small>Remoto a partir de R$ 129 · visita em Curitiba a partir de R$ 199 · próximo passo em até 4 horas úteis</small></a>
         </nav>
         <div class="hero-actions">
           <a class="button button-primary" href="#amostra-diagnostico">Ver a amostra do diagnóstico <svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-arrow"></use></svg></a>
@@ -116,21 +116,28 @@
         </header>
 
         <form class="px-map-symptoms" data-px-map-symptoms>
+          <fieldset class="px-map-mode">
+            <legend>Como você quer ordenar?</legend>
+            <div class="px-map-mode-options">
+              <label><input type="radio" name="px-map-mode" value="agora" checked><span><strong>Resolver agora</strong><small>Primeiro o que está travando o trabalho.</small></span></label>
+              <label><input type="radio" name="px-map-mode" value="risco"><span><strong>Reduzir risco</strong><small>Primeiro o que pode causar a maior perda.</small></span></label>
+            </div>
+          </fieldset>
           <fieldset>
             <legend>O que acontece hoje na sua empresa?</legend>
             <div class="px-map-symptom-grid">
-              <label><input type="checkbox" name="px-symptom" value="canal-pessoal" data-area="Acessos e senhas desorganizados" data-priority="1" data-title="Canal da empresa em conta pessoal" data-action="Transferir titularidade e recuperação dos canais para a empresa e nomear substituto."><span>WhatsApp, Instagram ou portal estão no celular de uma pessoa</span></label>
-              <label><input type="checkbox" name="px-symptom" value="saida" data-area="Entrada e saída de funcionários" data-priority="2" data-title="Saída sem encerramento de acessos" data-action="Listar vínculos da pessoa, transferir responsabilidades e revogar acessos com registro."><span>Quando alguém sai, não sabemos tudo que precisa encerrar</span></label>
-              <label><input type="checkbox" name="px-symptom" value="backup" data-area="Backup sem teste de restauração" data-priority="3" data-title="Backup sem restauração provada" data-action="Restaurar uma amostra essencial em local separado e registrar o resultado."><span>Temos backup, mas nunca restauramos um arquivo</span></label>
-              <label><input type="checkbox" name="px-symptom" value="donos" data-area="Contas e vencimentos sem dono" data-priority="4" data-title="Contas e vencimentos sem dono" data-action="Nomear titular, substituto e calendário de renovação para cada serviço."><span>Domínio, portal ou assinaturas vencem sem dono claro</span></label>
-              <label><input type="checkbox" name="px-symptom" value="suporte" data-area="Preciso de suporte ou conserto" data-priority="0" data-title="Problema técnico travando o trabalho" data-action="Registrar o caso para atendimento humano definir remoto, visita ou conserto."><span>Computador, Wi-Fi ou impressora está travando o trabalho</span></label>
-              <label><input type="checkbox" name="px-symptom" value="arquivos" data-area="Quero mapear tudo" data-priority="5" data-title="Arquivos espalhados sem inventário" data-action="Mapear onde ficam contratos, fotos e documentos essenciais e quem controla cada pasta."><span>Contratos e arquivos ficam espalhados em contas pessoais</span></label>
+              <label><input type="checkbox" name="px-symptom" value="canal-pessoal" data-area="Acessos e senhas desorganizados" data-priority-agora="2" data-priority-risco="1" data-severity="Risco alto" data-title="Canal da empresa em conta pessoal" data-action="Transferir titularidade e recuperação dos canais para a empresa e nomear substituto."><span>WhatsApp, Instagram ou portal estão no celular de uma pessoa</span></label>
+              <label><input type="checkbox" name="px-symptom" value="saida" data-area="Entrada e saída de funcionários" data-priority-agora="3" data-priority-risco="2" data-severity="Risco alto" data-title="Saída sem encerramento de acessos" data-action="Listar vínculos da pessoa, transferir responsabilidades e revogar acessos com registro."><span>Quando alguém sai, não sabemos tudo que precisa encerrar</span></label>
+              <label><input type="checkbox" name="px-symptom" value="backup" data-area="Backup sem teste de restauração" data-priority-agora="4" data-priority-risco="3" data-severity="Risco alto" data-title="Backup sem restauração provada" data-action="Restaurar uma amostra essencial em local separado e registrar o resultado."><span>Temos backup, mas nunca restauramos um arquivo</span></label>
+              <label><input type="checkbox" name="px-symptom" value="donos" data-area="Contas e vencimentos sem dono" data-priority-agora="5" data-priority-risco="4" data-severity="Risco médio" data-title="Contas e vencimentos sem dono" data-action="Nomear titular, substituto e calendário de renovação para cada serviço."><span>Domínio, portal ou assinaturas vencem sem dono claro</span></label>
+              <label><input type="checkbox" name="px-symptom" value="suporte" data-area="Preciso de suporte ou conserto" data-priority-agora="1" data-priority-risco="6" data-severity="Impacto imediato" data-title="Problema técnico travando o trabalho" data-action="Registrar o caso paro atendimento humano definir remoto, visita ou conserto."><span>Computador, Wi-Fi ou impressora está travando o trabalho</span></label>
+              <label><input type="checkbox" name="px-symptom" value="arquivos" data-area="Quero mapear tudo" data-priority-agora="6" data-priority-risco="5" data-severity="Risco médio" data-title="Arquivos espalhados sem inventário" data-action="Mapear onde ficam contratos, fotos e documentos essenciais e quem controla cada pasta."><span>Contratos e arquivos ficam espalhados em contas pessoais</span></label>
             </div>
           </fieldset>
           <div class="px-map-result" data-px-map-result role="status" aria-live="polite">
             <span class="px-map-result-kicker">Sua prioridade</span>
             <strong data-px-map-result-title>Marque um sintoma para ver o primeiro passo.</strong>
-            <p data-px-map-result-text>Nenhuma informação sai desta página.</p>
+            <p data-px-map-result-text>Nenhuma informação sai desta página.</p><ol class="px-map-result-list" data-px-map-result-list hidden></ol><p class="px-map-result-note" data-px-map-result-note hidden></p>
             <a class="button px-map-result-cta" href="#contato" data-open-checkup data-px-map-result-cta>Pedir qualificação gratuita</a>
           </div>
         </form>
@@ -339,7 +346,7 @@
         <article class="step reveal"><div class="step-number">01</div><h3>Qualificação</h3><p>Pedido curto e gratuito. Retorno em até 4 horas úteis: encaixa, não encaixa ou falta informação.</p></article>
         <article class="step reveal"><div class="step-number">02</div><h3>Diagnóstico</h3><p>Você envia o material combinado, sem senha. A PROXITI devolve riscos priorizados e o próximo passo em relatório.</p></article>
         <article class="step reveal"><div class="step-number">03</div><h3>Implantação assistida</h3><p>Em 14 dias, a PROXITI executa os itens técnicos aprovados e registra evidências; você aprova acessos e decisões e valida o resultado.</p></article>
-        <article class="step reveal"><div class="step-number">04</div><h3>Essencial + suporte</h3><p>Revisão mensal, até 4 atendimentos humanos e até 4 remotos simples incluídos por mês, com primeira resposta humana em até 4 horas úteis.</p></article>
+        <article class="step reveal"><div class="step-number">04</div><h3>Essencial + suporte</h3><p>Revisão mensal e até 4 atendimentos humanos por mês. Quando um atendimento exige remoto simples, ele usa uma das até 4 sessões incluídas — não são 8 interações.</p></article>
       </div>
     </div>
   </section>
@@ -358,7 +365,7 @@
           <ul>
             <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Relatório em até 2 dias úteis após material completo</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>30–45 minutos estimados do seu lado</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Valor abatido da implantação se contratar em até 7 dias</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Valor abatido da implantação se contratar em até 15 dias</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Reembolso se o relatório não for entregue no prazo após material completo</span></li>
           </ul>
           <a class="button button-secondary" href="#amostra-diagnostico">Ver a amostra</a>
@@ -371,7 +378,7 @@
             <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Inventário de contas, equipamentos e responsáveis</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Matriz de acessos e processo de entrada/saída</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Roteiro de cofre de senhas, 2FA e backup</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Calendário de vencimentos e manual de emergência</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Calendário de vencimentos e manual de emergência</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-calendar"></use></svg><span>Os 14 dias começam após proposta aceita, agenda e acessos mínimos combinados; pausa por aprovação atrasada é registrada com novo prazo</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Seu tempo estimado: 1–2 horas para aprovações e validações</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Relatório final: concluído, pendente e risco restante</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Cofre, backup e licenças, se necessários, são cotados e aprovados antes</span></li>
           </ul>
           <a class="button button-primary" href="/servicos/#implantacao">Ver entregáveis</a>
@@ -381,18 +388,14 @@
           <div class="price">R$ 399<small>/mês</small></div>
           <p>Para manter acessos, backup e vencimentos revisados e ter atendimento humano sem transformar cada dúvida em visita.</p>
           <ul>
-            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>1 revisão programada + até 4 atendimentos humanos por mês</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>IA de apoio para orientação breve e registro</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>1 revisão programada + até 4 atendimentos humanos por mês</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Os atendimentos e os remotos simples incluídos são os mesmos até 4 por mês</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>IA de apoio para orientação breve e registro</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Relatório curto de pendências e riscos</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Primeira resposta humana em até 4 horas úteis</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Sem fidelidade: cancele para o ciclo seguinte</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>até 4 sessões remotas simples de até 30 min incluídas por mês, não acumulativas</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-check"></use></svg><span>Até 4 sessões remotas simples de até 30 min incluídas por mês, não acumulativas</span></li>
           </ul>
           <a class="button button-secondary" href="#suporte-tecnico">Ver suporte e preços</a>
         </article>
-      </div>
-      <div class="capacity-note reveal">
-        <svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-people"></use></svg>
-        <p><strong>Agenda de atendimento:</strong> até 2 implantações por mês e 5 clientes mensais, para manter prazo e execução humanos. Se estiver lotado, dizemos antes da proposta; fila só com seu aceite.</p>
       </div>
     </div>
   </section>
@@ -409,7 +412,7 @@
         <article class="card reveal"><span class="card-number">03 / EXECUÇÃO APROVADA</span><h3>Remoto, visita ou conserto</h3><p>Só com escopo, preço e horário aprovados antes. Hardware entra apenas em caso isolado, após avaliação.</p></article>
       </div>
       <div class="sla-grid reveal" aria-label="Diferença entre resposta, agendamento e resolução">
-        <div><span>Resposta</span><strong>Até 4 horas úteis</strong><p>Humano classifica o impacto, informa o próximo passo e confirma se remoto ou visita são necessários.</p></div>
+        <div><span>Resposta</span><strong>Até 4 horas úteis</strong><p>Humano classifica o impacto e informa o próximo passo. Se a PROXITI descumprir esse prazo sem causa do cliente ou força maior, o ciclo ganha 1 sessão remota simples adicional.</p></div>
         <div><span>Agendamento</span><strong>Mesmo dia útil</strong><p>Se a operação estiver impedida, a resposta já propõe horário de remoto ou visita para confirmação.</p></div>
         <div><span>Resolução</span><strong>Estimativa após a triagem</strong><p>Depende da causa, de peça, licença e acesso. O prazo estimado é informado após a triagem, antes da execução.</p></div>
       </div>
@@ -431,7 +434,7 @@
           <div><dt>SSD ou memória · mão de obra</dt><dd>a partir de R$ 149 + peça</dd></div>
           <div class="support-price-wide"><dt>Urgência fora do horário comercial</dt><dd>mediante disponibilidade e confirmação prévia, a partir de R$ 299/h</dd></div>
         </dl>
-        <p class="support-price-note"><strong>Custo total, em exemplo:</strong> Essencial com revisão e até 4 remotos simples incluídos custa <strong>R$ 399/mês</strong>. Um quinto remoto simples leva o mês a <strong>R$ 528</strong>; uma visita em Curitiba, a <strong>R$ 598</strong>, antes de peças ou licenças. Formatação só com backup confirmado e autorização registrada.</p>
+        <p class="support-price-note"><strong>Fora do horário:</strong> sábado, noite e feriado não têm plantão garantido. A solicitação pode ser registrada a qualquer hora; execução só depois de disponibilidade, horário e teto confirmados. <strong>Custo total, em exemplo:</strong> Essencial com revisão e até 4 remotos simples incluídos custa <strong>R$ 399/mês</strong>. Um quinto remoto simples leva o mês a <strong>R$ 528</strong>; uma visita em Curitiba, a <strong>R$ 598</strong>, antes de peças ou licenças. Formatação só com backup confirmado e autorização registrada.</p>
       </div>
     </div>
   </section>
@@ -447,6 +450,13 @@
           <div><span>Empresa ilustrativa · imobiliária com 8 pessoas</span><strong id="diagnostic-sample-title">Diagnóstico de acessos, backup e vencimentos</strong></div>
           <p><strong>Material analisado:</strong> inventário inicial, lista de contas e responsáveis, evidências sem senha. <strong>Entrega:</strong> relatório priorizado em até 2 dias úteis após material completo.</p>
         </figcaption>
+        <div class="diagnostic-summary" aria-label="Resumo da amostra">
+          <div><span>Leitura em 20 segundos</span><strong>2 riscos altos, 2 médios e 1 item não verificado</strong><p>Canais em conta pessoal e backup sem restauração vêm primeiro. Depois, saída de funcionários e vencimentos.</p></div>
+          <div><span>Correção provável</span><strong>Implantação de 14 dias</strong><p>Tempo estimado da empresa: 1–2 horas para aprovações e validações.</p></div>
+          <div><span>Pilha mensal provável</span><strong>Estimativa a cotar</strong><p>Cofre de senhas e backup podem somar uma mensalidade de terceiros; o valor exato entra na proposta antes da contratação.</p></div>
+        </div>
+        <details class="diagnostic-details">
+          <summary>Ver os 4 achados com risco, responsável, evidência, tempo, custo e ferramentas</summary>
         <div class="diagnostic-findings">
           <article>
             <div class="diagnostic-finding-title"><span>Prioridade 1 · risco alto</span><h3>WhatsApp, Instagram e portal dependem de um corretor</h3></div>
@@ -489,6 +499,7 @@
             </dl>
           </article>
         </div>
+        </details>
         <div class="diagnostic-unverified"><strong>Item não verificado neste exemplo:</strong> a exportação completa do CRM não foi demonstrada. Ele permanece pendente, fora da conclusão, até um teste registrar o que sai, em qual formato e quem consegue restaurar.</div>
         <p class="diagnostic-sample-note"><strong>Regra de leitura:</strong> fato observado, evidência e pendência ficam separados. Sem evidência, o item permanece pendente ou não verificado — nunca “resolvido” por confiança.</p>
       </figure>
@@ -524,7 +535,7 @@
         <article class="card reveal"><span class="card-number">02 / SIGILO OPERACIONAL</span><h3>Inventário protegido</h3><p>Coleta mínima, sem senha ou código desnecessário, acesso restrito ao atendimento e exclusão do inventário em até 30 dias após o fim do contrato, salvo obrigação legal ou retenção contratada.</p></article>
         <article class="card reveal"><span class="card-number">03 / RESPONSÁVEL E CONTINGÊNCIA</span><h3>Quem responde pelo atendimento</h3><p>Responsável técnico com formação em Segurança da Informação pela Bradesco e bootcamp de Cibersegurança DIO/Santander em andamento. A PROXITI usa sistemas próprios de atendimento, registro e triagem construídos para a operação. Se o responsável ficar indisponível, prazos são renegociados ou o ciclo é cancelado com reembolso proporcional do serviço não prestado.</p></article>
       </div>
-      <div class="callout reveal"><strong>Responsabilidade identificável:</strong> responsável legal no rodapé, na privacidade e na contratação. Você pode exportar seus registros e pedir exclusão conforme a Política de Privacidade. Experiência de cliente só será publicada quando existir, com autorização.</div>
+      <div class="system-proof reveal" aria-label="Sistemas reais usados no atendimento"><span>Pedido com protocolo</span><span>Portal do cliente</span><span>Registro por chamado</span><span>Inventário sem senhas</span><span>Exportação e exclusão solicitáveis</span></div><div class="callout reveal"><strong>Responsabilidade identificável:</strong> responsável legal no rodapé, na privacidade e na contratação. Você pode exportar seus registros e pedir exclusão conforme a Política de Privacidade. Experiência de cliente só será publicada quando existir, com autorização.</div>
     </div>
   </section>
 
@@ -538,8 +549,7 @@
         <div class="contact-direct">
           <a href="https://wa.me/554188235598?text=Ol%C3%A1%2C%20quero%20verificar%20se%20minha%20empresa%20encaixa%20na%20PROXITI" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-phone"></use></svg> WhatsApp (41) 8823-5598</a>
           <a href="mailto:contato.proxiti@gmail.com"><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-mail"></use></svg> contato.proxiti@gmail.com</a>
-          <a href="/atendimento/?chat=1" data-open-chat><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-chat"></use></svg> Abrir chat de atendimento</a>
-        </div>
+                  </div>
       </div>
       <div class="contact-card reveal">
         <div class="triage-wrap">
@@ -548,15 +558,15 @@
     <div class="form-grid">
       <div class="field">
         <label for="solicitante-nome">Seu nome</label>
-        <input id="solicitante-nome" name="nome" type="text" minlength="2" maxlength="120" autocomplete="name" required placeholder="Nome de quem fala com a PROXITI">
+        <input id="solicitante-nome" aria-describedby="solicitante-nome-error" name="nome" type="text" minlength="2" maxlength="120" autocomplete="name" required placeholder="Nome de quem fala com a PROXITI"><small class="field-error" id="solicitante-nome-error" role="alert" hidden></small>
       </div>
       <div class="field">
         <label for="empresa">Empresa</label>
-        <input id="empresa" name="empresa" type="text" minlength="2" maxlength="140" autocomplete="organization" required placeholder="Nome da imobiliária ou escritório">
+        <input id="empresa" aria-describedby="empresa-error" name="empresa" type="text" minlength="2" maxlength="140" autocomplete="organization" required placeholder="Nome da imobiliária ou escritório"><small class="field-error" id="empresa-error" role="alert" hidden></small>
       </div>
       <div class="field field-full">
         <label for="area">O que mais preocupa hoje?</label>
-        <select id="area" name="area" required>
+        <select id="area" aria-describedby="area-error" name="area" required>
           <option value="">Selecione</option>
           <option>Preciso de suporte ou conserto</option>
           <option>Acessos e senhas desorganizados</option>
@@ -565,7 +575,7 @@
           <option>Contas e vencimentos sem dono</option>
           <option>Quero mapear tudo</option>
           <option>Outro risco de continuidade</option>
-        </select>
+        </select><small class="field-error" id="area-error" role="alert" hidden></small>
       </div>
       <fieldset class="field field-full contact-preference">
         <legend>Como a PROXITI deve responder?</legend>
@@ -577,11 +587,11 @@
       </fieldset>
       <div class="field" data-contact-field="email">
         <label for="solicitante-email">E-mail para registro e protocolo</label>
-        <input id="solicitante-email" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="voce@empresa.com.br">
+        <input id="solicitante-email" aria-describedby="solicitante-email-error" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="voce@empresa.com.br"><small class="field-error" id="solicitante-email-error" role="alert" hidden></small>
       </div>
       <div class="field" data-contact-field="whatsapp">
         <label for="solicitante-telefone">WhatsApp para resposta</label>
-        <input id="solicitante-telefone" name="telefone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" required placeholder="(41) 9xxxx-xxxx">
+        <input id="solicitante-telefone" aria-describedby="solicitante-telefone-error" name="telefone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" required placeholder="(41) 9xxxx-xxxx"><small class="field-error" id="solicitante-telefone-error" role="alert" hidden></small>
       </div>
       <details class="field field-full form-optional">
         <summary>Detalhes opcionais <span>perfil, tamanho e contexto</span></summary>
@@ -589,7 +599,7 @@
       <fieldset class="field field-full segment-field">
         <legend>Perfil da empresa <span class="optional">(opcional)</span></legend>
         <div class="segment-options">
-          <label class="segment-option"><input type="radio" name="segmento" value="Imobiliária independente" checked><span><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-building"></use></svg> Imobiliária independente</span></label>
+          <label class="segment-option"><input type="radio" name="segmento" value="Imobiliária independente"><span><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-building"></use></svg> Imobiliária independente</span></label>
           <label class="segment-option"><input type="radio" name="segmento" value="Escritório profissional pequeno"><span><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-briefcase"></use></svg> Escritório profissional</span></label>
           <label class="segment-option"><input type="radio" name="segmento" value="Outro pequeno negócio"><span><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-compass"></use></svg> Outro pequeno negócio</span></label>
           <label class="segment-option"><input type="radio" name="segmento" value="Ainda não sei se encaixa"><span><svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-map"></use></svg> Ainda não sei se encaixa</span></label>
@@ -611,7 +621,7 @@
       <div class="honeypot" aria-hidden="true"><label for="solicitante-site">Website</label><input id="solicitante-site" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
     </div>
     <div class="request-consent">
-      <label><input type="checkbox" name="privacidade" required><span>Li a <a href="/privacidade/" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e autorizo o uso destes dados para responder à qualificação.</span></label>
+      <label><input type="checkbox" name="privacidade" required aria-describedby="privacidade-error"><span>Li a <a href="/privacidade/" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e autorizo o uso destes dados para responder à qualificação.</span></label><small class="field-error" id="privacidade-error" role="alert" hidden></small>
     </div>
     <div class="form-actions">
       <button class="button button-primary" type="submit">Registrar pedido e gerar protocolo <svg class="icon" aria-hidden="true"><use href="/assets/icons/proxiti-icons.svg#i-arrow"></use></svg></button>
@@ -657,7 +667,7 @@
         <li><a href="/servicos/#implantacao">Implantação assistida</a></li>
         <li><a href="/servicos/#acompanhamento">Essencial mensal</a></li>
         <li><a href="/servicos/#suporte-tecnico">Suporte técnico</a></li>
-        <li><a href="/#precos">Preços e capacidade</a></li>
+        <li><a href="/#precos">Preços publicados</a></li>
       </ul></nav>
       <nav aria-label="Atendimento no rodapé"><h2>Atendimento</h2><ul>
         <li><a href="/#contato">Pedir qualificação gratuita</a></li>
@@ -677,10 +687,10 @@
       <span>Acessos, backup e suporte com escopo e evidência registrados.</span>
     </div>
   </div>
-</footer><script src="/assets/js/main.js?v=20261223-5" defer></script>
-<script src="/assets/js/mapa-vivo.js?v=20261223-4" defer></script>
+</footer><script src="/assets/js/main.js?v=20261223-6" defer></script>
+<script src="/assets/js/mapa-vivo.js?v=20261223-5" defer></script>
 <script src="/assets/js/support-config.js" defer></script>
-<script src="/assets/js/site-requests.js?v=20261223-4" defer></script>
+<script src="/assets/js/site-requests.js?v=20261223-5" defer></script>
 <script src="/assets/js/checkup-modal.js?v=20261223-2" defer></script>
 <script src="/assets/js/chat-widget.js?v=20261223-2" defer></script>
 <script src="/assets/js/analytics.js?v=20261223-2" defer></script>

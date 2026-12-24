@@ -46,6 +46,7 @@ try {
 
   await page.goto(base + "/?necessidade=suporte", { waitUntil: "domcontentloaded" });
   assert.equal(await page.locator("#area").inputValue(), "Preciso de suporte ou conserto", "Visitante de suporte entra com preocupação pré-selecionada");
+  assert.equal(await page.locator('input[name="segmento"]:checked').count(), 0, "Perfil começa sem pré-marcação");
   await page.locator('[data-open-checkup]').first().click();
   await page.waitForFunction(() => document.querySelector("#checkup-modal")?.open === true);
   assert.equal(await page.locator("#checkup-modal #pre-diagnostico-form").count(), 1);
@@ -71,8 +72,16 @@ try {
   assert.equal(await page.locator("#equipamento").evaluate((el) => el.required), false, "Pessoas é opcional");
   assert.equal(await page.locator("#sintoma").evaluate((el) => el.required), false, "Contexto é opcional");
 
+  await page.fill("#solicitante-email", "invalido");
+  await page.locator("#solicitante-email").blur();
+  assert.equal(await page.locator("#solicitante-email-error").isVisible(), true, "E-mail inválido mostra erro inline");
+  assert.equal(await page.locator("#solicitante-email").getAttribute("aria-invalid"), "true");
+  await page.fill("#solicitante-email", "teste@example.com");
+  await page.locator("#solicitante-email").blur();
+  assert.equal(await page.locator("#solicitante-email-error").isHidden(), true, "Erro inline some após correção");
   await page.locator('#pre-diagnostico-form button[type="submit"]').click();
   assert.equal(calls.length, 0, "Sem aceite de privacidade não pode enviar");
+  assert.equal(await page.locator("#privacidade-error").isVisible(), true, "Aceite ausente mostra erro inline");
   assert.equal(await page.evaluate(() => window.__openedUrls.length), 0);
 
   await page.check('input[name="privacidade"]');

@@ -124,29 +124,54 @@
   const form = document.querySelector("[data-px-map-symptoms]");
   if (!form) return;
   const boxes = [...form.querySelectorAll('input[name="px-symptom"]')];
+  const modes = [...form.querySelectorAll('input[name="px-map-mode"]')];
   const title = form.querySelector("[data-px-map-result-title]");
   const text = form.querySelector("[data-px-map-result-text]");
+  const list = form.querySelector("[data-px-map-result-list]");
+  const note = form.querySelector("[data-px-map-result-note]");
   const cta = form.querySelector("[data-px-map-result-cta]");
   const area = document.querySelector("#area");
 
   function update() {
+    const mode = modes.find((item) => item.checked)?.value || "agora";
+    const key = mode === "risco" ? "priorityRisco" : "priorityAgora";
     const selected = boxes.filter((box) => box.checked)
-      .sort((a, b) => Number(a.dataset.priority) - Number(b.dataset.priority));
+      .sort((a, b) => Number(a.dataset[key]) - Number(b.dataset[key]));
     if (!selected.length) {
       title.textContent = "Marque um sintoma para ver o primeiro passo.";
       text.textContent = "Nenhuma informação sai desta página.";
+      if (list) { list.hidden = true; list.replaceChildren(); }
+      if (note) note.hidden = true;
       if (cta) cta.removeAttribute("data-px-area");
       return;
     }
     const first = selected[0];
-    const others = selected.length - 1;
-    title.textContent = first.dataset.title;
-    text.textContent = first.dataset.action + (others ? ` Depois, tratamos ${others} ${others === 1 ? "outro ponto marcado" : "outros pontos marcados"} na ordem de risco.` : "");
+    title.textContent = "1º · " + first.dataset.title;
+    text.textContent = first.dataset.action;
+    if (list) {
+      list.replaceChildren(...selected.map((box, index) => {
+        const item = document.createElement("li");
+        const strong = document.createElement("strong");
+        strong.textContent = `${index + 1}. ${box.dataset.title}`;
+        const span = document.createElement("span");
+        span.textContent = ` — ${box.dataset.severity}. ${box.dataset.action}`;
+        item.append(strong, span);
+        return item;
+      }));
+      list.hidden = selected.length < 2;
+    }
+    if (note) {
+      note.textContent = mode === "risco"
+        ? "Ordem por perda potencial: canal, saída, backup, vencimentos e arquivos antes do conserto pontual."
+        : "Ordem por impacto imediato: primeiro o que travou; depois os riscos que podem repetir o problema.";
+      note.hidden = false;
+    }
     if (cta) cta.dataset.pxArea = first.dataset.area;
     if (area && first.dataset.area) area.value = first.dataset.area;
   }
 
   boxes.forEach((box) => box.addEventListener("change", update));
+  modes.forEach((mode) => mode.addEventListener("change", update));
   cta?.addEventListener("click", () => {
     if (area && cta.dataset.pxArea) area.value = cta.dataset.pxArea;
   });

@@ -11,6 +11,36 @@
   const submitButton = form.querySelector('button[type="submit"]');
   const preference = () => form.querySelector('input[name="contato_preferido"]:checked')?.value || "whatsapp";
   const areaSelect = form.querySelector("#area");
+  const errorFor = (input) => input?.id ? form.querySelector("#" + input.id + "-error") : form.querySelector("#privacidade-error");
+  const setError = (input, message = "") => {
+    const error = errorFor(input);
+    if (error) { error.textContent = message; error.hidden = !message; }
+    if (input) {
+      input.setCustomValidity(message);
+      if (message) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+    }
+    return !message;
+  };
+  const validateField = (input) => {
+    if (!input || input.disabled) return true;
+    const value = String(input.value || "").trim();
+    if (input.type === "checkbox") return setError(input, input.checked ? "" : "Confirme a Política de Privacidade para registrar o pedido.");
+    if (input.required && !value) return setError(input, "Preencha este campo para continuar.");
+    if (input.type === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return setError(input, "Informe um e-mail válido, como voce@empresa.com.br.");
+    if (input.id === "solicitante-telefone" && value) {
+      const digits = value.replace(/\D/g, "");
+      if (digits.length < 10 || digits.length > 13) return setError(input, "Informe um WhatsApp válido com DDD.");
+    }
+    if (input.minLength > 0 && value.length < input.minLength) return setError(input, "Informe pelo menos " + input.minLength + " caracteres.");
+    return setError(input, "");
+  };
+  const validatedFields = [...form.querySelectorAll("#solicitante-nome,#empresa,#area,#solicitante-email,#solicitante-telefone,input[name=\"privacidade\"]")];
+  validatedFields.forEach((input) => {
+    input.addEventListener("blur", () => validateField(input));
+    input.addEventListener("input", () => { if (input.getAttribute("aria-invalid") === "true") validateField(input); });
+    input.addEventListener("change", () => validateField(input));
+  });
   if (areaSelect && new URLSearchParams(window.location.search).get("necessidade") === "suporte") {
     areaSelect.value = "Preciso de suporte ou conserto";
   }
@@ -46,11 +76,12 @@
     event.preventDefault();
     syncContactPreference();
     const chosenContact = preference();
-    if (chosenContact === "whatsapp" && phoneInput) {
-      const digits = phoneInput.value.replace(/\D/g, "");
-      phoneInput.setCustomValidity(digits.length >= 10 && digits.length <= 13 ? "" : "Informe um WhatsApp válido com DDD.");
+    const invalid = validatedFields.filter((input) => !validateField(input));
+    if (invalid.length) {
+      tell("Confira os campos destacados antes de registrar o pedido.");
+      invalid[0].focus();
+      return;
     }
-    if (!form.reportValidity()) return;
     const data = new FormData(form);
     const send = submitButton;
     if (data.get("company_website")) return;
@@ -129,8 +160,7 @@
       }
       whatsappLink.href = "https://wa.me/554188235598?text=" + encodeURIComponent(message);
       form.reset();
-      const firstSegment = form.querySelector('input[name="segmento"]');
-      if (firstSegment) firstSegment.checked = true;
+      validatedFields.forEach((input) => setError(input, ""));
       const whatsappPreference = form.querySelector('input[name="contato_preferido"][value="whatsapp"]');
       if (whatsappPreference) whatsappPreference.checked = true;
       syncContactPreference();

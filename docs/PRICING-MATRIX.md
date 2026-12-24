@@ -5,10 +5,10 @@
 | Etapa | Preço | Entrega/prazo | Limite |
 |---|---:|---|---|
 | Qualificação | Grátis | Retorno em até 4 horas úteis | Não entrega relatório completo nem abre chamado cadastrado |
-| Diagnóstico | R$ 149 | Relatório em até 2 dias úteis após material completo | Abatido da implantação em até 7 dias; reembolso se atrasar após material completo |
+| Diagnóstico | R$ 149 | Relatório em até 2 dias úteis após material completo | Abatido da implantação em até 15 dias; reembolso se atrasar após material completo |
 | Implantação até 5 pessoas | R$ 899 | 14 dias guiados | Cliente executa; PROXITI orienta/confere |
 | Implantação até 12 pessoas | R$ 1.499 | 14 dias guiados | Cliente executa; PROXITI orienta/confere |
-| Essencial mensal | R$ 399/mês | 1 revisão programada, IA de apoio, até 4 atendimentos humanos/mês e até 4 sessões remotas simples de até 30 min incluídas, não acumulativas, com primeira resposta humana em até 4 horas úteis | Sem fidelidade; cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente; até 4 remotos simples de até 30 min incluídos/mês, não acumulativos; remoto além do incluído ou mais complexo/visita à parte |
+| Essencial mensal | R$ 399/mês | 1 revisão programada, IA de apoio, até 4 atendimentos humanos/mês; quando um exige remoto simples, usa uma das até 4 sessões de até 30 min incluídas, não acumulativas, com primeira resposta humana em até 4 horas úteis | Sem fidelidade; cancelamento para o ciclo seguinte, sem reembolso proporcional salvo contrato diferente; até 4 remotos simples de até 30 min incluídos/mês, não acumulativos; remoto além do incluído ou mais complexo/visita à parte |
 
 Capacidade: 2 implantações/mês e 5 clientes mensais. Cenário bruto máximo inicial: R$ 3.793/mês antes de impostos, taxas, aquisição e eventual parceiro. Não é lucro.
 
