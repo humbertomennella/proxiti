@@ -10,7 +10,7 @@ const allHtml = [...publicPages, ...appPages, "cartao/index.html", "simulador/in
 
 for (const page of [...publicPages, ...appPages]) {
   const html = read(page);
-  assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-11"), page + " sem camada 2026");
+  assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-12"), page + " sem camada 2026");
   assert(html.includes("family=Fraunces") && html.includes("IBM+Plex+Mono"), page + " sem tipografia nova");
   assert(html.includes("/assets/icons/favicon.svg"), page + " sem logo oficial");
   assert(!html.includes("futuro.js") && !html.includes("efeitos-ia") && !html.includes("agente-demo"), page + " ainda carrega demo/efeitos antigos");
@@ -207,4 +207,14 @@ for (const required of ["crédito automático de R$ 100","R$ 934–1.819","R$ 1.
   assert(servicos.includes(required), "Serviços linguagem simples sem: " + required);
 assert(duvidas.includes('id="faq-contingencia"') && duvidas.includes('id="faq-ferramentas"'));
 assert(termos.includes("crédito automático de R$ 100"));
+const visualCss = read("assets/css/proxiti-2026.css"), mainJs = read("assets/js/main.js");
+assert(home.includes('data-release="2026-12-23.11"') && home.includes("proxiti-2026.css?v=20261223-12"));
+assert(!home.includes("campaign-orbit"), "Arco decorativo gigante voltou ao hero");
+assert(home.includes("campaign-hero-visual") && home.includes("01-hero-continuidade.svg") && home.includes("08-atendimento-assincrono.svg"));
+assert(home.includes('class="campaign-entry-price" aria-label="Preço para começar"'));
+assert(home.includes("campaign-ribbon-intro") && home.includes("Confirmação não é resolução:</b>"));
+for (const required of [".desktop-nav a{padding:9px 10px", "white-space:nowrap", ".campaign-hero h1{max-width:11.2em", "letter-spacing:-.018em", ".campaign-entry-price strong{color:#fffaf0", ".campaign-entry-price em{color:#d9e2da", ".campaign-ribbon-inner{display:grid", ".floating-chat-label{position:absolute;width:1px", "main [id],section[id],article[id],div[id]{scroll-margin-top:92px}", ".sample-badge{width:auto;white-space:normal"])
+  assert(visualCss.includes(required), "Correção visual PR #116 sem: " + required);
+for (const required of ["alignHashTarget", "document.fonts?.ready", 'window.addEventListener("hashchange"', "window.setTimeout(alignCurrentHash, 1000)"])
+  assert(mainJs.includes(required), "Âncora robusta sem: " + required);
 console.log("PASS: linguagem simples, duas portas (consultoria × suporte), preços, formulário, Essencial, 24h com compensação e contingência.");
