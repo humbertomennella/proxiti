@@ -129,11 +129,11 @@ assert(customerChatCss.includes('width:min(980px,calc(100vw - 36px))')&&
  customerChatJs.includes('Promise.allSettled(animations.map'),
  "Uma única regra de janela larga deve contornar os quatro lados e preservar transições");
 assert(html.includes('family=Fraunces')&&html.includes('IBM+Plex+Mono')&&chat.includes('family=Fraunces')&&
- html.includes('id="customer-support-title">Converse com a <span>PROXITI</span></strong><small>Seu acompanhamento, com contexto e continuidade.</small>')&&
+ html.includes('id="customer-support-title">Converse com a <span>PROXITI</span></strong><small>Atendimento 24h, todos os dias.</small>')&&
  html.includes('family=Inter:wght@400;500;600;700;800')&&
  customerChatCss.includes('.customer-support-popover-head strong span{color:var(--blue)}')&&
  customerChatCss.includes('font-size:clamp(1.6rem,2.5vw,2.15rem)')&&
- chat.includes('Continue sua conversa registrada.')&&
+ chat.includes('Sua conversa com a PROXITI')&&
  composerCss.includes('font-size:16px')&&
  composerCss.includes('font-size:16px;line-height:1.6;')&&
  composerCss.includes('margin:0;padding:0;border:0;border-radius:0;background:transparent;')&&
@@ -258,7 +258,7 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
 assert(html.includes('minha-proxiti-v5.css?v=20261222-4')&&
  html.includes('minha-proxiti-theme.js?v=20261208-1')&&
  html.includes('family=Fraunces')&&
- html.includes('/assets/css/proxiti-2026.css?v=20261223-9')&&
+ html.includes('/assets/css/proxiti-2026.css?v=20261223-11')&&
  !html.includes('conforto.css'),
  "O portal precisa carregar a identidade Continuidade 2026 por último, sem a camada antiga de conforto");
 const illustration=read("assets/illustrations/customer-portal-access.svg");
@@ -285,8 +285,8 @@ console.log("PASS: Minha PROXITI V19, login separado, seis páginas, chat sem lo
    nem modalidade solta; remoto/visita são confirmados no chamado. */
 assert(html.includes("Prazos de resposta")&&
  html.includes("remoto e visita só com horário e teto aprovados")&&
- html.includes("relatório em até 2 dias úteis após material completo")&&
- html.includes("implantação assistida de 14 dias")&&
+ html.includes("relatório em até 2 dias úteis após o material completo")&&
+ html.includes("organização em 14 dias")&&
  html.includes("sem fidelidade")&&html.includes("Atendimento 24h, todos os dias")&&
  html.includes('id="customer-schedule-list"')&&
  !html.includes('id="customer-schedule-form"')&&
@@ -297,8 +297,8 @@ assert(html.includes("Prazos de resposta")&&
  js.includes('modality:"remote"')&&
  js.includes("Registro do formato antigo"),
  "Portal precisa declarar suporte com IA/escalonamento, sem formulário genérico de agendamento");
-assert(home.includes("Relatório em até 2 dias úteis após material completo")&&
- chat.includes("PRAZOS E LIMITES")&&chat.includes("Resposta não é resolução")&&
+assert(home.includes("relatório com os problemas em ordem de prioridade, em até 2 dias úteis após o material completo")&&
+ chat.includes("Confirmação não é resolução")&&
  !home.includes("manhãs das 8h às 12h")&&!chat.includes("manhãs das 8h às 12h"),
  "Limites de suporte também fora do portal, com atendimento fora do horário sujeito a confirmação");
 
@@ -501,7 +501,7 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    altura do painel e o conteúdo inteiro fica visível. */
 {
  const conforto=read("assets/css/proxiti-2026.css");
- assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-9"),
+ assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-11"),
   "Portal precisa carregar a camada Continuidade 2026");
  for(const required of [
    "#customer-auth .auth-panel{",
@@ -533,9 +533,9 @@ assert(js.includes("function ticketState(t)")&&
  js.includes("começa a contar quando você responder")&&
  !js.includes("se responder hoje"),
  "Previsão com data em dias úteis, inclusive atraso declarado");
-assert(js.includes('raiox:{id:"raiox",label:"Diagnóstico de continuidade",price:"R$ 149"')&&
- js.includes('implantacao:{id:"implantacao",label:"Implantação assistida",price:"R$ 899 ou R$ 1.499"')&&
- js.includes('acompanhamento:{id:"acompanhamento",label:"Essencial mensal",price:"R$ 399/mês"')&&
+assert(js.includes('raiox:{id:"raiox",label:"Diagnóstico de organização",price:"R$ 149"')&&
+ js.includes('implantacao:{id:"implantacao",label:"Organização em 14 dias",price:"R$ 899 ou R$ 1.499"')&&
+ js.includes('acompanhamento:{id:"acompanhamento",label:"Plano mensal Essencial",price:"R$ 399/mês"')&&
  js.includes('triagem:{id:"triagem",label:"Primeira conversa gratuita",price:"sem custo"')&&
  html.includes('id="customer-next-journey"')&&
  html.includes('id="customer-schedule-stage"')&&
@@ -593,7 +593,7 @@ console.log("PASS: lote 3 cliente/painel — dono/data, aguardando, jornada, der
 /* Item 7 reavaliação etapa 2 (2026-12-22): textos sem repetição — uma
    declaração por tela, dono "PROXITI", previsão datada
    aguardando PROXITI e prazo correndo após a resposta do cliente. */
-assert(html.includes("O relatório final passa por revisão responsável da PROXITI")&&
+assert(html.includes("O relatório final passa por revisão humana da PROXITI antes do envio")&&
  !html.includes("mini-mapa")&&!html.includes("R$ 249"),
  "Assinatura do relatório declarada e oferta antiga fora do portal");
 assert(js.includes("AGUARDANDO PROXITI — DONO: HUMBERTO · PROXITI")&&

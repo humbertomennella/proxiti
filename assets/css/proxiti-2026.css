@@ -1059,3 +1059,61 @@ a.decision-card:hover{transform:translateY(-4px);border-color:var(--petrol-2);bo
 @media(max-width:760px){.campaign-hero h1{max-width:9.5ch;font-size:clamp(2.85rem,14vw,4.15rem)}}
 .section-dark .monthly-sample p{color:#33403b}
 .section-dark .monthly-sample strong{color:#17201d}
+
+/* Lote 8,3: preço de entrada, prova do Essencial e navegação desktop */
+.campaign-entry-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;max-width:42rem;margin:24px 0 0;padding:16px 0;border-block:1px solid color-mix(in srgb,var(--line-strong) 72%,transparent)}
+.campaign-entry-price span{color:var(--orange-strong);font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.campaign-entry-price strong{color:var(--ink);font-family:var(--font-display);font-size:clamp(1.45rem,2.4vw,2rem);line-height:1}
+.campaign-entry-price em{color:var(--muted);font-style:normal;line-height:1.45}
+.clock-callout{margin:18px 0;padding:18px 20px;border-left:4px solid var(--orange);border-radius:0 18px 18px 0;background:var(--petrol-soft);line-height:1.6}
+.clock-callout--wide{margin:30px 0 0}
+.essencial-proof{margin-top:26px;padding:clamp(24px,4vw,42px);border:1px solid var(--line-strong);border-radius:30px 30px 30px 10px;background:var(--surface)}
+.essencial-proof-head span{color:var(--orange-strong);font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.essencial-proof-head h3{max-width:22ch;font-size:clamp(1.7rem,3vw,2.6rem)}
+.pendency-cycle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:24px 0;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:22px 22px 22px 8px;background:var(--line);list-style:none}
+.pendency-cycle li{display:grid;gap:8px;padding:20px;background:var(--surface-2);line-height:1.55}
+.pendency-cycle b{color:var(--petrol-2)}
+.owner-decision{padding:18px 20px;border-left:4px solid var(--orange);background:var(--petrol-soft);line-height:1.6}
+.with-without{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.with-without article{padding:22px;border:1px solid var(--line);border-radius:22px 22px 22px 8px}
+.with-without span{color:var(--muted);font-weight:700}
+.with-without strong{display:block;margin:8px 0;color:var(--ink);font-family:var(--font-display);font-size:clamp(1.55rem,2.6vw,2.25rem)}
+.with-without p{margin:0;line-height:1.55}
+.essencial-proof--dark{background:#fffaf0;color:#33403b}
+.essencial-proof--dark h3,.essencial-proof--dark strong{color:#17201d}
+.essencial-proof--dark .pendency-cycle li{background:#f7f1e3}
+.sample-badge{display:inline-flex!important;width:max-content;max-width:100%;padding:7px 11px;border:1px solid currentColor;border-radius:999px;font-weight:800!important}
+.map-context-summary .text-button{margin-top:12px;color:var(--petrol-2);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#map-main-concern{margin:8px 0;color:var(--ink);font-weight:750}
+@media(min-width:821px) and (max-width:1180px){
+  .header-inner{gap:14px}
+  .brand small{display:none}
+  .desktop-nav{display:flex!important;gap:0}
+  .desktop-nav a{padding:9px 8px;font-size:.88rem;white-space:nowrap}
+  .header-actions{margin-left:0;gap:7px}
+  .header-actions .button{display:none}
+  .menu-button{display:none!important}
+  .icon-button,.theme-toggle{width:42px;height:42px}
+}
+@media(max-width:820px){
+  .desktop-nav{display:none}
+  .menu-button{display:inline-grid}
+}
+@media(max-width:900px){.pendency-cycle{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pendency-cycle,.with-without{grid-template-columns:1fr}.campaign-entry-price{display:grid;gap:6px}}
+@media(prefers-reduced-motion:reduce){.campaign-entry-price,.essencial-proof{transition:none}}
+.campaign-translation{max-width:42rem;margin:18px 0 0;padding:16px 18px;border-left:4px solid var(--orange);background:color-mix(in srgb,var(--surface) 72%,transparent);line-height:1.6}
+.campaign-translation strong{color:var(--ink)}
+
+/* Linguagem simples · duas portas (consultoria × suporte) */
+.door-actions{align-items:stretch}
+.campaign-button--support{background:transparent;color:#fffaf0;border:2px solid color-mix(in srgb,#fffaf0 65%,transparent);box-shadow:none}
+.campaign-button--support:hover{background:color-mix(in srgb,#fffaf0 14%,transparent);color:#fffaf0}
+.campaign-entry-price strong+em+strong{margin-left:14px}
+.section-cta{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:34px}
+.consultoria-steps,.support-steps{margin-top:34px}
+.support-levels--plain{margin-top:34px}
+.support-levels--plain>p:first-child{display:block}
+.support-levels--plain>p:first-child strong{font-family:inherit;font-size:1rem;letter-spacing:0;text-transform:none;color:inherit}
+#consultoria .callout{margin-top:28px}
+@media(max-width:640px){.door-actions .campaign-button{width:100%;justify-content:center}.campaign-entry-price strong+em+strong{margin-left:0}}

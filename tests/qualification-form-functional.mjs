@@ -62,6 +62,8 @@ try {
   assert((await page.locator("#sintoma").inputValue()).includes("1. Canal da empresa em conta pessoal"), "Clique copia o contexto");
   assert((await page.locator("#sintoma").inputValue()).includes("2. Backup sem restauração provada"));
   assert.equal(await page.locator("#map-context-summary").isVisible(), true, "Prioridades ficam visíveis no formulário");
+  assert.equal(await page.locator("#area-field").isHidden(), true, "Select redundante recolhe quando Mapa preenche");
+  assert((await page.locator("#map-main-concern").textContent()).includes("Acessos e senhas desorganizados"));
   await page.evaluate(() => document.querySelector("#mapa-vivo").scrollIntoView());
   await page.uncheck('input[name="px-symptom"][value="canal-pessoal"]');
   await page.uncheck('input[name="px-symptom"][value="backup"]');
@@ -86,10 +88,14 @@ try {
   await page.waitForFunction(() => document.querySelector(".form-optional")?.open === true);
   await page.locator('label.segment-option:has(input[name="segmento"][value="Escritório profissional pequeno"])').click();
   assert.equal(await page.locator('input[name="segmento"][value="Escritório profissional pequeno"]').isChecked(), true, "Segmento marca pelo rótulo visível");
+  assert.equal(await page.locator('input[name="contato_preferido"][value="email"]').isChecked(), true, "E-mail/protocolo é padrão recomendado");
+  await page.locator('input[name="contato_preferido"][value="whatsapp"]').check();
   await page.fill("#solicitante-nome", "Pessoa de Teste");
   await page.fill("#empresa", "Escritório Teste");
   await page.fill("#solicitante-telefone", "(41) 99999-0000");
   await page.fill("#solicitante-email", "teste@example.com");
+  await page.locator("#map-edit-area").click();
+  assert.equal(await page.locator("#area-field").isVisible(), true, "Botão reabre select para trocar preocupação");
   await page.selectOption("#area", { label: "Preciso de suporte ou conserto" });
   assert.equal(await page.locator("#solicitante-email").isDisabled(), false, "E-mail registra o pedido mesmo com resposta por WhatsApp");
   assert.equal(await page.locator("#solicitante-telefone").isDisabled(), false, "WhatsApp preferido permanece informado");
@@ -131,13 +137,15 @@ try {
   assert(body.description.includes("Canal preferido de resposta: WhatsApp"));
   assert(body.description.includes("Segmento: Escritório profissional pequeno"));
   assert(body.description.includes("Pessoas que usam as contas: Não informado"));
-  assert(body.description.includes("Prioridades marcadas no Mapa Vivo:"));
+  assert(body.description.includes("Problemas marcados na conferência rápida:"));
   assert(!body.description.includes("mini-mapa"));
   const whatsapp = await page.locator("#triage-whatsapp").getAttribute("href");
   assert(whatsapp.startsWith("https://wa.me/554188235598?text="));
   assert(decodeURIComponent(whatsapp).includes("Protocolo (chamado): #99"));
   assert(await page.evaluate(() => !!localStorage.getItem("proxiti_ticket_00000000-0000-4000-8000-000000000999")));
 
+  assert.equal(await page.locator('input[name="contato_preferido"][value="email"]').isChecked(), true, "Após registrar, padrão volta para e-mail/protocolo");
+  await page.locator('input[name="contato_preferido"][value="whatsapp"]').check();
   await page.fill("#solicitante-nome", "Pessoa de Teste");
   await page.fill("#empresa", "Escritório Teste");
   await page.fill("#solicitante-telefone", "(41) 99999-0000");

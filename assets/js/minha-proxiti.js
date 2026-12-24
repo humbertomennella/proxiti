@@ -57,7 +57,7 @@ let conversationMessages=[],currentQuotes=null;
    empurrar a previsão, e o texto diz isso onde a data aparece. */
 /* IDs internos legados (triagem/raiox/casa) são preservados para não
    quebrar chamados e propostas antigos; os rótulos públicos são os da
-   oferta de continuidade aprovada em 23/12/2026. */
+   oferta de consultoria e suporte aprovada em 23/12/2026. */
 const STAGES={
  triagem:{id:"triagem",label:"Primeira conversa gratuita",price:"sem custo",slaDays:1,
   deliverable:"resposta sobre o encaixe da empresa"},
@@ -65,11 +65,11 @@ const STAGES={
   deliverable:"resposta à sua dúvida"},
  outro:{id:"outro",label:"Outro pedido (começa pela primeira conversa)",price:"sem custo até a proposta",slaDays:1,
   deliverable:"primeira resposta e verificação de encaixe"},
- raiox:{id:"raiox",label:"Diagnóstico de continuidade",price:"R$ 149",slaDays:2,
-  deliverable:"relatório de riscos priorizados"},
- implantacao:{id:"implantacao",label:"Implantação assistida",price:"R$ 899 ou R$ 1.499",slaDays:10,
-  deliverable:"implantação assistida de 14 dias e relatório final"},
- acompanhamento:{id:"acompanhamento",label:"Essencial mensal",price:"R$ 399/mês",slaDays:1,
+ raiox:{id:"raiox",label:"Diagnóstico de organização",price:"R$ 149",slaDays:2,
+  deliverable:"relatório com os problemas em ordem de prioridade"},
+ implantacao:{id:"implantacao",label:"Organização em 14 dias",price:"R$ 899 ou R$ 1.499",slaDays:10,
+  deliverable:"organização em 14 dias e relatório final"},
+ acompanhamento:{id:"acompanhamento",label:"Plano mensal Essencial",price:"R$ 399/mês",slaDays:1,
   deliverable:"revisão mensal com relatório e atendimento 24h, todos os dias"},
  casa:{id:"casa",label:"Serviço avulso registrado",price:"conforme proposta",slaDays:1,
   deliverable:"resposta do serviço registrado na proposta"}
@@ -106,11 +106,11 @@ function summaryOf(t){
 }
 function stageFromText(text){
  const value=String(text||"").toLowerCase();
- if(/implanta[cç][aã]o guiada/.test(value))return "implantacao";
+ if(/implanta[cç][aã]o|organiza[cç][aã]o em 14 dias/.test(value))return "implantacao";
  if(/tipo:\s*acompanhamento|acompanhamento mensal/.test(value))return "acompanhamento";
  if(/tipo:\s*d[uú]vida/.test(value))return "duvida";
  if(/tipo:\s*outro/.test(value))return "outro";
- if(/diagn[oó]stico de continuidade|raio[-\s]?x/.test(value))return "raiox";
+ if(/diagn[oó]stico de (continuidade|organiza[cç][aã]o)|raio[-\s]?x/.test(value))return "raiox";
  if(/casa organizada/.test(value))return "casa";
  if(/qualifica[cç][aã]o|tipo:\s*triagem|triagem gratuita/.test(value))return "triagem";
  return "";
