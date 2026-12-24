@@ -149,7 +149,7 @@ assert(chat.includes('class="support-start-composer-row"')&&
 assert(chat.includes('class="reply-composer-row"')&&
  chat.includes('id="reply-submit" class="support-primary reply-send"')&&
  chat.includes('support-composer.css?v=20261223-2')&&
- chat.includes('support-thread.js?v=20261223-4')&&
+ chat.includes('support-thread.js?v=20261223-5')&&
  composerCss.includes('#customer-reply .reply-composer-row #reply-submit')&&
  chatJs.includes('replyField.addEventListener("keydown"')&&
  chatJs.includes('event.shiftKey')&&chatJs.includes('sendingReply=true'),
@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261223-3')&&
+ html.includes('minha-proxiti.js?v=20261223-4')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -258,7 +258,7 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
 assert(html.includes('minha-proxiti-v5.css?v=20261222-4')&&
  html.includes('minha-proxiti-theme.js?v=20261208-1')&&
  html.includes('family=Fraunces')&&
- html.includes('/assets/css/proxiti-2026.css?v=20261223-8')&&
+ html.includes('/assets/css/proxiti-2026.css?v=20261223-9')&&
  !html.includes('conforto.css'),
  "O portal precisa carregar a identidade Continuidade 2026 por último, sem a camada antiga de conforto");
 const illustration=read("assets/illustrations/customer-portal-access.svg");
@@ -501,7 +501,7 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    altura do painel e o conteúdo inteiro fica visível. */
 {
  const conforto=read("assets/css/proxiti-2026.css");
- assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-8"),
+ assert(html.includes("/assets/css/proxiti-2026.css?v=20261223-9"),
   "Portal precisa carregar a camada Continuidade 2026");
  for(const required of [
    "#customer-auth .auth-panel{",
@@ -536,7 +536,7 @@ assert(js.includes("function ticketState(t)")&&
 assert(js.includes('raiox:{id:"raiox",label:"Diagnóstico de continuidade",price:"R$ 149"')&&
  js.includes('implantacao:{id:"implantacao",label:"Implantação assistida",price:"R$ 899 ou R$ 1.499"')&&
  js.includes('acompanhamento:{id:"acompanhamento",label:"Essencial mensal",price:"R$ 399/mês"')&&
- js.includes('triagem:{id:"triagem",label:"Qualificação gratuita",price:"sem custo"')&&
+ js.includes('triagem:{id:"triagem",label:"Primeira conversa gratuita",price:"sem custo"')&&
  html.includes('id="customer-next-journey"')&&
  html.includes('id="customer-schedule-stage"')&&
  js.includes("Etapa atual: "),

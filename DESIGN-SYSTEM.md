@@ -1,8 +1,8 @@
-# Sistema visual e editorial PROXITI — Continuidade 2026
+# Sistema visual e editorial PROXITI — “As chaves são suas”
 
 ## Direção
 
-Editorial técnica brasileira, madura e específica. Nada de SaaS genérico, cyber neon, cadeado, escudo, call center ou dashboard falso. A assinatura visual é o mapa de acessos com ramificações sutis de araucária: contas, backup, pessoas e vencimentos ligados a um responsável.
+Editorial técnica brasileira, madura e específica, com ambição de campanha: mundo próprio, símbolo dominante e ritual repetível. Nada de SaaS genérico, cyber neon, cadeado, escudo, call center, dashboard falso ou foto genérica de escritório com chips por cima. A assinatura visual é a araucária/mapa: tronco central, ramificações para pessoas, contas, backup e vencimentos e nó laranja de responsável.
 
 ## Paleta
 
@@ -32,9 +32,7 @@ Tema escuro mantém a mesma hierarquia com grafite `#111713`, petróleo claro e 
 
 ## Copy
 
-Primeira dobra precisa dizer o que faz, para quem, onde e como começa. Frase central:
-
->Atendimento 24h, todos os dias: a IA faz a primeira leitura e orienta o simples a qualquer hora; quando passa de orientação, o humano confirma pelo nível do caso — Agora (empresa parada, conta sob ataque ou acesso essencial perdido) em até 2 horas corridas, qualquer dia e hora; Hoje (pessoa ou área impedida, cliente esperando ou prazo vencendo) em até 4 horas corridas, das 7h às 23h, todos os dias, e de madrugada até 11h se a operação não estiver parada; Pode esperar (dúvida, melhoria ou instalação planejada) em até 4 horas úteis, de segunda a sexta, das 9h às 18h. Execução remota ou visita só depois de horário e teto aprovados; fora de segunda a sexta, das 9h às 18h, a urgência custa a partir de R$ 299/h, com teto típico de até 2 horas a partir de R$ 598. Fora dessa janela, prioridade no próximo dia útil.
+Primeira dobra vende comando, não medo: **“A empresa é sua. As chaves também.”** CTA principal leva ao Mapa Vivo (“Ver onde estão minhas chaves”); preços e caminhos descem para depois do Mapa. A faixa do hero traz **Atendimento 24h, todos os dias** com Agora (confirmação humana em até 2h corridas), Hoje (até 4h corridas, 7h–23h) e Pode esperar (próximo dia útil) imediatamente ao lado. Proibido na abertura: “qualificação”, “continuidade digital”, cards 01/02/03, chips sobre foto e tabela burocrática.
 - Revisão mensal definida: 45–60 min da PROXITI, 15–30 min do cliente, checklist de acessos/titulares/backup/vencimentos, relatório de 1 página em até 2 dias úteis e amostra de restauração trimestral.
-- Custo total ilustrativo com ferramentas por porte: R$ 399–479/mês até 5 pessoas, R$ 479–579/mês para 6–12 pessoas e R$ 579–719/mês com CRM/arquivos pesados, sempre identificado como orçamento a cotar.
-- Mapa alimenta preocupação e contexto visível do formulário, sem repetir a primeira prioridade na lista. Agenda/capacidade consultável na qualificação, sem escassez falsa.
+- Primeiro mês típico somado, com diagnóstico abatido: R$ 1.298–1.378 até 5 pessoas, R$ 1.978–2.078 de 6–12 e R$ 2.078–2.218 com CRM/arquivos pesados em 6–12. Depois, Essencial + ferramentas ilustrativas: R$ 399–479, R$ 479–579 e R$ 579–719/mês.
+- Mapa só copia prioridades para o formulário no clique explícito; depois disso, sincroniza alterações e limpa apenas o contexto gerado. Numeração sem duplicidade e esforço/custo do primeiro passo visíveis. Agenda/capacidade consultável sem escassez falsa.

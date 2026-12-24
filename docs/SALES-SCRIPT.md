@@ -1,8 +1,8 @@
-# Roteiro de qualificação PROXITI
+# Roteiro de primeira conversa PROXITI — “As chaves são suas”
 
 ## Abertura
 
-“Olá, aqui é a PROXITI. Organizamos acessos, backup, entrada e saída de pessoas e vencimentos para imobiliárias e escritórios pequenos de Curitiba. Na organização, a PROXITI executa os itens técnicos aprovados e seu responsável autoriza acessos e decisões. No suporte, humano responde em até 4 horas úteis e executa remoto, visita ou conserto quando aprovado. Posso pedir a qualificação gratuita?”
+“Olá, aqui é a PROXITI. A empresa é sua; as chaves também. Organizamos acessos, backup, entrada e saída de pessoas e vencimentos para imobiliárias e escritórios pequenos de Curitiba, com atendimento 24h, todos os dias. Posso te mostrar onde estão as chaves hoje?”
 
 ## Perguntas
 
@@ -11,11 +11,11 @@
 3. Quando alguém sai, vocês sabem quais acessos encerrar?
 4. O backup já foi testado com restauração? Quem sabe onde ele fica?
 5. Domínio, sistemas e assinaturas têm dono e calendário de vencimento?
-6. O problema é continuidade, suporte técnico ou os dois?
+6. Parou hoje ou você quer não parar de novo?
 
 ## Desqualificar sem rodeio
 
-Suporte é para cliente cadastrado; visita só Curitiba/região; urgência não é garantida. Não prometer segurança, conformidade jurídica total com LGPD, backup garantido ou resultado comercial.
+Cliente cadastrado abre chamado no portal; visitante entra pelo formulário ou WhatsApp na mesma porta 24h. Visita só Curitiba/região; confirmação humana segue Agora/Hoje/Pode esperar e execução exige teto aprovado. Não prometer segurança, conformidade jurídica total com LGPD, backup garantido ou resultado comercial.
 
 ## Próximo passo
 

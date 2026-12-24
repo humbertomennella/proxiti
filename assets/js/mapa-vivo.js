@@ -118,7 +118,8 @@
   }
 })();
 
-/* Resumo local por sintomas: nenhum dado é enviado ou salvo. */
+/* Resumo local por sintomas: nenhum dado é enviado ou salvo.
+   A cópia para o formulário só acontece no clique explícito. */
 (() => {
   "use strict";
   const form = document.querySelector("[data-px-map-symptoms]");
@@ -127,43 +128,84 @@
   const modes = [...form.querySelectorAll('input[name="px-map-mode"]')];
   const title = form.querySelector("[data-px-map-result-title]");
   const text = form.querySelector("[data-px-map-result-text]");
+  const effort = form.querySelector("[data-px-map-effort]");
   const list = form.querySelector("[data-px-map-result-list]");
   const note = form.querySelector("[data-px-map-result-note]");
   const ctas = [...document.querySelectorAll("[data-px-map-result-cta]")];
-  const cta = ctas[0];
   const summary = document.querySelector("#map-context-summary");
   const summaryList = document.querySelector("#map-context-list");
   const area = document.querySelector("#area");
   const context = document.querySelector("#sintoma");
   const optionalDetails = context?.closest("details");
+  let copiedToForm = false;
 
-  function update() {
+  function selectedSymptoms() {
     const mode = modes.find((item) => item.checked)?.value || "agora";
     const key = mode === "risco" ? "priorityRisco" : "priorityAgora";
-    const selected = boxes.filter((box) => box.checked)
-      .sort((a, b) => Number(a.dataset[key]) - Number(b.dataset[key]));
+    return {
+      mode,
+      selected: boxes.filter((box) => box.checked)
+        .sort((a, b) => Number(a.dataset[key]) - Number(b.dataset[key]))
+    };
+  }
+
+  function clearCopiedContext() {
+    if (summary) summary.hidden = true;
+    if (summaryList) summaryList.replaceChildren();
+    if (context?.dataset.pxMapGenerated === "true") {
+      context.value = "";
+      delete context.dataset.pxMapGenerated;
+    }
+    copiedToForm = false;
+  }
+
+  function syncCopiedContext(selected) {
+    if (!copiedToForm) return;
+    if (!selected.length) {
+      clearCopiedContext();
+      return;
+    }
+    if (area && selected[0].dataset.area) area.value = selected[0].dataset.area;
+    if (summary && summaryList) {
+      summaryList.replaceChildren(...selected.map((box) => {
+        const item = document.createElement("li");
+        item.textContent = `${box.dataset.title} — ${box.dataset.severity}`;
+        return item;
+      }));
+      summary.hidden = false;
+    }
+    if (context && (!context.value.trim() || context.dataset.pxMapGenerated === "true")) {
+      context.value = "Prioridades marcadas no Mapa Vivo: " +
+        selected.map((box, index) => `${index + 1}. ${box.dataset.title}`).join("; ") + ".";
+      context.dataset.pxMapGenerated = "true";
+      if (optionalDetails) optionalDetails.open = true;
+    }
+  }
+
+  function update() {
+    const { mode, selected } = selectedSymptoms();
     if (!selected.length) {
       title.textContent = "Marque um sintoma para ver o primeiro passo.";
       text.textContent = "Nenhuma informação sai desta página.";
+      if (effort) { effort.hidden = true; effort.textContent = ""; }
       if (list) { list.hidden = true; list.replaceChildren(); }
       if (note) note.hidden = true;
       ctas.forEach((item) => item.removeAttribute("data-px-area"));
-      if (summary) summary.hidden = true;
-      if (summaryList) summaryList.replaceChildren();
-      if (context?.dataset.pxMapGenerated === "true") {
-        context.value = "";
-        delete context.dataset.pxMapGenerated;
-      }
+      clearCopiedContext();
       return;
     }
     const first = selected[0];
-    title.textContent = "1º · " + first.dataset.title;
+    title.textContent = "Primeira chave · " + first.dataset.title;
     text.textContent = first.dataset.action;
+    if (effort) {
+      effort.textContent = first.dataset.effort || "";
+      effort.hidden = !first.dataset.effort;
+    }
     if (list) {
-      list.replaceChildren(...selected.slice(1).map((box, index) => {
+      list.replaceChildren(...selected.slice(1).map((box) => {
         const item = document.createElement("li");
         const strong = document.createElement("strong");
-        strong.textContent = `${index + 2}. ${box.dataset.title}`;
+        strong.textContent = box.dataset.title;
         const span = document.createElement("span");
         span.textContent = ` — ${box.dataset.severity}. ${box.dataset.action}`;
         item.append(strong, span);
@@ -178,26 +220,15 @@
       note.hidden = false;
     }
     ctas.forEach((item) => { item.dataset.pxArea = first.dataset.area; });
-    if (area && first.dataset.area) area.value = first.dataset.area;
-    if (summary && summaryList) {
-      summaryList.replaceChildren(...selected.map((box) => {
-        const item = document.createElement("li");
-        item.textContent = `${box.dataset.title} — ${box.dataset.severity}`;
-        return item;
-      }));
-      summary.hidden = false;
-    }
-    if (context && (!context.value.trim() || context.dataset.pxMapGenerated === "true")) {
-      context.value = "Prioridades marcadas no Mapa Vivo: " + selected.map((box, index) => `${index + 1}. ${box.dataset.title}`).join("; ") + ".";
-      context.dataset.pxMapGenerated = "true";
-      if (optionalDetails) optionalDetails.open = true;
-    }
+    syncCopiedContext(selected);
   }
 
   boxes.forEach((box) => box.addEventListener("change", update));
   modes.forEach((mode) => mode.addEventListener("change", update));
   ctas.forEach((item) => item.addEventListener("click", () => {
-    update();
+    const { selected } = selectedSymptoms();
+    copiedToForm = selected.length > 0;
+    syncCopiedContext(selected);
     if (area && item.dataset.pxArea) area.value = item.dataset.pxArea;
     window.setTimeout(() => document.querySelector("#solicitante-nome")?.focus({ preventScroll: true }), 450);
   }));
