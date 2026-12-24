@@ -46,18 +46,31 @@
   }
   const syncContactPreference = () => {
     const chosen = preference();
-    form.querySelectorAll("[data-contact-field]").forEach((field) => {
-      const isWhatsapp = field.dataset.contactField === "whatsapp";
-      field.hidden = isWhatsapp && chosen !== "whatsapp";
-      field.querySelectorAll("input").forEach((input) => {
-        input.disabled = field.hidden;
-        input.required = !field.hidden;
-        if (!input.required) input.setCustomValidity("");
-      });
-    });
-    if (submitButton) submitButton.firstChild.textContent = "Registrar pedido e gerar protocolo ";
+    const whatsappField = form.querySelector('[data-contact-field="whatsapp"]');
+    const emailField = form.querySelector('[data-contact-field="email"]');
+    if (whatsappField) whatsappField.hidden = chosen !== "whatsapp";
+    if (emailField) emailField.hidden = false;
+    if (phoneInput) {
+      phoneInput.disabled = chosen !== "whatsapp";
+      phoneInput.required = chosen === "whatsapp";
+      if (!phoneInput.required) setError(phoneInput, "");
+    }
+    if (emailInput) {
+      emailInput.disabled = false;
+      emailInput.required = chosen === "email";
+      if (!emailInput.required && !emailInput.value.trim()) setError(emailInput, "");
+    }
+    const optional = form.querySelector("[data-email-optional]");
+    if (optional) optional.hidden = chosen !== "whatsapp";
+    if (submitButton) {
+      const hasEmail = Boolean(emailInput?.value.trim());
+      submitButton.firstChild.textContent = chosen === "whatsapp" && !hasEmail
+        ? "Continuar no WhatsApp "
+        : "Registrar pedido e gerar protocolo ";
+    }
   };
   form.querySelectorAll('input[name="contato_preferido"]').forEach((radio) => radio.addEventListener("change", syncContactPreference));
+  emailInput?.addEventListener("input", syncContactPreference);
   syncContactPreference();
 
   function storage() {
@@ -91,6 +104,23 @@
     const pessoas = String(data.get("pessoas") || "Não informado");
     const contexto = String(data.get("sintoma") || "").trim();
     const stash = storage();
+    const email = String(data.get("email") || "").trim();
+    if (chosenContact === "whatsapp" && !email) {
+      const reference = "PX-" + new Date().toISOString().slice(0, 10).replaceAll("-", "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      const message = [
+        "Olá! Quero pedir a qualificação gratuita da PROXITI.",
+        "Referência local desta conversa: " + reference + " (não é protocolo)",
+        "Empresa: " + empresa,
+        "Segmento: " + segmento,
+        "Responsável: " + String(data.get("nome") || ""),
+        "Pessoas: " + pessoas,
+        "Principal preocupação: " + area,
+        "Contexto: " + (contexto || "Não informado nesta etapa.")
+      ].join("\n");
+      tell("Abrindo o WhatsApp com o resumo. Referência local " + reference + " — não é protocolo. Retorno humano em até 4 horas úteis.");
+      window.open("https://wa.me/554188235598?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+      return;
+    }
     if (!cfg?.url || !cfg?.publishableKey) {
       tell("Sistema temporariamente indisponível. Chame no WhatsApp (41) 8823-5598.");
       return;

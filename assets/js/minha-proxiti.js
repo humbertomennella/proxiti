@@ -70,7 +70,7 @@ const STAGES={
  implantacao:{id:"implantacao",label:"Implantação assistida",price:"R$ 899 ou R$ 1.499",slaDays:10,
   deliverable:"implantação assistida de 14 dias e relatório final"},
  acompanhamento:{id:"acompanhamento",label:"Essencial mensal",price:"R$ 399/mês",slaDays:1,
-  deliverable:"revisão programada e primeira resposta humana em até 4 horas úteis"},
+  deliverable:"revisão mensal com relatório e primeira resposta humana em até 4 horas úteis"},
  casa:{id:"casa",label:"Serviço avulso registrado",price:"conforme proposta",slaDays:1,
   deliverable:"resposta do serviço registrado na proposta"}
 };

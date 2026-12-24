@@ -47,6 +47,17 @@ try {
   await page.goto(base + "/?necessidade=suporte", { waitUntil: "domcontentloaded" });
   assert.equal(await page.locator("#area").inputValue(), "Preciso de suporte ou conserto", "Visitante de suporte entra com preocupação pré-selecionada");
   assert.equal(await page.locator('input[name="segmento"]:checked').count(), 0, "Perfil começa sem pré-marcação");
+  await page.check('input[name="px-symptom"][value="canal-pessoal"]');
+  await page.check('input[name="px-symptom"][value="backup"]');
+  assert.equal(await page.locator("#area").inputValue(), "Acessos e senhas desorganizados", "Mapa alimenta a preocupação");
+  assert((await page.locator("#sintoma").inputValue()).includes("1. Canal da empresa em conta pessoal"), "Mapa alimenta o contexto visível");
+  assert((await page.locator("#sintoma").inputValue()).includes("2. Backup sem restauração provada"));
+  assert(!(await page.locator("[data-px-map-result-list]").textContent()).includes("Canal da empresa em conta pessoal"), "Lista não repete a primeira prioridade");
+  assert.equal(await page.locator(".form-optional").evaluate((el) => el.open), true, "Contexto do Mapa fica visível");
+  await page.uncheck('input[name="px-symptom"][value="canal-pessoal"]');
+  await page.uncheck('input[name="px-symptom"][value="backup"]');
+  assert.equal(await page.locator("#sintoma").inputValue(), "", "Desmarcar limpa só o contexto gerado pelo Mapa");
+  await page.evaluate(() => { document.querySelector(".form-optional").open = false; });
   await page.locator('[data-open-checkup]').first().click();
   await page.waitForFunction(() => document.querySelector("#checkup-modal")?.open === true);
   assert.equal(await page.locator("#checkup-modal #pre-diagnostico-form").count(), 1);
@@ -110,12 +121,27 @@ try {
   assert(decodeURIComponent(whatsapp).includes("Protocolo (chamado): #99"));
   assert(await page.evaluate(() => !!localStorage.getItem("proxiti_ticket_00000000-0000-4000-8000-000000000999")));
 
+  await page.fill("#solicitante-nome", "Pessoa de Teste");
+  await page.fill("#empresa", "Escritório Teste");
+  await page.fill("#solicitante-telefone", "(41) 99999-0000");
+  await page.fill("#solicitante-email", "");
+  await page.selectOption("#area", { label: "Preciso de suporte ou conserto" });
+  assert.equal(await page.locator("#solicitante-email").evaluate((el) => el.required), false, "WhatsApp não exige e-mail");
+  assert((await page.locator('#pre-diagnostico-form button[type="submit"]').textContent()).includes("Continuar no WhatsApp"));
+  await page.check('input[name="privacidade"]');
+  await page.locator('#pre-diagnostico-form button[type="submit"]').click();
+  await page.waitForFunction(() => window.__openedUrls.length === 1);
+  assert.equal(calls.length, 1, "WhatsApp sem e-mail não chama a Edge Function");
+  assert(decodeURIComponent(await page.evaluate(() => window.__openedUrls[0])).includes("Referência local desta conversa:"));
+  assert(decodeURIComponent(await page.evaluate(() => window.__openedUrls[0])).includes("(não é protocolo)"));
+  assert((await page.locator("#triage-status").textContent()).includes("não é protocolo"));
+
   await page.keyboard.press("Escape");
   await page.waitForFunction(() => document.querySelector("#checkup-modal")?.open === false && document.querySelector("#contato #pre-diagnostico-form"));
   assert.equal(await page.locator("#contato #pre-diagnostico-form").count(), 1,
     "Fechar o modal devolve o formulário real para a seção de contato");
   assert.deepEqual(errors, []);
-  console.log("PASS: funil único — pedido mockado gera protocolo, WhatsApp é canal de resposta e não etapa obrigatória, sem criar dado real.");
+  console.log("PASS: Mapa→formulário, protocolo com e-mail e WhatsApp sem e-mail com referência local, sem criar dado real.");
 } finally {
   await browser.close();
   await new Promise((done) => server.close(done));
