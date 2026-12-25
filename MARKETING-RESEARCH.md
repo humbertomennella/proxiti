@@ -41,7 +41,7 @@ Fontes: lwtechinformatica.com.br/planos; superti360.com.br/empresa-de-ti-parana;
 
 **Atendimento 24h, todos os dias:** IA faz a primeira leitura; humano confirma Agora em até 2h corridas, Hoje em até 4h corridas das 7h às 23h e Pode esperar em até 4h úteis seg–sex 9h–18h. Confirmação não é resolução. Telefone: (41) 8823-5598.
 
-**Para quem:** imobiliárias independentes e escritórios profissionais pequenos de Curitiba, de 3 a 12 pessoas. Fora disso, a primeira conversa diz não com educação e indica o caminho.
+**Para quem:** imobiliárias independentes, advocacia e corretoras de seguros independentes de Curitiba, de 3 a 12 pessoas. Fora disso, a primeira conversa diz não com educação e indica o caminho.
 
 **Contra o quê:** contra o improviso que só aparece na saída de alguém, na invasão ou no sábado em que tudo para; contra plano por máquina com fidelidade; contra “suporte ilimitado” sem prazo escrito; e contra linguagem que o dono não entende — inclusive a nossa, quando ela confundiu.
 

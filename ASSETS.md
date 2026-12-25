@@ -1,5 +1,7 @@
 # Assets PROXITI
 
+Sistema vigente desde 25/12/2026: **Duas portas, uma mesa** — “Tecnologia organizada. Problema resolvido.”; grafia PROXITI/Proxiti, pronúncia pro-XÍ-ti; públicos iniciais imobiliárias independentes, advocacia e corretoras de seguros independentes de 3 a 12 pessoas em Curitiba e região. Preços e limites abaixo continuam os publicados.
+
 Decisão de 23/12/2026: site em linguagem simples, dois lados separados — consultoria (“Quero organizar minha empresa”) e suporte técnico (“Preciso de suporte técnico”). A campanha antiga “As chaves são suas” está **aposentada**; nenhuma imagem deve ser escolhida ou legendada pela metáfora antiga. Frase central: “A PROXITI organiza a tecnologia da sua empresa e resolve os problemas técnicos quando eles aparecem.”
 
 ## Marca
@@ -33,3 +35,7 @@ As ilustrações SVG originais em `assets/illustrations/` e `assets/og-proxiti.s
 ## Assets antigos
 
 Fotos e ilustrações de ofertas anteriores podem continuar no repositório por histórico, mas não devem voltar à vitrine sem compatibilidade com imobiliárias/escritórios, com os dois lados atuais (consultoria e suporte técnico) e com os limites atuais. A campanha antiga citada no topo deste arquivo está aposentada desde 23/12/2026 e não serve mais como critério de escolha de imagem. Em especial, não reutilizar contabilidade, clínica, minimercado, casa ou agente/demo. Nomes de arquivo antigos que tragam o termo aposentado ficam só como registro histórico de origem; legenda, alt e texto visível usam linguagem simples (“quem usa o quê”, “backup testado”, “suporte técnico”).
+
+## Marca vetorial 25/12/2026
+
+Variantes em `assets/brand/` (principal, favicon/avatar, mono claro/escuro, sobre escuro, horizontal, horizontal escura e empilhada). `assets/photos/07-og-proxiti.svg` e `assets/og-proxiti.svg` são OG vetoriais 1200×630 da paleta Araucária Editorial; as demais fotos Banana 01–06 e 08–11 seguem SVG com JPEG incorporado.

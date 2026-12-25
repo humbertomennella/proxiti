@@ -14,7 +14,7 @@ Decisão de 23/12/2026: consultoria e suporte técnico separados, em linguagem s
 ## Primeira conversa
 
 - [ ] Porta identificada: “Quero organizar minha empresa” (consultoria) ou “Preciso de suporte técnico”. Se forem os dois, registrar separados.
-- [ ] Segmento e tamanho dentro do foco (imobiliária independente ou escritório profissional pequeno de Curitiba, 3–12 pessoas) ou exceção consciente registrada.
+- [ ] Segmento e tamanho dentro do foco (imobiliária independente, advocacia ou corretora de seguros independente de Curitiba, 3–12 pessoas) ou exceção consciente registrada.
 - [ ] Responsável nomeado do cliente identificado.
 - [ ] Nenhuma senha, código ou dado sensível solicitado.
 - [ ] Preço e condição ditos conforme `docs/PRICING-MATRIX.md`; suporte sempre “a partir de”, com aprovação antes de executar.

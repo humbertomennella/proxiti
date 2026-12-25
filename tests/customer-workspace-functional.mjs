@@ -198,7 +198,7 @@ try{
   "A janela precisa ficar significativamente mais larga no desktop");
  assert(desktop.edges.every(edge=>parseFloat(edge)>=2),
   "As quatro bordas devem estar visíveis no desktop");
- assert(desktop.outline==="rgb(185, 171, 144)",
+ assert(desktop.outline==="rgb(183, 168, 143)",
   "Borda externa precisa ter a cor de linha da identidade 2026");
  assert.equal(await page.locator("#customer-support-title").innerText(),"Converse com a PROXITI");
  assert.equal(await page.locator(".customer-support-popover-head small").innerText(),
