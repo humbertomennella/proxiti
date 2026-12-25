@@ -30,7 +30,7 @@ assert.equal(new Set(ids).size,ids.length,"ID duplicado na área do cliente");
 const dynamic=new Set(["customer-request-dialog","customer-request-form","customer-request-subject",
  "customer-request-description","customer-request-privacy",
  "customer-request-cancel","customer-request-device","customer-request-type",
- "customer-request-forecast"]);
+ "customer-request-forecast","customer-request-level"]);
 for(const match of js.matchAll(/\bel\(["']([^"']+)["']\)/g))
  assert(ids.includes(match[1])||dynamic.has(match[1]),
   "ID referenciado no JS mas ausente na página: "+match[1]);
@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261225-6')&&
+ html.includes('minha-proxiti.js?v=20261225-7')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -275,7 +275,7 @@ assert(home.includes('/assets/icons/favicon.svg')&&html.includes('/assets/icons/
  "O site, a Minha PROXITI e o atendimento devem compartilhar o logotipo oficial");
 assert(theme.includes("proxiti-theme-v5")&&
  html.includes('localStorage.getItem("proxiti-theme-v5")')&&
- html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.6">')&&
+ html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.7">')&&
  !html.includes('localStorage.getItem("proxiti-theme-v3")')&&
  redesign.includes('html[data-theme="dark"]'),
  "O tema claro precisa ser o padrão novo e acompanhar a preferência do site na mesma chave");
@@ -378,7 +378,7 @@ console.log("PASS: etapa 5 — entrar sem senha, sem criar conta e sem vazar exi
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-25.6"')&&
+assert(html.includes('data-release="2026-12-25.7"')&&
  html.includes('minha-proxiti-auth-entry.css?v=20261225-2')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Cada coisa tem dono")&&html.includes("A mesa da sua conta")&&
@@ -557,11 +557,11 @@ assert(js.includes('waiting_customer:"Aguardando você"')&&
  "Painel precisa dizer aguardando você/PROXITI, desde quando e quem é o dono");
 assert(js.includes("function ticketState(t)")&&
  js.includes("function addBusinessDays(value,days)")&&
- js.includes("previsão até \"+fmtDay(due)")&&
+ js.includes("previsão de entrega até \"+fmtDay(due)")&&
  js.includes("previsão vencida; a PROXITI deve registrar uma nova confirmação aqui")&&
- js.includes("começa a contar quando você responder")&&
+ js.includes("depois da sua resposta, a PROXITI confirma pelo nível do caso")&&
  !js.includes("se responder hoje"),
- "Previsão com data em dias úteis, inclusive atraso declarado");
+ "Previsão por nível; entrega datada só diagnóstico/organização, atraso declarado");
 assert(js.includes('raiox:{id:"raiox",label:"Diagnóstico de organização",price:"R$ 149"')&&
  js.includes('implantacao:{id:"implantacao",label:"Organização em 14 dias",price:"R$ 899 ou R$ 1.499"')&&
  js.includes('acompanhamento:{id:"acompanhamento",label:"Plano mensal Essencial",price:"R$ 399/mês"')&&
@@ -622,16 +622,16 @@ console.log("PASS: lote 3 cliente/painel — dono/data, aguardando, jornada, der
 /* Item 7 reavaliação etapa 2 (2026-12-22): textos sem repetição — uma
    declaração por tela, dono "PROXITI", previsão datada
    aguardando PROXITI e prazo correndo após a resposta do cliente. */
-assert(html.includes("O relatório final passa por revisão humana da PROXITI antes do envio")&&
+assert(html.includes("O relatório do diagnóstico passa por revisão humana da PROXITI antes do envio")&&
  !html.includes("mini-mapa")&&!html.includes("R$ 249"),
  "Assinatura do relatório declarada e oferta antiga fora do portal");
 assert(js.includes("AGUARDANDO PROXITI — A PROXITI É A DONA DO PRÓXIMO PASSO")&&
- js.includes("depois do envio, dono: PROXITI")&&
+ js.includes("Dono do próximo passo depois do envio: PROXITI")&&
  js.includes('const assigned="PROXITI"')&&
  js.includes("Dono do próximo passo agora: PROXITI"),
  "Cartão inicial/próximo passo identifica o dono como PROXITI");
-assert(js.includes("previsão até \"+fmtDay(due)")&&
- js.includes("começa a contar quando você responder")&&
+assert(js.includes("previsão de entrega até \"+fmtDay(due)")&&
+ js.includes("depois da sua resposta, a PROXITI confirma pelo nível do caso")&&
  !js.includes("O servidor ainda marca"),
  "Previsão datada aguardando PROXITI; aguardando cliente, prazo após a resposta, sem bastidor");
 console.log("PASS: item 7 etapa 2 — textos enxutos, dono identificado, previsão sem data inventada.");
@@ -640,7 +640,7 @@ console.log("PASS: item 7 etapa 2 — textos enxutos, dono identificado, previs�
 /* Portal interno Minha PROXITI 2026-12-25: mesa integrada, pendência
    primeiro, camada escopada e contratos funcionais preservados. */
 const portalCss=read("assets/css/minha-proxiti-portal-interno.css");
-assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-6')&&
+assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-7')&&
  html.indexOf('minha-proxiti-auth-entry.css')<html.indexOf('minha-proxiti-portal-interno.css')&&
  html.includes('Sua mesa, <span id="customer-home-first-name">')&&
  html.includes('class="customer-hero-art customer-home-mesa"')&&
@@ -667,3 +667,18 @@ for(const bad of ["R$ 60","R$ 45","Sem senha nos chamados. Sem pedir código."])
  assert(!js.includes(bad)&&!html.includes(bad),"Resíduo antigo no portal: "+bad);
 for(const good of ["R$ 129","R$ 199","R$ 299/h","Sem pedir senha nos chamados.","customer-link-discard","request-open"])
  assert(js.includes(good)||html.includes(good),"Lote inteiro sem "+good);
+
+// Revisão logada 25/12: lote inteiro.
+for(const bad of ["resposta em até 2 horas úteis","2h úteis","agendamento em 1 dia útil","próximo dia útil","implantação assistida"])
+ assert(!js.includes(bad)&&!html.includes(bad),"Prazo/termo antigo no portal: "+bad);
+for(const good of ["CONFIRMATION_LEVELS","customer-request-level","Agora","Hoje","Pode esperar",
+ "até 4 horas úteis","Confirmação não é resolução","customer-session-restoring",
+ "Restaurando sua mesa","customer-profile-save","customer-delete-zone",
+ "customer-equipment-layout","customer-level-grid","customer-professionals-layout"])
+ assert(js.includes(good)||html.includes(good)||portalCss.includes(good),"Revisão logada sem "+good);
+assert(portalCss.includes('[data-customer-panel="home"].is-empty .welcome-hero')&&
+ portalCss.includes('@media(max-height:620px)')&&
+ portalCss.includes('body.px-app[data-customer-view="home"] #customer-new-ticket')&&
+ html.indexOf('id="customer-device-list"')<html.indexOf('id="customer-device-create"'),
+ "Início zerado, menu baixo, CTA único e equipamentos vazio primeiro");
+console.log("PASS: revisão logada — menu baixo, início enxuto, prazos por nível, perfil e flash.");

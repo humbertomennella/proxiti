@@ -850,3 +850,188 @@ body.px-app #customer-app .customer-sidebar-head{flex:none}
  body.px-app #customer-app .customer-nav button{min-height:36px;padding:5px 10px;font-size:.86rem}
  body.px-app #customer-app .customer-sidebar-bottom>button{min-height:38px}
 }
+
+/* Revisão logada 25/12 — lote inteiro: compactação, menu baixo, layouts. */
+html.customer-session-restoring #customer-auth,
+html.customer-session-restoring .customer-footer{visibility:hidden}
+.customer-session-restoring{display:none}
+html.customer-session-restoring .customer-session-restoring{
+ min-height:min(560px,calc(100dvh - 150px));display:grid;place-content:center;justify-items:center;
+ gap:10px;padding:32px;text-align:center;color:var(--muted);
+}
+.customer-session-restoring strong{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.6rem);color:var(--ink)}
+.customer-session-restoring-mark{width:64px;height:64px;display:grid;place-items:center;border-radius:20px 20px 20px 7px;background:var(--portal-petrol,#0f3d42)}
+.customer-session-restoring-mark img{width:44px;height:44px}
+/* Menu: tudo visível sem rolagem interna escondida, mesmo baixo/recolhido. */
+body.px-app #customer-app .customer-sidebar{overflow:hidden}
+body.px-app #customer-app .customer-nav{overflow:visible;flex:none}
+body.px-app #customer-app .customer-sidebar-body{justify-content:flex-start}
+body.px-app #customer-app .customer-sidebar-bottom{margin-top:auto}
+@media(min-width:961px){
+ body.px-app #customer-app .customer-sidebar{top:12px;height:calc(100dvh - 132px);max-height:860px}
+}
+@media(max-height:820px) and (min-width:961px){
+ body.px-app #customer-app .customer-sidebar{padding:11px 12px}
+ body.px-app #customer-app .customer-sidebar-head{padding-bottom:8px}
+ body.px-app #customer-app .sidebar-brand .brand-mark,body.px-app #customer-app .sidebar-brand .brand-mark img{width:34px;height:34px}
+ body.px-app #customer-app .sidebar-brand-label small{display:none}
+ body.px-app #customer-app .sidebar-collapse{min-width:40px;min-height:40px}
+ body.px-app #customer-app .customer-sidebar-body{gap:7px;padding-top:8px}
+ body.px-app #customer-app .sidebar-section-label{display:none}
+ body.px-app #customer-app .customer-nav{gap:3px}
+ body.px-app #customer-app .customer-nav button{min-height:38px;padding:6px 10px;font-size:.88rem}
+ body.px-app #customer-app .customer-nav button svg{width:18px;height:18px}
+ body.px-app #customer-app .customer-sidebar-bottom{gap:5px;padding-top:8px}
+ body.px-app #customer-app .customer-sidebar-bottom>button{min-height:38px;padding:6px 10px}
+ body.px-app #customer-app .customer-sidebar-avatar{width:30px;height:30px}
+ body.px-app #customer-app .sidebar-name small{display:none}
+}
+@media(max-height:620px) and (min-width:961px){
+ body.px-app #customer-app .customer-sidebar{height:calc(100dvh - 24px);top:12px}
+ body.px-app #customer-app .customer-nav button{min-height:34px;padding:4px 9px}
+ body.px-app #customer-app .customer-sidebar-bottom>button{min-height:34px;padding:4px 9px}
+ body.px-app #customer-app .sidebar-name>span{display:none}
+}
+body.px-app #customer-app.sidebar-collapsed .customer-nav button,
+body.px-app #customer-app.sidebar-collapsed .customer-sidebar-bottom>button{min-height:44px}
+body.px-app #customer-app.sidebar-collapsed .customer-sidebar-account{justify-content:center}
+body.px-app #customer-app.sidebar-collapsed .customer-sidebar-avatar{margin-inline:auto}
+/* CTAs duplicados fora; ação principal fica. */
+body.px-app[data-customer-view="home"] #customer-new-ticket{display:none!important}
+body.px-app #customer-app #customer-home-action{display:none!important}
+body.px-app #customer-app [data-customer-panel="tickets"]>.section-head>button{display:none!important}
+/* Início zerado enxuto: próximo passo + recentes, sem hero/métricas/ferramentas. */
+body.px-app #customer-app [data-customer-panel="home"].is-empty .welcome-hero,
+body.px-app #customer-app [data-customer-panel="home"].is-empty .customer-metrics,
+body.px-app #customer-app [data-customer-panel="home"].is-empty .customer-tools-card{display:none!important}
+body.px-app #customer-app [data-customer-panel="home"].is-empty .customer-home-bottom{grid-template-columns:minmax(0,1fr)}
+body.px-app #customer-app [data-customer-panel="home"].is-empty .customer-next-steps{padding:22px}
+body.px-app #customer-app [data-customer-panel="home"].is-empty #customer-home-tickets .customer-empty{padding:16px}
+/* Equipamentos: lista/estado vazio primeiro, criar colapsado depois. */
+body.px-app #customer-app .customer-equipment-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:16px;align-items:start}
+body.px-app #customer-app details.customer-device-create{padding:0;overflow:hidden}
+body.px-app #customer-app details.customer-device-create>summary{
+ min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+ padding:18px 22px;cursor:pointer;color:var(--ink);font-family:var(--font-display);font-size:1.35rem;
+}
+body.px-app #customer-app details.customer-device-create>summary small{font-family:var(--font-body);font-size:.82rem;color:var(--muted)}
+body.px-app #customer-app details.customer-device-create>*:not(summary){margin-inline:22px}
+body.px-app #customer-app details.customer-device-create>form{margin-bottom:22px}
+/* Prazos/avaliação usam a largura toda. */
+body.px-app #customer-app .customer-schedule-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.55fr);gap:16px;align-items:start}
+body.px-app #customer-app .customer-level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body.px-app #customer-app .customer-level-grid article{display:grid;gap:7px;padding:16px;border:1px solid var(--line);border-radius:18px 18px 18px 7px;background:var(--surface-2)}
+body.px-app #customer-app .customer-level-grid strong{font-family:var(--font-display);font-size:1.3rem;color:var(--ink)}
+body.px-app #customer-app .customer-level-grid span{color:var(--muted);font-size:.88rem;line-height:1.5}
+body.px-app #customer-app .customer-level-grid p{margin:0;line-height:1.58}
+body.px-app #customer-app .customer-schedule-subtitle{margin-top:8px!important}
+body.px-app #customer-app .customer-professionals-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+body.px-app #customer-app .customer-faq-card details{border-top:1px solid var(--line);padding:12px 0}
+body.px-app #customer-app .customer-faq-card summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:720;color:var(--ink)}
+body.px-app #customer-app .customer-faq-card details p{margin:4px 0 8px;color:var(--muted);line-height:1.6}
+/* Perfil: salvar por estado, exclusão discreta e separada. */
+body.px-app #customer-app .customer-profile-save-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+body.px-app #customer-app .customer-profile-save-row span{color:var(--muted);font-size:.88rem}
+body.px-app #customer-app #customer-profile-save:disabled{cursor:not-allowed;opacity:.45}
+body.px-app #customer-app .customer-delete-zone{margin-top:6px;padding:18px;border:1px solid color-mix(in srgb,var(--risk) 28%,var(--line));border-radius:18px 18px 18px 7px;background:color-mix(in srgb,var(--risk) 4%,var(--surface))}
+body.px-app #customer-app .customer-delete-zone h3{margin:0 0 8px;color:var(--ink);font-size:1rem}
+body.px-app #customer-app .customer-delete-button{min-height:44px;padding:9px 14px;border:1px solid color-mix(in srgb,var(--risk) 45%,var(--line));border-radius:12px;background:transparent;color:var(--risk);font-weight:720}
+@media(max-width:1180px){
+ body.px-app #customer-app .customer-professionals-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.px-app #customer-app .customer-rating-card{grid-column:1/-1}
+}
+@media(max-width:960px){
+ body.px-app #customer-app .customer-equipment-layout,
+ body.px-app #customer-app .customer-schedule-layout,
+ body.px-app #customer-app .customer-professionals-layout{grid-template-columns:1fr}
+ body.px-app #customer-app.sidebar-mobile-open .customer-sidebar-body{max-height:none;overflow:visible}
+ body.px-app #customer-app .customer-nav{overflow:visible}
+}
+@media(max-width:700px){
+ body.px-app #customer-app .customer-level-grid{grid-template-columns:1fr}
+ body.px-app #customer-app details.customer-device-create>summary{padding:16px 18px}
+ body.px-app #customer-app details.customer-device-create>*:not(summary){margin-inline:18px}
+ body.px-app #customer-app .customer-profile-save-row button{width:100%}
+ body.px-app #customer-app .customer-delete-button{width:100%}
+}
+@media(max-width:430px){
+ body.px-app #customer-app .customer-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.px-app #customer-app .customer-nav button{min-height:48px;padding:9px 10px;font-size:.86rem}
+ body.px-app #customer-app .customer-sidebar-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.px-app #customer-app .customer-sidebar-account{grid-column:1/-1}
+}
+@media(max-width:360px){
+ body.px-app #customer-app .customer-nav{grid-template-columns:1fr}
+ body.px-app #customer-app .customer-sidebar-bottom{grid-template-columns:1fr}
+}
+@media(max-height:620px) and (min-width:961px){
+ body.px-app #customer-app .customer-sidebar{height:auto;max-height:calc(100dvh - 118px)}
+ body.px-app #customer-app .customer-sidebar-head{padding-bottom:6px}
+ body.px-app #customer-app .sidebar-brand-label{display:none}
+ body.px-app #customer-app .customer-sidebar-body{gap:5px;padding-top:6px}
+ body.px-app #customer-app .customer-nav{gap:2px}
+ body.px-app #customer-app .customer-nav button{min-height:32px;padding:3px 9px;font-size:.84rem}
+ body.px-app #customer-app .customer-nav button svg{width:17px;height:17px}
+ body.px-app #customer-app .customer-sidebar-bottom{gap:4px;padding-top:6px;margin-top:6px}
+ body.px-app #customer-app .customer-sidebar-bottom>button{min-height:32px;padding:3px 9px}
+ body.px-app #customer-app .customer-sidebar-avatar{width:28px;height:28px}
+}
+@media(max-height:620px) and (min-width:961px){
+ body.px-app #customer-app .customer-sidebar{padding:9px 10px}
+ body.px-app #customer-app .sidebar-brand .brand-mark,body.px-app #customer-app .sidebar-brand .brand-mark img{width:30px;height:30px}
+ body.px-app #customer-app .sidebar-collapse{min-width:36px;min-height:36px}
+ body.px-app #customer-app .customer-nav button{min-height:30px}
+ body.px-app #customer-app .customer-sidebar-bottom>button{min-height:30px}
+ body.px-app #customer-app .sidebar-name strong{font-size:.82rem}
+}
+@media(max-height:620px) and (min-width:961px){
+ body.px-app #customer-app .customer-sidebar{height:auto;max-height:none}
+ body.px-app #customer-app .customer-nav button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.px-app #customer-app .sidebar-name strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.px-app #customer-app .sidebar-name>span{display:none}
+ body.px-app #customer-app .customer-sidebar-account{min-height:36px!important}
+}
+@media(max-height:620px) and (min-width:961px){
+ body.px-app #customer-app.sidebar-collapsed .customer-nav button,
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-bottom>button{min-height:34px;padding-block:4px}
+}
+@media(max-height:620px) and (min-width:961px){
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-head{flex-direction:column;gap:6px;padding-bottom:6px}
+ body.px-app #customer-app.sidebar-collapsed .sidebar-collapse{min-width:36px;min-height:36px}
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-body{gap:5px;padding-top:6px}
+}
+@media(max-height:620px) and (min-width:961px){
+ body.px-app #customer-app.sidebar-collapsed .customer-nav button,
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-bottom>button{height:34px;min-height:34px;padding:0 8px}
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-account{height:38px;min-height:38px!important}
+}
+@media(max-height:620px) and (min-width:961px){
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-account{padding:3px!important}
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-avatar{width:28px;height:28px}
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-bottom{gap:4px;padding-top:6px;margin-top:6px}
+}
+@media(max-height:620px) and (min-width:961px){
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar{height:auto;max-height:none}
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-body{flex:none}
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-bottom{margin-top:6px}
+}
+@media(max-height:620px) and (min-width:961px){
+ body.px-app #customer-app.sidebar-collapsed .customer-nav{padding-top:0!important;gap:2px!important}
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-bottom{gap:3px!important}
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-account{height:34px!important;min-height:34px!important;margin-top:0!important;padding:2px!important}
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-avatar{width:26px!important;height:26px!important;min-width:26px!important}
+}
+@media(max-height:620px) and (min-width:961px){
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar{padding-top:7px}
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-head{gap:4px;padding-bottom:4px}
+ body.px-app #customer-app.sidebar-collapsed .sidebar-brand .brand-mark,
+ body.px-app #customer-app.sidebar-collapsed .sidebar-brand .brand-mark img{width:26px!important;height:26px!important}
+ body.px-app #customer-app.sidebar-collapsed .sidebar-collapse{width:36px;height:30px;min-height:30px}
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-body{padding-top:4px}
+}
+@media(max-height:620px) and (min-width:961px){
+ body.px-app #customer-app.sidebar-collapsed .customer-nav{gap:1px!important}
+ body.px-app #customer-app.sidebar-collapsed .customer-nav button,
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-bottom>button{height:32px;min-height:32px}
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar-account{height:32px!important;min-height:32px!important}
+}
