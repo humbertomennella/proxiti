@@ -24,8 +24,11 @@ function updatePasswordHints(){
   symbol:/[^\p{L}\p{N}\s]/u.test(value),
   case:/\p{Lu}/u.test(value)&&/\p{Ll}/u.test(value)
  };
- for(const node of el("customer-password-rules").querySelectorAll("[data-password-rule]"))
-  node.classList.toggle("is-met",checks[node.dataset.passwordRule]===true);
+ for(const node of el("customer-password-rules").querySelectorAll("[data-password-rule]")){
+  const met=checks[node.dataset.passwordRule]===true;
+  node.classList.toggle("is-met",met);
+  node.setAttribute("aria-label",node.textContent.trim()+": "+(met?"atendido":"pendente"));
+ }
 }
 const err=error=>safe(error?.message||"Não foi possível concluir a operação.",220);
 /* Privacidade e confirmação de e-mail (etapa 3): o cadastro envia o aceite
@@ -469,9 +472,22 @@ let db=null,user=null,dashboard=null,partners=[],view="home",activeTicket=null,t
  refreshId=0,busy=false,recovery=false,loginMethod="password",quotesAt=new Map(),ticketPolling=null;
 const authenticated=()=>!!user&&!!dashboard&&!!db;
 function notify(message,error=false,target="customer-app-status"){
- const n=el(target);n.textContent=message;n.className="status"+(error?" error":message?" success":"");
+ const n=el(target);n.textContent=message;n.className="status"+(error?" error":message.trim()?" success":"");
 }
-function formMode(mode){
+function syncAuthViewportHeight(){
+ const panel=el("customer-auth-panel"),viewport=el("customer-auth-viewport");
+ if(!panel||!viewport||viewport.hidden)return;
+ const pane=panel.dataset.authMode==="signup"?document.querySelector(".auth-pane-signup"):document.querySelector(".auth-pane-login");
+ if(!pane)return;
+ const top=pane.getBoundingClientRect().top;
+ let bottom=top;
+ for(const child of pane.children){
+  if(child.hidden)continue;
+  bottom=Math.max(bottom,child.getBoundingClientRect().bottom);
+ }
+ viewport.style.height=Math.ceil(bottom-top+8)+"px";
+}
+function formMode(mode,focus=false){
  const sliding=mode==="login"||mode==="signup";
  const panel=el("customer-auth-panel");
  const viewport=el("customer-auth-viewport");
@@ -493,6 +509,14 @@ function formMode(mode){
   el(id).setAttribute("aria-pressed",String(key===mode));
  }
  notify(" ",false,"customer-auth-status");
+ requestAnimationFrame(syncAuthViewportHeight);
+ if(focus){
+  const target=mode==="signup"?el("customer-signup-form").querySelector("h2"):
+   mode==="forgot"?el("customer-recovery-form").querySelector("h2"):
+   mode==="reset"?el("customer-reset-form").querySelector("h2"):
+   document.querySelector(".customer-login-head h2");
+  target?.focus({preventScroll:true});
+ }
 }
 function applyLoginMethod(sliding){
  el("customer-login-form").hidden=!sliding||loginMethod!=="password";
@@ -511,7 +535,10 @@ function setLoginMethod(method){
  if(from.value.trim()&&!to.value.trim())to.value=from.value.trim();
  const mode=el("customer-auth-panel").dataset.authMode;
  applyLoginMethod(mode==="login"||mode==="signup");
+ requestAnimationFrame(syncAuthViewportHeight);
 }
+addEventListener("resize",()=>requestAnimationFrame(syncAuthViewportHeight));
+if(document.fonts?.ready)document.fonts.ready.then(()=>requestAnimationFrame(syncAuthViewportHeight));
 function showArea(area){
  el("customer-auth").hidden=area!=="auth";
  el("customer-verify").hidden=area!=="verify";
@@ -1201,16 +1228,45 @@ async function useSession(event,session){
   }
  }
 }
-function setBusy(value){busy=value;for(const node of document.querySelectorAll(".customer-form button[type=submit],.customer-attach-button"))node.disabled=value;}
-el("customer-show-login").addEventListener("click",()=>formMode("login"));
-el("customer-show-signup").addEventListener("click",()=>formMode("signup"));
+let busySubmit=null;
+function setBusy(value,submitter=null){
+ busy=value;
+ const panel=el("customer-auth-panel");
+ if(panel)panel.setAttribute("aria-busy",String(value));
+ if(value&&submitter){
+  busySubmit=submitter;
+  busySubmit.dataset.originalLabel=busySubmit.textContent;
+  busySubmit.textContent="Aguarde…";
+ }else if(!value&&busySubmit){
+  busySubmit.textContent=busySubmit.dataset.originalLabel||busySubmit.textContent;
+  delete busySubmit.dataset.originalLabel;
+  busySubmit=null;
+ }
+ for(const node of document.querySelectorAll(".customer-form button[type=submit],.customer-attach-button"))node.disabled=value;
+}
+for(const toggle of document.querySelectorAll("[data-password-toggle]")){
+ toggle.addEventListener("click",()=>{
+  const input=el(toggle.dataset.passwordToggle);
+  const show=input.type==="password";
+  input.type=show?"text":"password";
+  toggle.textContent=show?"Ocultar":"Mostrar";
+  toggle.setAttribute("aria-pressed",String(show));
+  toggle.setAttribute("aria-label",show?"Ocultar senha":"Mostrar senha");
+  input.focus({preventScroll:true});
+ });
+}
+for(const input of document.querySelectorAll("#customer-auth input")){
+ input.addEventListener("input",()=>input.removeAttribute("aria-invalid"));
+}
+el("customer-show-login").addEventListener("click",()=>formMode("login",true));
+el("customer-show-signup").addEventListener("click",()=>formMode("signup",true));
 el("customer-signup-password").addEventListener("input",updatePasswordHints);
 updatePasswordHints();
-el("customer-forgot").addEventListener("click",()=>formMode("forgot"));
-document.querySelector("[data-customer-back]").addEventListener("click",()=>formMode("login"));
+el("customer-forgot").addEventListener("click",()=>formMode("forgot",true));
+for(const back of document.querySelectorAll("[data-customer-back]"))back.addEventListener("click",()=>formMode("login",true));
 el("customer-login-form").addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!db||!event.currentTarget.reportValidity())return;
- setBusy(true);
+ setBusy(true,event.submitter);
  const email=el("customer-login-email").value.trim().toLowerCase();
  try{
   const {error}=await db.auth.signInWithPassword({email,
@@ -1231,7 +1287,7 @@ el("customer-magic-form").addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!db||!event.currentTarget.reportValidity())return;
  const email=el("customer-magic-email").value.trim().toLowerCase();
  el("customer-login-email").value=email;
- setBusy(true);
+ setBusy(true,event.submitter);
  try{
   const {error}=await db.auth.signInWithOtp({email,
    options:{emailRedirectTo:"https://proxiti.com.br/minha-proxiti/",
@@ -1275,10 +1331,11 @@ el("customer-signup-form").addEventListener("submit",async event=>{
  if(busy||!db||!form.reportValidity())return;
  const password=el("customer-signup-password").value;
  if(!validCustomerPassword(password)||password!==el("customer-signup-confirm").value){
+  el("customer-signup-confirm").setAttribute("aria-invalid","true");
   notify("A senha deve ter de 10 a 72 caracteres, com letra, número e símbolo, e as duas senhas precisam coincidir.",
-   true,"customer-auth-status");return;
+   true,"customer-auth-status");el("customer-signup-confirm").focus();return;
  }
- setBusy(true);
+ setBusy(true,event.submitter);
  const email=el("customer-signup-email").value.trim().toLowerCase();
  try{
   const register=async payload=>{
@@ -1338,7 +1395,7 @@ el("customer-signup-form").addEventListener("submit",async event=>{
 });
 el("customer-recovery-form").addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!db||!event.currentTarget.reportValidity())return;
- setBusy(true);
+ setBusy(true,event.submitter);
  try{
   const {error}=await db.auth.resetPasswordForEmail(
    el("customer-recovery-email").value.trim(),
