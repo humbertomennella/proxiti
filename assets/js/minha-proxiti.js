@@ -81,9 +81,9 @@ const REQUEST_TYPES={
  triagem:{label:"Primeira conversa gratuita",stage:"triagem",
   forecast:"registro na hora; urgência Agora/Hoje, pedido comum até o próximo dia útil"},
  duvida:{label:"Suporte técnico",stage:"duvida",
-  forecast:"atendimento 24h, todos os dias; confirmação humana pelo nível do caso (Agora até 2h das 7h às 23h (madrugada até 9h); Hoje até 4h corridas)"},
+  forecast:"IA 24h; confirmação humana Agora até 2h das 7h às 23h (madrugada até 9h; feriados/fins de semana até 12h), Hoje até 4h das 7h às 23h (madrugada até 11h) ou Pode esperar até 4h úteis seg–sex 9h–18h"},
  acompanhamento:{label:"Essencial mensal contratado (R$ 399/mês)",stage:"acompanhamento",
-  forecast:"atendimento 24h, todos os dias; confirmação humana pelo nível do caso (Agora até 2h das 7h às 23h (madrugada até 9h); Hoje até 4h corridas)"},
+  forecast:"IA 24h; confirmação humana Agora até 2h das 7h às 23h (madrugada até 9h; feriados/fins de semana até 12h), Hoje até 4h das 7h às 23h (madrugada até 11h) ou Pode esperar até 4h úteis seg–sex 9h–18h"},
  outro:{label:"Outro",stage:"outro",
   forecast:"registro na hora; confirmação humana pelo nível do caso"}
 };
@@ -160,8 +160,7 @@ function ticketState(t){
  const sinceBasis=waiting==="customer"&&lastStaff?"última mensagem da PROXITI":
   waiting==="proxiti"&&lastMine?"sua última mensagem":
   done&&lastAny?"última mensagem da conversa":"abertura do chamado";
- const assigned=t.assigned_name?(t.assigned_name.includes("PROXITI")?
-   t.assigned_name:t.assigned_name+" · PROXITI"):"PROXITI";
+ const assigned="PROXITI";
  const owner=waiting==="customer"?"você":waiting==="done"?"ninguém":assigned;
  const label=done?(statuses[t.status]||"Encerrado"):
   waiting==="customer"?"Aguardando você":"Aguardando PROXITI";
@@ -195,7 +194,7 @@ function ticketState(t){
   const overdue=due&&due<new Date(new Date().toDateString());
   dueLabel="previsão até "+fmtDay(due)+" ("+stage.slaDays+
    (stage.slaDays===1?" dia útil":" dias úteis")+" desde "+fmtDay(since)+", seg–sex)"+
-   (overdue?" — essa data já passou; cobre pelo WhatsApp (41) 8823-5598":"");
+   (overdue?" — previsão vencida; a PROXITI deve registrar uma nova confirmação aqui, sem você precisar repetir o caso":"");
  }
  const missing=[];
  if(!done){
@@ -613,12 +612,20 @@ function populateRequestDevices(){
  setOptions("customer-request-device",(dashboard?.devices||[]).filter(d=>!d.archived),
   "Nenhum equipamento específico",d=>d.id,d=>d.label);
 }
-function formRequest(){
+let requestOpener=null;
+function setRequestMode(open){
+ const panel=document.querySelector('[data-customer-panel="tickets"]');
+ panel?.classList.toggle("request-open",open);
+ el("customer-request-dialog").hidden=!open;
+}
+function formRequest(event){
  if(!authenticated())return;
+ requestOpener=event?.currentTarget||el("customer-new-ticket");
  populateRequestDevices();
- showView("tickets");el("customer-request-dialog").hidden=false;
- el("customer-request-dialog").scrollIntoView({behavior:"smooth",block:"start"});
- el("customer-request-subject").focus();
+ showView("tickets");setRequestMode(true);
+ el("customer-current-view").textContent="Novo chamado";
+ window.scrollTo({top:0,behavior:"instant"});
+ requestForm.querySelector("h2")?.focus({preventScroll:true});
 }
 function renderHome(){
  const account=dashboard.account||{},all=tickets(),open=openTickets(),devices=(dashboard.devices||[]).length;
@@ -690,7 +697,7 @@ function render(){
  const account=dashboard.account||{};
  el("customer-welcome").textContent=account.display_name||"Cliente PROXITI";
  el("customer-sidebar-avatar").textContent=String(account.display_name||"P").trim().charAt(0).toLocaleUpperCase("pt-BR")||"P";
- el("customer-email").textContent=user.email||"";
+ el("customer-email").textContent=user.email||"";el("customer-email").title=user.email||"";el("customer-sidebar-account").title=user.email?("Meu perfil · "+user.email):"Meu perfil";el("customer-sidebar-account").setAttribute("aria-label",user.email?("Abrir meu perfil, conta "+user.email):"Abrir meu perfil");
  const profileValues={"customer-profile-name":account.display_name||"",
   "customer-profile-email":user.email||"","customer-profile-phone":account.phone||"",
   "customer-profile-city":account.city||"",
@@ -729,8 +736,7 @@ function ticketCard(t,compact=false){
  const {state,box}=stateLines(t,compact);
  item.append(badge(state.label,state.waiting==="done"));
  item.append(box);
- const assignedLabel=t.assigned_name?(t.assigned_name.includes("PROXITI")?
-   t.assigned_name:t.assigned_name+" · PROXITI"):"";
+ const assignedLabel=t.assigned_name?"PROXITI":"";
  if(assignedLabel&&state.owner!==assignedLabel)
   item.append(make("small","Responsável pelo atendimento: "+assignedLabel));
  const actions=make("div",undefined,"record-actions");
@@ -868,8 +874,10 @@ function renderLinkChoices(){
      !tickets().some(t=>t.id===id)&&!rows.some(r=>r.id===id))
      rows.push({id,record});}}catch{}
  }
- setOptions("customer-link-ticket",rows,"Selecione uma conversa salva",r=>r.id,
-  r=>"Conversa do navegador · "+r.id.slice(0,8)+"…");
+ setOptions("customer-link-ticket",rows,"Selecione um código local antigo",r=>r.id,
+  r=>"Código local antigo · "+r.id.slice(0,8)+"… (não é um chamado atual)");
+ const card=document.querySelector(".customer-link-card");
+ if(card)card.hidden=!rows.length;
 }
 async function api(action,payload={}){
  if(!db||!user)throw new Error("Entre na sua conta novamente.");
@@ -905,9 +913,22 @@ async function authorize(session){
  const uid=session?.user?.id;
  if(!uid){resetPrivate();return;}
  const id=++refreshId;
- const {data,error}=await db.auth.getUser();
+ let {data,error}=await db.auth.getUser();
  if(id!==refreshId)return;
- if(error||!data.user){resetPrivate();return;}
+ if(error||!data.user){
+  /* Recarregar não pode derrubar uma sessão válida por erro transitório
+     de rede/refresh: tenta renovar uma vez e só desloga se a renovação
+     também falhar. RLS/RPC continuam validando o token no servidor. */
+  const refreshed=await db.auth.refreshSession().catch(()=>({data:{session:null},error:true}));
+  if(id!==refreshId)return;
+  if(refreshed.data?.session?.user){
+   ({data,error}=await db.auth.getUser());
+   if(id!==refreshId)return;
+   if(error||!data.user)data={user:refreshed.data.session.user};
+  }else if(session.expires_at&&session.expires_at*1000>Date.now()+30000){
+   data={user:session.user};
+  }else{resetPrivate();return;}
+ }
  user=data.user;
  if(!user.email_confirmed_at){
   showAccess("Falta confirmar seu e-mail para liberar sua área.",
@@ -1506,6 +1527,14 @@ el("customer-link-ticket-form").addEventListener("submit",async event=>{
   await reload("Conversa vinculada à sua conta.");showView("tickets");
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });
+el("customer-link-discard")?.addEventListener("click",()=>{
+ const id=el("customer-link-ticket").value;
+ if(!id){notify("Selecione um código local antigo para descartar.",true);return;}
+ if(!window.confirm("Descartar este código local antigo sem vincular? Isso não apaga chamado nem conta; só remove a chave guardada neste navegador."))return;
+ for(const store of [window.localStorage,window.sessionStorage])
+  try{store.removeItem("proxiti_ticket_"+id);}catch{}
+ renderLinkChoices();notify("Código local antigo descartado deste navegador.");
+});
 el("customer-device-form").addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!authenticated()||!event.currentTarget.reportValidity())return;
  setBusy(true);
@@ -1723,7 +1752,7 @@ requestForm.id="customer-request-form";requestForm.className="customer-form";
 /* Sem escolha de modalidade: o formato é guiado e assíncrono. O campo
    modality continua no payload com o valor já existente ("remote") porque
    o servidor o espera; ele não significa sessão nem acesso à máquina. */
-requestForm.innerHTML='<h2 tabindex="-1">Vamos registrar o próximo passo.</h2><p>Suporte para cliente cadastrado, 24h, todos os dias: a IA orienta o simples na hora; o humano confirma pelo nível do caso, decide e executa com horário e teto aprovados. Não envie senha ou código sem necessidade; remoto e visita só com preço e horário aprovados antes.</p><label for="customer-request-type">Tipo do chamado<select id="customer-request-type" required><option value="triagem">Primeira conversa gratuita — registro na hora</option><option value="duvida">Suporte técnico — confirmação humana pelo nível do caso</option><option value="acompanhamento">Essencial mensal contratado (R$ 399/mês)</option><option value="outro">Outro — primeira resposta e verificação de encaixe</option></select></label><p id="customer-request-forecast" class="customer-request-forecast" aria-live="polite"></p><label for="customer-request-subject">Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Wi-Fi caindo ou acessos de quem saiu"></label><label for="customer-request-device">Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label for="customer-request-description">Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="Conte o problema, equipamento e o que já tentou. Sem senha, código ou dado sensível desnecessário."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é conferida pela PROXITI. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o envio de anexo não estiver disponível para sua conta, o chamado é aberto normalmente e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><p class="customer-email-note">As respostas são publicadas no portal; acompanhe o andamento por aqui. Depois de enviar, acompanhe a resposta aqui no portal (o chamado mostra dono e previsão). Contato direto pelo WhatsApp (41) 8823-5598.</p><label class="check" for="customer-request-privacy"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
+requestForm.innerHTML='<h2 tabindex="-1">Vamos registrar o próximo passo.</h2><p>Suporte para cliente cadastrado, 24h, todos os dias: a IA orienta o simples na hora; o humano confirma pelo nível do caso, decide e executa com horário e teto aprovados. Não envie senha ou código sem necessidade; Remoto desde R$ 129, visita em Curitiba desde R$ 199 e urgência desde R$ 299/h mediante disponibilidade e confirmação prévia; execução só com horário e teto aprovados.</p><label for="customer-request-type">Tipo do chamado<select id="customer-request-type" required><option value="triagem">Primeira conversa gratuita — registro na hora</option><option value="duvida">Suporte técnico — confirmação humana pelo nível do caso</option><option value="acompanhamento">Essencial mensal contratado (R$ 399/mês)</option><option value="outro">Outro — primeira resposta e verificação de encaixe</option></select></label><p id="customer-request-forecast" class="customer-request-forecast" aria-live="polite"></p><label for="customer-request-subject">Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Wi-Fi caindo ou acessos de quem saiu"></label><label for="customer-request-device">Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label for="customer-request-description">Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="Conte o problema, equipamento e o que já tentou. Sem senha, código ou dado sensível desnecessário."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é conferida pela PROXITI. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o envio de anexo não estiver disponível para sua conta, o chamado é aberto normalmente e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><p class="customer-email-note">As respostas são publicadas no portal; acompanhe o andamento por aqui. Depois de enviar, acompanhe a resposta aqui no portal (o chamado mostra dono e previsão). Contato direto pelo WhatsApp (41) 8823-5598.</p><label class="check" for="customer-request-privacy"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
 const requestSection=make("section",undefined,"customer-card");requestSection.id="customer-request-dialog";
 requestSection.hidden=true;requestSection.append(requestForm);
 el("customer-ticket-list").before(requestSection);
@@ -1746,8 +1775,9 @@ function updateRequestForecast(){
 el("customer-request-type").addEventListener("change",updateRequestForecast);
 updateRequestForecast();
 el("customer-request-cancel").addEventListener("click",()=>{
- requestSection.hidden=true;requestForm.reset();requestEvidence.clear();updateRequestForecast();
- el("customer-new-ticket").focus({preventScroll:true});});
+ setRequestMode(false);requestForm.reset();requestEvidence.clear();updateRequestForecast();
+ el("customer-current-view").textContent="Meus atendimentos";
+ (requestOpener||el("customer-new-ticket")).focus({preventScroll:true});});
 requestForm.addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!authenticated()||!requestForm.reportValidity())return;
  setBusy(true);
@@ -1789,7 +1819,7 @@ requestForm.addEventListener("submit",async event=>{
      r.reference+".";
    }
   }
-  requestForm.reset();requestEvidence.clear();requestSection.hidden=true;updateRequestForecast();
+  requestForm.reset();requestEvidence.clear();setRequestMode(false);updateRequestForecast();
   await reload("Chamado #"+r.reference+" registrado ("+type.label+"). Dono do próximo passo: PROXITI, com previsão de "+type.forecast+" — até "+fmtDay(due)+"."+attachNote+" Acompanhe por aqui ou pelo WhatsApp (41) 8823-5598.");
   showView("tickets");void openTicket(r.id);
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
@@ -1803,12 +1833,18 @@ try{db=window.supabase.createClient(cfg.url,cfg.publishableKey,{
     mesmo aberto em outro aparelho/navegador (pediu no computador, abriu
     no celular). PKCE amarraria o link ao navegador que pediu. */
  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,
-  flowType:"implicit",storageKey:"proxiti-customer-session"}});
+  flowType:"implicit",storage:window.localStorage,
+  storageKey:"proxiti-customer-session"}});
 }catch{
  cleanAuthUrl();formMode("login");notify("Não foi possível iniciar o acesso. Use o chat sem login.",true,"customer-auth-status");return;
 }
 db.auth.onAuthStateChange((event,session)=>queueMicrotask(()=>void useSession(event,session)));
 formMode("login");
+/* Bootstrap explícito: recarregar restaura a sessão persistida mesmo se
+   INITIAL_SESSION atrasar; authorize() trata refresh transitório. */
+void db.auth.getSession().then(({data})=>{
+ if(data?.session?.user&&!user)void authorize(data.session);
+}).catch(()=>{});
 if(authReturn.hasSession||authReturn.code)
  notify("Confirmando seu link de acesso…",false,"customer-auth-status");
 /* Retorno com ?code= (se o fluxo um dia mudar para PKCE): troca o código

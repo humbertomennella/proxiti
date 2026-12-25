@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261225-3')&&
+ html.includes('minha-proxiti.js?v=20261225-6')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -275,7 +275,7 @@ assert(home.includes('/assets/icons/favicon.svg')&&html.includes('/assets/icons/
  "O site, a Minha PROXITI e o atendimento devem compartilhar o logotipo oficial");
 assert(theme.includes("proxiti-theme-v5")&&
  html.includes('localStorage.getItem("proxiti-theme-v5")')&&
- html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.5">')&&
+ html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.6">')&&
  !html.includes('localStorage.getItem("proxiti-theme-v3")')&&
  redesign.includes('html[data-theme="dark"]'),
  "O tema claro precisa ser o padrão novo e acompanhar a preferência do site na mesma chave");
@@ -378,7 +378,7 @@ console.log("PASS: etapa 5 — entrar sem senha, sem criar conta e sem vazar exi
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-25.5"')&&
+assert(html.includes('data-release="2026-12-25.6"')&&
  html.includes('minha-proxiti-auth-entry.css?v=20261225-2')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Cada coisa tem dono")&&html.includes("A mesa da sua conta")&&
@@ -558,7 +558,7 @@ assert(js.includes('waiting_customer:"Aguardando você"')&&
 assert(js.includes("function ticketState(t)")&&
  js.includes("function addBusinessDays(value,days)")&&
  js.includes("previsão até \"+fmtDay(due)")&&
- js.includes("essa data já passou; cobre pelo WhatsApp (41) 8823-5598")&&
+ js.includes("previsão vencida; a PROXITI deve registrar uma nova confirmação aqui")&&
  js.includes("começa a contar quando você responder")&&
  !js.includes("se responder hoje"),
  "Previsão com data em dias úteis, inclusive atraso declarado");
@@ -627,7 +627,7 @@ assert(html.includes("O relatório final passa por revisão humana da PROXITI an
  "Assinatura do relatório declarada e oferta antiga fora do portal");
 assert(js.includes("AGUARDANDO PROXITI — A PROXITI É A DONA DO PRÓXIMO PASSO")&&
  js.includes("depois do envio, dono: PROXITI")&&
- js.includes('t.assigned_name+" · PROXITI"')&&
+ js.includes('const assigned="PROXITI"')&&
  js.includes("Dono do próximo passo agora: PROXITI"),
  "Cartão inicial/próximo passo identifica o dono como PROXITI");
 assert(js.includes("previsão até \"+fmtDay(due)")&&
@@ -640,7 +640,7 @@ console.log("PASS: item 7 etapa 2 — textos enxutos, dono identificado, previs�
 /* Portal interno Minha PROXITI 2026-12-25: mesa integrada, pendência
    primeiro, camada escopada e contratos funcionais preservados. */
 const portalCss=read("assets/css/minha-proxiti-portal-interno.css");
-assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-1')&&
+assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-6')&&
  html.indexOf('minha-proxiti-auth-entry.css')<html.indexOf('minha-proxiti-portal-interno.css')&&
  html.includes('Sua mesa, <span id="customer-home-first-name">')&&
  html.includes('class="customer-hero-art customer-home-mesa"')&&
@@ -656,6 +656,14 @@ assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-1')&&
  js.includes('function showView(next,focusHeading=false)')&&
  js.includes('app.setAttribute("aria-busy",String(value))')&&
  js.includes('el("customer-ticket-detail-title").focus')&&
- js.includes('el("customer-new-ticket").focus'),
+ js.includes('requestOpener||el("customer-new-ticket")'),
  "Portal interno precisa integrar a mesa, priorizar pendência e preservar foco/contratos");
 console.log("PASS: portal interno Minha PROXITI — mesa, pendência primeiro, foco e camada escopada.");
+
+// Lote inteiro 25/12: sessão, preços, dono, menu e novo chamado isolado.
+assert(js.includes("storage:window.localStorage")&&js.includes("refreshSession()")&&
+ js.includes("Bootstrap explícito"),"Sessão deve persistir e renovar sem derrubar no reload");
+for(const bad of ["R$ 60","R$ 45","Sem senha nos chamados. Sem pedir código."])
+ assert(!js.includes(bad)&&!html.includes(bad),"Resíduo antigo no portal: "+bad);
+for(const good of ["R$ 129","R$ 199","R$ 299/h","Sem pedir senha nos chamados.","customer-link-discard","request-open"])
+ assert(js.includes(good)||html.includes(good),"Lote inteiro sem "+good);
