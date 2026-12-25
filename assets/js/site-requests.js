@@ -123,7 +123,7 @@
         "Principal preocupação: " + area,
         "Contexto: " + (contexto || "Não informado nesta etapa.")
       ].join("\n");
-      tell("Abrindo o WhatsApp com este resumo. Referência local " + reference + " — não é protocolo. Urgência segue Agora/Hoje; pedido comum recebe resposta até o próximo dia útil.");
+      tell("Abrindo o WhatsApp com este resumo. Referência local " + reference + " — não é protocolo. Urgência segue Agora/Hoje; pedido comum (Pode esperar) recebe resposta humana em até 4 horas úteis, de segunda a sexta, das 9h às 18h.");
       window.open("https://wa.me/554188235598?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
       return;
     }
@@ -174,7 +174,7 @@
         catch { /* registro remoto não falha por armazenamento local */ }
       }
       tell((chosenContact === "whatsapp" ? "Pedido registrado antes do WhatsApp. " : "Pedido registrado. ") + "Protocolo #" + result.reference +
-        " — guarde esse número. Urgência segue Agora/Hoje; pedido comum recebe resposta até o próximo dia útil pelo canal escolhido. Nunca pedimos sua senha.");
+        " — guarde esse número. Urgência segue Agora/Hoje; pedido comum (Pode esperar) recebe resposta humana em até 4 horas úteis, de segunda a sexta, das 9h às 18h, pelo canal escolhido. Nunca pedimos sua senha.");
       const message = [
         "Olá! Registrei um pedido na PROXITI.",
         "Empresa: " + empresa,
