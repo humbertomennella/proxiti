@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.4"><head>
+<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.5"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <script>try{const saved=localStorage.getItem("proxiti-theme-v5");document.documentElement.dataset.theme=saved==="light"||saved==="dark"?saved:"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#F6F0E4">
@@ -18,12 +18,12 @@
 <link rel="stylesheet" href="/assets/css/minha-proxiti-v5.css?v=20261222-4">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js" defer></script>
 <script src="/assets/js/support-config.js" defer></script>
-<script src="/assets/js/minha-proxiti-theme.js?v=20261208-1" defer></script>
-<script src="/assets/js/minha-proxiti.js?v=20261225-2" defer></script>
+<script src="/assets/js/minha-proxiti-theme.js?v=20261225-1" defer></script>
+<script src="/assets/js/minha-proxiti.js?v=20261225-3" defer></script>
 <script src="/assets/js/minha-proxiti-navigation.js?v=20260929-2" defer></script>
 <script src="/assets/js/minha-proxiti-chat.js?v=20260929-3" defer></script>
   <link rel="stylesheet" href="/assets/css/proxiti-2026.css?v=20261225-2">
-  <link rel="stylesheet" href="/assets/css/minha-proxiti-auth-entry.css?v=20261225-1">
+  <link rel="stylesheet" href="/assets/css/minha-proxiti-auth-entry.css?v=20261225-2">
   <link rel="stylesheet" href="/assets/css/minha-proxiti-portal-interno.css?v=20261225-1">
 </head><body class="px-app">
 <a class="skip" href="#main">Ir para o conteúdo</a>
@@ -34,7 +34,7 @@
 <a class="customer-back customer-explore" href="/" aria-label="Voltar ao site da PROXITI" title="Voltar ao site"><span class="customer-explore-icon" aria-hidden="true">←</span><span class="customer-explore-label">Voltar</span></a>
 <button id="customer-theme-toggle" class="customer-theme-toggle" type="button" aria-label="Ativar tema escuro" title="Alternar tema claro e escuro">
 <svg class="customer-theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20 15.4A8.5 8.5 0 0 1 8.6 4a8.5 8.5 0 1 0 11.4 11.4Z" stroke="currentColor" stroke-width="1.8"/></svg>
-<svg class="customer-theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2" stroke="currentColor" stroke-width="1.8"/></svg><span id="customer-theme-label" class="customer-theme-label">Tema claro</span>
+<svg class="customer-theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2" stroke="currentColor" stroke-width="1.8"/></svg><span id="customer-theme-label" class="customer-theme-label">Tema escuro</span>
 </button>
 </nav></header>
 <main id="main">
@@ -45,7 +45,7 @@
 <h1>Cada coisa tem dono, <span>lugar e próximo passo.</span></h1>
 <p>Entre para acompanhar chamados, conversa, propostas, equipamentos e agenda. Atendimento 24h, todos os dias: a IA faz a primeira leitura e orienta o simples; o humano confirma pelo nível do caso.</p>
 </div>
-<figure class="customer-portal-art customer-auth-mesa" aria-label="Mesa da Minha PROXITI: chamados e conversa têm dono; propostas e equipamentos têm lugar; agenda e prazos mostram o próximo passo."><div class="customer-auth-mesa-head"><img src="/assets/icons/favicon.svg" width="34" height="34" alt=""><span><strong>A mesa da sua conta</strong><small>Sem senha. Sem código.</small></span></div><div class="customer-auth-mesa-row"><span>Chamados e conversa</span><strong>DONO</strong></div><div class="customer-auth-mesa-row"><span>Propostas e equipamentos</span><strong>LUGAR</strong></div><div class="customer-auth-mesa-row"><span>Agenda e prazos</span><strong>PRÓXIMO PASSO</strong></div></figure>
+<figure class="customer-portal-art customer-auth-mesa" aria-label="Mesa da Minha PROXITI: chamados e conversa têm dono; propostas e equipamentos têm lugar; agenda e prazos mostram o próximo passo."><div class="customer-auth-mesa-head"><img src="/assets/icons/favicon.svg" width="34" height="34" alt=""><span><strong>A mesa da sua conta</strong><small>Sem pedir senha nos chamados.</small></span></div><div class="customer-auth-mesa-row"><span>Chamados e conversa</span><strong>DONO</strong></div><div class="customer-auth-mesa-row"><span>Propostas e equipamentos</span><strong>LUGAR</strong></div><div class="customer-auth-mesa-row"><span>Agenda e prazos</span><strong>PRÓXIMO PASSO</strong></div></figure>
 </div>
 <div class="auth-panel" id="customer-auth-panel" data-auth-mode="login">
 <div class="customer-auth-card-top"><span class="customer-auth-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2 4.5 5v6c0 5 3 8.3 7.5 11 4.5-2.7 7.5-6 7.5-11V5L12 2Z"/><path d="M9 12.5 11.2 15 15.5 9.5" stroke-linecap="round"/></svg></span><span>IDENTIFICAÇÃO SEGURA</span></div>
@@ -72,9 +72,9 @@
 <form id="customer-signup-form" class="customer-form" aria-describedby="customer-auth-status" hidden><h2 tabindex="-1">Seu espaço começa aqui.</h2><p>Crie sua conta para acompanhar chamados, propostas e histórico em um único lugar. Se pedirmos a confirmação do e-mail, enviamos um link para você clicar antes de entrar. Depois de criada a conta, você também pode entrar sem senha, pelo link enviado ao seu e-mail.</p>
 <label for="customer-signup-name">Como podemos chamar você?<input id="customer-signup-name" type="text" minlength="2" maxlength="120" required autocomplete="name"></label>
 <label for="customer-signup-email">E-mail<input id="customer-signup-email" type="email" maxlength="254" required autocomplete="email"></label>
-<label for="customer-signup-password">Senha<span class="customer-password-field"><input id="customer-signup-password" type="password" minlength="10" maxlength="72" required autocomplete="new-password" aria-describedby="customer-password-help customer-password-rules"><button class="customer-password-toggle" type="button" data-password-toggle="customer-signup-password" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></span></label><p id="customer-password-help" class="customer-password-help">Use uma senha exclusiva, com letra, número e símbolo. Maiúsculas e minúsculas são uma boa dupla.</p><div class="customer-password-rules" id="customer-password-rules" aria-label="Requisitos da senha"><span data-password-rule="length">10 a 72 caracteres</span><span data-password-rule="letter">Letra</span><span data-password-rule="number">Número</span><span data-password-rule="symbol">Símbolo</span><span data-password-rule="case">Maiúscula e minúscula recomendadas</span></div>
+<label for="customer-signup-password">Senha<span class="customer-password-field"><input id="customer-signup-password" type="password" minlength="10" maxlength="72" required autocomplete="new-password" aria-describedby="customer-password-help customer-password-rules"><button class="customer-password-toggle" type="button" data-password-toggle="customer-signup-password" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></span></label><p id="customer-password-help" class="customer-password-help">Use pelo menos 10 caracteres, com letra, número e símbolo. Maiúsculas e minúsculas são uma boa dupla.</p><div class="customer-password-rules" id="customer-password-rules" aria-label="Requisitos da senha"><span data-password-rule="length">10 a 72 caracteres</span><span data-password-rule="letter">Letra</span><span data-password-rule="number">Número</span><span data-password-rule="symbol">Símbolo</span><span data-password-rule="case">Maiúscula e minúscula recomendadas</span></div>
 <label for="customer-signup-confirm">Confirmar senha<span class="customer-password-field"><input id="customer-signup-confirm" type="password" minlength="10" maxlength="72" required autocomplete="new-password"><button class="customer-password-toggle" type="button" data-password-toggle="customer-signup-confirm" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></span></label>
-<label class="check"><input id="customer-signup-privacy" type="checkbox" required><span>Li a <a href="/privacidade/" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e os <a href="/termos/" target="_blank" rel="noopener noreferrer">Termos de Uso</a> e concordo com o uso dos meus dados para criar a conta e acompanhar meus chamados.</span></label>
+<label class="check" for="customer-signup-privacy"><input id="customer-signup-privacy" type="checkbox" required aria-invalid="false" aria-describedby="customer-signup-privacy-error"><span>Li a <a href="/privacidade/" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e os <a href="/termos/" target="_blank" rel="noopener noreferrer">Termos de Uso</a> e concordo com o uso dos meus dados para criar a conta e acompanhar meus chamados.</span></label><p id="customer-signup-privacy-error" class="customer-field-error" hidden>Confirme que leu a Política de Privacidade e os Termos de Uso para criar a conta.</p>
 <input id="customer-signup-company-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" hidden><button class="primary customer-auth-submit" type="submit">Criar conta</button></form>
 </section></div></div>
 <form id="customer-recovery-form" class="customer-form" aria-describedby="customer-auth-status" hidden><h2 tabindex="-1">Recuperar acesso</h2><p>Enviaremos instruções ao e-mail da sua conta, caso esteja cadastrado.</p>
