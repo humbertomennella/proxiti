@@ -813,3 +813,40 @@ body.px-app #customer-app .welcome-hero{padding:24px 28px}
 body.px-app #customer-app .welcome-hero h2{font-size:clamp(1.72rem,2.45vw,2.18rem)!important}
 body.px-app #customer-app .customer-home-mesa-row{padding:9px 11px;font-size:.92rem}
 body.px-app #customer-app .customer-metrics article{min-height:112px;padding:16px}
+
+/* Lote inteiro 25/12: menu cabe na viewport, novo chamado isolado. */
+body.px-app #customer-app .customer-sidebar{height:calc(100dvh - 36px);min-height:0;overflow:hidden}
+body.px-app #customer-app .customer-sidebar-body{overflow:hidden}
+body.px-app #customer-app .customer-nav{overflow-y:auto;min-height:0;padding-right:2px;scrollbar-width:thin}
+body.px-app #customer-app .customer-sidebar-bottom{flex:none;margin-top:12px}
+@media(max-height:760px) and (min-width:961px){
+ body.px-app #customer-app .customer-sidebar{padding:12px}
+ body.px-app #customer-app .customer-sidebar-head{padding-bottom:10px}
+ body.px-app #customer-app .customer-sidebar-body{gap:10px;padding-top:10px}
+ body.px-app #customer-app .customer-nav button{min-height:44px;padding:8px 11px}
+ body.px-app #customer-app .customer-sidebar-bottom{gap:6px;padding-top:10px}
+ body.px-app #customer-app .customer-sidebar-bottom>button{min-height:44px;padding:8px 11px}
+}
+body.px-app #customer-app [data-customer-panel="tickets"].request-open>:not(#customer-request-dialog){display:none!important}
+body.px-app #customer-app #customer-request-dialog{max-width:820px;margin-inline:auto}
+body.px-app #customer-app .customer-link-card[hidden]{display:none!important}
+@media(max-width:960px){
+ body.px-app #customer-app .customer-sidebar{height:auto;overflow:visible}
+ body.px-app #customer-app.sidebar-mobile-open .customer-sidebar-body{max-height:calc(100dvh - 120px);overflow-y:auto}
+}
+@media(max-height:700px) and (min-width:961px){
+ body.px-app #customer-app .sidebar-section-label{display:none}
+ body.px-app #customer-app .customer-nav button{min-height:40px;padding:6px 10px}
+ body.px-app #customer-app .customer-sidebar-bottom>button{min-height:40px;padding:6px 10px}
+ body.px-app #customer-app .customer-sidebar-avatar{width:32px;height:32px}
+}
+body.px-app #customer-app .customer-nav{flex:1 1 auto;min-height:0;align-content:start}
+body.px-app #customer-app .customer-sidebar-head{flex:none}
+@media(min-width:961px){
+ body.px-app #customer-app .customer-sidebar{top:12px;height:min(calc(100dvh - 150px),860px);max-height:calc(100dvh - 150px)}
+}
+@media(max-height:700px) and (min-width:961px){
+ body.px-app #customer-app .customer-nav{gap:3px}
+ body.px-app #customer-app .customer-nav button{min-height:36px;padding:5px 10px;font-size:.86rem}
+ body.px-app #customer-app .customer-sidebar-bottom>button{min-height:38px}
+}
