@@ -84,13 +84,13 @@ const CONFIRMATION_LEVELS={
 };
 const REQUEST_TYPES={
  triagem:{label:"Primeira conversa gratuita",stage:"triagem",
-  forecast:"IA 24h na primeira leitura; confirmação humana pelo nível escolhido abaixo"},
+  forecast:"IA 24h na primeira leitura; confirmação humana pelo nível escolhido acima"},
  duvida:{label:"Suporte técnico",stage:"duvida",
-  forecast:"IA 24h na primeira leitura; confirmação humana pelo nível escolhido abaixo"},
+  forecast:"IA 24h na primeira leitura; confirmação humana pelo nível escolhido acima"},
  acompanhamento:{label:"Essencial mensal contratado (R$ 399/mês)",stage:"acompanhamento",
-  forecast:"IA 24h na primeira leitura; confirmação humana pelo nível escolhido abaixo"},
+  forecast:"IA 24h na primeira leitura; confirmação humana pelo nível escolhido acima"},
  outro:{label:"Outro",stage:"outro",
-  forecast:"IA 24h na primeira leitura; confirmação humana pelo nível escolhido abaixo"}
+  forecast:"IA 24h na primeira leitura; confirmação humana pelo nível escolhido acima"}
 };
 const DEVICE_TYPES={notebook:"Notebook",desktop:"Desktop / computador de mesa",
  router:"Roteador",network:"Equipamento de rede",printer:"Impressora",

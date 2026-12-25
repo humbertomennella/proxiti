@@ -121,7 +121,7 @@ try {
   await page.check('input[name="privacidade"]');
   await page.locator('#pre-diagnostico-form button[type="submit"]').click();
   await page.waitForFunction(() => document.querySelector("#triage-status")?.textContent.includes("Protocolo #99"));
-  assert((await page.locator("#triage-status").textContent()).includes("pedido comum recebe resposta até o próximo dia útil"));
+  assert((await page.locator("#triage-status").textContent()).includes("pedido comum (Pode esperar) recebe resposta humana em até 4 horas úteis"));
   assert.equal(calls.length, 1, "Funil único registra também quando a resposta preferida é WhatsApp");
   assert.equal(await page.evaluate(() => window.__openedUrls.length), 0, "WhatsApp não é obrigatório para concluir o pedido");
   const body = calls[0];

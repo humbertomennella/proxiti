@@ -232,7 +232,7 @@
       resposta: 'Não é TI gerenciada nem monitoramento contínuo: é acompanhamento mensal guiado ' +
         'por R$ 249/mês, até 5 computadores. Conferência mensal de backup por evidência, revisão de ' +
         'acessos, lembretes de vencimento, relatório de 1 página e suporte por mensagem com ' +
-        'resposta até o próximo dia útil. Ninguém entra no seu computador.'
+        'resposta humana pelo nível do caso — Pode esperar em até 4 horas úteis, de segunda a sexta, das 9h às 18h. Ninguém entra no seu computador.'
     },
     {
       chaves: ['triagem', 'diagnostico', 'diagnóstico', 'gratis', 'grátis', 'avaliacao', 'avaliação', 'comecar', 'começar', 'inicio', 'início'],
@@ -251,7 +251,7 @@
       chaves: ['prazo', 'quanto tempo', 'demora', 'quando fica pronto'],
       resposta: 'Prazos assíncronos, em dias úteis: mini-mapa da triagem em até 2 dias úteis; ' +
         'relatório do Raio-X em até 3 dias úteis após as evidências completas; no acompanhamento ' +
-        'mensal, resposta por mensagem até o próximo dia útil. O piloto de IA não tem prazo: ' +
+        'mensal, resposta por mensagem pelo nível do caso — Pode esperar em até 4 horas úteis, de segunda a sexta, das 9h às 18h. O piloto de IA não tem prazo: ' +
         'está em construção.'
     },
     {
@@ -332,7 +332,7 @@
     {
       chaves: ['horario', 'horário', 'funciona', 'abre', 'fecha', 'aberto', 'atendimento'],
       resposta: 'O atendimento é assíncrono, em dias úteis e sem promessa imediata: mini-mapa da ' +
-        'triagem em até 2 dias úteis e, no acompanhamento mensal, resposta até o próximo dia útil. ' +
+        'triagem em até 2 dias úteis e, no acompanhamento mensal, confirmação humana pelo nível do caso — Pode esperar em até 4 horas úteis, de segunda a sexta, das 9h às 18h. ' +
         'Atendimento 24h, todos os dias, com confirmação humana pelo nível do caso. WhatsApp: (41) 8823-5598.'
     },
     {
