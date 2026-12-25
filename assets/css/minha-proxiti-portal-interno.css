@@ -809,3 +809,7 @@ body.px-app #customer-app .customer-home-mesa-row span{overflow-wrap:anywhere}
 body.px-app #customer-app .customer-home-mesa-head small{white-space:normal;text-align:right}
 
 @media(min-width:961px){body.px-app #customer-app .customer-home-mesa-row span{white-space:nowrap;overflow-wrap:normal}}
+body.px-app #customer-app .welcome-hero{padding:24px 28px}
+body.px-app #customer-app .welcome-hero h2{font-size:clamp(1.72rem,2.45vw,2.18rem)!important}
+body.px-app #customer-app .customer-home-mesa-row{padding:9px 11px;font-size:.92rem}
+body.px-app #customer-app .customer-metrics article{min-height:112px;padding:16px}
