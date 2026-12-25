@@ -1,5 +1,7 @@
 # Modelo de proposta PROXITI — dois lados separados
 
+Sistema vigente desde 25/12/2026: **Duas portas, uma mesa** — “Tecnologia organizada. Problema resolvido.”; grafia PROXITI/Proxiti, pronúncia pro-XÍ-ti; públicos iniciais imobiliárias independentes, advocacia e corretoras de seguros independentes de 3 a 12 pessoas em Curitiba e região. Preços e limites abaixo continuam os publicados.
+
 **Status:** modelo interno. Não enviar sem preencher escopo, limites, formalização e condições reais. Consultoria e suporte técnico são lados separados (decisão de 23/12/2026): preencher só o lado contratado; se forem os dois, manter seções, preços e prazos separados na mesma proposta. Linguagem simples, sem jargão e sem a metáfora da campanha aposentada.
 
 Frase central: “A PROXITI organiza a tecnologia da sua empresa e resolve os problemas técnicos quando eles aparecem.”

@@ -1,6 +1,8 @@
 # Matriz de preços PROXITI — dois lados separados
 
-**Status:** preços aprovados por Humberto em 23/12/2026, na decisão de dois lados em linguagem simples. Consultoria e suporte técnico têm tabelas separadas e não se misturam. Público: imobiliárias independentes e escritórios profissionais pequenos de Curitiba, de 3 a 12 pessoas. Telefone/WhatsApp: (41) 8823-5598.
+Sistema vigente desde 25/12/2026: **Duas portas, uma mesa** — “Tecnologia organizada. Problema resolvido.”; grafia PROXITI/Proxiti, pronúncia pro-XÍ-ti; públicos iniciais imobiliárias independentes, advocacia e corretoras de seguros independentes de 3 a 12 pessoas em Curitiba e região. Preços e limites abaixo continuam os publicados.
+
+**Status:** preços aprovados por Humberto em 23/12/2026, na decisão de dois lados em linguagem simples. Consultoria e suporte técnico têm tabelas separadas e não se misturam. Público: imobiliárias independentes, advocacia e corretoras de seguros independentes de Curitiba, de 3 a 12 pessoas. Telefone/WhatsApp: (41) 8823-5598.
 
 Formalização, contrato, recebimento e nota vêm antes de cobrar qualquer valor e antes de coletar evidências. Sem CNPJ, nota ou Pix afirmados antes de existirem.
 

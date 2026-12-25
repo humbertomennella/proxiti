@@ -1,8 +1,10 @@
 # PROXITI
 
-**A PROXITI organiza a tecnologia da sua empresa e resolve os problemas técnicos quando eles aparecem.**
+**Tecnologia organizada. Problema resolvido.**
 
-Site da PROXITI para imobiliárias independentes e escritórios profissionais pequenos de Curitiba, com 3 a 12 pessoas. Linguagem simples, dois lados separados — o visitante escolhe a porta certa logo na entrada:
+A PROXITI organiza a tecnologia da sua empresa e resolve os problemas técnicos quando eles aparecem. Experiência: **Duas portas, uma mesa** — cada coisa tem dono, lugar e próximo passo.
+
+Site da PROXITI para imobiliárias independentes, advocacia e corretoras de seguros independentes de Curitiba, com 3 a 12 pessoas. Linguagem simples, dois lados separados — o visitante escolhe a porta certa logo na entrada:
 
 1. **“Quero organizar minha empresa”** — consultoria.
 2. **“Preciso de suporte técnico”** — suporte executado pela PROXITI.
@@ -62,7 +64,7 @@ Capacidade inicial declarada: máximo de 2 organizações/mês e 5 clientes mens
 
 ## Estrutura do site
 
-- `/` — frase central, as duas portas, preços dos dois lados, atendimento 24h e formulário.
+- `/` — categoria, duas portas com preço, mesa, públicos, conferência de sintomas, processo, preços, amostra fictícia, limites, FAQ e formulário real.
 - `/servicos/` — consultoria e suporte técnico, separados, com preços e condições.
 - `/duvidas/` — perguntas frequentes em linguagem comum.
 - `/atendimento/` — chat registrado e canais.

@@ -1,17 +1,17 @@
-# Sistema visual e editorial PROXITI — linguagem simples, dois lados
+# Sistema visual e editorial PROXITI — Duas portas, uma mesa
 
-Decisão de 23/12/2026: o site inteiro foi reescrito em linguagem simples, com consultoria e suporte técnico separados. A campanha antiga “As chaves são suas” e o jargão “continuidade digital” estão **aposentados** — não usar em manchete, botão, arte ou texto, porque confundiam até o dono da PROXITI.
+Decisões de 23–25/12/2026: linguagem simples, consultoria e suporte técnico separados e experiência “Duas portas, uma mesa”. A campanha antiga “As chaves são suas” e o jargão “continuidade digital” estão **aposentados** — não usar em manchete, botão, arte ou texto, porque confundiam até o dono da PROXITI.
 
 ## Frase central e as duas portas
 
-Frase central, sempre igual: **“A PROXITI organiza a tecnologia da sua empresa e resolve os problemas técnicos quando eles aparecem.”**
+Manchete: **“Tecnologia organizada. Problema resolvido.”** Explicação completa, sempre que houver espaço: **“A PROXITI organiza a tecnologia da sua empresa e resolve os problemas técnicos quando eles aparecem.”** Princípio da mesa: **cada coisa tem dono, lugar e próximo passo**.
 
 Logo abaixo, duas portas com o mesmo peso visual, sem uma esconder a outra:
 
 1. **“Quero organizar minha empresa”** — consultoria: diagnóstico, organização em 14 dias e Essencial mensal.
 2. **“Preciso de suporte técnico”** — suporte executado pela PROXITI: remoto, visita em Curitiba/região, Wi-Fi/impressora, formatação com backup confirmado.
 
-Público nomeado sem rodeio: imobiliárias independentes e escritórios profissionais pequenos de Curitiba, de 3 a 12 pessoas. Telefone visível: **(41) 8823-5598**.
+Público nomeado sem rodeio: imobiliárias independentes, advocacia e corretoras de seguros independentes de Curitiba, de 3 a 12 pessoas. Telefone visível: **(41) 8823-5598**.
 
 ## Direção visual
 
@@ -19,29 +19,31 @@ Editorial técnica brasileira, madura e específica. Nada de SaaS genérico, cyb
 
 ## Paleta
 
-- Papel marfim: `#F3EFE6`
-- Superfície: `#FFFAF0`
-- Grafite quente: `#17201D`
-- Azul-petróleo profundo: `#123F3C`
-- Azul-petróleo de apoio: `#174F4A`
-- Laranja queimado: `#B94F24`
-- Laranja escuro para texto: `#8A3D1D`
-- Linha: `#D8CDB8`
+Paleta Araucária Editorial:
 
-Tema escuro mantém a mesma hierarquia com grafite `#111713`, petróleo claro e laranja `#E58A5C`. Contraste AA é requisito, não acabamento.
+- Marfim dominante: `#F6F0E4`
+- Papel/superfície: `#FFFCF5`
+- Grafite quente: `#29241F`
+- Petróleo estrutural: `#0F3D42`
+- Laranja de texto/ação: `#A84314`
+- Laranja de assinatura: `#C75B26` (sinal raro: TI, nó do símbolo e preço de entrada; não usar como texto pequeno sem medir contraste)
+- Areia/linha: `#E7DCC8`
+- Pêssego de apoio no escuro: `#EFC3A6`
+
+Tema escuro mantém petróleo profundo, marfim e pêssego. Contraste AA é requisito, não acabamento.
 
 ## Tipografia
 
-- Display: Fraunces.
-- Texto e interface: Inter.
-- Rótulos, números e metadados: IBM Plex Mono.
+- Display: Fraunces, só em títulos grandes.
+- Texto, interface, preço e formulário: Inter.
+- Rótulos, protocolo e metadados: IBM Plex Mono.
 
 ## Forma
 
 - Cantos editoriais assimétricos: raio maior com um canto curto em cards e imagens.
 - Bordas finas, sombras contidas, linhas de regra e números de seção.
 - Ícones pequenos originais em `assets/icons/proxiti-icons.svg`, traço consistente de 1.7–1.9.
-- Ícone oficial em `assets/icons/favicon.svg`: mapa em forma de araucária — tronco central, ramificações para pessoas/contas/backup e nó laranja queimado de responsável/prioridade sobre azul-petróleo. Sem letra P e sem gradiente genérico. Usar em header, footer, favicon, manifest, portal e cartão.
+- Símbolo oficial simplificado em `assets/icons/favicon.svg` e variantes em `assets/brand/`: araucária/mapa com tronco, ramificações e nó laranja de assinatura. Grafia: **PROXITI** no wordmark, **Proxiti** em texto corrido, `proxiti` em domínio/arquivo; pronúncia **pro-XÍ-ti**. Não usar “PROXI TI” nem “ProxiTI” como nome exibido. Logo final sempre em vetor.
 
 ## Copy — regras de linguagem simples
 
@@ -55,4 +57,4 @@ Tema escuro mantém a mesma hierarquia com grafite `#111713`, petróleo claro e 
 
 ## Histórico aposentado (não usar)
 
-Até 23/12/2026 a abertura vendia a campanha antiga com Mapa Vivo como peça central e regras dos lotes 7,9/8,3 (hero de campanha, formulário após o Mapa, primeiro mês somado em destaque, demonstração do Essencial por ciclo fictício). Essa direção editorial foi aposentada pela decisão de dois lados em linguagem simples; a paleta, a tipografia e o símbolo araucária/mapa foram mantidos.
+Até 23/12/2026 a abertura vendia a campanha antiga como peça central. Essa direção foi aposentada pela decisão de dois lados em linguagem simples e substituída em 25/12/2026 por “Duas portas, uma mesa”: categoria e território primeiro, duas portas com preço, segurança curta e mesa petróleo com dono/lugar/próximo passo.

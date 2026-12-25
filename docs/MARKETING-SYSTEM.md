@@ -1,5 +1,7 @@
 # Sistema de marketing PROXITI — dois lados, linguagem simples
 
+Sistema vigente desde 25/12/2026: **Duas portas, uma mesa** — “Tecnologia organizada. Problema resolvido.”; grafia PROXITI/Proxiti, pronúncia pro-XÍ-ti; públicos iniciais imobiliárias independentes, advocacia e corretoras de seguros independentes de 3 a 12 pessoas em Curitiba e região. Preços e limites abaixo continuam os publicados.
+
 Operação de marketing da PROXITI, não lista de ideias. Regra que sustenta tudo: **nada é anunciado antes de poder ser entregue, e nenhum número, cliente ou depoimento é inventado.**
 
 Base factual: `MARKETING-RESEARCH.md` (concorrência, preços e espaço de posicionamento, 23/12/2026).
@@ -17,7 +19,7 @@ Duas portas, com o mesmo peso, em toda peça que apresenta a empresa:
 1. **“Quero organizar minha empresa”** — consultoria.
 2. **“Preciso de suporte técnico”** — suporte executado pela PROXITI.
 
-Público: imobiliárias independentes e escritórios profissionais pequenos de Curitiba, de 3 a 12 pessoas. Telefone: **(41) 8823-5598**.
+Público: imobiliárias independentes, advocacia e corretoras de seguros independentes de Curitiba, de 3 a 12 pessoas. Telefone: **(41) 8823-5598**.
 
 ## 2. Os dois lados, em linguagem comum
 

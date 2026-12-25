@@ -1,9 +1,11 @@
 # Roteiro de primeira conversa PROXITI — dois lados, linguagem simples
 
+Sistema vigente desde 25/12/2026: **Duas portas, uma mesa** — “Tecnologia organizada. Problema resolvido.”; grafia PROXITI/Proxiti, pronúncia pro-XÍ-ti; públicos iniciais imobiliárias independentes, advocacia e corretoras de seguros independentes de 3 a 12 pessoas em Curitiba e região. Preços e limites abaixo continuam os publicados.
+
 Decisão de 23/12/2026: consultoria e suporte técnico são lados separados, explicados em linguagem comum. A campanha antiga “As chaves são suas” está **aposentada** — não usar a metáfora na conversa.
 
 Frase central: **“A PROXITI organiza a tecnologia da sua empresa e resolve os problemas técnicos quando eles aparecem.”**
-Telefone/WhatsApp: **(41) 8823-5598**. Público: imobiliárias independentes e escritórios profissionais pequenos de Curitiba, de 3 a 12 pessoas.
+Telefone/WhatsApp: **(41) 8823-5598**. Público: imobiliárias independentes, advocacia e corretoras de seguros independentes de Curitiba, de 3 a 12 pessoas.
 
 ## Abertura (30 segundos)
 
@@ -13,7 +15,7 @@ Se a pessoa não souber, perguntar: “É algo que parou agora, ou é uma bagun�
 
 ## Perguntas de enquadramento (sempre)
 
-1. É imobiliária independente ou escritório profissional? Quantas pessoas trabalham aí?
+1. É imobiliária independente, escritório de advocacia ou corretora de seguros independente? Quantas pessoas trabalham aí?
 2. Quem decide e aprova na empresa? (responsável nomeado)
 3. É em Curitiba ou na região metropolitana?
 

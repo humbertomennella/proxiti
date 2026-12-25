@@ -110,7 +110,7 @@ try{
  assert.equal(await page.locator("#customer-quotes").count(),0);
  assert.equal(await page.locator(".support-account-invite").isVisible(),false);
  await page.waitForFunction(()=>
-  getComputedStyle(document.querySelector(".support-card")).backgroundColor==="rgb(255, 250, 240)");
+  getComputedStyle(document.querySelector(".support-card")).backgroundColor==="rgb(255, 252, 245)");
  for(const width of [375,430,768,1280]){
   await page.setViewportSize({width,height:850});
   const sizes=await page.evaluate(()=>{
@@ -131,11 +131,11 @@ try{
    borderColor:style.borderTopColor,placeholder:getComputedStyle(field,"::placeholder").color,
    label:getComputedStyle(label).color};
  });
- assert.equal(contrast.background,"rgb(248, 243, 232)");
- assert(parseFloat(contrast.border)>=2&&contrast.borderColor==="rgb(138, 165, 209)"||contrast.borderColor==="rgb(185, 171, 144)",
+ assert.equal(contrast.background,"rgb(239, 230, 213)");
+ assert(parseFloat(contrast.border)>=2&&contrast.borderColor==="rgb(183, 168, 143)",
   "Campo Sua mensagem deve ter borda visível no tema claro: "+JSON.stringify(contrast));
- assert.equal(contrast.placeholder,"rgb(93, 106, 99)");
- assert.equal(contrast.label,"rgb(23, 32, 29)");
+ assert.equal(contrast.placeholder,"rgb(90, 82, 72)");
+ assert.equal(contrast.label,"rgb(41, 36, 31)");
  assert.equal(await page.locator("#close-ticket").innerText(),"Encerrar chamado");
  assert(await page.evaluate(id=>!!localStorage.getItem("proxiti_ticket_"+id),ticket));
  await page.getByRole("button",{name:"Encerrar chamado"}).click();

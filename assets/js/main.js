@@ -14,7 +14,7 @@
     const next = theme === "dark" ? "dark" : "light";
     root.dataset.theme = next;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", next === "dark" ? "#111713" : "#f3efe6");
+    if (meta) meta.setAttribute("content", next === "dark" ? "#092A2F" : "#F6F0E4");
     themeButton?.setAttribute("aria-label", next === "dark" ? "Ativar tema claro" : "Ativar tema escuro");
   };
   let savedTheme = null;
@@ -160,6 +160,32 @@
     window.requestAnimationFrame(alignCurrentHash);
     window.setTimeout(alignCurrentHash, 350);
     window.setTimeout(stopHashAlignment, 900);
+  });
+
+  // Públicos da home: abas acessíveis, sem esconder os três nomes.
+  document.querySelectorAll("[data-audience-tabs]").forEach((group) => {
+    const tabs = [...group.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+    const select = (index, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (panels[i]) panels[i].hidden = !active;
+      });
+      if (focus) tabs[index]?.focus();
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => select(index));
+      tab.addEventListener("keydown", (event) => {
+        let next = null;
+        if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+        if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === "Home") next = 0;
+        if (event.key === "End") next = tabs.length - 1;
+        if (next !== null) { event.preventDefault(); select(next, true); }
+      });
+    });
   });
   if (year) year.textContent = new Date().getFullYear();
 })();

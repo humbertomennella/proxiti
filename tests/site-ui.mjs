@@ -10,13 +10,13 @@ const allHtml = [...publicPages, ...appPages, "cartao/index.html", "simulador/in
 
 for (const page of [...publicPages, ...appPages]) {
   const html = read(page);
-  assert(html.includes("/assets/css/proxiti-2026.css?v=20261224-1"), page + " sem camada 2026");
+  assert(html.includes("/assets/css/proxiti-2026.css?v=20261225-1"), page + " sem camada 2026");
   assert(html.includes("family=Fraunces") && html.includes("IBM+Plex+Mono"), page + " sem tipografia nova");
   assert(html.includes("/assets/icons/favicon.svg"), page + " sem logo oficial");
   assert(!html.includes("futuro.js") && !html.includes("efeitos-ia") && !html.includes("agente-demo"), page + " ainda carrega demo/efeitos antigos");
 }
-assert(read("cartao/index.html").includes('style.css?v=20261223-3'));
-assert(read("assets/css/proxiti-2026.css").includes("--petrol:#123f3c"));
+assert(read("cartao/index.html").includes('style.css?v=20261225-1'));
+for (const token of ["--paper:#F6F0E4","--surface:#FFFCF5","--ink:#29241F","--petrol:#0F3D42","--orange:#A84314","--orange-signature:#C75B26"]) assert(read("assets/css/proxiti-2026.css").includes(token), "Paleta Araucária Editorial sem " + token);
 assert(read("assets/css/proxiti-2026.css").includes("prefers-reduced-motion"));
 assert(read("assets/css/proxiti-2026.css").includes("[hidden]{display:none!important}"));
 
@@ -26,7 +26,7 @@ for (const required of [
   "A PROXITI organiza a tecnologia da sua empresa","e resolve os problemas técnicos quando eles aparecem.",
   "Quero organizar minha empresa","Preciso de suporte técnico",'id="consultoria"','id="suporte-tecnico"',
   "1 · Consultoria","2 · Suporte técnico","Organizar a empresa antes que a bagunça vire prejuízo.","Problema técnico? A PROXITI resolve.",
-  "imobiliárias independentes e escritórios profissionais pequenos","3 a 12 pessoas",
+  "imobiliárias independentes, advocacia e corretoras de seguros independentes","3 a 12 pessoas",
   "Diagnóstico — R$ 149","Organização em 14 dias","Acompanhamento mensal — R$ 399/mês",
   "Revisão mensal de 45–60 min da PROXITI","1 crédito não usado acumula para o ciclo seguinte","aviso 7 dias antes de expirar",
   "Como a PROXITI trabalha","Exemplo do diagnóstico","Exemplo com dados fictícios","Os problemas encontrados variam conforme as informações da sua empresa",
@@ -43,7 +43,7 @@ for (const required of [
   "(41) 8823-5598",'id="formulario"',"Registrar pedido e gerar protocolo"
 ]) assert(home.includes(required), "Home sem: " + required);
 for (const required of [
-  "Dois serviços diferentes. Você escolhe o que precisa.","1 · Consultoria: organizar a empresa","2 · Suporte técnico: resolver o problema",
+  "Duas portas, uma mesa. Você escolhe o que precisa.","1 · Consultoria: organizar a empresa","2 · Suporte técnico: resolver o problema",
   "Diagnóstico: saber onde está o risco.","Organização em 14 dias: a PROXITI faz, você aprova.",
   "relatório de 1 página","R$ 528","R$ 598","a partir de R$ 179","a partir de R$ 249","R$ 149/h",
   "R$ 399/mês, sem fidelidade","Atendimento 24h, todos os dias",
@@ -75,7 +75,7 @@ assert(!read("sitemap.xml").includes("/cartao/"));
 
 for (const required of [
   'id="pre-diagnostico-form"','id="triage-status"','name="segmento"',
-  'value="Imobiliária independente"','value="Escritório profissional pequeno"',
+  'value="Imobiliária independente"','value="Escritório profissional pequeno"','value="Corretora de seguros independente"',
   'id="solicitante-nome"','id="empresa"','id="solicitante-email"',
   'id="solicitante-telefone"','id="equipamento"','name="pessoas"',
   'id="area"','id="sintoma"','name="company_website"','name="privacidade"',
@@ -116,22 +116,25 @@ for (const asset of ["assets/icons/proxiti-icons.svg","assets/illustrations/mapa
 assert(read("ASSETS.md").includes("04-entrada-saida-acessos.svg"));
 assert(read("ASSETS.md").includes("05_verificacao_backup_restaurado.jpg"));
 assert(read("ASSETS.md").includes("07-og-proxiti"));
-for (const asset of ["assets/photos/01-hero-continuidade.svg","assets/photos/02-diagnostico-evidencias.svg","assets/photos/03-implantacao-guiada.svg","assets/photos/04-entrada-saida-acessos.svg","assets/photos/05-backup-restauracao.svg","assets/photos/06-acompanhamento-mensal.svg","assets/photos/07-og-proxiti.svg","assets/photos/08-atendimento-assincrono.svg","assets/photos/09-portal-cliente.svg","assets/photos/10-pagina-404.svg","assets/photos/11-textura-araucaria-mapa.svg"]) {
+for (const asset of ["assets/photos/01-hero-continuidade.svg","assets/photos/02-diagnostico-evidencias.svg","assets/photos/03-implantacao-guiada.svg","assets/photos/04-entrada-saida-acessos.svg","assets/photos/05-backup-restauracao.svg","assets/photos/06-acompanhamento-mensal.svg","assets/photos/08-atendimento-assincrono.svg","assets/photos/09-portal-cliente.svg","assets/photos/10-pagina-404.svg","assets/photos/11-textura-araucaria-mapa.svg"]) {
   assert(exists(asset), asset + " ausente");
   const svg = read(asset);
   assert(svg.includes("data:image/jpeg;base64,"), asset + " sem JPEG Banana incorporado");
   assert(svg.length < 320000, asset + " pesado demais: " + svg.length);
 }
 
+assert(read("assets/photos/07-og-proxiti.svg").includes("Tecnologia organizada.") && read("assets/photos/07-og-proxiti.svg").includes("#0F3D42") && !read("assets/photos/07-og-proxiti.svg").includes("data:image/jpeg"));
+for (const asset of ["assets/brand/simbolo-principal.svg","assets/brand/simbolo-favicon-avatar.svg","assets/brand/simbolo-mono-claro.svg","assets/brand/simbolo-mono-escuro.svg","assets/brand/simbolo-sobre-escuro.svg","assets/brand/logo-horizontal.svg","assets/brand/logo-horizontal-escura.svg","assets/brand/logo-empilhada.svg"]) assert(exists(asset) && read(asset).includes("<svg"), asset + " ausente");
+for (const required of ["Tecnologia organizada.","Problema resolvido.","Cada coisa tem dono, lugar e próximo passo","Sem pedir sua senha","Imobiliárias","Advocacia","Corretoras de seguros","pro-XÍ-ti","Grafia: PROXITI, com X e TI no final","data-audience-tabs","id=\"duvidas-frequentes\""]) assert(home.includes(required), "Mesa sem: " + required);
 for (const required of [
   'id="mapa-vivo"','data-px-map','Confira em 1 minuto','O que está desorganizado na sua empresa?','Uma pessoa saiu',
   'O canal da empresa está no celular de uma pessoa','Nunca testei o backup','Acesso aberto','Canal em conta pessoal','Restauração não provada','Consequência prática',
   'O que a PROXITI faz','O que seu responsável aprova','Evidência de correção','data-px-map-symptoms','Sua prioridade',
-  '/assets/css/mapa-vivo.css?v=20261223-10','/assets/js/mapa-vivo.js?v=20261223-10',
+  '/assets/css/mapa-vivo.css?v=20261225-1','/assets/js/mapa-vivo.js?v=20261225-1',
   'href="#formulario" data-px-map-result-cta>Levar minhas prioridades ao formulário'
 ]) assert(home.includes(required), "Conferência rápida sem: " + required);
-assert(home.indexOf('id="inicio"') < home.indexOf('id="consultoria"') && home.indexOf('id="consultoria"') < home.indexOf('id="suporte-tecnico"'));
-assert(home.indexOf('id="suporte-tecnico"') < home.indexOf('id="mapa-vivo"') && home.indexOf('id="mapa-vivo"') < home.indexOf('id="contato"')); assert(!home.includes('id="sinais"'));
+assert(home.indexOf('id="inicio"') < home.indexOf('id="publicos"') && home.indexOf('id="publicos"') < home.indexOf('id="mapa-vivo"'));
+assert(home.indexOf('id="mapa-vivo"') < home.indexOf('id="consultoria"') && home.indexOf('id="consultoria"') < home.indexOf('id="suporte-tecnico"') && home.indexOf('id="suporte-tecnico"') < home.indexOf('id="como-funciona"') && home.indexOf('id="como-funciona"') < home.indexOf('id="precos"') && home.indexOf('id="precos"') < home.indexOf('id="amostra-diagnostico"') && home.indexOf('id="amostra-diagnostico"') < home.indexOf('id="duvidas-frequentes"') && home.indexOf('id="duvidas-frequentes"') < home.indexOf('id="contato"')); assert(!home.includes('id="sinais"'));
 assert(!home.includes('id="para-quem"') && !home.includes('<strong>2 / mês</strong>'));
 assert((home.match(/class="px-map-scenario"/g) || []).length === 3);
 assert((home.match(/class="px-map-node /g) || []).length === 18);
@@ -150,9 +153,9 @@ assert(read("assets/js/main.js").includes('localStorage.getItem("proxiti-theme-v
 assert(!read("assets/js/main.js").includes("data-carousel"));
 
 const manifest = JSON.parse(read("site.webmanifest"));
-assert(manifest.description.includes("imobiliárias e escritórios pequenos"));
+assert(manifest.description.includes("imobiliárias, advocacia e corretoras de seguros"));
 assert(manifest.icons.some((icon) => icon.src === "/assets/icons/favicon.svg" && icon.type === "image/svg+xml"));
-assert(manifest.theme_color === "#123f3c");
+assert(manifest.theme_color === "#0F3D42" && manifest.background_color === "#F6F0E4");
 assert(read(".well-known/security.txt").includes("mailto:contato.proxiti@gmail.com"));
 for (const page of publicPages) {
   const html = read(page);
@@ -190,7 +193,7 @@ assert(mapaJs.includes("priorityRisco") && mapaJs.includes("priorityAgora") && m
 assert(!read("assets/js/main.js").includes('other.open = false'), "FAQ voltou a fechar respostas vizinhas");
 
 assert(!home.includes("hero-paths") && !home.includes("hero-proof"), "Hero burocrático voltou");
-assert(home.indexOf('id="inicio"') < home.indexOf('id="consultoria"') && home.indexOf('id="consultoria"') < home.indexOf('id="suporte-tecnico"') && home.indexOf('id="suporte-tecnico"') < home.indexOf('id="mapa-vivo"'));
+assert(home.indexOf('id="inicio"') < home.indexOf('id="publicos"') && home.indexOf('id="mapa-vivo"') < home.indexOf('id="consultoria"'));
 assert(servicos.includes('id="relatorio-mensal"') && servicos.includes('id="precos-avulsos"'));
 assert(!home.includes("support-prices"), "Tabela completa voltou duplicada na home");
 assert(mapaJs.includes("copiedToForm") && mapaJs.includes("data-effort") === false && home.includes("data-effort="));
@@ -199,7 +202,7 @@ for (const page of [home, servicos, duvidas, termos, atendimento, portal]) {
   assert(!page.includes("não acumulativos"), "Regra antiga de créditos voltou");
   assert(!page.includes("fora do horário comercial"), "Recuo percebido do 24h voltou");
 }
-for (const required of ["Diagnóstico de organização R$ 149","abatido da organização se contratar em até 15 dias","Confirmação não é resolução","crédito automático de R$ 100","primeira hora perde o acréscimo de urgência","Um problema encontrado vira tarefa com responsável e data","Sem Essencial","Com Essencial","Bitwarden","Google Workspace","Backblaze","Os 14 dias começam quando está tudo pronto para começar","Exemplo fictício · dados inventados","Recomendado: e-mail","Problema principal já preenchido pela conferência acima"])
+for (const required of ["Diagnóstico com achados priorizados","R$ 149 · abatido em 15 dias","abatido da organização se contratar em até 15 dias","Confirmação não é resolução","crédito automático de R$ 100","primeira hora perde o acréscimo de urgência","Um problema encontrado vira tarefa com responsável e data","Sem Essencial","Com Essencial","Bitwarden","Google Workspace","Backblaze","Os 14 dias começam quando está tudo pronto para começar","Exemplo fictício · dados inventados","Recomendado: e-mail","Problema principal já preenchido pela conferência acima"])
   assert(home.includes(required), "Home linguagem simples sem: " + required);
 assert(home.includes('value="email" checked'), "E-mail/protocolo deve ser padrão");
 assert(read("assets/css/proxiti-2026.css").includes("@media(min-width:821px) and (max-width:1180px)"), "Nav desktop some em notebook");
@@ -208,13 +211,13 @@ for (const required of ["crédito automático de R$ 100","R$ 934–1.819","R$ 1.
 assert(duvidas.includes('id="faq-contingencia"') && duvidas.includes('id="faq-ferramentas"'));
 assert(termos.includes("crédito automático de R$ 100"));
 const visualCss = read("assets/css/proxiti-2026.css"), mainJs = read("assets/js/main.js");
-assert(home.includes('data-release="2026-12-24.1"') && home.includes("proxiti-2026.css?v=20261224-1"));
+assert(home.includes('data-release="2026-12-25.1"') && home.includes("proxiti-2026.css?v=20261225-1"));
 assert(!home.includes("campaign-orbit"), "Arco decorativo gigante voltou ao hero");
-assert(home.includes("campaign-hero-visual") && home.includes("01-hero-continuidade.svg") && home.includes("08-atendimento-assincrono.svg"));
-assert(home.includes('class="campaign-entry-price" aria-label="Preço para começar"'));
-assert(home.includes("campaign-ribbon-intro") && home.includes("Confirmação não é resolução:</b>"));
-for (const required of [".desktop-nav a{padding:9px 10px", "white-space:nowrap", ".campaign-hero h1{max-width:11.2em", "letter-spacing:-.018em", ".campaign-entry-price strong{color:#fffaf0", ".campaign-entry-price em{color:#d9e2da", ".campaign-ribbon-inner{display:grid", ".floating-chat-label{position:absolute;width:1px", "main [id],section[id],article[id],div[id]{scroll-margin-top:92px}", ".sample-badge{width:auto;white-space:normal"])
+assert(home.includes("mesa-hero") && home.includes("mesa-panel") && home.includes("simbolo-sobre-escuro.svg") && !home.includes("campaign-hero-visual") && !home.includes("01-hero-continuidade.svg") && !home.includes("08-atendimento-assincrono.svg"));
+assert((home.match(/class="mesa-door"/g) || []).length === 2 && home.includes("R$ 149 · abatido em 15 dias") && home.includes("desde R$ 129 · visita desde R$ 199"));
+assert(home.includes("mesa-24h") && home.includes("Confirmação não é resolução."));
+for (const required of [".desktop-nav a{padding:9px 10px", "white-space:nowrap", ".mesa-hero h1{max-width:10ch", "letter-spacing:-.032em", ".mesa-door-copy b{", "color:var(--orange)", ".mesa-24h-grid{display:grid", ".floating-chat-label{position:absolute;width:1px", "main [id],section[id],article[id],div[id]{scroll-margin-top:92px}", ".sample-badge{width:auto;white-space:normal"])
   assert(visualCss.includes(required), "Correção visual PR #116 sem: " + required);
 for (const required of ["alignHashTarget", "document.fonts?.ready", 'window.addEventListener("hashchange"', "window.setTimeout(alignCurrentHash, 1000)"])
   assert(mainJs.includes(required), "Âncora robusta sem: " + required);
-console.log("PASS: linguagem simples, duas portas (consultoria × suporte), preços, formulário, Essencial, 24h com compensação e contingência.");
+console.log("PASS: Duas portas, uma mesa; paleta/grafia, públicos, preços, formulário, Essencial, 24h com compensação e contingência.");

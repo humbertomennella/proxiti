@@ -1,14 +1,25 @@
 {
-  "name": "PROXITI",
+  "name": "PROXITI — consultoria e suporte técnico",
   "short_name": "PROXITI",
-  "description": "Consultoria para organizar a tecnologia da empresa e suporte técnico para imobiliárias e escritórios pequenos de Curitiba.",
+  "description": "Tecnologia organizada. Problema resolvido. Consultoria e suporte técnico para imobiliárias, advocacia e corretoras de seguros de 3 a 12 pessoas em Curitiba e região.",
   "lang": "pt-BR",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f3efe6",
-  "theme_color": "#123f3c",
+  "background_color": "#F6F0E4",
+  "theme_color": "#0F3D42",
   "icons": [
-    {"src":"/assets/icons/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+    {
+      "src": "/assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/brand/simbolo-favicon-avatar.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
   ]
 }
