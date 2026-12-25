@@ -436,7 +436,7 @@ try{
    expanded.content.x-expanded.sidebar.right<=24,
    "Sidebar expandida precisa ter proporção de painel, sem espaço perdido: "+JSON.stringify(expanded));
  assert(expanded.hero.width>=750&&expanded.hero.width<=1030&&
-   expanded.hero.height>=170&&expanded.hero.height<=260&&
+   expanded.hero.height>=240&&expanded.hero.height<=360&&
    expanded.metric.height>=90&&expanded.metric.height<=132,"Banner e indicadores devem ficar compactos: "+JSON.stringify(expanded));
  assert(expanded.brandVisible);
  assert.equal(await page.locator("#customer-current-view").innerText(),"Minha página");
@@ -447,7 +447,7 @@ try{
  assert.equal(await page.locator("#customer-sidebar-toggle").getAttribute("aria-label"),"Expandir menu lateral");
  const collapsed=await measureDashboard();
  assert(collapsed.sidebar.width>=74&&collapsed.sidebar.width<=79&&
-  collapsed.hero.width>=1100&&collapsed.hero.width<=1160&&collapsed.brandVisible,
+  collapsed.hero.width>=1130&&collapsed.hero.width<=1190&&collapsed.brandVisible,
   "Menu recolhido precisa manter proporção de referência: "+JSON.stringify(collapsed));
  assert(Math.abs(collapsed.header.x-collapsed.sidebar.x)<2&&
   collapsed.content.x-collapsed.sidebar.right>=16&&
@@ -458,13 +458,13 @@ try{
  assert.equal(await page.locator("#customer-sidebar-toggle").getAttribute("aria-label"),"Recolher menu lateral");
  await page.setViewportSize({width:1649,height:928});
  const wide=await measureDashboard();
- assert(wide.shell.width>=1599&&wide.shell.width<=1603&&
+ assert(wide.shell.width>=1438&&wide.shell.width<=1442&&
    Math.abs(wide.header.x-wide.sidebar.x)<2&&
    Math.abs(wide.header.x-(1649-wide.shell.width)/2)<2,
    "Na resolução da captura, shell e cabeçalho devem estar centrados: "+JSON.stringify(wide));
- assert(wide.hero.width>=1320&&wide.hero.width<=1340&&
-   wide.hero.height>=170&&wide.hero.height<=260&&
-   wide.content.width>=1320&&wide.content.width<=1340,
+ assert(wide.hero.width>=1160&&wide.hero.width<=1180&&
+   wide.hero.height>=240&&wide.hero.height<=360&&
+   wide.content.width>=1160&&wide.content.width<=1180,
   "O banner não pode voltar a ocupar toda a tela na resolução original: "+JSON.stringify(wide));
  const wideDocument=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
  assert(wideDocument.scroll<=wideDocument.viewport+1,
@@ -493,7 +493,7 @@ try{
  await page.click("#customer-sidebar-toggle");
  const wideCollapsed=await measureDashboard();
  assert(wideCollapsed.sidebar.width>=74&&wideCollapsed.sidebar.width<=79&&
-   wideCollapsed.hero.width>=1490&&wideCollapsed.hero.width<=1520&&
+   wideCollapsed.hero.width>=1330&&wideCollapsed.hero.width<=1360&&
    Math.abs(wideCollapsed.header.x-wideCollapsed.sidebar.x)<2,
    "Sidebar de ícones não pode desalinhar cabeçalho e conteúdo na resolução original: "+JSON.stringify(wideCollapsed));
  await page.click("#customer-sidebar-toggle");
@@ -519,8 +519,8 @@ try{
    shell:rect("#customer-app"),
    viewport:innerWidth,scroll:document.documentElement.scrollWidth};
  });
- assert(profile.profile.width>=1320&&profile.profile.width<=1340&&
-  profile.details.width>=780&&profile.security.width>=360&&
+ assert(profile.profile.width>=1160&&profile.profile.width<=1180&&
+  profile.details.width>=760&&profile.security.width>=360&&
   profile.security.x>=profile.details.right+12,
   "Perfil e segurança precisam ocupar colunas proporcionais: "+JSON.stringify(profile));
  assert(Math.abs(profile.name.y-profile.email.y)<3&&
@@ -609,7 +609,7 @@ try{
  assert.equal(await page.locator("#customer-schedule-modality").count(),0,
   "Não pode existir escolha de modalidade");
  const prazos=await page.textContent('[data-customer-panel="schedule"]');
- assert(prazos.includes("Prazos de resposta")&&prazos.includes("remoto e visita só com horário e teto aprovados")&&prazos.includes("Agora")&&prazos.includes("2h das 7h às 23h (madrugada até 9h)")&&
+ assert(prazos.includes("Agenda e prazos")&&prazos.includes("remoto e visita só com horário e teto aprovados")&&prazos.includes("Agora")&&prazos.includes("2h das 7h às 23h")&&prazos.includes("de madrugada, até 9h")&&prazos.includes("feriados e fins de semana, até as 12h")&&
   prazos.includes("relatório em até 2 dias úteis após o material completo")&&
   prazos.includes("Atendimento 24h, todos os dias")&&prazos.includes("sem fidelidade"),
   "Painel precisa declarar atendimento humano e prazos com critérios definidos");
