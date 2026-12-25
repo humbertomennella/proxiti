@@ -69,7 +69,7 @@ assert(html.includes('id="customer-signup-password" type="password" minlength="1
  html.includes('id="customer-password-rules"')&&
  html.includes('id="customer-theme-toggle"')&&
  html.includes('class="auth-visual customer-auth-hero"')&&
- html.includes('class="customer-portal-art"')&&
+ html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes('id="customer-auth-panel" data-auth-mode="login"')&&
  html.includes('id="customer-auth-viewport" class="auth-slider-viewport"')&&
  html.includes('class="auth-pane auth-pane-signup"')&&
@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261223-4')&&
+ html.includes('minha-proxiti.js?v=20261225-1')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -275,7 +275,7 @@ assert(home.includes('/assets/icons/favicon.svg')&&html.includes('/assets/icons/
  "O site, a Minha PROXITI e o atendimento devem compartilhar o logotipo oficial");
 assert(theme.includes("proxiti-theme-v5")&&
  html.includes('localStorage.getItem("proxiti-theme-v5")')&&
- html.includes('<html lang="pt-BR" class="no-js" data-theme="light">')&&
+ html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.3">')&&
  !html.includes('localStorage.getItem("proxiti-theme-v3")')&&
  redesign.includes('html[data-theme="dark"]'),
  "O tema claro precisa ser o padrão novo e acompanhar a preferência do site na mesma chave");
@@ -374,6 +374,25 @@ assert(v5css.includes(".customer-login-method button")&&
  v5css.includes("#customer-auth .auth-pane .customer-form[hidden]{display:none}"),
  "Alternância Com senha / Sem senha precisa de CSS e de [hidden] que vence o grid");
 console.log("PASS: etapa 5 — entrar sem senha, sem criar conta e sem vazar existência.");
+
+/* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
+   mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
+const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
+assert(html.includes('data-release="2026-12-25.3"')&&
+ html.includes('minha-proxiti-auth-entry.css?v=20261225-1')&&
+ html.includes('class="customer-portal-art customer-auth-mesa"')&&
+ html.includes("Cada coisa tem dono")&&html.includes("A mesa da sua conta")&&
+ html.includes('data-password-toggle="customer-login-password"')&&
+ html.includes('data-password-toggle="customer-signup-password"')&&
+ html.includes('href="/termos/"')&&html.includes("Termos de Uso")&&
+ html.includes('for="customer-login-email"')&&html.includes('for="customer-signup-password"')&&
+ html.includes('aria-describedby="customer-auth-status"')&&
+ js.includes("syncAuthViewportHeight")&&js.includes('panel.setAttribute("aria-busy"')&&
+ authEntryCss.includes("body.px-app #customer-auth")&&
+ authEntryCss.includes("@media(max-width:980px)")&&
+ authEntryCss.includes("prefers-reduced-motion")&&
+ !authEntryCss.includes("#customer-app")&&!authEntryCss.includes("#customer-verify"),
+ "Entrada da Minha PROXITI precisa ficar escopada e preservar os contratos de autenticação");
 
 /* Etapa 6 — anexo/foto de evidência: bucket privado ticket-evidence,
    pasta do dono, URL assinada curta, validação/compressão no navegador,

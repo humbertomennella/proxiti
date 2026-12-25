@@ -58,3 +58,12 @@ Tema escuro mantém petróleo profundo, marfim e pêssego. Contraste AA é requi
 ## Histórico aposentado (não usar)
 
 Até 23/12/2026 a abertura vendia a campanha antiga como peça central. Essa direção foi aposentada pela decisão de dois lados em linguagem simples e substituída em 25/12/2026 por “Duas portas, uma mesa”: categoria e território primeiro, duas portas com preço, segurança curta e mesa petróleo com dono/lugar/próximo passo.
+
+
+## Minha PROXITI — entrada deslogada (2026-12-25)
+
+- Login/cadastro/recuperação usam a mesma mesa do site: **cada coisa tem dono, lugar e próximo passo**.
+- Desktop: mesa petróleo à esquerda e formulário em papel à direita. Mobile: formulário primeiro; explicação e mesa depois, sem foto genérica empurrando a ação para fora da dobra.
+- A camada visual vive em `assets/css/minha-proxiti-auth-entry.css`, escopada em `#customer-auth`, depois de `proxiti-2026.css`. Ela não redefine autenticação, Supabase, portal interno, Central ou chat.
+- IDs, `autocomplete`, validação, honeypot, slider com `inert`/`aria-hidden`, mensagens neutras de magic link/recuperação e regras de senha são contratos preservados.
+- Mostrar/ocultar senha, foco ao trocar de modo, `aria-invalid`, `aria-busy` e altura do viewport conforme o formulário ativo são melhorias de acessibilidade da entrada; não criam recurso novo de conta.

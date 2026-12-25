@@ -293,11 +293,20 @@ try{
  await page.click(".customer-header .customer-brand");
  await page.waitForSelector("#customer-login-form:not([hidden])");
  assert.equal(page.url(),loginUrl,"O logo não deve levar para a página institucional");
- await page.waitForFunction(()=>document.querySelector(".customer-portal-art img")?.naturalWidth>0);
- const mobileHero=await page.locator(".customer-auth-hero").boundingBox();
+ assert.equal(await page.locator(".customer-auth-mesa").isVisible(),true);
+ const mobileIntro=await page.locator(".customer-auth-hero-copy").boundingBox();
  const mobileCard=await page.locator("#customer-auth .auth-panel").boundingBox();
- assert(mobileCard.y>=mobileHero.y+mobileHero.height-1,
-  "No celular, o cartão de acesso deve ficar abaixo do hero");
+ const mobileSubmit=await page.locator("#customer-login-form button[type=submit]").boundingBox();
+ assert(mobileCard.y<mobileIntro.y,
+  "No celular, entrar vem antes da explicação da mesa");
+ assert(mobileSubmit.y+mobileSubmit.height<800,
+  "No celular, a ação principal de entrar cabe na primeira dobra");
+ await page.fill("#customer-login-password","Teste123@ab");
+ await page.click('[data-password-toggle="customer-login-password"]');
+ assert.equal(await page.locator("#customer-login-password").getAttribute("type"),"text");
+ await page.click('[data-password-toggle="customer-login-password"]');
+ assert.equal(await page.locator("#customer-login-password").getAttribute("type"),"password");
+ await page.fill("#customer-login-password","");
  await page.setViewportSize({width:1280,height:850});
  const desktopHero=await page.locator(".customer-auth-hero").boundingBox();
  const desktopCard=await page.locator("#customer-auth .auth-panel").boundingBox();
@@ -312,7 +321,8 @@ try{
  assert.equal(await page.locator('html').getAttribute("data-theme"),"light");
  assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema claro");
  assert.equal(await page.evaluate(()=>localStorage.getItem("proxiti-theme-v5")),"light");
- // Os blocos externos não podem crescer, mudar de posição nem fazer a página pular.
+ // A largura/posição externa é estável; a altura acompanha o formulário ativo
+ // para o login não herdar o vazio do cadastro.
  await page.setViewportSize({width:1280,height:850});
  const geometry=()=>page.evaluate(()=>{
   const get=sel=>{const r=document.querySelector(sel).getBoundingClientRect();
@@ -320,11 +330,18 @@ try{
   return {hero:get(".customer-auth-hero"),card:get("#customer-auth .auth-panel"),
    pageHeight:document.documentElement.scrollHeight};
  });
+ await page.waitForTimeout(500);
  const initial=await geometry();
  await page.click("#customer-show-signup");
  await page.waitForFunction(()=>new DOMMatrixReadOnly(getComputedStyle(
   document.querySelector(".auth-slider-track")).transform).m41 < -100);
- assert.deepEqual(await geometry(),initial,"O layout externo não pode mudar no cadastro");
+ await page.waitForTimeout(420);
+ const signupGeometry=await geometry();
+ assert.equal(signupGeometry.hero.x,initial.hero.x);
+ assert.equal(signupGeometry.card.x,initial.card.x);
+ assert.equal(signupGeometry.card.width,initial.card.width);
+ assert(signupGeometry.card.height>initial.card.height,
+  "Cadastro usa a altura do próprio formulário");
  assert.equal(await page.locator("#customer-signup-form h2").innerText(),"Seu espaço começa aqui.");
  assert.equal(await page.locator(".auth-pane-login").getAttribute("aria-hidden"),"true");
  assert.equal(await page.locator(".auth-pane-signup").getAttribute("aria-hidden"),"false");
@@ -332,11 +349,15 @@ try{
  await page.click("#customer-show-login");
  await page.waitForFunction(()=>Math.abs(new DOMMatrixReadOnly(getComputedStyle(
   document.querySelector(".auth-slider-track")).transform).m41)<1);
- assert.deepEqual(await geometry(),initial,"O layout externo não pode mudar no login");
+ await page.waitForTimeout(420);
+ const loginGeometry=await geometry();
+ assert(Math.abs(loginGeometry.card.height-initial.card.height)<2,
+  "Voltar ao login restaura a altura compacta");
  await page.click("#customer-show-signup");
  await page.waitForFunction(()=>new DOMMatrixReadOnly(getComputedStyle(
   document.querySelector(".auth-slider-track")).transform).m41 < -100);
- assert.deepEqual(await geometry(),initial);
+ await page.waitForTimeout(420);
+ assert((await geometry()).card.height>initial.card.height);
  await page.setViewportSize({width:390,height:800});
  assert.equal(await page.locator(".customer-auth-card-top").isVisible(),true);
  await page.fill("#customer-signup-name","Cliente de teste");
