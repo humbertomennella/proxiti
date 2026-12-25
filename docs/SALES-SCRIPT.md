@@ -73,7 +73,7 @@ Se encaixar: “O próximo passo é o diagnóstico de R$ 149. Eu te mando a prop
 
 ### Atendimento 24h, explicado sem exagero
 
-“Você pode chamar a qualquer hora, todos os dias. A IA faz a primeira leitura na hora. Depois um humano confirma o caso: no nível Agora, em até 2h corridas; no Hoje, em até 4h corridas das 7h às 23h; no Pode esperar, em até 4h úteis de segunda a sexta, das 9h às 18h. Confirmação não é resolução — é a gente dizer o que entendeu, quem cuida, o próximo passo e quando.”
+“Você pode chamar a qualquer hora, todos os dias. A IA faz a primeira leitura na hora. Depois um humano confirma o caso: no nível Agora, em até 2h das 7h às 23h (madrugada até 9h); no Hoje, em até 4h corridas das 7h às 23h; no Pode esperar, em até 4h úteis de segunda a sexta, das 9h às 18h. Confirmação não é resolução — é a gente dizer o que entendeu, quem cuida, o próximo passo e quando.”
 
 ### Fechamento do lado 2
 

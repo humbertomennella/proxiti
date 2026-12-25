@@ -10,12 +10,12 @@ const allHtml = [...publicPages, ...appPages, "cartao/index.html", "simulador/in
 
 for (const page of [...publicPages, ...appPages]) {
   const html = read(page);
-  assert(html.includes("/assets/css/proxiti-2026.css?v=20261225-1"), page + " sem camada 2026");
+  assert(html.includes("/assets/css/proxiti-2026.css?v=20261225-2"), page + " sem camada 2026");
   assert(html.includes("family=Fraunces") && html.includes("IBM+Plex+Mono"), page + " sem tipografia nova");
   assert(html.includes("/assets/icons/favicon.svg"), page + " sem logo oficial");
   assert(!html.includes("futuro.js") && !html.includes("efeitos-ia") && !html.includes("agente-demo"), page + " ainda carrega demo/efeitos antigos");
 }
-assert(read("cartao/index.html").includes('style.css?v=20261225-1'));
+assert(read("cartao/index.html").includes('style.css?v=20261225-2'));
 for (const token of ["--paper:#F6F0E4","--surface:#FFFCF5","--ink:#29241F","--petrol:#0F3D42","--orange:#A84314","--orange-signature:#C75B26"]) assert(read("assets/css/proxiti-2026.css").includes(token), "Paleta Araucária Editorial sem " + token);
 assert(read("assets/css/proxiti-2026.css").includes("prefers-reduced-motion"));
 assert(read("assets/css/proxiti-2026.css").includes("[hidden]{display:none!important}"));
@@ -50,7 +50,7 @@ for (const required of [
   "Formalização","Ver amostra ilustrativa do diagnóstico"
 ]) assert(servicos.includes(required), "Serviços sem: " + required);
 assert(duvidas.indexOf('id="faq-formato"') < duvidas.indexOf('id="faq-ia"'));
-for (const required of ["R$ 149","R$ 899","R$ 1.499","R$ 399/mês","Janela aberta para janeiro de 2027","15 dias","crédito automático de R$ 100"])
+for (const required of ["R$ 149","R$ 899","R$ 1.499","R$ 399/mês","Janela aberta para janeiro de 2027","15 dias","crédito de R$ 100 registrado"])
   assert(termos.includes(required), "Termos sem: " + required);
 assert(privacidade.includes("contador próprio e agregado"));
 assert(privacidade.includes("A IA faz a primeira leitura do pedido")); assert(privacidade.includes("Só pedimos o necessário"));
@@ -130,7 +130,7 @@ for (const required of [
   'id="mapa-vivo"','data-px-map','Confira em 1 minuto','O que está desorganizado na sua empresa?','Uma pessoa saiu',
   'O canal da empresa está no celular de uma pessoa','Nunca testei o backup','Acesso aberto','Canal em conta pessoal','Restauração não provada','Consequência prática',
   'O que a PROXITI faz','O que seu responsável aprova','Evidência de correção','data-px-map-symptoms','Sua prioridade',
-  '/assets/css/mapa-vivo.css?v=20261225-1','/assets/js/mapa-vivo.js?v=20261225-1',
+  '/assets/css/mapa-vivo.css?v=20261225-2','/assets/js/mapa-vivo.js?v=20261225-2',
   'href="#formulario" data-px-map-result-cta>Levar minhas prioridades ao formulário'
 ]) assert(home.includes(required), "Conferência rápida sem: " + required);
 assert(home.indexOf('id="inicio"') < home.indexOf('id="publicos"') && home.indexOf('id="publicos"') < home.indexOf('id="mapa-vivo"'));
@@ -168,14 +168,14 @@ for (const page of [home, servicos, duvidas, termos, atendimento, read("cartao/i
     assert(!page.includes(bad), "Coerência quebrada: " + bad);
 }
 assert(home.includes('href="/?necessidade=suporte#formulario"'));
-assert(requests.includes('necessidade") === "suporte"') && requests.includes('areaSelect.value = "Preciso de suporte ou conserto"'));
+assert(requests.includes('applyDoorNeed') && requests.includes('need === "suporte"') && requests.includes('need === "consultoria"') && requests.includes('[data-door]'));
 assert(requests.includes("Abrir WhatsApp com este resumo") && requests.includes("Registrar pedido e gerar protocolo") && requests.includes("Referência local desta conversa") && requests.includes("não é protocolo") && requests.includes("pedido comum recebe resposta até o próximo dia útil") && requests.includes("Canal preferido de resposta"));
 assert(termos.includes("não tem fidelidade") && termos.includes("Resposta e agendamento não são garantia de resolução"));
 assert(privacidade.includes("lista de acessos e equipamentos da sua empresa é tratada como documento sensível"));
 assert(!home.includes("Pedir qualificação gratuita"), "CTA genérico voltou"); assert((home.match(/Falar com a PROXITI/g) || []).length <= 7, "Home com CTAs repetidos demais");
-for (const required of ["Resolver agora","Reduzir risco","data-px-map-result-list","Leitura em 20 segundos","Ferramentas mensais prováveis","Ver os 4 achados","crédito automático de R$ 100","14 dias corridos após contrato aceito"])
+for (const required of ["Resolver agora","Reduzir risco","data-px-map-result-list","Leitura em 20 segundos","Ferramentas mensais prováveis","Ver os 4 achados","crédito de R$ 100 registrado","14 dias corridos após contrato aceito"])
   assert(home.includes(required), "Home lote completo sem: " + required);
-for (const required of ["Atendimento 24h, todos os dias","confirmação humana em até 2h corridas","teto típico de 2 horas a partir de","Até 5 pessoas","6 a 12 pessoas","CRM e arquivos pesados","R$ 434–479/mês","R$ 489–579/mês","R$ 589–719/mês","Agenda aberta para janeiro de 2027","atualizado em 23/12/2026","Registrar pedido e gerar protocolo","curso de Segurança da Informação da Bradesco","bootcamp de Cibersegurança DIO/Santander está em andamento"])
+for (const required of ["Atendimento 24h, todos os dias","confirmação humana em até 2h das 7h às 23h, todos os dias; de madrugada, até 9h","teto típico de 2 horas a partir de","Até 5 pessoas","6 a 12 pessoas","CRM e arquivos pesados","R$ 434–479/mês","R$ 489–579/mês","R$ 589–719/mês","Agenda aberta para janeiro de 2027","atualizado em 25/12/2026","Registrar pedido e gerar protocolo","curso de Segurança da Informação da Bradesco","bootcamp de Cibersegurança DIO/Santander está em andamento"])
   assert(home.includes(required), "Home lote final sem: " + required);
 for (const required of ["45–60 minutos de trabalho da PROXITI","relatório de 1 página em até 2 dias úteis","Atendimento 24h, todos os dias","janela aberta para janeiro de 2027","Formatação só com backup confirmado"])
   assert(servicos.includes(required), "Serviços linguagem simples sem: " + required);
@@ -202,20 +202,20 @@ for (const page of [home, servicos, duvidas, termos, atendimento, portal]) {
   assert(!page.includes("não acumulativos"), "Regra antiga de créditos voltou");
   assert(!page.includes("fora do horário comercial"), "Recuo percebido do 24h voltou");
 }
-for (const required of ["Diagnóstico com achados priorizados","R$ 149 · abatido em 15 dias","abatido da organização se contratar em até 15 dias","Confirmação não é resolução","crédito automático de R$ 100","primeira hora perde o acréscimo de urgência","Um problema encontrado vira tarefa com responsável e data","Sem Essencial","Com Essencial","Bitwarden","Google Workspace","Backblaze","Os 14 dias começam quando está tudo pronto para começar","Exemplo fictício · dados inventados","Recomendado: e-mail","Problema principal já preenchido pela conferência acima"])
+for (const required of ["Diagnóstico com achados priorizados","R$ 149 · abatido em 15 dias","abatido da organização se contratar em até 15 dias","Confirmação não é resolução","crédito de R$ 100 registrado","primeira hora perde o acréscimo de urgência","Um problema encontrado vira tarefa com responsável e data","Sem Essencial","Com Essencial","Bitwarden","Google Workspace","Backblaze","Os 14 dias começam quando está tudo pronto para começar","Exemplo fictício · dados inventados","E-mail gera protocolo","Problema principal já preenchido pela conferência acima"])
   assert(home.includes(required), "Home linguagem simples sem: " + required);
 assert(home.includes('value="email" checked'), "E-mail/protocolo deve ser padrão");
 assert(read("assets/css/proxiti-2026.css").includes("@media(min-width:821px) and (max-width:1180px)"), "Nav desktop some em notebook");
-for (const required of ["crédito automático de R$ 100","R$ 934–1.819","R$ 1.333–2.228"])
+for (const required of ["crédito de R$ 100 registrado","R$ 934–1.819","R$ 1.333–2.228"])
   assert(servicos.includes(required), "Serviços linguagem simples sem: " + required);
 assert(duvidas.includes('id="faq-contingencia"') && duvidas.includes('id="faq-ferramentas"'));
-assert(termos.includes("crédito automático de R$ 100"));
+assert(termos.includes("crédito de R$ 100 registrado"));
 const visualCss = read("assets/css/proxiti-2026.css"), mainJs = read("assets/js/main.js");
-assert(home.includes('data-release="2026-12-25.1"') && home.includes("proxiti-2026.css?v=20261225-1"));
+assert(home.includes('data-release="2026-12-25.2"') && home.includes("proxiti-2026.css?v=20261225-2"));
 assert(!home.includes("campaign-orbit"), "Arco decorativo gigante voltou ao hero");
 assert(home.includes("mesa-hero") && home.includes("mesa-panel") && home.includes("simbolo-sobre-escuro.svg") && !home.includes("campaign-hero-visual") && !home.includes("01-hero-continuidade.svg") && !home.includes("08-atendimento-assincrono.svg"));
 assert((home.match(/class="mesa-door"/g) || []).length === 2 && home.includes("R$ 149 · abatido em 15 dias") && home.includes("desde R$ 129 · visita desde R$ 199"));
-assert(home.includes("mesa-24h") && home.includes("Confirmação não é resolução."));
+assert(!home.includes("mesa-24h") && home.indexOf("id=\"publicos\"") < home.indexOf("support-levels") && home.includes("Confirmação não é resolução."));
 for (const required of [".desktop-nav a{padding:9px 10px", "white-space:nowrap", ".mesa-hero h1{max-width:10ch", "letter-spacing:-.032em", ".mesa-door-copy b{", "color:var(--orange)", ".mesa-24h-grid{display:grid", ".floating-chat-label{position:absolute;width:1px", "main [id],section[id],article[id],div[id]{scroll-margin-top:92px}", ".sample-badge{width:auto;white-space:normal"])
   assert(visualCss.includes(required), "Correção visual PR #116 sem: " + required);
 for (const required of ["alignHashTarget", "document.fonts?.ready", 'window.addEventListener("hashchange"', "window.setTimeout(alignCurrentHash, 1000)"])

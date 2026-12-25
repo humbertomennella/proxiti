@@ -50,7 +50,7 @@ Tema escuro mantém petróleo profundo, marfim e pêssego. Contraste AA é requi
 - Escrever como se explica para o dono da imobiliária ou do escritório, sem jargão: “quem usa o quê”, “backup testado”, “o que acontece quando alguém sai”, “a impressora parou”.
 - Cada lado tem sua seção, seus preços e seu botão. Nunca misturar preço de consultoria com preço de suporte na mesma tabela.
 - Preço de suporte sempre com “a partir de” e condição ao lado (remoto/visita, Curitiba/região, backup confirmado, peça à parte).
-- Atendimento 24h aparece com os três níveis e prazos escritos por extenso: **Agora** (confirmação humana em até 2h corridas), **Hoje** (até 4h corridas, 7h–23h) e **Pode esperar** (até 4h úteis, seg–sex 9h–18h). Deixar claro que confirmação não é resolução e que a IA faz a primeira leitura.
+- Atendimento 24h aparece com os três níveis e prazos escritos por extenso: **Agora** (confirmação humana em até 2h das 7h às 23h (madrugada até 9h)), **Hoje** (até 4h corridas, 7h–23h) e **Pode esperar** (até 4h úteis, seg–sex 9h–18h). Deixar claro que confirmação não é resolução e que a IA faz a primeira leitura.
 - Exemplo concreto antes de conceito: corretor que saiu com o WhatsApp da empresa no celular pessoal; escritório que não sabe quem tem acesso ao sistema; sábado com a impressora parada e cliente esperando.
 - Proibido: metáfora da campanha aposentada, “continuidade digital”, “qualificação”, “soluções completas”, “sem preocupações”, “suporte ilimitado”, promessa de empresa segura e qualquer cliente/depoimento inventado.
 - Formulário pergunta primeiro qual porta a pessoa quer — organizar a empresa ou suporte técnico — e só depois os detalhes daquele lado.

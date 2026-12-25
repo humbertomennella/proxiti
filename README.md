@@ -50,7 +50,7 @@ Detalhe completo em `docs/PRICING-MATRIX.md`.
 
 A IA faz a primeira leitura do pedido a qualquer hora. Depois, um humano confirma o caso — confirmação **não** é resolução: é dizer o que entendeu, quem cuida, qual o próximo passo e quando.
 
-- **Agora:** confirmação humana em até 2h corridas, qualquer dia e hora.
+- **Agora:** confirmação humana em até 2h das 7h às 23h, todos os dias; de madrugada, até 9h.
 - **Hoje:** confirmação humana em até 4h corridas, das 7h às 23h, todos os dias.
 - **Pode esperar:** confirmação humana em até 4h úteis, de segunda a sexta, das 9h às 18h.
 

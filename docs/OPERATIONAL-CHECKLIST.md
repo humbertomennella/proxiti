@@ -5,7 +5,7 @@ Decisão de 23/12/2026: consultoria e suporte técnico separados, em linguagem s
 ## Bloqueios reais — resolver antes de vender cada parte
 
 - [ ] **Formalização:** CNPJ, contrato, forma de recebimento e nota existindo de verdade. Antes disso: não cobrar, não coletar evidências da empresa e não afirmar CNPJ/nota/Pix em nenhum canal.
-- [ ] **Alerta 24h que acorda humano:** mecanismo testado de ponta a ponta para o nível Agora (confirmação humana em até 2h corridas, qualquer dia e hora) e para o Hoje (até 4h corridas, 7h–23h). Sem alerta testado, não anunciar atendimento 24h como operação pronta — a IA fazer a primeira leitura não substitui o humano confirmar.
+- [ ] **Alerta 24h que acorda humano:** mecanismo testado de ponta a ponta para o nível Agora (confirmação humana em até 2h das 7h às 23h, todos os dias; de madrugada, até 9h) e para o Hoje (até 4h corridas, 7h–23h). Sem alerta testado, não anunciar atendimento 24h como operação pronta — a IA fazer a primeira leitura não substitui o humano confirmar.
 - [ ] **Canal de evidências:** onde as evidências da consultoria ficam, quem acessa, retenção e exclusão combinados com o cliente por escrito. Sem canal definido, não coletar evidência.
 - [ ] **Ferramenta remota:** ferramenta escolhida, testada e com consentimento do cliente registrado a cada sessão (acesso mínimo, cliente acompanhando, registro do que foi feito). Sem ferramenta definida e testada, não vender remoto nem gastar crédito do Essencial.
 - [ ] **Controle de créditos do Essencial:** registro confiável dos 4 créditos mensais de remoto simples até 30 min, do 1 que acumula, do teto de 5 disponíveis e do aviso 7 dias antes de expirar. Sem controle, não prometer acúmulo nem aviso.
@@ -64,7 +64,7 @@ Decisão de 23/12/2026: consultoria e suporte técnico separados, em linguagem s
 ## Atendimento 24h, todos os dias
 
 - [ ] IA faz a primeira leitura a qualquer hora e se identifica como IA.
-- [ ] Confirmação humana pelo nível: Agora até 2h corridas; Hoje até 4h corridas das 7h às 23h; Pode esperar até 4h úteis seg–sex 9h–18h.
+- [ ] Confirmação humana pelo nível: Agora até 2h das 7h às 23h (madrugada até 9h); Hoje até 4h corridas das 7h às 23h; Pode esperar até 4h úteis seg–sex 9h–18h.
 - [ ] Confirmação diz impacto, responsável, próximo passo e janela — e deixa claro que confirmação não é resolução.
 - [ ] Estimativa de resolução só depois de entender o caso; nunca prometer humano instantâneo nem monitoramento contínuo.
 
