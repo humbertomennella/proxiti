@@ -1263,8 +1263,21 @@ for(const toggle of document.querySelectorAll("[data-password-toggle]")){
  });
 }
 for(const input of document.querySelectorAll("#customer-auth input")){
- input.addEventListener("input",()=>input.removeAttribute("aria-invalid"));
+ input.addEventListener("input",()=>{
+  if(input.id==="customer-signup-privacy")return;
+  input.removeAttribute("aria-invalid");
+ });
 }
+const signupPrivacy=el("customer-signup-privacy");
+const signupPrivacyError=el("customer-signup-privacy-error");
+const syncSignupPrivacyValidity=attempted=>{
+ const invalid=attempted&&!signupPrivacy.checked;
+ signupPrivacy.setAttribute("aria-invalid",String(invalid));
+ if(signupPrivacyError)signupPrivacyError.hidden=!invalid;
+};
+signupPrivacy.addEventListener("invalid",()=>syncSignupPrivacyValidity(true));
+signupPrivacy.addEventListener("change",()=>syncSignupPrivacyValidity(false));
+syncSignupPrivacyValidity(false);
 el("customer-show-login").addEventListener("click",()=>formMode("login",true));
 el("customer-show-signup").addEventListener("click",()=>formMode("signup",true));
 el("customer-signup-password").addEventListener("input",updatePasswordHints);

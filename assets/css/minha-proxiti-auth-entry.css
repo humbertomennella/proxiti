@@ -250,3 +250,6 @@ html[data-theme="dark"] body.px-app #customer-auth{--auth-soft:#092a2f;--auth-li
 
 body.px-app #customer-auth .customer-auth-mesa{grid-template-columns:minmax(0,1fr)}
 body.px-app #customer-auth .customer-auth-mesa-head img{width:38px!important;height:38px!important;object-fit:contain}
+
+body.px-app #customer-auth .customer-field-error{margin:-4px 0 2px;color:var(--auth-risk);font-size:.82rem;font-weight:650;line-height:1.45}
+body.px-app #customer-auth .customer-field-error[hidden]{display:none!important}

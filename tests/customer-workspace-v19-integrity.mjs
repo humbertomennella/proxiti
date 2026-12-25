@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261225-2')&&
+ html.includes('minha-proxiti.js?v=20261225-3')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -256,7 +256,7 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
  js.includes("ticketFilter=\"open\""),
  "Novo chamado global, filtros de atendimentos, métricas clicáveis e equipamento no chamado precisam existir sem novo RPC");
 assert(html.includes('minha-proxiti-v5.css?v=20261222-4')&&
- html.includes('minha-proxiti-theme.js?v=20261208-1')&&
+ html.includes('minha-proxiti-theme.js?v=20261225-1')&&
  html.includes('family=Fraunces')&&
  html.includes('/assets/css/proxiti-2026.css?v=20261225-2')&&
  !html.includes('conforto.css'),
@@ -275,7 +275,7 @@ assert(home.includes('/assets/icons/favicon.svg')&&html.includes('/assets/icons/
  "O site, a Minha PROXITI e o atendimento devem compartilhar o logotipo oficial");
 assert(theme.includes("proxiti-theme-v5")&&
  html.includes('localStorage.getItem("proxiti-theme-v5")')&&
- html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.4">')&&
+ html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.5">')&&
  !html.includes('localStorage.getItem("proxiti-theme-v3")')&&
  redesign.includes('html[data-theme="dark"]'),
  "O tema claro precisa ser o padrão novo e acompanhar a preferência do site na mesma chave");
@@ -378,8 +378,8 @@ console.log("PASS: etapa 5 — entrar sem senha, sem criar conta e sem vazar exi
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-25.4"')&&
- html.includes('minha-proxiti-auth-entry.css?v=20261225-1')&&
+assert(html.includes('data-release="2026-12-25.5"')&&
+ html.includes('minha-proxiti-auth-entry.css?v=20261225-2')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Cada coisa tem dono")&&html.includes("A mesa da sua conta")&&
  html.includes('data-password-toggle="customer-login-password"')&&
@@ -393,6 +393,16 @@ assert(html.includes('data-release="2026-12-25.4"')&&
  authEntryCss.includes("prefers-reduced-motion")&&
  !authEntryCss.includes("#customer-app")&&!authEntryCss.includes("#customer-verify"),
  "Entrada da Minha PROXITI precisa ficar escopada e preservar os contratos de autenticação");
+assert(html.includes("Sem pedir senha nos chamados.")&&
+ !html.includes("<small>Sem senha. Sem código.</small>")&&
+ html.includes("Use pelo menos 10 caracteres")&&
+ html.includes('id="customer-signup-privacy" type="checkbox" required aria-invalid="false"')&&
+ html.includes('id="customer-signup-privacy-error"')&&
+ js.includes('signupPrivacy.addEventListener("invalid"')&&
+ js.includes('syncSignupPrivacyValidity(false)')&&
+ html.includes('id="customer-theme-label" class="customer-theme-label">Tema escuro</span>')&&
+ theme.includes('label.textContent=next==="dark"?"Tema claro":"Tema escuro"'),
+ "Entrada não pode prometer ausência de senha, divergir na regra 10–72, nascer com aceite inválido ou rotular o tema pelo estado atual");
 
 /* Etapa 6 — anexo/foto de evidência: bucket privado ticket-evidence,
    pasta do dono, URL assinada curta, validação/compressão no navegador,

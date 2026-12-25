@@ -148,7 +148,8 @@ try{
  await page.waitForSelector("#customer-login-form:not([hidden])");
  assert.equal(await page.locator("#customer-app").isVisible(),false);
  assert.equal(await page.locator('html').getAttribute("data-theme"),"light");
- assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema claro");
+ assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema escuro");
+ assert.equal(await page.locator("#customer-theme-toggle").getAttribute("aria-label"),"Ativar tema escuro");
  assert.equal(await page.locator(".customer-header .brand-mark").count(),1);
  assert.equal(await page.locator(".customer-header .customer-brand").getAttribute("href"),"/minha-proxiti/");
  assert.equal(await page.locator(".customer-footer .customer-brand").getAttribute("href"),"/minha-proxiti/");
@@ -315,11 +316,13 @@ try{
  await page.setViewportSize({width:390,height:800});
  await page.click("#customer-theme-toggle");
  assert.equal(await page.locator('html').getAttribute("data-theme"),"dark");
- assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema escuro");
+ assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema claro");
+ assert.equal(await page.locator("#customer-theme-toggle").getAttribute("aria-label"),"Ativar tema claro");
  assert.equal(await page.evaluate(()=>localStorage.getItem("proxiti-theme-v5")),"dark");
  await page.click("#customer-theme-toggle");
  assert.equal(await page.locator('html').getAttribute("data-theme"),"light");
- assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema claro");
+ assert.equal(await page.locator("#customer-theme-label").innerText(),"Tema escuro");
+ assert.equal(await page.locator("#customer-theme-toggle").getAttribute("aria-label"),"Ativar tema escuro");
  assert.equal(await page.evaluate(()=>localStorage.getItem("proxiti-theme-v5")),"light");
  // A largura/posição externa é estável; a altura acompanha o formulário ativo
  // para o login não herdar o vazio do cadastro.
@@ -360,6 +363,11 @@ try{
  assert((await geometry()).card.height>initial.card.height);
  await page.setViewportSize({width:390,height:800});
  assert.equal(await page.locator(".customer-auth-card-top").isVisible(),true);
+ assert.equal(await page.locator("#customer-signup-privacy").getAttribute("aria-invalid"),"false",
+  "Aceite não pode nascer inválido antes da tentativa de envio");
+ assert.equal(await page.locator("#customer-signup-privacy-error").isVisible(),false);
+ assert((await page.locator("#customer-password-help").innerText()).includes("pelo menos 10 caracteres"));
+ assert.equal(await page.locator(".customer-auth-mesa small").innerText(),"Sem pedir senha nos chamados.");
  await page.fill("#customer-signup-name","Cliente de teste");
  await page.fill("#customer-signup-email","cliente@example.com");
  await page.fill("#customer-signup-password","Teste123abc");
@@ -368,7 +376,13 @@ try{
  assert.equal(await page.locator('[data-password-rule="number"]').getAttribute("class"),"is-met");
  assert.equal(await page.locator('[data-password-rule="case"]').getAttribute("class"),"is-met");
  assert.equal(await page.locator('[data-password-rule="symbol"]').getAttribute("class"),null);
+ await page.click("#customer-signup-form button[type=submit]");
+ assert.equal(await page.locator("#customer-signup-privacy").getAttribute("aria-invalid"),"true",
+  "Aceite só fica inválido depois da tentativa de envio");
+ assert.equal(await page.locator("#customer-signup-privacy-error").isVisible(),true);
  await page.check("#customer-signup-privacy");
+ assert.equal(await page.locator("#customer-signup-privacy").getAttribute("aria-invalid"),"false");
+ assert.equal(await page.locator("#customer-signup-privacy-error").isVisible(),false);
  await page.click("#customer-signup-form button[type=submit]");
  assert((await page.textContent("#customer-auth-status")).includes("letra, número e símbolo"));
  assert.equal(await page.evaluate(()=>window.__customerFixture.signups.length),0,
