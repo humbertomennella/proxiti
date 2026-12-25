@@ -570,7 +570,7 @@ function resetPrivate(){
   el(id).textContent="0";
  showArea("auth");
 }
-function showView(next){
+function showView(next,focusHeading=false){
  if(!authenticated()||!["home","tickets","equipment","schedule","professionals","profile"].includes(next))return;
  view=next;
  el("customer-current-view").textContent={home:"Minha página",tickets:"Meus atendimentos",
@@ -586,6 +586,10 @@ function showView(next){
  if(next!=="tickets")stopPolling();
  else if(activeTicket)startPolling();
  window.scrollTo({top:0,behavior:"instant"});
+ if(focusHeading){
+  const heading=document.querySelector(`[data-customer-panel="${next}"] h1,[data-customer-panel="${next}"] h2`);
+  heading?.focus({preventScroll:true});
+ }
 }
 function card(title,description){
  const n=make("article",undefined,"customer-record");
@@ -651,7 +655,7 @@ function renderHome(){
   heroAction.onclick=()=>showView("tickets");
   nextStatus.textContent=state.waiting==="customer"?
    "AGUARDANDO VOCÊ — SUA RESPOSTA É O PRÓXIMO PASSO":
-   "AGUARDANDO PROXITI — DONO: HUMBERTO · PROXITI";
+   "AGUARDANDO PROXITI — A PROXITI É A DONA DO PRÓXIMO PASSO";
   const reference=priority.reference?"Chamado #"+priority.reference:"Seu atendimento";
   nextDescription.textContent=reference+" · "+state.label+" desde "+
    fmt(state.since)+" ("+state.sinceBasis+"). Próximo passo: "+
@@ -812,7 +816,7 @@ function renderSchedules(){
   host.append(item);
  }
  if(!(dashboard.schedule||[]).length&&!(dashboard.appointments||[]).length)
-  empty(host,"Nenhum registro antigo. No formato atual não há sessão para agendar: os prazos são assíncronos, em dias úteis.");
+  empty(host,"Nenhum registro antigo. Os prazos atuais aparecem em cada chamado; remoto e visita só entram com horário e teto aprovados.");
  for(const appointment of dashboard.appointments||[]){
   const t=tickets().find(x=>x.id===appointment.ticket_id);
   const item=card("Registro antigo · chamado #"+(t?.reference??"—"),
@@ -1142,6 +1146,7 @@ async function openTicket(id){
  el("customer-thread").replaceChildren(make("p","Consultando a conversa…","customer-empty"));
  el("customer-detail-quotes").replaceChildren();renderTicketState(t);
  el("customer-ticket-detail").scrollIntoView({behavior:"smooth",block:"start"});
+ el("customer-ticket-detail-title").focus({preventScroll:true});
  await Promise.all([loadConversation(),loadQuotes(true)]);startPolling();
 }
 async function loadQuotes(force=false){
@@ -1233,6 +1238,8 @@ function setBusy(value,submitter=null){
  busy=value;
  const panel=el("customer-auth-panel");
  if(panel)panel.setAttribute("aria-busy",String(value));
+ const app=el("customer-app");
+ if(app)app.setAttribute("aria-busy",String(value));
  if(value&&submitter){
   busySubmit=submitter;
   busySubmit.dataset.originalLabel=busySubmit.textContent;
@@ -1447,19 +1454,19 @@ el("customer-verify-retry").addEventListener("click",async()=>{
 for(const id of ["customer-logout","customer-verify-logout"])
  el(id).addEventListener("click",async()=>{await db?.auth.signOut();resetPrivate();formMode("login");});
 for(const button of document.querySelectorAll("[data-customer-view]"))
- button.addEventListener("click",()=>showView(button.dataset.customerView));
+ button.addEventListener("click",()=>showView(button.dataset.customerView,true));
 for(const button of document.querySelectorAll("[data-open-customer-request]"))
  button.addEventListener("click",formRequest);
 for(const button of document.querySelectorAll("[data-customer-shortcut]"))
- button.addEventListener("click",()=>showView(button.dataset.customerShortcut));
+ button.addEventListener("click",()=>showView(button.dataset.customerShortcut,true));
 for(const button of document.querySelectorAll("[data-ticket-filter]"))
  button.addEventListener("click",()=>{ticketFilter=button.dataset.ticketFilter;render();});
 for(const metric of document.querySelectorAll("[data-metric-view]")){
  const go=()=>{
   const target=metric.dataset.metricView;
-  if(target==="open"){ticketFilter="open";render();showView("tickets");}
-  else if(target==="tickets"){ticketFilter="all";render();showView("tickets");}
-  else showView(target);
+  if(target==="open"){ticketFilter="open";render();showView("tickets",true);}
+  else if(target==="tickets"){ticketFilter="all";render();showView("tickets",true);}
+  else showView(target,true);
  };
  metric.addEventListener("click",go);
  metric.addEventListener("keydown",event=>{
@@ -1471,6 +1478,7 @@ el("customer-close-ticket").addEventListener("click",()=>{
  activeTicket=null;stopPolling();messageEvidence?.clear();
  el("customer-ticket-detail").hidden=true;
  el("customer-thread").replaceChildren();el("customer-detail-quotes").replaceChildren();
+ el("customer-tickets-title").focus({preventScroll:true});
 });
 el("customer-link-ticket-form").addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!authenticated()||!event.currentTarget.reportValidity())return;
@@ -1702,7 +1710,7 @@ requestForm.id="customer-request-form";requestForm.className="customer-form";
 /* Sem escolha de modalidade: o formato é guiado e assíncrono. O campo
    modality continua no payload com o valor já existente ("remote") porque
    o servidor o espera; ele não significa sessão nem acesso à máquina. */
-requestForm.innerHTML='<h2>Vamos registrar o próximo passo.</h2><p>Suporte para cliente cadastrado, 24h, todos os dias: a IA orienta o simples na hora; o humano confirma pelo nível do caso, decide e executa com horário e teto aprovados. Não envie senha ou código sem necessidade; remoto e visita só com preço e horário aprovados antes.</p><label>Tipo do chamado<select id="customer-request-type" required><option value="triagem">Primeira conversa gratuita — registro na hora</option><option value="duvida">Suporte técnico — confirmação humana pelo nível do caso</option><option value="acompanhamento">Essencial mensal contratado (R$ 399/mês)</option><option value="outro">Outro — primeira resposta e verificação de encaixe</option></select></label><p id="customer-request-forecast" class="customer-request-forecast" aria-live="polite"></p><label>Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Wi-Fi caindo ou acessos de quem saiu"></label><label>Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label>Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="Conte o problema, equipamento e o que já tentou. Sem senha, código ou dado sensível desnecessário."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é conferida pela PROXITI. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o envio de anexo não estiver disponível para sua conta, o chamado é aberto normalmente e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><p class="customer-email-note">As respostas são publicadas no portal; acompanhe o andamento por aqui. Depois de enviar, acompanhe a resposta aqui no portal (o chamado mostra dono e previsão). Contato direto pelo WhatsApp (41) 8823-5598.</p><label class="check"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
+requestForm.innerHTML='<h2 tabindex="-1">Vamos registrar o próximo passo.</h2><p>Suporte para cliente cadastrado, 24h, todos os dias: a IA orienta o simples na hora; o humano confirma pelo nível do caso, decide e executa com horário e teto aprovados. Não envie senha ou código sem necessidade; remoto e visita só com preço e horário aprovados antes.</p><label for="customer-request-type">Tipo do chamado<select id="customer-request-type" required><option value="triagem">Primeira conversa gratuita — registro na hora</option><option value="duvida">Suporte técnico — confirmação humana pelo nível do caso</option><option value="acompanhamento">Essencial mensal contratado (R$ 399/mês)</option><option value="outro">Outro — primeira resposta e verificação de encaixe</option></select></label><p id="customer-request-forecast" class="customer-request-forecast" aria-live="polite"></p><label for="customer-request-subject">Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Wi-Fi caindo ou acessos de quem saiu"></label><label for="customer-request-device">Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label for="customer-request-description">Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="Conte o problema, equipamento e o que já tentou. Sem senha, código ou dado sensível desnecessário."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é conferida pela PROXITI. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o envio de anexo não estiver disponível para sua conta, o chamado é aberto normalmente e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><p class="customer-email-note">As respostas são publicadas no portal; acompanhe o andamento por aqui. Depois de enviar, acompanhe a resposta aqui no portal (o chamado mostra dono e previsão). Contato direto pelo WhatsApp (41) 8823-5598.</p><label class="check" for="customer-request-privacy"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
 const requestSection=make("section",undefined,"customer-card");requestSection.id="customer-request-dialog";
 requestSection.hidden=true;requestSection.append(requestForm);
 el("customer-ticket-list").before(requestSection);
@@ -1725,7 +1733,8 @@ function updateRequestForecast(){
 el("customer-request-type").addEventListener("change",updateRequestForecast);
 updateRequestForecast();
 el("customer-request-cancel").addEventListener("click",()=>{
- requestSection.hidden=true;requestForm.reset();requestEvidence.clear();updateRequestForecast();});
+ requestSection.hidden=true;requestForm.reset();requestEvidence.clear();updateRequestForecast();
+ el("customer-new-ticket").focus({preventScroll:true});});
 requestForm.addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!authenticated()||!requestForm.reportValidity())return;
  setBusy(true);

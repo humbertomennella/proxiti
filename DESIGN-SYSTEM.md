@@ -67,3 +67,11 @@ Até 23/12/2026 a abertura vendia a campanha antiga como peça central. Essa dir
 - A camada visual vive em `assets/css/minha-proxiti-auth-entry.css`, escopada em `#customer-auth`, depois de `proxiti-2026.css`. Ela não redefine autenticação, Supabase, portal interno, Central ou chat.
 - IDs, `autocomplete`, validação, honeypot, slider com `inert`/`aria-hidden`, mensagens neutras de magic link/recuperação e regras de senha são contratos preservados.
 - Mostrar/ocultar senha, foco ao trocar de modo, `aria-invalid`, `aria-busy` e altura do viewport conforme o formulário ativo são melhorias de acessibilidade da entrada; não criam recurso novo de conta.
+
+
+## Minha PROXITI — portal interno logado (2026-12-25)
+
+- O início responde nesta ordem: o que precisa do cliente, o que está em andamento, qual é o próximo passo/prazo e onde pedir ajuda. Métricas são atalhos discretos, não dashboard genérico.
+- Chamados, detalhe/conversa, novo chamado, propostas, equipamentos, agenda/prazos, atendimento/avaliação e perfil usam a mesma mesa petróleo, papel marfim, laranja raro, Fraunces em títulos, Inter na interface e IBM Plex Mono em rótulos/status.
+- A camada visual vive em `assets/css/minha-proxiti-portal-interno.css`, escopada em `#customer-app` e `#customer-verify`, depois da entrada deslogada. Ela não redefine autenticação, Supabase, RLS, Edge Functions, Central, agentes, preços ou oferta.
+- IDs, rotas/âncoras internas, formulários, uploads/evidências, polling, aceite de proposta, sessão e entrada login/cadastro são contratos preservados. Foco ao trocar de tela, retorno de foco e `aria-busy` são melhorias de apresentação/acessibilidade, sem recurso novo inventado.
