@@ -429,7 +429,11 @@ try{
   "Navegar deve recolher o menu móvel");
  await page.setViewportSize({width:1280,height:850});
  await page.click('[data-customer-view="home"]');
- await page.locator("#customer-home-hero-title").waitFor({state:"visible"});
+ await page.locator("#customer-next-title").waitFor({state:"visible"});
+ assert.equal(await page.locator(".welcome-hero").isVisible(),false,"Início zerado não repete hero");
+ assert.equal(await page.locator(".customer-metrics").isVisible(),false,"Início zerado não repete métricas");
+ assert.equal(await page.locator(".customer-tools-card").isVisible(),false,"Início zerado não repete ferramentas");
+ assert.equal(await page.locator("#customer-new-ticket").isVisible(),false,"CTA duplicado no início");
  const measureDashboard=()=>page.evaluate(()=>{
   const rect=element=>{const {x,y,width,height,right,bottom}=element.getBoundingClientRect();
    return {x,y,width,height,right,bottom};};
@@ -449,9 +453,7 @@ try{
    expanded.content.x-expanded.sidebar.right>=16&&
    expanded.content.x-expanded.sidebar.right<=24,
    "Sidebar expandida precisa ter proporção de painel, sem espaço perdido: "+JSON.stringify(expanded));
- assert(expanded.hero.width>=750&&expanded.hero.width<=1030&&
-   expanded.hero.height>=240&&expanded.hero.height<=360&&
-   expanded.metric.height>=90&&expanded.metric.height<=132,"Banner e indicadores devem ficar compactos: "+JSON.stringify(expanded));
+ assert(expanded.hero.height===0&&expanded.metric.height===0,"Início zerado enxuto: "+JSON.stringify(expanded));
  assert(expanded.brandVisible);
  assert.equal(await page.locator("#customer-current-view").innerText(),"Minha página");
  assert.equal(await page.locator("#customer-sidebar-avatar").innerText(),"C");
@@ -460,8 +462,7 @@ try{
  assert.equal(await page.evaluate(()=>localStorage.getItem("proxiti-customer-sidebar-v2")),"collapsed");
  assert.equal(await page.locator("#customer-sidebar-toggle").getAttribute("aria-label"),"Expandir menu lateral");
  const collapsed=await measureDashboard();
- assert(collapsed.sidebar.width>=74&&collapsed.sidebar.width<=79&&
-  collapsed.hero.width>=1130&&collapsed.hero.width<=1190&&collapsed.brandVisible,
+ assert(collapsed.sidebar.width>=74&&collapsed.sidebar.width<=79&&collapsed.brandVisible,
   "Menu recolhido precisa manter proporção de referência: "+JSON.stringify(collapsed));
  assert(Math.abs(collapsed.header.x-collapsed.sidebar.x)<2&&
   collapsed.content.x-collapsed.sidebar.right>=16&&
@@ -476,9 +477,7 @@ try{
    Math.abs(wide.header.x-wide.sidebar.x)<2&&
    Math.abs(wide.header.x-(1649-wide.shell.width)/2)<2,
    "Na resolução da captura, shell e cabeçalho devem estar centrados: "+JSON.stringify(wide));
- assert(wide.hero.width>=1160&&wide.hero.width<=1180&&
-   wide.hero.height>=240&&wide.hero.height<=360&&
-   wide.content.width>=1160&&wide.content.width<=1180,
+ assert(wide.hero.height===0&&wide.content.width>=1160&&wide.content.width<=1180,
   "O banner não pode voltar a ocupar toda a tela na resolução original: "+JSON.stringify(wide));
  const wideDocument=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
  assert(wideDocument.scroll<=wideDocument.viewport+1,
@@ -499,18 +498,38 @@ try{
   Math.abs(polish.footer.width-wide.shell.width)<2&&
   Math.abs(polish.footerBottom.x-wide.shell.x)<2,
   "O rodapé da conta deve alinhar com a largura inteira do painel: "+JSON.stringify(polish));
- assert(polish.recent.height<polish.tools.height&&polish.recent.height<=190,
-  "A lista vazia não deve esticar com o cartão de ferramentas: "+JSON.stringify(polish));
- assert(polish.heading.height>=35&&polish.heading.height<=130&&
-  polish.headingWrap==="balance",
-  "O título do banner não pode deixar apenas uma palavra na última linha: "+JSON.stringify(polish));
+ assert(polish.recent.height<=190&&polish.tools.height===0,
+  "Recentes vazio compacto sem ferramentas: "+JSON.stringify(polish));
  await page.click("#customer-sidebar-toggle");
  const wideCollapsed=await measureDashboard();
  assert(wideCollapsed.sidebar.width>=74&&wideCollapsed.sidebar.width<=79&&
-   wideCollapsed.hero.width>=1330&&wideCollapsed.hero.width<=1360&&
    Math.abs(wideCollapsed.header.x-wideCollapsed.sidebar.x)<2,
    "Sidebar de ícones não pode desalinhar cabeçalho e conteúdo na resolução original: "+JSON.stringify(wideCollapsed));
  await page.click("#customer-sidebar-toggle");
+ await page.setViewportSize({width:1021,height:489});
+ const lowMenu=await page.evaluate(()=>{const ids=[...document.querySelectorAll(".customer-nav button")];
+  const all=[...ids,document.querySelector(".sidebar-support"),document.getElementById("customer-sidebar-account"),document.getElementById("customer-logout")];
+  return {visible:all.every(e=>{const r=e.getBoundingClientRect();return r.height>0&&r.bottom<=innerHeight+1&&r.top>=0}),
+   overflow:document.documentElement.scrollWidth-innerWidth,
+   navScroll:document.querySelector(".customer-nav").scrollHeight-document.querySelector(".customer-nav").clientHeight,rects:all.map(e=>{const r=e.getBoundingClientRect();return [e.textContent.trim().slice(0,24),Math.round(r.top),Math.round(r.bottom),Math.round(r.height)]}),sidebar:(()=>{const r=document.getElementById("customer-sidebar").getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom),Math.round(r.height)]})(),scrollY};});
+ assert(lowMenu.visible&&lowMenu.overflow<=1&&lowMenu.navScroll<=1,"Menu baixo sem rolagem escondida: "+JSON.stringify(lowMenu));
+ await page.click("#customer-sidebar-toggle");
+ const lowCollapsed=await page.evaluate(()=>[...document.querySelectorAll(".customer-nav button svg,.sidebar-support svg,#customer-logout svg")]
+  .map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom),Math.round(r.width)]}));
+ assert(lowCollapsed.every(r=>r[2]>0&&r[1]<=490),"Menu recolhido baixo mostra ícones/conta/Sair: "+JSON.stringify(lowCollapsed)+" conta="+JSON.stringify(await page.evaluate(()=>{const e=document.getElementById("customer-sidebar-account"),r=e.getBoundingClientRect(),c=getComputedStyle(e);return {top:r.top,bottom:r.bottom,height:r.height,minHeight:c.minHeight,padding:c.padding,display:c.display,children:[...e.children].map(x=>[x.className,getComputedStyle(x).display,x.getBoundingClientRect().height])}})));
+ await page.click("#customer-sidebar-toggle");
+ await page.setViewportSize({width:1280,height:850});
+ await page.click('[data-customer-view="schedule"]');
+ assert((await page.locator('[data-customer-panel="schedule"]').innerText()).includes("Pode esperar"));
+ assert(!(await page.locator('[data-customer-panel="schedule"]').innerText()).includes("2 horas úteis"));
+ await page.click('[data-customer-view="equipment"]');
+ assert.equal(await page.locator("#customer-device-create").evaluate(e=>e.open),false,"Criar equipamento colapsado");
+ assert((await page.locator("#customer-device-list").innerText()).includes("Meu notebook"));
+ await page.click('[data-customer-view="profile"]');
+ assert.equal(await page.locator("#customer-profile-save").isDisabled(),true,"Salvar perfil sem alteração: "+JSON.stringify(await page.evaluate(()=>({hint:document.getElementById("customer-profile-save-hint").textContent,values:["customer-profile-name","customer-profile-phone","customer-profile-city","customer-profile-channel"].map(id=>document.getElementById(id).value),active:document.activeElement?.id}))));
+ await page.fill("#customer-profile-city","São José dos Pinhais");
+ assert.equal(await page.locator("#customer-profile-save").isDisabled(),false,"Salvar perfil com alteração");
+ await page.click('[data-customer-view="home"]');
  await page.setViewportSize({width:1280,height:850});
  console.log("LAYOUT 1649x928: sidebar "+wide.sidebar.width+"px, banner "+
    wide.hero.width+"×"+wide.hero.height+"px; recolhida "+wideCollapsed.sidebar.width+"px.");
@@ -623,7 +642,7 @@ try{
  assert.equal(await page.locator("#customer-schedule-modality").count(),0,
   "Não pode existir escolha de modalidade");
  const prazos=await page.textContent('[data-customer-panel="schedule"]');
- assert(prazos.includes("Agenda e prazos")&&prazos.includes("remoto e visita só com horário e teto aprovados")&&prazos.includes("Agora")&&prazos.includes("2h das 7h às 23h")&&prazos.includes("de madrugada, até 9h")&&prazos.includes("feriados e fins de semana, até as 12h")&&
+ assert(prazos.includes("Agenda e prazos")&&prazos.includes("remoto e visita só com horário e teto aprovados")&&prazos.includes("Agora")&&prazos.includes("2 horas, das 7h às 23h")&&prazos.includes("de madrugada, até 9h")&&prazos.includes("feriados e fins de semana, até as 12h")&&
   prazos.includes("relatório em até 2 dias úteis após o material completo")&&
   prazos.includes("Atendimento 24h, todos os dias")&&prazos.includes("sem fidelidade"),
   "Painel precisa declarar atendimento humano e prazos com critérios definidos");

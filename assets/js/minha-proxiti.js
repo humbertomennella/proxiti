@@ -77,15 +77,20 @@ const STAGES={
  casa:{id:"casa",label:"Serviço avulso registrado",price:"conforme proposta",slaDays:1,
   deliverable:"resposta do serviço registrado na proposta"}
 };
+const CONFIRMATION_LEVELS={
+ agora:{label:"Agora",forecast:"confirmação humana em até 2 horas, das 7h às 23h, todos os dias; de madrugada, até 9h; feriados e fins de semana, até as 12h"},
+ hoje:{label:"Hoje",forecast:"confirmação humana em até 4 horas, das 7h às 23h, todos os dias; de madrugada, até 11h quando a empresa não estiver parada"},
+ pode_esperar:{label:"Pode esperar",forecast:"confirmação humana em até 4 horas úteis, de segunda a sexta, das 9h às 18h"}
+};
 const REQUEST_TYPES={
  triagem:{label:"Primeira conversa gratuita",stage:"triagem",
-  forecast:"registro na hora; urgência Agora/Hoje, pedido comum até o próximo dia útil"},
+  forecast:"IA 24h na primeira leitura; confirmação humana pelo nível escolhido abaixo"},
  duvida:{label:"Suporte técnico",stage:"duvida",
-  forecast:"IA 24h; confirmação humana Agora até 2h das 7h às 23h (madrugada até 9h; feriados/fins de semana até 12h), Hoje até 4h das 7h às 23h (madrugada até 11h) ou Pode esperar até 4h úteis seg–sex 9h–18h"},
+  forecast:"IA 24h na primeira leitura; confirmação humana pelo nível escolhido abaixo"},
  acompanhamento:{label:"Essencial mensal contratado (R$ 399/mês)",stage:"acompanhamento",
-  forecast:"IA 24h; confirmação humana Agora até 2h das 7h às 23h (madrugada até 9h; feriados/fins de semana até 12h), Hoje até 4h das 7h às 23h (madrugada até 11h) ou Pode esperar até 4h úteis seg–sex 9h–18h"},
+  forecast:"IA 24h na primeira leitura; confirmação humana pelo nível escolhido abaixo"},
  outro:{label:"Outro",stage:"outro",
-  forecast:"registro na hora; confirmação humana pelo nível do caso"}
+  forecast:"IA 24h na primeira leitura; confirmação humana pelo nível escolhido abaixo"}
 };
 const DEVICE_TYPES={notebook:"Notebook",desktop:"Desktop / computador de mesa",
  router:"Roteador",network:"Equipamento de rede",printer:"Impressora",
@@ -184,17 +189,19 @@ function ticketState(t){
   nextAction="responder à mensagem da PROXITI neste chamado"+
    (["triagem","raiox","implantacao","casa"].includes(stage.id)?
     " e enviar a evidência pedida, se houver (print/foto sem senha)":"");
-  dueLabel="sem prazo seu; o prazo do retorno ("+stage.deliverable+", "+
-   stage.slaDays+(stage.slaDays===1?" dia útil":" dias úteis")+
-   ", seg–sex) começa a contar quando você responder";
+  dueLabel="sem prazo seu; depois da sua resposta, a PROXITI confirma pelo nível do caso e registra o próximo prazo aqui";
  }else{
   nextAction=(t.status==="new"&&!staff.length?"primeira análise do chamado e ":
    staff.length?"analisar sua resposta e entregar ":"entregar ")+stage.deliverable;
-  const due=addBusinessDays(since,stage.slaDays);
-  const overdue=due&&due<new Date(new Date().toDateString());
-  dueLabel="previsão até "+fmtDay(due)+" ("+stage.slaDays+
-   (stage.slaDays===1?" dia útil":" dias úteis")+" desde "+fmtDay(since)+", seg–sex)"+
-   (overdue?" — previsão vencida; a PROXITI deve registrar uma nova confirmação aqui, sem você precisar repetir o caso":"");
+  if(["raiox","implantacao"].includes(stage.id)){
+   const due=addBusinessDays(since,stage.slaDays);
+   const overdue=due&&due<new Date(new Date().toDateString());
+   dueLabel="previsão de entrega até "+fmtDay(due)+" ("+stage.slaDays+
+    " dias úteis desde "+fmtDay(since)+", seg–sex)"+
+    (overdue?" — previsão vencida; a PROXITI deve registrar uma nova confirmação aqui, sem você precisar repetir o caso":"");
+  }else{
+   dueLabel="IA 24h já fez a primeira leitura; confirmação humana pelo nível do caso — Agora até 2 horas (7h–23h; madrugada até 9h; feriados/fins de semana até 12h), Hoje até 4 horas (7h–23h; madrugada até 11h) ou Pode esperar até 4 horas úteis (seg–sex, 9h–18h). Confirmação não é resolução";
+  }
  }
  const missing=[];
  if(!done){
@@ -467,6 +474,7 @@ function showMagicLinkProblem(){
 const SCHEDULE_TZ="America/Sao_Paulo";
 const fmtSchedule=value=>value?new Date(value).toLocaleString("pt-BR",
  {dateStyle:"short",timeStyle:"short",timeZone:SCHEDULE_TZ}):"A confirmar";
+let profileBaseline="",profileDirty=false;
 let db=null,user=null,dashboard=null,partners=[],view="home",activeTicket=null,ticketFilter="all",
  refreshId=0,busy=false,recovery=false,loginMethod="password",quotesAt=new Map(),ticketPolling=null;
 const authenticated=()=>!!user&&!!dashboard&&!!db;
@@ -538,7 +546,12 @@ function setLoginMethod(method){
 }
 addEventListener("resize",()=>requestAnimationFrame(syncAuthViewportHeight));
 if(document.fonts?.ready)document.fonts.ready.then(()=>requestAnimationFrame(syncAuthViewportHeight));
+function clearSessionRestoring(){
+ document.documentElement.classList.remove("customer-session-restoring");
+ const restoring=el("customer-session-restoring");if(restoring)restoring.hidden=true;
+}
 function showArea(area){
+ clearSessionRestoring();
  el("customer-auth").hidden=area!=="auth";
  el("customer-verify").hidden=area!=="verify";
  el("customer-app").hidden=area!=="app";
@@ -571,7 +584,7 @@ function resetPrivate(){
 }
 function showView(next,focusHeading=false){
  if(!authenticated()||!["home","tickets","equipment","schedule","professionals","profile"].includes(next))return;
- view=next;
+ view=next;document.body.dataset.customerView=next;
  el("customer-current-view").textContent={home:"Minha página",tickets:"Meus atendimentos",
   equipment:"Meus equipamentos",schedule:"Prazos de resposta",
   professionals:"Atendimento e avaliação",profile:"Meu perfil"}[next];
@@ -629,6 +642,7 @@ function formRequest(event){
 }
 function renderHome(){
  const account=dashboard.account||{},all=tickets(),open=openTickets(),devices=(dashboard.devices||[]).length;
+ document.querySelector('[data-customer-panel="home"]')?.classList.toggle("is-empty",!all.length);
  el("customer-home-first-name").textContent=String(account.display_name||"").trim().split(/\s+/)[0]||"você";
  el("customer-metric-tickets").textContent=String(all.length);
  el("customer-metric-open").textContent=String(open.length);
@@ -681,14 +695,14 @@ function renderHome(){
   heroAction.onclick=formRequest;
   nextStatus.textContent="COMECE PELA QUALIFICAÇÃO GRATUITA";
   el("customer-next-journey").textContent=
-   "Etapa atual: primeira conversa gratuita · sem custo. Próxima ação: abrir um chamado e contar o caso — dono: você, quando quiser; depois do envio, dono: PROXITI. Diagnóstico (R$ 149), implantação assistida (R$ 899 ou R$ 1.499) e Essencial (R$ 399/mês) e suporte técnico só entram com proposta e contrato.";
+   "Primeira conversa gratuita. Diagnóstico, organização, Essencial e suporte técnico só entram com proposta e contrato; preços completos ficam em Prazos de resposta.";
   nextDescription.textContent=devices?
-   "Seus equipamentos continuam disponíveis. Consulte-os para revisar os dados antes de abrir um chamado.":
-   "Cadastre seu equipamento para reunir os detalhes que ajudam no próximo atendimento.";
+   "Seus equipamentos estão organizados. Consulte-os antes de abrir um chamado, se ajudar.":
+   "Cadastre um equipamento para reunir os detalhes que ajudam no próximo atendimento.";
   nextAction.firstChild.textContent=devices?"Ver equipamentos ":"Cadastrar equipamento ";
   nextAction.onclick=()=>{
    showView("equipment");
-   if(!devices)el("customer-device-label").focus();
+   if(!devices){el("customer-device-create").open=true;el("customer-device-label").focus();}
   };
  }
 }
@@ -704,6 +718,8 @@ function render(){
   "customer-profile-channel":account.preferred_channel||"email"};
  for(const [id,value] of Object.entries(profileValues))
   if(document.activeElement!==el(id))el(id).value=value;
+ if(!profileDirty)profileBaseline=profileSnapshot();
+ syncProfileSave();
  renderHome();
  const list=el("customer-ticket-list");list.replaceChildren();
  const visible=tickets().filter(t=>ticketFilter==="all"?true:
@@ -728,7 +744,7 @@ function render(){
  const firstOpen=openTickets()[0];
  el("customer-schedule-stage").textContent=firstOpen?
   journeyLine(ticketState(firstOpen)):
-  "Sua etapa atual: primeira conversa gratuita · sem custo. Abra um chamado; diagnóstico, implantação e acompanhamento só entram com proposta e contrato.";
+  "Sua etapa atual: primeira conversa gratuita. Abra um chamado; diagnóstico, organização e Essencial só entram com proposta e contrato.";
  renderDevices();renderSchedules();renderPartners();renderLinkChoices();populateRequestDevices();
 }
 function ticketCard(t,compact=false){
@@ -786,7 +802,7 @@ function renderDevices(){
    for(const field of ["label","category","brand","model","notes"])
     el("customer-device-"+field).value=device[field]||"";
    el("customer-device-advanced").open=!!(device.brand||device.model||device.notes);
-   showView("equipment");el("customer-device-label").focus();
+   showView("equipment");el("customer-device-create").open=true;el("customer-device-label").focus();
   }));
   actions.append(button("Arquivar",()=>void archiveDevice(device)));
   item.append(actions);host.append(item);
@@ -1271,6 +1287,7 @@ function setBusy(value,submitter=null){
   busySubmit=null;
  }
  for(const node of document.querySelectorAll(".customer-form button[type=submit],.customer-attach-button"))node.disabled=value;
+ syncProfileSave();
 }
 for(const toggle of document.querySelectorAll("[data-password-toggle]")){
  toggle.addEventListener("click",()=>{
@@ -1545,7 +1562,7 @@ el("customer-device-form").addEventListener("submit",async event=>{
    p_brand:el("customer-device-brand").value,p_model:el("customer-device-model").value,
    p_notes:el("customer-device-notes").value,p_archived:false}));
   event.currentTarget.reset();el("customer-device-id").value="";
-  el("customer-device-advanced").open=false;
+  el("customer-device-advanced").open=false;el("customer-device-create").open=false;
   await reload("Equipamento salvo.");showView("equipment");
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });
@@ -1579,6 +1596,19 @@ el("customer-rating-form").addEventListener("submit",async event=>{
   showView("professionals");
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });
+function profileSnapshot(){
+ return ["customer-profile-name","customer-profile-phone","customer-profile-city","customer-profile-channel"]
+  .map(id=>el(id).value).join("\u001f");
+}
+function syncProfileSave(){
+ const save=el("customer-profile-save"),hint=el("customer-profile-save-hint");
+ if(!save||!hint)return;
+ profileDirty=!!profileBaseline&&profileSnapshot()!==profileBaseline;
+ save.disabled=busy||!profileDirty;
+ hint.textContent=profileDirty?"Alterações ainda não salvas.":"Nenhuma alteração para salvar.";
+}
+for(const id of ["customer-profile-name","customer-profile-phone","customer-profile-city","customer-profile-channel"])
+ el(id).addEventListener("input",syncProfileSave);
 el("customer-profile-form").addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!authenticated()||!event.currentTarget.reportValidity())return;
  setBusy(true);
@@ -1586,7 +1616,7 @@ el("customer-profile-form").addEventListener("submit",async event=>{
   await read(db.rpc("proxiti_customer_update",{
    p_name:el("customer-profile-name").value,p_phone:el("customer-profile-phone").value,
    p_city:el("customer-profile-city").value,p_channel:el("customer-profile-channel").value}));
-  await reload("Seu perfil foi atualizado.");showView("profile");
+  profileDirty=false;await reload("Seu perfil foi atualizado.");profileBaseline=profileSnapshot();syncProfileSave();showView("profile");
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });
 el("customer-profile-password").addEventListener("click",async()=>{
@@ -1752,7 +1782,7 @@ requestForm.id="customer-request-form";requestForm.className="customer-form";
 /* Sem escolha de modalidade: o formato é guiado e assíncrono. O campo
    modality continua no payload com o valor já existente ("remote") porque
    o servidor o espera; ele não significa sessão nem acesso à máquina. */
-requestForm.innerHTML='<h2 tabindex="-1">Vamos registrar o próximo passo.</h2><p>Suporte para cliente cadastrado, 24h, todos os dias: a IA orienta o simples na hora; o humano confirma pelo nível do caso, decide e executa com horário e teto aprovados. Não envie senha ou código sem necessidade; Remoto desde R$ 129, visita em Curitiba desde R$ 199 e urgência desde R$ 299/h mediante disponibilidade e confirmação prévia; execução só com horário e teto aprovados.</p><label for="customer-request-type">Tipo do chamado<select id="customer-request-type" required><option value="triagem">Primeira conversa gratuita — registro na hora</option><option value="duvida">Suporte técnico — confirmação humana pelo nível do caso</option><option value="acompanhamento">Essencial mensal contratado (R$ 399/mês)</option><option value="outro">Outro — primeira resposta e verificação de encaixe</option></select></label><p id="customer-request-forecast" class="customer-request-forecast" aria-live="polite"></p><label for="customer-request-subject">Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Wi-Fi caindo ou acessos de quem saiu"></label><label for="customer-request-device">Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label for="customer-request-description">Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="Conte o problema, equipamento e o que já tentou. Sem senha, código ou dado sensível desnecessário."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é conferida pela PROXITI. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o envio de anexo não estiver disponível para sua conta, o chamado é aberto normalmente e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><p class="customer-email-note">As respostas são publicadas no portal; acompanhe o andamento por aqui. Depois de enviar, acompanhe a resposta aqui no portal (o chamado mostra dono e previsão). Contato direto pelo WhatsApp (41) 8823-5598.</p><label class="check" for="customer-request-privacy"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
+requestForm.innerHTML='<h2 tabindex="-1">Vamos registrar o próximo passo.</h2><p>Suporte para cliente cadastrado, 24h, todos os dias: a IA orienta o simples na hora; o humano confirma pelo nível do caso, decide e executa com horário e teto aprovados. Não envie senha ou código sem necessidade; Remoto desde R$ 129, visita em Curitiba desde R$ 199 e urgência desde R$ 299/h mediante disponibilidade e confirmação prévia; execução só com horário e teto aprovados.</p><label for="customer-request-type">Tipo do chamado<select id="customer-request-type" required><option value="triagem">Primeira conversa gratuita — registro na hora</option><option value="duvida">Suporte técnico — confirmação humana pelo nível do caso</option><option value="acompanhamento">Essencial mensal contratado (R$ 399/mês)</option><option value="outro">Outro — primeira resposta e verificação de encaixe</option></select></label><label for="customer-request-level">Nível do caso<select id="customer-request-level" required><option value="agora">Agora — empresa parada, conta sob ataque ou acesso essencial perdido</option><option value="hoje">Hoje — pessoa ou área impedida, cliente esperando ou prazo vencendo</option><option value="pode_esperar" selected>Pode esperar — dúvida, melhoria ou instalação planejada</option></select></label><p id="customer-request-forecast" class="customer-request-forecast" aria-live="polite"></p><label for="customer-request-subject">Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Wi-Fi caindo ou acessos de quem saiu"></label><label for="customer-request-device">Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label for="customer-request-description">Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="Conte o problema, equipamento e o que já tentou. Sem senha, código ou dado sensível desnecessário."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é conferida pela PROXITI. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o envio de anexo não estiver disponível para sua conta, o chamado é aberto normalmente e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><p class="customer-email-note">As respostas são publicadas no portal; acompanhe o andamento por aqui. Depois de enviar, acompanhe a resposta aqui no portal (o chamado mostra dono e previsão). Contato direto pelo WhatsApp (41) 8823-5598.</p><label class="check" for="customer-request-privacy"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
 const requestSection=make("section",undefined,"customer-card");requestSection.id="customer-request-dialog";
 requestSection.hidden=true;requestSection.append(requestForm);
 el("customer-ticket-list").before(requestSection);
@@ -1762,17 +1792,19 @@ requestEvidence=makeEvidencePicker({input:"customer-request-attach-input",
  remove:"customer-request-attach-remove",status:"customer-request-attach-status"});
 function updateRequestForecast(){
  const type=REQUEST_TYPES[el("customer-request-type").value]||REQUEST_TYPES.triagem;
- const stage=STAGES[type.stage],due=addBusinessDays(new Date(),stage.slaDays);
+ const level=CONFIRMATION_LEVELS[el("customer-request-level").value]||CONFIRMATION_LEVELS.pode_esperar;
+ const stage=STAGES[type.stage];
  el("customer-request-forecast").textContent="Previsão antes de enviar: "+
-  type.forecast+" — se enviar hoje ("+fmtDay(new Date())+"), até "+fmtDay(due)+
-  " (dias úteis, segunda a sexta; feriado pode empurrar). Dono do próximo passo depois do envio: PROXITI. Etapa: "+
-  stage.label+" · "+stage.price+
+  type.forecast+"; nível "+level.label+": "+level.forecast+
+  ". Confirmação não é resolução; remoto e visita só com horário e teto aprovados. "+
+  "Dono do próximo passo depois do envio: PROXITI. Etapa: "+stage.label+" · "+stage.price+
   (type.stage==="acompanhamento"?
-   ". Se você ainda não contratou o acompanhamento, este chamado começa como primeira conversa gratuita e nada é cobrado sem proposta e contrato.":
+   ". Se você ainda não contratou o Essencial, este chamado começa como primeira conversa gratuita e nada é cobrado sem proposta e contrato.":
    ". Serviço pago só entra com proposta e contrato; a primeira conversa não cobra nada.");
- return {type,stage,due};
+ return {type,stage,level};
 }
 el("customer-request-type").addEventListener("change",updateRequestForecast);
+el("customer-request-level").addEventListener("change",updateRequestForecast);
 updateRequestForecast();
 el("customer-request-cancel").addEventListener("click",()=>{
  setRequestMode(false);requestForm.reset();requestEvidence.clear();updateRequestForecast();
@@ -1786,10 +1818,10 @@ requestForm.addEventListener("submit",async event=>{
   const deviceNote=device?"\n\nEquipamento: "+device.label+" ("+
    ({notebook:"Notebook",desktop:"Desktop",router:"Roteador",network:"Equipamento de rede",
      printer:"Impressora",phone:"Celular",other:"Outro"}[device.category]||"Equipamento")+")":"";
-  const {type,stage,due}=updateRequestForecast();
-  const typeNote="Tipo: "+type.label+"\nEtapa: "+stage.label+" · "+stage.price+
-   "\nPrevisão combinada no envio: "+type.forecast+" (até "+fmtDay(due)+
-   ", dias úteis seg–sex). Dono do próximo passo: PROXITI.\n\n";
+  const {type,stage,level}=updateRequestForecast();
+  const typeNote="Tipo: "+type.label+"\nNível: "+level.label+"\nEtapa: "+stage.label+" · "+stage.price+
+   "\nPrevisão combinada no envio: "+type.forecast+"; "+level.forecast+
+   ". Confirmação não é resolução. Dono do próximo passo: PROXITI.\n\n";
   const description=el("customer-request-description").value;
   const r=await api("account_open",{
    subject:el("customer-request-subject").value,
@@ -1820,7 +1852,7 @@ requestForm.addEventListener("submit",async event=>{
    }
   }
   requestForm.reset();requestEvidence.clear();setRequestMode(false);updateRequestForecast();
-  await reload("Chamado #"+r.reference+" registrado ("+type.label+"). Dono do próximo passo: PROXITI, com previsão de "+type.forecast+" — até "+fmtDay(due)+"."+attachNote+" Acompanhe por aqui ou pelo WhatsApp (41) 8823-5598.");
+  await reload("Chamado #"+r.reference+" registrado ("+type.label+", nível "+level.label+"). Dono do próximo passo: PROXITI; "+level.forecast+". Confirmação não é resolução."+attachNote+" Acompanhe por aqui ou pelo WhatsApp (41) 8823-5598.");
   showView("tickets");void openTicket(r.id);
  }catch(e){notify(err(e),true);}finally{setBusy(false);}
 });
@@ -1844,7 +1876,9 @@ formMode("login");
    INITIAL_SESSION atrasar; authorize() trata refresh transitório. */
 void db.auth.getSession().then(({data})=>{
  if(data?.session?.user&&!user)void authorize(data.session);
-}).catch(()=>{});
+ else if(!user)clearSessionRestoring();
+}).catch(()=>{if(!user)clearSessionRestoring();});
+setTimeout(()=>{if(!user)clearSessionRestoring();},8000);
 if(authReturn.hasSession||authReturn.code)
  notify("Confirmando seu link de acesso…",false,"customer-auth-status");
 /* Retorno com ?code= (se o fluxo um dia mudar para PKCE): troca o código
