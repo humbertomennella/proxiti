@@ -78,9 +78,9 @@ const REQUEST_TYPES={
  triagem:{label:"Primeira conversa gratuita",stage:"triagem",
   forecast:"registro na hora; urgência Agora/Hoje, pedido comum até o próximo dia útil"},
  duvida:{label:"Suporte técnico",stage:"duvida",
-  forecast:"atendimento 24h, todos os dias; confirmação humana pelo nível do caso (Agora até 2h corridas; Hoje até 4h corridas)"},
+  forecast:"atendimento 24h, todos os dias; confirmação humana pelo nível do caso (Agora até 2h das 7h às 23h (madrugada até 9h); Hoje até 4h corridas)"},
  acompanhamento:{label:"Essencial mensal contratado (R$ 399/mês)",stage:"acompanhamento",
-  forecast:"atendimento 24h, todos os dias; confirmação humana pelo nível do caso (Agora até 2h corridas; Hoje até 4h corridas)"},
+  forecast:"atendimento 24h, todos os dias; confirmação humana pelo nível do caso (Agora até 2h das 7h às 23h (madrugada até 9h); Hoje até 4h corridas)"},
  outro:{label:"Outro",stage:"outro",
   forecast:"registro na hora; confirmação humana pelo nível do caso"}
 };

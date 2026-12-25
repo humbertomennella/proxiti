@@ -54,7 +54,7 @@ Um lado não empurra o outro: problema isolado se resolve no suporte, sem mensal
 Toda peça que citar atendimento usa os prazos reais:
 
 - A IA faz a primeira leitura do pedido a qualquer hora.
-- **Agora:** humano confirma em até 2h corridas.
+- **Agora:** humano confirma em até 2h das 7h às 23h (madrugada até 9h).
 - **Hoje:** humano confirma em até 4h corridas, das 7h às 23h.
 - **Pode esperar:** humano confirma em até 4h úteis, seg–sex das 9h às 18h.
 - Confirmação não é resolução: é o humano dizer o que entendeu, quem cuida, o próximo passo e quando. Preço e horário são aprovados antes de executar.

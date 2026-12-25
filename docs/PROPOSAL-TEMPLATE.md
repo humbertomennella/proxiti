@@ -86,7 +86,7 @@ Preencher apenas as etapas contratadas.
 
 A IA faz a primeira leitura do pedido a qualquer hora. Um humano confirma o caso pelo nível:
 
-- **Agora:** confirmação humana em até 2h corridas, qualquer dia e hora.
+- **Agora:** confirmação humana em até 2h das 7h às 23h, todos os dias; de madrugada, até 9h.
 - **Hoje:** confirmação humana em até 4h corridas, das 7h às 23h, todos os dias.
 - **Pode esperar:** confirmação humana em até 4h úteis, de segunda a sexta, das 9h às 18h.
 

@@ -1495,3 +1495,33 @@ html[data-theme="dark"] body.px-public .floating-chat>button{background:#F6F0E4;
   .header-actions{gap:6px}.header-actions .icon-button,.header-actions .theme-toggle,.menu-button{width:40px;height:40px;min-width:40px}
   .header-actions .button.header-cta{min-height:42px;padding-inline:11px}
 }
+
+/* Lote correções teste ao vivo 25/12/2026 */
+.how-line{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:28px 0 0;padding:20px 22px;border:1px solid rgb(246 240 228/.22);border-radius:20px;font-size:1.02rem}
+.how-line b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#FFFCF5}
+.how-line span{opacity:.65}
+.services-hero-note{display:grid;gap:4px;max-width:560px;margin-top:26px;padding:18px 20px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.services-hero-note span{font-weight:700}.services-hero-note small{color:var(--muted)}
+.support-details{margin:0 0 24px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.support-details summary{cursor:pointer;font-weight:800}.support-details p{line-height:1.65}
+@media(max-width:1100px) and (min-width:901px){
+ .mesa-hero{padding-top:26px}.mesa-hero h1{font-size:3.55rem}.mesa-lead{font-size:1rem;margin:16px 0 18px}
+ .mesa-door{min-height:82px;padding:14px 18px}.mesa-panel{padding:26px}.mesa-rows{margin-top:20px}.mesa-rows>div{padding:13px 16px}
+}
+@media(max-width:360px){
+ .mesa-hero{padding-top:22px}.mesa-kicker{font-size:.62rem;margin-bottom:12px}
+ .mesa-hero h1{font-size:2.35rem;line-height:1.02}.mesa-lead{font-size:.94rem;line-height:1.5;margin:14px 0 16px}
+ .mesa-doors{gap:10px}.mesa-door{min-height:78px;padding:13px 15px;border-radius:19px}
+ .mesa-door-copy{gap:2px}.mesa-door-copy strong{font-size:.98rem}.mesa-door-copy small{font-size:.82rem}.mesa-door-copy b{font-size:.78rem}
+ .mesa-door-arrow{width:40px;height:40px}.mesa-safety{margin-top:12px;font-size:.82rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.services-hero .container{position:relative}
+@media(min-width:901px){.services-hero .lead{max-width:52rem}.services-hero-note{position:absolute;right:0;bottom:8px;width:330px;margin:0}}
+@media(max-width:360px){
+ .header-inner{min-height:60px}.mesa-hero{padding-top:16px}.mesa-kicker{margin-bottom:9px}
+ .mesa-hero h1{font-size:2.08rem}.mesa-lead{font-size:.88rem;line-height:1.42;margin:11px 0 13px}
+ .mesa-door{min-height:70px;padding:11px 13px}.mesa-door-copy small{display:none}.mesa-door-arrow{width:36px;height:36px}
+}
+@media(max-width:1100px) and (min-width:901px){.mesa-safety{flex-wrap:nowrap;gap:10px;font-size:.82rem;white-space:nowrap}.mesa-hero{padding-top:20px}}

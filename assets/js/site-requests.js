@@ -41,9 +41,15 @@
     input.addEventListener("input", () => { if (input.getAttribute("aria-invalid") === "true") validateField(input); });
     input.addEventListener("change", () => validateField(input));
   });
-  if (areaSelect && new URLSearchParams(window.location.search).get("necessidade") === "suporte") {
-    areaSelect.value = "Preciso de suporte ou conserto";
-  }
+  const applyDoorNeed = (need) => {
+    if (!areaSelect) return;
+    if (need === "suporte") areaSelect.value = "Preciso de suporte ou conserto";
+    if (need === "consultoria") areaSelect.value = "Quero organizar tudo";
+  };
+  applyDoorNeed(new URLSearchParams(window.location.search).get("necessidade"));
+  document.querySelectorAll("[data-door]").forEach((door) => {
+    door.addEventListener("click", () => applyDoorNeed(door.dataset.door));
+  });
   const syncContactPreference = () => {
     const chosen = preference();
     const whatsappField = form.querySelector('[data-contact-field="whatsapp"]');
@@ -198,7 +204,7 @@
       const areaField = form.querySelector("#area-field");
       if (areaField) areaField.hidden = false;
       syncContactPreference();
-      if (new URLSearchParams(window.location.search).get("necessidade") === "suporte" && areaSelect) areaSelect.value = "Preciso de suporte ou conserto";
+      applyDoorNeed(new URLSearchParams(window.location.search).get("necessidade"));
     } catch (error) {
       tell((error.message || "Falha de conexão.") + " Se necessário, chame no WhatsApp (41) 8823-5598.");
     } finally {

@@ -49,7 +49,7 @@ A IA faz a primeira leitura a qualquer hora. Confirmação humana — que não �
 
 | Nível | Confirmação humana |
 |---|---|
-| Agora | Até 2h corridas, qualquer dia e hora |
+| Agora | Até 2h das 7h às 23h (madrugada até 9h), qualquer dia e hora |
 | Hoje | Até 4h corridas, das 7h às 23h, todos os dias |
 | Pode esperar | Até 4h úteis, seg–sex das 9h às 18h |
 

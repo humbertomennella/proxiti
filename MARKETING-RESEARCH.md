@@ -39,7 +39,7 @@ Fontes: lwtechinformatica.com.br/planos; superti360.com.br/empresa-de-ti-parana;
 
 **Lado 2 — Suporte técnico:** manutenção, configuração, Windows/Linux, Wi-Fi/rede/impressora, instalação, remoto quando cabível e visita em Curitiba/região; formatação só com backup confirmado; hardware só após avaliação. Preços a partir de: remoto R$ 129/30 min, R$ 179/1h, hora adicional R$ 149; visita R$ 199 Curitiba/R$ 249 região, hora adicional R$ 149; formatação com backup R$ 249; Wi-Fi/impressora R$ 129 remoto/R$ 229 presencial; diagnóstico de hardware R$ 129 abatido; SSD/memória R$ 149 + peça; urgência a partir de R$ 299/h mediante disponibilidade e confirmação prévia.
 
-**Atendimento 24h, todos os dias:** IA faz a primeira leitura; humano confirma Agora em até 2h corridas, Hoje em até 4h corridas das 7h às 23h e Pode esperar em até 4h úteis seg–sex 9h–18h. Confirmação não é resolução. Telefone: (41) 8823-5598.
+**Atendimento 24h, todos os dias:** IA faz a primeira leitura; humano confirma Agora em até 2h das 7h às 23h (madrugada até 9h), Hoje em até 4h corridas das 7h às 23h e Pode esperar em até 4h úteis seg–sex 9h–18h. Confirmação não é resolução. Telefone: (41) 8823-5598.
 
 **Para quem:** imobiliárias independentes, advocacia e corretoras de seguros independentes de Curitiba, de 3 a 12 pessoas. Fora disso, a primeira conversa diz não com educação e indica o caminho.
 
