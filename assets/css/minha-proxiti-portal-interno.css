@@ -1297,3 +1297,45 @@ body.px-app #customer-app .customer-review-strip span{color:var(--muted);font-si
 html[data-theme="dark"] body.px-app #customer-app .customer-review-strip{background:rgb(246 240 228/.07);border-color:rgb(246 240 228/.15)}
 body.px-app #customer-app .customer-plan-price{white-space:normal;line-height:1.35}
 @media(max-width:700px){body.px-app #customer-app .customer-home-map{width:150px;padding:10px}body.px-app #customer-app .customer-home-map-head small{display:none}body.px-app #customer-app .customer-home-map-grid span{padding:7px 4px;font-size:.76rem}}
+
+/* Lote rolagem/Ferramentas 2026-12-26.2 */
+body.px-app #customer-app [data-customer-panel="home"].is-empty .customer-tools-card{display:block!important}
+body.px-app #customer-app .customer-tools-card{scroll-margin-top:96px}
+body.px-app #customer-app .customer-tools-card.is-highlighted{outline:2px solid rgb(199 91 38/.55);outline-offset:3px}
+body.px-app #customer-app .customer-sidebar-account{gap:8px;padding-inline:10px}
+body.px-app #customer-app .sidebar-name strong{font-size:.8rem;letter-spacing:-.01em}
+body.px-app #customer-app .customer-sidebar-account>svg{width:16px;flex:none}
+body.px-app #customer-app .customer-plan-price{display:flex;flex-wrap:wrap;gap:2px 7px;align-items:baseline}
+body.px-app #customer-app .customer-plan-price span{white-space:nowrap}
+/* Entrada mobile: login primeiro, campos visíveis, explicação menor depois. */
+@media(max-width:700px){
+ body.px-app .auth-shell{display:flex!important;flex-direction:column!important;gap:14px!important;width:min(100% - 20px,560px)!important;margin-inline:auto!important}
+ body.px-app .auth-panel{order:1!important;width:100%!important;max-width:none!important;padding:20px 18px!important}
+ body.px-app .auth-visual{order:2!important;min-height:0!important;padding:20px 18px!important;border-radius:20px 20px 20px 8px!important}
+ body.px-app .customer-auth-hero h1{font-size:1.65rem!important;line-height:1.15!important}
+ body.px-app .customer-auth-hero p{font-size:.94rem!important;line-height:1.5!important}
+ body.px-app .customer-auth-mesa{display:none!important}
+ body.px-app #customer-auth-viewport{height:auto!important;min-height:0!important;overflow:visible!important}
+ body.px-app .auth-slider-track{display:block!important;transform:none!important}
+ body.px-app .auth-pane{width:100%!important;max-height:none!important;overflow:visible!important}
+ body.px-app .auth-pane[aria-hidden="true"]{display:none!important}
+ body.px-app .customer-form label{display:grid!important;gap:7px!important;color:var(--ink)!important;font-weight:650}
+ body.px-app .customer-form input:not([type="checkbox"]){display:block!important;width:100%!important;min-height:52px!important;padding:13px 14px!important;border:1px solid rgb(41 36 31/.32)!important;border-radius:13px!important;background:#fffaf0!important;color:#29241f!important;font-size:1rem!important;opacity:1!important}
+ html[data-theme="dark"] body.px-app .customer-form input:not([type="checkbox"]){background:#211d19!important;color:#fffaf0!important;border-color:rgb(246 240 228/.38)!important}
+ body.px-app .customer-password-field{display:flex!important;gap:8px!important;align-items:stretch}
+ body.px-app .customer-password-field input{flex:1!important;min-width:0}
+ body.px-app .customer-auth-submit{min-height:52px!important;width:100%!important}
+}
+/* Entrada sem grade/textura invasiva: fundo limpo e calmo. */
+body.px-app{background:#f6f0e4!important;background-image:none!important}
+html[data-theme="dark"] body.px-app{background:#171512!important;background-image:none!important}
+body.px-app .auth-shell,body.px-app .auth-visual,body.px-app .customer-auth-hero,body.px-app .auth-panel{background-image:none!important}
+body.px-app .auth-shell::before,body.px-app .auth-shell::after,body.px-app .auth-visual::before,body.px-app .auth-visual::after,body.px-app .customer-auth-hero::before,body.px-app .customer-auth-hero::after{content:none!important;display:none!important;background:none!important}
+@media(max-width:700px){
+ body.px-app .auth-shell{box-sizing:border-box;padding-inline:2px}
+ body.px-app .auth-panel{box-sizing:border-box;overflow:hidden}
+ body.px-app .customer-form,body.px-app .customer-form label,body.px-app .customer-password-field{box-sizing:border-box;max-width:100%}
+ body.px-app .customer-form input:not([type="checkbox"]){box-sizing:border-box;margin:0}
+ body.px-app .customer-form input:focus{outline:2px solid rgb(199 91 38/.75);outline-offset:0;box-shadow:inset 0 0 0 1px rgb(199 91 38/.55)}
+}
+@media(max-width:700px){body.px-app #customer-nav-tools{display:none!important}}

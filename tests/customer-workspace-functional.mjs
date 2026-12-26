@@ -432,7 +432,7 @@ try{
  await page.locator("#customer-next-title").waitFor({state:"visible"});
  assert.equal(await page.locator(".welcome-hero").isVisible(),false,"Início zerado não repete hero");
  assert.equal(await page.locator(".customer-metrics").isVisible(),false,"Início zerado não repete métricas");
- assert.equal(await page.locator(".customer-tools-card").isVisible(),false,"Início zerado não repete ferramentas");
+ assert.equal(await page.locator(".customer-tools-card").isVisible(),true,"Ferramentas precisa abrir painel visível");
  assert.equal(await page.locator("#customer-new-ticket").isVisible(),false,"CTA duplicado no início");
  const measureDashboard=()=>page.evaluate(()=>{
   const rect=element=>{const {x,y,width,height,right,bottom}=element.getBoundingClientRect();

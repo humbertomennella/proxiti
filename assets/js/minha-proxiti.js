@@ -430,7 +430,7 @@ function showEmailConfirmation(email,created=false){
   ". Clique nele e depois entre aqui. Não achou? Veja spam ou lixo eletrônico.",
   false,"customer-auth-status");
 }
-/* Entrar sem senha (etapa 5): magic link por e-mail (signInWithOtp) só
+/* Redirect Auth: https://proxiti.com.br/minha-proxiti/ precisa estar na allowlist do Supabase; sem isso o Supabase cai no Site URL (painel). Entrar sem senha (etapa 5): magic link por e-mail (signInWithOtp) só
    para conta que já existe (shouldCreateUser:false) — e-mail desconhecido
    NÃO cria conta e a resposta na tela é a mesma, para não vazar se a
    conta existe. O retorno do link chega no hash (fluxo implícito, que
@@ -547,9 +547,13 @@ function setLoginMethod(method){
 addEventListener("resize",()=>requestAnimationFrame(syncAuthViewportHeight));
 if(document.fonts?.ready)document.fonts.ready.then(()=>requestAnimationFrame(syncAuthViewportHeight));
 function clearSessionRestoring(){
- document.documentElement.classList.remove("customer-session-restoring");
- const restoring=el("customer-session-restoring");if(restoring)restoring.hidden=true;
- const boot=el("customer-boot-loader");if(boot)boot.hidden=true;
+ const finish=()=>{
+  document.documentElement.classList.remove("customer-session-restoring");
+  const restoring=el("customer-session-restoring");if(restoring)restoring.hidden=true;
+  const boot=el("customer-boot-loader");if(boot)boot.hidden=true;
+ };
+ if(document.readyState==="complete")finish();
+ else addEventListener("load",finish,{once:true});
 }
 function showArea(area){
  clearSessionRestoring();
@@ -758,7 +762,7 @@ function renderPlans(){
   const planKicker={diagnostico:"PARA ENTENDER",organizacao:"PARA ORGANIZAR",
    essencial:"PARA MANTER EM ORDEM"}[plan.id]||"PLANO";
   cardEl.append(make("span",planKicker,"customer-plan-kicker"),
-   make("strong",plan.label),make("span",plan.price,"customer-plan-price"),
+   make("strong",plan.label),(()=>{const price=make("span","","customer-plan-price");for(const part of plan.price.split(" · "))price.append(make("span",part));return price})(),
    make("p",plan.detail));
   if(plan.id==="essencial"){
    cardEl.append(make("p",op.subscriptionLabel(sub)+
@@ -1481,7 +1485,7 @@ el("customer-resend-confirmation").addEventListener("click",async()=>{
  setBusy(true);
  try{
   const {error}=await db.auth.resend({type:"signup",email,
-   options:{emailRedirectTo:location.origin+"/minha-proxiti/"}});
+   options:{emailRedirectTo:"https://proxiti.com.br/minha-proxiti/"}});
   if(error)throw error;
   notify("Se a conta ainda aguarda confirmação, enviamos um novo link para "+email+
    ". Veja também spam ou lixo eletrônico.",false,"customer-auth-status");
@@ -1563,7 +1567,7 @@ el("customer-recovery-form").addEventListener("submit",async event=>{
  try{
   const {error}=await db.auth.resetPasswordForEmail(
    el("customer-recovery-email").value.trim(),
-   {redirectTo:location.origin+"/minha-proxiti/"});
+   {redirectTo:"https://proxiti.com.br/minha-proxiti/"});
   if(error)throw error;
   notify("Se houver uma conta para este e-mail, as instruções serão enviadas.",
    false,"customer-auth-status");
@@ -1612,7 +1616,7 @@ for(const id of ["customer-logout","customer-verify-logout"])
  el(id).addEventListener("click",async()=>{await db?.auth.signOut();resetPrivate();formMode("login");});
 for(const button of document.querySelectorAll("[data-customer-view]"))
  button.addEventListener("click",()=>showView(button.dataset.customerView,true));
-el("customer-nav-tools")?.addEventListener("click",()=>{showView("home");requestAnimationFrame(()=>el("customer-tools")?.scrollIntoView({behavior:"smooth",block:"start"}));});
+el("customer-nav-tools")?.addEventListener("click",()=>{showView("home",true);requestAnimationFrame(()=>{const tools=el("customer-tools");if(!tools)return;tools.hidden=false;tools.classList.add("is-highlighted");tools.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>tools.classList.remove("is-highlighted"),1800)});});
 for(const button of document.querySelectorAll("[data-open-customer-request]"))
  button.addEventListener("click",formRequest);
 for(const button of document.querySelectorAll("[data-customer-shortcut]"))
@@ -1730,7 +1734,7 @@ el("customer-profile-password").addEventListener("click",async()=>{
  if(!user?.email)return;
  try{
   const {error}=await db.auth.resetPasswordForEmail(user.email,
-   {redirectTo:location.origin+"/minha-proxiti/"});
+   {redirectTo:"https://proxiti.com.br/minha-proxiti/"});
   if(error)throw error;notify("Confira seu e-mail para alterar a senha.");
  }catch(e){notify("Não foi possível enviar o link de recuperação.",true);}
 });
