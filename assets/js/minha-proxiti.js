@@ -758,13 +758,17 @@ function renderPlans(){
  host.replaceChildren();
  const grid=make("div",undefined,"customer-plan-grid");
  for(const plan of op.PLANS){
-  const cardEl=make("article",undefined,"customer-plan-card");
-  cardEl.append(make("strong",plan.label),make("span",plan.price,"customer-plan-price"),
+  const cardEl=make("article",undefined,"customer-plan-card"+
+   (plan.id==="essencial"?" is-featured":""));
+  const planKicker={diagnostico:"PARA ENTENDER",organizacao:"PARA ORGANIZAR",
+   essencial:"PARA MANTER EM ORDEM"}[plan.id]||"PLANO";
+  cardEl.append(make("span",planKicker,"customer-plan-kicker"),
+   make("strong",plan.label),make("span",plan.price,"customer-plan-price"),
    make("p",plan.detail));
   if(plan.id==="essencial"){
    cardEl.append(make("p",op.subscriptionLabel(sub)+
     (sub?.current_period_end?" · ciclo até "+fmtDay(sub.current_period_end):"")+
-    " · cobrança ainda não ativa","customer-plan-status"));
+    " · ativar não cobra nada agora; você pode pausar ou cancelar","customer-plan-status"));
    const actions=make("div",undefined,"record-actions");
    if(!sub||sub.status==="cancelada")
     actions.append(button("Ativar Essencial sem cobrança",()=>
@@ -785,19 +789,24 @@ function renderPlans(){
    }
    cardEl.append(actions);
   }else{
-   cardEl.append(make("p","Entra com proposta e contrato, sem cobrança automática.","customer-plan-status"));
+   cardEl.append(make("p","Não assina aqui. Começa só depois de proposta aprovada por você.","customer-plan-status"));
   }
   grid.append(cardEl);
  }
  host.append(grid,make("p",
-  "Avulso, só como referência: remoto desde R$ 129, visita em Curitiba desde R$ 199, urgência desde R$ 299/h mediante disponibilidade e confirmação prévia.",
+  "Sem plano, você paga só o atendimento avulso, com preço aprovado antes: remoto desde R$ 129 e visita em Curitiba desde R$ 199.",
   "customer-help"));
  const balance=Number(planState?.credit_balance);
- el("customer-credits").textContent=(Number.isFinite(balance)?
-  "Saldo atual: "+balance+" de 5 créditos. ":"")+
-  "Crédito é 1 atendimento remoto simples de até 30 min já incluído no Essencial: entram 4 por mês, 1 acumula para o ciclo seguinte, teto de 5 disponíveis, aviso 7 dias antes de expirar."+
+ const safeBalance=Number.isFinite(balance)?Math.max(0,Math.min(5,balance)):0;
+ const balanceEl=el("customer-credit-balance");
+ if(balanceEl)balanceEl.textContent=String(safeBalance);
+ const dots=el("customer-credit-dots");
+ if(dots)[...dots.children].forEach((dot,index)=>
+  dot.classList.toggle("is-filled",index<safeBalance));
+ el("customer-credits").textContent=
+  "Saldo atual: "+safeBalance+" de 5 créditos. Cada crédito paga 1 atendimento remoto simples de até 30 min, já incluído no Essencial."+
   (planState?.next_expiry?" Próxima expiração: "+fmtDay(planState.next_expiry)+".":"")+
-  " Cobrança ainda não ativa: ativar agora não cobra nada.";
+  " Ativar agora não cobra nada.";
  const statement=el("customer-credit-statement");statement.replaceChildren();
  const entries=Array.isArray(planState?.statement)?planState.statement:[];
  if(entries.length){
@@ -816,7 +825,7 @@ function renderOperation(){
  const notes=window.PROXITI_OPERACAO.deriveNotifications(
   {tickets:tickets(),quotes:currentQuotes||[]});
  host.replaceChildren();
- if(!notes.length){host.append(make("p","Nenhum aviso novo. Mudança de chamado, proposta e prazo próximo aparecem aqui.","customer-empty"));return;}
+ if(!notes.length){host.append(make("p","Nada precisa da sua atenção agora.","customer-empty"));return;}
  for(const n of notes.slice(0,5)){
   const row=make("div",undefined,"customer-notification");
   row.append(make("strong",n.title),make("p",n.body));

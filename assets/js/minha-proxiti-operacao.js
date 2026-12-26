@@ -76,11 +76,11 @@ function deletionConfirmed(typed,target){
 }
 const PLANS=Object.freeze([
  {id:"diagnostico",label:"Diagnóstico",price:"R$ 149",
-  detail:"Relatório com os problemas em ordem de prioridade. Abatido da organização se contratar em até 15 dias."},
+  detail:"Primeiro passo para saber o que está bagunçado. Você recebe a lista do que resolver primeiro. Ainda não organiza; o valor é abatido se contratar a organização em até 15 dias."},
  {id:"organizacao",label:"Organização em 14 dias",price:"R$ 899 ou R$ 1.499",
-  detail:"R$ 899 até 5 pessoas ou R$ 1.499 até 12. Contas, arquivos, acessos e backup organizados."},
+  detail:"A PROXITI arruma contas, arquivos, acessos e backup em 14 dias. Você só aprova e confere."},
  {id:"essencial",label:"Essencial",price:"R$ 399/mês",
-  detail:"Revisão mensal e 4 créditos remotos simples de até 30 min. Sem fidelidade."}]);
+  detail:"Para manter tudo em ordem depois: revisão todo mês e 4 créditos para atendimentos remotos simples. Sem fidelidade."}]);
 function subscriptionLabel(sub){
  if(!sub)return "Sem plano mensal ativo";
  if(sub.status==="pausada")return "Essencial pausado";

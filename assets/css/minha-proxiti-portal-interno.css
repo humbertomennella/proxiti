@@ -278,7 +278,8 @@ body.px-app #customer-app [data-customer-panel="home"] .customer-home-intro{orde
 body.px-app #customer-app [data-customer-panel="home"] .customer-next-steps{order:2}
 body.px-app #customer-app [data-customer-panel="home"] .welcome-hero{order:3}
 body.px-app #customer-app [data-customer-panel="home"] .customer-metrics{order:4}
-body.px-app #customer-app [data-customer-panel="home"] .customer-home-bottom{order:5}
+body.px-app #customer-app [data-customer-panel="home"] .customer-operation-card{order:5}
+body.px-app #customer-app [data-customer-panel="home"] .customer-home-bottom{order:6}
 body.px-app #customer-app .customer-home-intro h1 span{color:var(--orange)!important}
 body.px-app #customer-app .customer-next-steps{
  display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:18px;align-items:center;
@@ -1036,17 +1037,131 @@ body.px-app #customer-app .customer-delete-button{min-height:44px;padding:9px 14
  body.px-app #customer-app.sidebar-collapsed .customer-sidebar-account{height:32px!important;min-height:32px!important}
 }
 
-/* Lote operacional 2026-12-25: avisos, créditos e aceite registrado. */
-.customer-operation-card{margin:1rem 0}
-.customer-notification{padding:.75rem 0;border-top:1px solid var(--border,#ddd)}
-.customer-notification:first-child{border-top:0}
-.customer-notification p{margin:.25rem 0 .5rem}
-.customer-acceptance-record{font-weight:600}
+/* Créditos e planos — mesa calma, número vivo, escolha clara. */
+body.px-app #customer-app .customer-operation-card{
+ gap:22px;padding:clamp(22px,3vw,34px);overflow:hidden;position:relative;
+ background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--petrol-soft) 34%,var(--surface)))!important;
+}
+body.px-app #customer-app .customer-operation-card::before{
+ content:"";position:absolute;inset:0 0 auto;height:4px;
+ background:linear-gradient(90deg,var(--portal-petrol),var(--portal-orange) 72%,transparent);
+}
+body.px-app #customer-app .customer-operation-head{
+ display:flex;align-items:start;justify-content:space-between;gap:18px;flex-wrap:wrap;
+}
+body.px-app #customer-app .customer-operation-head h2{margin-top:6px;font-size:clamp(1.7rem,2.6vw,2.25rem)}
+body.px-app #customer-app .customer-operation-head p{max-width:56ch;margin:8px 0 0;color:var(--muted);line-height:1.6}
+body.px-app #customer-app .customer-billing-pill{
+ flex:none;padding:8px 12px;border:1px solid color-mix(in srgb,var(--portal-orange) 42%,var(--line));
+ border-radius:999px;background:color-mix(in srgb,var(--orange-soft) 34%,var(--surface));
+ color:var(--orange-strong);font:700 .86rem/1.4 var(--font-body);letter-spacing:0;text-transform:none;
+}
+body.px-app #customer-app .customer-operation-layout{
+ display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:18px;align-items:stretch;
+}
+body.px-app #customer-app .customer-credit-hero{
+ position:relative;overflow:hidden;padding:clamp(22px,3vw,32px);
+ border-radius:26px 26px 26px 10px;color:var(--portal-ivory);
+ background:radial-gradient(circle at 88% 0%,rgb(199 91 38 / .34),transparent 42%),linear-gradient(150deg,var(--portal-petrol-2),var(--portal-petrol) 58%,var(--portal-deep));
+ box-shadow:0 22px 48px rgb(15 61 66 / .20);
+}
+body.px-app #customer-app .customer-credit-kicker{
+ color:var(--portal-peach);font:700 .7rem/1.4 var(--font-mono);letter-spacing:.13em;text-transform:uppercase;
+}
+body.px-app #customer-app .customer-credit-number{display:flex;align-items:baseline;gap:12px;margin-top:8px}
+body.px-app #customer-app .customer-credit-number strong{
+ font-family:var(--font-display);font-size:clamp(4.2rem,8vw,6.4rem);font-weight:560;line-height:.92;letter-spacing:-.05em;
+}
+body.px-app #customer-app .customer-credit-number span{color:var(--portal-ivory-muted);font-size:1.05rem;font-weight:650}
+body.px-app #customer-app .customer-credit-dots{display:flex;gap:8px;margin:18px 0 16px}
+body.px-app #customer-app .customer-credit-dots i{
+ width:34px;height:7px;border-radius:999px;background:rgb(246 240 228 / .20);
+ transition:background-color .25s ease,transform .25s ease;
+}
+body.px-app #customer-app .customer-credit-dots i.is-filled{background:var(--portal-peach);transform:translateY(-1px)}
+body.px-app #customer-app .customer-credit-hero #customer-credits{
+ max-width:62ch;margin:0!important;color:var(--portal-ivory-muted)!important;font-size:.95rem!important;line-height:1.68!important;
+}
+body.px-app #customer-app .customer-notices{
+ padding:22px;border:1px solid var(--line);border-radius:26px 26px 26px 10px;
+ background:color-mix(in srgb,var(--surface) 88%,transparent);
+}
+body.px-app #customer-app .customer-notices h3{margin:0 0 6px;color:var(--ink);font-family:var(--font-display);font-size:1.25rem;font-weight:560}
+body.px-app #customer-app .customer-notices .customer-empty{border:0;padding:0;background:transparent}
+body.px-app #customer-app .customer-notification{padding:14px 0;border-top:1px solid var(--line)}
+body.px-app #customer-app .customer-notification:first-child{border-top:0;padding-top:0}
+body.px-app #customer-app .customer-notification p{margin:.3rem 0 .6rem;color:var(--muted);line-height:1.58}
+body.px-app #customer-app .customer-acceptance-record{font-weight:700}
+body.px-app #customer-app .customer-plan-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;
+}
+body.px-app #customer-app .customer-plan-card{
+ min-width:0;display:flex;flex-direction:column;gap:9px;padding:22px;
+ border:1px solid var(--line);border-radius:24px 24px 24px 9px;background:var(--surface);
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+body.px-app #customer-app .customer-plan-card:hover{
+ transform:translateY(-3px);border-color:color-mix(in srgb,var(--portal-petrol) 38%,var(--line));
+ box-shadow:0 20px 44px rgb(41 36 31 / .10);
+}
+body.px-app #customer-app .customer-plan-card.is-featured{
+ border-color:var(--portal-petrol);color:var(--portal-ivory);
+ background:radial-gradient(circle at 92% 0%,rgb(199 91 38 / .30),transparent 44%),linear-gradient(155deg,var(--portal-petrol-2),var(--portal-deep));
+ box-shadow:0 24px 52px rgb(15 61 66 / .22);
+}
+body.px-app #customer-app .customer-plan-kicker{
+ color:var(--orange-strong);font:700 .66rem/1.4 var(--font-mono);letter-spacing:.12em;
+}
+body.px-app #customer-app .is-featured .customer-plan-kicker{color:var(--portal-peach)}
+body.px-app #customer-app .customer-plan-card>strong{
+ color:var(--ink);font-family:var(--font-display);font-size:1.35rem;font-weight:560;line-height:1.15;
+}
+body.px-app #customer-app .is-featured>strong{color:var(--portal-ivory)}
+body.px-app #customer-app .customer-plan-price{color:var(--portal-petrol);font-size:1.28rem;font-weight:800;letter-spacing:-.02em}
+html[data-theme="dark"] body.px-app #customer-app .customer-plan-price{color:#dce7e2}
+body.px-app #customer-app .is-featured .customer-plan-price{color:var(--portal-peach)}
+body.px-app #customer-app .customer-plan-card p{margin:0;color:var(--muted);line-height:1.62}
+body.px-app #customer-app .is-featured p{color:var(--portal-ivory-muted)}
+body.px-app #customer-app .customer-plan-status{margin-top:auto!important;padding-top:8px;font-size:.88rem}
+body.px-app #customer-app .customer-plan-card .record-actions{margin-top:8px}
+body.px-app #customer-app .customer-plan-card .record-actions button{width:100%;justify-content:center}
+body.px-app #customer-app .is-featured .record-actions button{
+ background:var(--portal-ivory)!important;border-color:var(--portal-ivory)!important;color:var(--portal-petrol)!important;
+}
+body.px-app #customer-app #customer-plans>.customer-help{margin:14px 2px 0!important}
+body.px-app #customer-app #customer-credit-statement{margin-top:18px}
+body.px-app #customer-app #customer-credit-statement:empty{display:none}
+body.px-app #customer-app #customer-credit-statement>strong{color:var(--portal-ivory);font-size:.92rem}
+body.px-app #customer-app .customer-statement-row{
+ display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;
+ padding:11px 0;border-top:1px solid rgb(246 240 228 / .18);color:var(--portal-ivory-muted);font-size:.9rem;
+}
+body.px-app #customer-app .customer-statement-row strong{color:var(--portal-peach)}
+@media(max-width:980px){
+ body.px-app #customer-app .customer-operation-layout{grid-template-columns:1fr}
+ body.px-app #customer-app .customer-plan-grid{grid-template-columns:1fr}
+ body.px-app #customer-app .customer-plan-card{padding:20px}
+}
+@media(max-width:560px){
+ body.px-app #customer-app .customer-operation-card{padding:20px 16px;border-radius:22px 22px 22px 8px}
+ body.px-app #customer-app .customer-billing-pill{order:-1}
+ body.px-app #customer-app .customer-credit-hero{padding:22px 18px;border-radius:22px 22px 22px 8px}
+ body.px-app #customer-app .customer-credit-number strong{font-size:4.4rem}
+ body.px-app #customer-app .customer-credit-dots i{width:28px}
+ body.px-app #customer-app .customer-notices{padding:18px}
+ body.px-app #customer-app .customer-statement-row{grid-template-columns:minmax(0,1fr) auto}
+ body.px-app #customer-app .customer-statement-row span:nth-child(2){display:none}
+}
 
-/* Planos e créditos completos 2026-12-25: linguagem leiga, sem cobrança. */
-.customer-plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin:.75rem 0}
-.customer-plan-card{border:1px solid var(--border,#ddd);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.35rem}
-.customer-plan-price{font-weight:700}
-.customer-plan-card p{margin:0}
-.customer-plan-status{font-size:.9em;opacity:.85}
-.customer-statement-row{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-top:1px solid var(--border,#ddd)}
+body.px-app #customer-app .customer-notices-help{margin:0 0 14px;color:var(--muted);font-size:.92rem;line-height:1.62}
+body.px-app #customer-app .customer-credit-steps{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+ margin:18px 0 0;padding:0;list-style:none;
+}
+body.px-app #customer-app .customer-credit-steps li{
+ display:grid;gap:4px;padding:13px;border-radius:16px 16px 16px 6px;
+ background:rgb(246 240 228 / .09);border:1px solid rgb(246 240 228 / .16);
+}
+body.px-app #customer-app .customer-credit-steps strong{color:var(--portal-peach);font-size:.86rem}
+body.px-app #customer-app .customer-credit-steps span{color:var(--portal-ivory-muted);font-size:.88rem;line-height:1.55}
+@media(max-width:700px){body.px-app #customer-app .customer-credit-steps{grid-template-columns:1fr}}
