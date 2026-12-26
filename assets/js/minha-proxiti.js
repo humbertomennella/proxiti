@@ -740,15 +740,76 @@ async function planAction(rpcName,okMessage){
  try{planState=await read(db.rpc(rpcName));renderOperation();notify(okMessage);}
  catch(e){notify(err(e));}
 }
-async function requestPlan(planId){
+const PLAN_TIERS={organizacao:[
+ {amount_cents:89900,label:"Até 5 pessoas",price:"R$ 899"},
+ {amount_cents:149900,label:"Até 12 pessoas",price:"R$ 1.499"}]};
+function planMoney(cents){
+ const value=Number(cents);
+ return Number.isFinite(value)&&value>0?
+  (value/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:value%100?2:0}):"";
+}
+function planTier(planId,amountCents){
+ return (PLAN_TIERS[planId]||[]).find(t=>t.amount_cents===Number(amountCents))||null;
+}
+function storedPlanTier(planId){
+ try{return planTier(planId,localStorage.getItem("proxiti-plan-tier-"+planId));}catch{return null;}
+}
+async function requestPlan(planId,amountCents){
  try{
-  planState=await read(db.rpc("proxiti_customer_request_plan",{p_plan:planId}));
+  try{
+   planState=await read(db.rpc("proxiti_customer_request_plan_amount",
+    {p_plan:planId,p_amount_cents:amountCents||null}));
+  }catch{
+   /* V23 ainda não aplicada: registra a solicitação e guarda a faixa neste aparelho. */
+   planState=await read(db.rpc("proxiti_customer_request_plan",{p_plan:planId}));
+  }
+  if(amountCents)try{localStorage.setItem("proxiti-plan-tier-"+planId,String(amountCents));}catch{}
   renderOperation();
-  notify("Solicitação registrada. Nada foi ativado nem cobrado: a PROXITI confirma antes de liberar o plano.");
+  notify("Solicitação registrada. Agora siga a etapa de pagamento no card do plano: nada foi ativado nem cobrado ainda.");
+  const step=document.querySelector('[data-plan-payment="'+planId+'"]');
+  step?.scrollIntoView({behavior:"smooth",block:"center"});
+  step?.querySelector("a,button")?.focus({preventScroll:true});
  }catch(e){
-  /* Antes da V22 no banco, mantém solicitação por chamado sem ativar nada. */
   openPlanRequest(planId);
  }
+}
+function planPaymentStep(plan,grant){
+ const tier=planTier(plan.id,grant?.amount_cents)||storedPlanTier(plan.id);
+ const amount=tier?.amount_cents||grant?.amount_cents||plan.price_cents;
+ const value=planMoney(amount)||plan.price_label||plan.price||"";
+ const suffix=plan.id==="essencial"?"/mês":"";
+ const step=make("section",undefined,"customer-plan-payment");
+ step.dataset.planPayment=plan.id;
+ step.setAttribute("aria-label","Etapa de pagamento de "+(plan.name||plan.label));
+ step.append(make("strong","Etapa de pagamento"),
+  make("p","Valor solicitado: "+value+suffix+(tier?" · "+tier.label:"")+"."));
+ const steps=make("ol");
+ for(const item of [
+  "Você solicitou. O plano ainda não está ativo e nada foi cobrado aqui.",
+  "Toque no WhatsApp para receber as instruções de pagamento da PROXITI.",
+  "Pague somente pelas instruções recebidas e envie o comprovante no mesmo WhatsApp.",
+  "A PROXITI confere e libera o conteúdo aqui. Só então o plano fica ativo."])
+  steps.append(make("li",item));
+ step.append(steps);
+ const text="Olá, PROXITI. Solicitei "+(plan.name||plan.label)+" na Minha PROXITI"+
+  (tier?" ("+tier.label+")":"")+". Valor: "+value+suffix+
+  ". Quero as instruções de pagamento e envio o comprovante por aqui.";
+ const whatsapp=make("a","Receber instruções e enviar comprovante no WhatsApp","primary customer-plan-whatsapp");
+ whatsapp.href="https://wa.me/554188235598?text="+encodeURIComponent(text);
+ whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";
+ step.append(whatsapp,
+  make("p","Não pague para chave ou link enviado por outro número. Em caso de dúvida, confirme aqui antes.","customer-plan-payment-note"));
+ const billing=planState?.billing||{};
+ if(billing.automatic_enabled&&billing.checkout_url){
+  const checkout=button("Pagar agora",()=>{
+   const url=new URL(billing.checkout_url);
+   url.searchParams.set("plan_id",plan.id);
+   if(amount)url.searchParams.set("amount_cents",String(amount));
+   if(user?.id)url.searchParams.set("user_id",user.id);
+   location.href=url.toString();
+  });checkout.className="secondary";step.append(checkout);
+ }
+ return step;
 }
 function planGuide(plan,grant){
  const guide=make("details",undefined,"customer-plan-guide");
@@ -802,6 +863,7 @@ function renderPlans(){
    paused?"Este plano está pausado. Retome quando quiser; nada novo é cobrado sem confirmação.":
    requested?"Você solicitou este plano. Ele ainda não está ativo: a PROXITI confirma escopo e pagamento antes de liberar.":
    "Não contratado. Solicitar não ativa nem cobra nada.","customer-plan-status"));
+  if(requested)cardEl.append(planPaymentStep(plan,grant));
   cardEl.append(planGuide(plan,grant));
   const actions=make("div",undefined,"record-actions");
   if(active&&plan.id==="essencial"){
@@ -824,7 +886,28 @@ function renderPlans(){
      location.href=url.toString();
     });actions.append(checkout);
    }
-   actions.append(button("Solicitar "+(plan.name||plan.label),()=>void requestPlan(plan.id)));
+   let tierSelect=null;
+   if(PLAN_TIERS[plan.id]){
+    const label=make("label","Quantas pessoas trabalham na empresa?","customer-plan-tier");
+    tierSelect=make("select");
+    tierSelect.setAttribute("aria-label","Faixa da Organização");
+    const placeholder=make("option","Escolha a faixa");placeholder.value="";tierSelect.append(placeholder);
+    for(const tier of PLAN_TIERS[plan.id]){
+     const option=make("option",tier.label+" · "+tier.price);
+     option.value=String(tier.amount_cents);tierSelect.append(option);
+    }
+    label.append(tierSelect);actions.append(label);
+   }
+   const requestButton=button("Solicitar "+(plan.name||plan.label),()=>{
+    const amount=tierSelect?Number(tierSelect.value):plan.price_cents;
+    if(tierSelect&&!amount){notify("Escolha a faixa da Organização antes de solicitar.",true);tierSelect.focus();return;}
+    void requestPlan(plan.id,amount);
+   });
+   if(tierSelect){
+    requestButton.disabled=true;
+    tierSelect.addEventListener("change",()=>{requestButton.disabled=!tierSelect.value;});
+   }
+   actions.append(requestButton);
   }
   if(actions.children.length)cardEl.append(actions);
   grid.append(cardEl);

@@ -833,3 +833,7 @@ assert(html.includes('data-proxiti-css')&&html.includes('proxiti-css-ready')&&
 
 assert(js.includes('dataset.planAction="pausar-essencial"')&&js.includes('dataset.planAction="cancelar-essencial"')&&js.includes('subActive')&&js.includes('cancelAtPeriodEnd'),"Pausar/Cancelar robustos no estado ativo");
 assert(!js.includes('700-performance.now()')&&!html.includes('},7000)'),"sem espera longa do loader");
+assert(js.includes("Etapa de pagamento")&&js.includes("Receber instruções e enviar comprovante no WhatsApp")&&js.includes("wa.me/554188235598"),"solicitado mostra etapa de pagamento com WhatsApp");
+assert(js.includes("89900")&&js.includes("149900")&&js.includes("Escolha a faixa da Organização"),"Organização exige faixa escolhida");
+assert(js.includes("proxiti_customer_request_plan_amount")&&js.includes("data-plan-payment")||js.includes("dataset.planPayment"),"faixa persistida e etapa ao recarregar");
+assert(html.includes("v=20261226-16"),"cache-busting etapa pagamento");
