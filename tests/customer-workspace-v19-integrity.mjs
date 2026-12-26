@@ -275,7 +275,7 @@ assert(home.includes('/assets/icons/favicon.svg')&&html.includes('/assets/icons/
  "O site, a Minha PROXITI e o atendimento devem compartilhar o logotipo oficial");
 assert(theme.includes("proxiti-theme-v5")&&
  html.includes('localStorage.getItem("proxiti-theme-v5")')&&
- html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.11">')&&
+ html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.12">')&&
  !html.includes('localStorage.getItem("proxiti-theme-v3")')&&
  redesign.includes('html[data-theme="dark"]'),
  "O tema claro precisa ser o padrão novo e acompanhar a preferência do site na mesma chave");
@@ -378,7 +378,7 @@ console.log("PASS: etapa 5 — entrar sem senha, sem criar conta e sem vazar exi
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-25.11"')&&
+assert(html.includes('data-release="2026-12-25.12"')&&
  html.includes('minha-proxiti-auth-entry.css?v=20261225-2')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Cada coisa tem dono")&&html.includes("A mesa da sua conta")&&
@@ -642,7 +642,7 @@ console.log("PASS: item 7 etapa 2 — textos enxutos, dono identificado, previs�
 const portalCss=read("assets/css/minha-proxiti-portal-interno.css");
 assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-11')&&
  html.indexOf('minha-proxiti-auth-entry.css')<html.indexOf('minha-proxiti-portal-interno.css')&&
- html.includes('Sua mesa, <span id="customer-home-first-name">')&&
+ html.includes('Olá, <span id="customer-home-first-name">')&&
  html.includes('class="customer-hero-art customer-home-mesa"')&&
  html.includes('A mesa da sua conta')&&html.includes('Agenda e prazos')&&
  !html.includes('class="auth-points"')&&!html.includes('SEU ESPAÇO')&&
@@ -798,6 +798,11 @@ console.log("PASS: layout vivo Minha PROXITI — mesa calma, créditos e planos.
 
 assert(html.includes("Como ganha")&&html.includes("Como usa")&&
  html.includes("Quando expira")&&html.includes("Cobrança ainda não ativa — ativar não cobra nada")&&
+ html.includes("customer-boot-loader")&&html.includes("Carregando sua conta")&&
+ html.includes("de 5 no máximo")&&html.includes("customer-credit-expiry-note")&&
+ js.includes("Essencial ativo sem cobrança por enquanto")&&
+ js.includes("COMECE SEM PAGAR")&&!js.includes("QUALIFICAÇÃO GRATUITA")&&
+ portalCss.includes("white-space:nowrap")&&
  html.includes("o que precisa da sua atenção")&&
  operacaoJs.includes("Primeiro passo para saber o que está bagunçado")&&
  operacaoJs.includes("A PROXITI arruma contas")&&
