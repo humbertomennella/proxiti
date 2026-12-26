@@ -799,7 +799,7 @@ assert(!html.includes("Sua mesa,")&&!js.includes("A PROXITI É A DONA DO PRÓXIM
 
 assert(portalCss.includes("Lateral do print")&&portalCss.includes(".sidebar-name>span{display:none}"),"lateral legível sem e-mail truncado");
 
-assert(html.includes("__proxitiBootPaintedAt")&&html.includes('data-painted')&&js.includes("1400-(performance.now()-painted)"),"loader mínimo contado da pintura");
+assert(html.includes("__proxitiHideBootLoader")&&html.includes("setTimeout(window.__proxitiHideBootLoader,2500)")&&html.includes("boot-failsafe")&&js.includes("__proxitiHideBootLoader")&&!js.includes("1400-(performance.now()-painted)"),"loader sai por remoção com failsafe curto, sem esperar CSS/rAF");
 assert(html.indexOf("customer-boot-loader")>0&&html.indexOf("Carregando sua conta…")<html.indexOf("fonts.googleapis.com")&&html.indexOf("Carregando sua conta…")<html.indexOf("cdn.jsdelivr.net")&&!html.includes('media="print"')&&html.includes("width:100vw!important")&&html.includes("height:100dvh!important"),"loader estático inline pinta antes de fontes/CSS/JS, sem media print");
 assert(portalCss.includes('html[data-theme="dark"] body.px-app #customer-app .customer-sidebar-bottom .sidebar-support')&&portalCss.includes("#fffaf0!important")&&!portalCss.includes('.sidebar-support{color:#29241f')&&!portalCss.includes('#customer-next-action{color:#29241f'),"contraste escuro Abrir chamado/Cadastrar equipamento");
 assert(operacaoJs.includes("R$ 899 até 5 pessoas · R$ 1.499 até 12"),"preço organização com critério");
@@ -807,7 +807,7 @@ assert(js.includes('join(" · ")')&&js.includes("Ciclo até"),"ciclo junto ao sa
 assert(portalCss.includes(".sidebar-name strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis"),"nome lateral sem quebra");
 assert(!html.includes("Respostas ficam aqui; acompanhe o andamento por aqui"),"próximo passo curto");
 console.log("PASS: defeitos ao vivo pós-PR #134 corrigidos.");
-assert((html.match(/media="print" data-proxiti-css/g)||[]).length>=10&&html.includes("Promise.all(links.map(wait))"),"CSS não bloqueia primeira pintura do loader");
+assert(html.includes("data-proxiti-css")&&html.includes("setTimeout(ready,1500)")&&html.includes("start()"),"CSS injetado sem bloquear loader/app");
 assert(js.includes("const hasEssencial=subActive||subPaused")&&js.includes("const showExpiry=hasEssencial&&safeBalance>0")&&html.includes("Créditos só existem com o Essencial liberado."),"sem plano: 0 créditos, sem expiração/aviso");
 assert(html.includes('aria-controls="customer-tools"')&&js.includes('showView("home",false)')&&js.includes("customer-tools-title"),"Ferramentas rola e foca seção real");
 
@@ -828,8 +828,8 @@ assert(js.includes('requestOriginView="home"')&&js.includes('showView("home")')&
  js.includes('el("customer-plans")?.scrollIntoView'),
  "Cancelar solicitação de plano volta para Minha página/planos");
 assert(html.includes('data-proxiti-css')&&html.includes('proxiti-css-ready')&&
- js.includes('__proxitiCssReady')&&js.includes('boot.hidden=false'),
- "loader visível enquanto CSS/portal carregam, sem tela branca");
+ !js.includes('boot.hidden=false')&&js.includes('customer-boot-loader")?.remove()'),
+ "loader nunca é reexibido nem depende de CSS para sair");
 
 assert(js.includes('dataset.planAction="pausar-essencial"')&&js.includes('dataset.planAction="cancelar-essencial"')&&js.includes('subActive')&&js.includes('cancelAtPeriodEnd'),"Pausar/Cancelar robustos no estado ativo");
-assert(js.includes('700-performance.now()'),"loader observável antes de sumir");
+assert(!js.includes('700-performance.now()')&&!html.includes('},7000)'),"sem espera longa do loader");
