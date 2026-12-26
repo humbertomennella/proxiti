@@ -601,7 +601,7 @@ try{
  await page.click('[data-customer-view="home"]');
  assert.equal(await page.locator("#customer-metric-tickets").innerText(),"1");
  assert.equal(await page.locator("#customer-metric-open").innerText(),"1");
- assert.equal(await page.locator("#customer-next-status").innerText(),"AGUARDANDO VOCÊ — SUA RESPOSTA É O PRÓXIMO PASSO");
+ assert.equal(await page.locator("#customer-next-status").innerText(),"AGUARDANDO VOCÊ");
  assert((await page.locator("#customer-next-description").innerText()).includes("Chamado #17"));
  assert.equal((await page.locator("#customer-home-action").textContent()).replace(/\s+/g," ").trim(),"Ver meus atendimentos ↗");
  await page.click("#customer-next-action");

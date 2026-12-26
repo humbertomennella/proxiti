@@ -625,7 +625,7 @@ console.log("PASS: lote 3 cliente/painel — dono/data, aguardando, jornada, der
 assert(html.includes("O relatório do diagnóstico passa por revisão humana da PROXITI antes do envio")&&
  !html.includes("mini-mapa")&&!html.includes("R$ 249"),
  "Assinatura do relatório declarada e oferta antiga fora do portal");
-assert(js.includes("AGUARDANDO PROXITI — A PROXITI É A DONA DO PRÓXIMO PASSO")&&
+assert(js.includes("AGUARDANDO A PROXITI")&&
  js.includes("Dono do próximo passo depois do envio: PROXITI")&&
  js.includes('const assigned="PROXITI"')&&
  js.includes("Dono do próximo passo agora: PROXITI"),
