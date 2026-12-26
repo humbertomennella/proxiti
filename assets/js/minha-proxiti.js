@@ -634,6 +634,21 @@ function openPlanRequest(plan,event){
  updateRequestForecast();
  el("customer-request-description").focus({preventScroll:true});
 }
+function planGrantSummary(){
+ const grants=Array.isArray(planState?.grants)?planState.grants:[];
+ const packages=Array.isArray(planState?.packages)?planState.packages:[];
+ const nameFor=g=>g.package_snapshot?.name||packages.find(x=>x.id===g.plan_id)?.name||g.plan_id;
+ const money=c=>{const v=Number(c);return Number.isFinite(v)&&v>0?(v/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:v%100?2:0}):"";};
+ const map=list=>list.map(g=>({grant:g,name:nameFor(g),value:money(g.amount_cents)}));
+ return {pending:map(grants.filter(g=>g.status==="solicitada")),
+  active:map(grants.filter(g=>g.status==="ativa")),
+  paused:map(grants.filter(g=>g.status==="pausada"))};
+}
+function goToPlanPayment(planId){
+ const step=document.querySelector('[data-plan-payment="'+planId+'"]')||el("customer-operation-title");
+ step?.scrollIntoView({behavior:"smooth",block:"center"});
+ step?.querySelector?.("a,button")?.focus({preventScroll:true});
+}
 function renderHome(){
  const account=dashboard.account||{},all=tickets(),open=openTickets(),devices=(dashboard.devices||[]).length;
  document.querySelector('[data-customer-panel="home"]')?.classList.toggle("is-empty",!all.length);
@@ -658,7 +673,21 @@ function renderHome(){
  const rank=t=>ticketState(t).waiting==="customer"?0:1;
  const priority=[...open].sort((a,b)=>rank(a)-rank(b)||
   ((Date.parse(b.created_at)||0)-(Date.parse(a.created_at)||0)))[0];
- if(priority){
+ const planSummary=planGrantSummary();
+ if(planSummary.pending.length&&(!priority||ticketState(priority).waiting!=="customer")){
+  const names=planSummary.pending.map(x=>x.name+(x.value?" ("+x.value+")":"")).join(", ");
+  title.firstChild.textContent="Pagamento pendente. ";
+  accent.textContent="Confirme para liberar.";
+  description.textContent="Você solicitou "+names+". O conteúdo só libera depois da confirmação do pagamento.";
+  heroAction.firstChild.textContent="Ver etapa de pagamento ";
+  heroAction.onclick=()=>goToPlanPayment(planSummary.pending[0].grant.plan_id);
+  nextStatus.textContent="PAGAMENTO PENDENTE";
+  nextDescription.textContent="Solicitação registrada: "+names+". Receba as instruções, pague e envie o comprovante; a PROXITI confere e libera aqui.";
+  el("customer-next-journey").textContent=planSummary.active.length?
+   "Já liberado: "+planSummary.active.map(x=>x.name).join(", ")+".":"Nada foi cobrado automaticamente.";
+  nextAction.firstChild.textContent="Ver etapa de pagamento ";
+  nextAction.onclick=()=>goToPlanPayment(planSummary.pending[0].grant.plan_id);
+ }else if(priority){
   const state=ticketState(priority);
   title.firstChild.textContent=state.waiting==="customer"?
    "O atendimento aguarda você. ":"Seu acompanhamento continua. ";
@@ -825,7 +854,11 @@ function planGuide(plan,grant){
  };
  addList("O que vem neste pacote",source.included);
  addList("O que não vem",source.excluded);
- for(const [title,value] of [["Próximo passo",source.next_step],["Prazo",source.deadline],["Como usar",source.how_to_use]]){
+ const activeNext={diagnostico:"Envie o material pedido pela PROXITI e acompanhe o relatório por aqui.",
+  essencial:"Use seus créditos e a revisão mensal pelo atendimento aqui na Minha PROXITI.",
+  organizacao:"Aprove a lista inicial e acompanhe a organização em 14 dias por aqui."}[plan.id]||
+  "Use o conteúdo liberado e acompanhe o andamento por aqui.";
+ for(const [title,value] of [["Próximo passo",grant?.status==="ativa"?activeNext:source.next_step],["Prazo",source.deadline],["Como usar",source.how_to_use]]){
   if(!value)continue;
   const p=make("p");p.append(make("strong",title+": "),document.createTextNode(String(value)));guide.append(p);
  }
@@ -928,7 +961,11 @@ function renderPlans(){
  const dots=el("customer-credit-dots");
  if(dots)[...dots.children].forEach((dot,index)=>dot.classList.toggle("is-filled",index<safeBalance));
  const pill=el("customer-billing-pill");
- if(pill)pill.textContent=subActive?"Essencial liberado":subPaused?"Essencial pausado":"Nenhum plano ativo";
+ const summary=planGrantSummary();
+ if(pill)pill.textContent=summary.active.length?
+  summary.active.map(x=>x.name).join(", ")+" liberado"+(summary.pending.length?" · "+summary.pending.length+" pagamento(s) pendente(s)":""):
+  summary.pending.length?summary.pending.length+" pagamento(s) pendente(s)":
+  subPaused?"Essencial pausado":"Nenhum plano ativo";
  el("customer-credits").textContent=
   (subActive?"No seu Essencial liberado, você tem ":"Você ainda não tem Essencial ativo. Créditos atuais: ")+safeBalance+
   (safeBalance===1?" crédito":" créditos")+". Entram 4 por mês no Essencial; 1 pode acumular, por isso o máximo é 5. "+
@@ -960,8 +997,16 @@ function renderOperation(){
  const notes=window.PROXITI_OPERACAO.deriveNotifications(
   {tickets:tickets(),quotes:currentQuotes||[]});
  host.replaceChildren();
- if(!notes.length){host.append(make("p","Nada precisa da sua atenção agora.","customer-empty"));return;}
- for(const n of notes.slice(0,5)){
+ const pending=planGrantSummary().pending;
+ for(const item of pending){
+  const row=make("div",undefined,"customer-notification");
+  row.append(make("strong","Pagamento pendente — "+item.name),
+   make("p","Solicitação registrada"+(item.value?" de "+item.value:"")+". Receba as instruções, pague e envie o comprovante para a PROXITI liberar o conteúdo."));
+  row.append(button("Ver etapa de pagamento",()=>goToPlanPayment(item.grant.plan_id)));
+  host.append(row);
+ }
+ if(!notes.length&&!pending.length){host.append(make("p","Nada precisa da sua atenção agora.","customer-empty"));return;}
+ for(const n of notes.slice(0,Math.max(0,5-pending.length))){
   const row=make("div",undefined,"customer-notification");
   row.append(make("strong",n.title),make("p",n.body));
   if(n.ticketId)row.append(button("Abrir atendimento",()=>void openTicket(n.ticketId)));
