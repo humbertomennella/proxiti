@@ -10,7 +10,7 @@ const allHtml = [...publicPages, ...appPages, "cartao/index.html", "simulador/in
 
 for (const page of [...publicPages, ...appPages]) {
   const html = read(page);
-  assert(html.includes(page==="minha-proxiti/index.html"?"/assets/css/proxiti-2026.css?v=20261225-14":"/assets/css/proxiti-2026.css?v=20261225-9"), page + " sem camada 2026");
+  assert(html.includes(page==="minha-proxiti/index.html"?"/assets/css/proxiti-2026.css?v=20261225-14":page==="index.html"?"/assets/css/proxiti-2026.css?v=20261226-1":"/assets/css/proxiti-2026.css?v=20261225-9"), page + " sem camada 2026");
   assert(html.includes("family=Fraunces") && html.includes("IBM+Plex+Mono"), page + " sem tipografia nova");
   assert(html.includes("/assets/icons/favicon.svg"), page + " sem logo oficial");
   assert(!html.includes("futuro.js") && !html.includes("efeitos-ia") && !html.includes("agente-demo"), page + " ainda carrega demo/efeitos antigos");
@@ -203,7 +203,7 @@ for (const page of [home, servicos, duvidas, termos, atendimento, portal]) {
   assert(!page.includes("não acumulativos"), "Regra antiga de créditos voltou");
   assert(!page.includes("fora do horário comercial"), "Recuo percebido do 24h voltou");
 }
-for (const required of ["Diagnóstico com achados priorizados","R$ 149 · abatido em 15 dias","abatido da organização se contratar em até 15 dias","Confirmação não é resolução","crédito de R$ 100 registrado","primeira hora perde o acréscimo de urgência","Um problema encontrado vira tarefa com responsável e data","Sem Essencial","Com Essencial","Bitwarden","Google Workspace","Backblaze","Os 14 dias começam quando está tudo pronto para começar","Exemplo fictício · dados inventados","E-mail gera protocolo","Problema principal já preenchido pela conferência acima"])
+for (const required of ["Diagnóstico com achados priorizados","<span>R$ 149</span> · abatido em 15 dias","abatido da organização se contratar em até 15 dias","Confirmação não é resolução","crédito de R$ 100 registrado","primeira hora perde o acréscimo de urgência","Um problema encontrado vira tarefa com responsável e data","Sem Essencial","Com Essencial","Bitwarden","Google Workspace","Backblaze","Os 14 dias começam quando está tudo pronto para começar","Exemplo fictício · dados inventados","E-mail gera protocolo","Problema principal já preenchido pela conferência acima"])
   assert(home.includes(required), "Home linguagem simples sem: " + required);
 assert(home.includes('value="email" checked'), "E-mail/protocolo deve ser padrão");
 assert(read("assets/css/proxiti-2026.css").includes("@media(min-width:821px) and (max-width:1180px)"), "Nav desktop some em notebook");
@@ -215,10 +215,13 @@ const visualCss = read("assets/css/proxiti-2026.css"), mainJs = read("assets/js/
 assert(home.includes('data-release="2026-12-25.2"') && home.includes("proxiti-2026.css?v=20261225-9"));
 assert(!home.includes("campaign-orbit"), "Arco decorativo gigante voltou ao hero");
 assert(home.includes("mesa-hero") && home.includes("mesa-panel") && home.includes("simbolo-sobre-escuro.svg") && !home.includes("campaign-hero-visual") && !home.includes("01-hero-continuidade.svg") && !home.includes("08-atendimento-assincrono.svg"));
-assert((home.match(/class="mesa-door"/g) || []).length === 2 && home.includes("R$ 149 · abatido em 15 dias") && home.includes("desde R$ 129 · visita desde R$ 199"));
+assert((home.match(/class="mesa-door"/g) || []).length === 2 && home.includes("<span>R$ 149</span> · abatido em 15 dias") && home.includes("<span>desde R$ 129</span> · <span>visita desde R$ 199</span>"));
 assert(!home.includes("mesa-24h") && home.indexOf("id=\"publicos\"") < home.indexOf("support-levels") && home.includes("Confirmação não é resolução."));
 for (const required of [".desktop-nav a{padding:9px 10px", "white-space:nowrap", ".mesa-hero h1{max-width:10ch", "letter-spacing:-.032em", ".mesa-door-copy b{", "color:var(--orange)", ".mesa-24h-grid{display:grid", ".floating-chat-label{position:absolute;width:1px", "main [id],section[id],article[id],div[id]{scroll-margin-top:92px}", ".sample-badge{width:auto;white-space:normal"])
   assert(visualCss.includes(required), "Correção visual PR #116 sem: " + required);
 for (const required of ["alignHashTarget", "document.fonts?.ready", 'window.addEventListener("hashchange"', "window.setTimeout(alignCurrentHash, 1000)"])
   assert(mainJs.includes(required), "Âncora robusta sem: " + required);
 console.log("PASS: Duas portas, uma mesa; paleta/grafia, públicos, preços, formulário, Essencial, 24h com compensação e contingência.");
+
+assert(read("assets/css/proxiti-2026.css").includes("Refinamento mobile real 360–430px") && read("assets/css/proxiti-2026.css").includes(".mesa-hero h1{max-width:11ch;font-size:2.38rem") && read("assets/css/proxiti-2026.css").includes(".mesa-door-copy b span{white-space:nowrap}") && home.includes("<span>desde R$ 129</span>"));
+assert(read("assets/css/proxiti-2026.css").includes(".header-actions{margin-left:auto;justify-content:flex-end") && read("assets/css/proxiti-2026.css").includes(".header-actions .icon-button{display:inline-grid"));
