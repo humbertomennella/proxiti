@@ -708,3 +708,35 @@ assert(migracao.includes("customer_credit_entries")&&
  !/create or replace function public\.proxiti_is_admin|create or replace function public\.proxiti_mfa_ready/.test(migracao),
  "Migração V20 completa sem redefinir admin/MFA");
 console.log("PASS: lote operacional Minha PROXITI (avisos, créditos, aceite, exclusão, catálogo, V20).");
+
+// Regressão 42P01 (2026-12-25): a V20 só pode referenciar objetos criados
+// antes dela mesma ou já provados existentes no banco. Nomes inventados
+// (proxiti_customers etc.) quebram a aplicação no SQL Editor.
+{
+ const sql=migracao.replace(/--.*$/gm,"")
+  .replace(/to_reg(?:class|procedure)\('[^']*'\)/g,"");
+ const proven=new Set(["support_tickets","proxiti_is_admin","proxiti_mfa_ready",
+  "proxiti_customer_verified"]);
+ const created=new Set();
+ const events=[...sql.matchAll(
+  /create table if not exists public\.(\w+)|create or replace function public\.(\w+)|public\.(\w+)/g)];
+ for(const m of events){
+  if(m[1]||m[2]){created.add(m[1]||m[2]);continue;}
+  assert(created.has(m[3])||proven.has(m[3]),
+   `V20 referencia public.${m[3]} sem criar antes nem provar existência`);
+ }
+ for(const wrong of ["proxiti_customers","proxiti_proposal_acceptances",
+  "auth_user_id","accepted_by_name","accepted_ip_hash"])
+  assert(!sql.includes(wrong),`V20 não pode usar nome inexistente: ${wrong}`);
+ for(const m of sql.matchAll(/create policy (\w+) on public\.(\w+)/g))
+  assert(sql.includes(`drop policy if exists ${m[1]} on public.${m[2]}`),
+   `Policy ${m[1]} precisa de drop if exists (idempotência)`);
+ assert(!/drop table|truncate|delete from/i.test(sql),
+  "V20 é aditiva: sem drop table/truncate/delete");
+ for(const t of ["customer_accounts","customer_devices","customer_ticket_links",
+  "commercial_quotes","customer_credit_entries","customer_notifications",
+  "customer_quote_acceptances","customer_deletion_requests","customer_audit_log"])
+  assert(sql.includes(`create table if not exists public.${t}`),
+   `V20 precisa criar (se ausente) public.${t}`);
+ console.log("PASS: V20 idempotente, só objetos criados antes ou provados (regressão 42P01).");
+}
