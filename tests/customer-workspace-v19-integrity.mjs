@@ -825,3 +825,5 @@ console.log("PASS: defeitos ao vivo pós-PR #134 corrigidos.");
 assert(html.includes("scrollRestoration")&&js.includes("document.readyState")&&js.includes("is-highlighted")&&portalCss.includes(".customer-tools-card{display:block!important}")&&portalCss.includes(".customer-plan-price span{white-space:nowrap}"),"lote rolagem/loader/ferramentas/preço");
 
 assert(portalCss.includes("Entrada mobile: login primeiro")&&portalCss.includes(".auth-panel{order:1!important")&&portalCss.includes("min-height:52px!important"),"entrada mobile login primeiro campos visíveis");
+
+assert(portalCss.includes("Entrada sem grade/textura invasiva")&&portalCss.includes("background-image:none!important"),"entrada sem grade de fundo");

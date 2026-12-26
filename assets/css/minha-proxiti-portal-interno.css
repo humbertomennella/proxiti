@@ -1326,3 +1326,8 @@ body.px-app #customer-app .customer-plan-price span{white-space:nowrap}
  body.px-app .customer-password-field input{flex:1!important;min-width:0}
  body.px-app .customer-auth-submit{min-height:52px!important;width:100%!important}
 }
+/* Entrada sem grade/textura invasiva: fundo limpo e calmo. */
+body.px-app{background:#f6f0e4!important;background-image:none!important}
+html[data-theme="dark"] body.px-app{background:#171512!important;background-image:none!important}
+body.px-app .auth-shell,body.px-app .auth-visual,body.px-app .customer-auth-hero,body.px-app .auth-panel{background-image:none!important}
+body.px-app .auth-shell::before,body.px-app .auth-shell::after,body.px-app .auth-visual::before,body.px-app .auth-visual::after,body.px-app .customer-auth-hero::before,body.px-app .customer-auth-hero::after{content:none!important;display:none!important;background:none!important}
