@@ -362,8 +362,8 @@ assert(js.includes("Solicitar diagnóstico")&&js.includes("Solicitar organizaç�
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-26.7"')&&
- html.includes('minha-proxiti-auth-entry.css?v=20261226-7')&&
+assert(html.includes('data-release="2026-12-26.8"')&&
+ html.includes('minha-proxiti-auth-entry.css?v=20261226-8')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Seus atendimentos")&&html.includes("Sua conta")&&
  html.includes('data-password-toggle="customer-login-password"')&&
@@ -814,3 +814,15 @@ assert(portalCss.includes("Entrada mobile: login primeiro")&&portalCss.includes(
 assert(portalCss.includes("Entrada sem grade/textura invasiva")&&portalCss.includes("background-image:none!important"),"entrada sem grade de fundo");
 
 assert((js.match(/https:\/\/proxiti\.com\.br\/minha-proxiti\//g)||[]).length>=3&&!js.includes("location.origin+\"/minha-proxiti/\""),"redirect Auth Minha PROXITI");
+
+assert(js.includes('button("Pausar"')&&js.includes('button("Cancelar"')&&
+ !js.includes('sub?.status==="ativa"&&!sub.cancel_at_period_end')&&
+ js.includes('proxiti_customer_pause_essencial')&&
+ js.includes('proxiti_customer_cancel_essencial'),
+ "Essencial ativo expõe Pausar e Cancelar mesmo com cancelamento agendado");
+assert(js.includes('requestOriginView="home"')&&js.includes('showView("home")')&&
+ js.includes('el("customer-plans")?.scrollIntoView'),
+ "Cancelar solicitação de plano volta para Minha página/planos");
+assert(html.includes('data-proxiti-css')&&html.includes('proxiti-css-ready')&&
+ js.includes('__proxitiCssReady')&&js.includes('boot.hidden=false'),
+ "loader visível enquanto CSS/portal carregam, sem tela branca");
