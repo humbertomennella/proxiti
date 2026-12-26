@@ -132,7 +132,7 @@ for (const required of [
   'id="mapa-vivo"','data-px-map','Confira em 1 minuto','O que está desorganizado na sua empresa?','Uma pessoa saiu',
   'O canal da empresa está no celular de uma pessoa','Nunca testei o backup','Acesso aberto','Canal em conta pessoal','Restauração não provada','Consequência prática',
   'O que a PROXITI faz','O que seu responsável aprova','Evidência de correção','data-px-map-symptoms','Sua prioridade',
-  '/assets/css/mapa-vivo.css?v=20261226-9','/assets/js/mapa-vivo.js?v=20261225-2',
+  '/assets/css/mapa-vivo.css?v=20261226-10','/assets/js/mapa-vivo.js?v=20261225-2',
   'href="#formulario" data-px-map-result-cta>Levar minhas prioridades ao formulário'
 ]) assert(home.includes(required), "Conferência rápida sem: " + required);
 assert(home.indexOf('id="inicio"') < home.indexOf('id="publicos"') && home.indexOf('id="publicos"') < home.indexOf('id="mapa-vivo"'));
@@ -233,4 +233,4 @@ assert(visualCss.includes("Botão Minha PROXITI só ícone 2026-12-26.5") && vis
 
 {const css=read("assets/css/proxiti-2026.css"),mapa=read("assets/css/mapa-vivo.css");
  assert(css.includes("#implantacao .card")&&css.includes(".section-dark .essencial-proof--dark p")&&css.includes(".section-dark strong"),"contraste implantação/petróleo");
- assert(mapa.includes(".px-map-qualification .text-link{color:#EFC3A6}"),"CTA prioridades legível sobre petróleo");}
+ assert(mapa.includes(".px-map-qualification a.text-link[data-px-map-result-cta]{color:#FFFCF5")&&mapa.includes('html[data-theme="dark"] .px-map-qualification a.text-link[data-px-map-result-cta]'),"CTA prioridades legível sobre petróleo claro/escuro");}
