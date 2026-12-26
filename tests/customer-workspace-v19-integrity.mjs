@@ -836,4 +836,8 @@ assert(!js.includes('700-performance.now()')&&!html.includes('},7000)'),"sem esp
 assert(js.includes("Etapa de pagamento")&&js.includes("Receber instruções e enviar comprovante no WhatsApp")&&js.includes("wa.me/554188235598"),"solicitado mostra etapa de pagamento com WhatsApp");
 assert(js.includes("89900")&&js.includes("149900")&&js.includes("Escolha a faixa da Organização"),"Organização exige faixa escolhida");
 assert(js.includes("proxiti_customer_request_plan_amount")&&js.includes("data-plan-payment")||js.includes("dataset.planPayment"),"faixa persistida e etapa ao recarregar");
-assert(html.includes("v=20261226-16"),"cache-busting etapa pagamento");
+assert(html.includes("v=20261226-17"),"cache-busting etapa pagamento");
+
+assert(js.includes("PAGAMENTO PENDENTE")&&js.includes("Pagamento pendente — ")&&js.includes("planGrantSummary"),"próximo passo e avisos reconhecem pagamentos pendentes");
+assert(js.includes('summary.active.map(x=>x.name).join(", ")+" liberado"'),"selo reconhece plano liberado sem dizer nenhum ativo");
+assert(js.includes("Envie o material pedido pela PROXITI")&&js.includes('grant?.status==="ativa"?activeNext:source.next_step'),"guia liberado não manda solicitar de novo");
