@@ -104,8 +104,8 @@ assert(!html.includes('<p class="auth-foot">Precisa de suporte agora?')&&
  html.includes('id="customer-footer-chat"')&&
  html.includes('id="customer-support-popover"')&&
  html.includes('data-src="/atendimento/?chat=1&amp;embed=1"')&&
- html.includes('minha-proxiti-chat.js?v=20261226-3')&&
- html.includes('minha-proxiti-chat.css?v=20261226-3')&&
+ html.includes('minha-proxiti-chat.js?v=20261226-25')&&
+ html.includes('minha-proxiti-chat.css?v=20261226-25')&&
  html.includes('class="customer-chat-actions" role="group"')&&
  (html.match(/class="customer-chat-control"/g)||[]).length===2&&
  html.includes('id="customer-chat-overlay"')&&
@@ -165,9 +165,9 @@ assert(chat.includes('id="close-ticket"')&&
  composerCss.includes('border:2px solid #8aa5d1!important')&&
  composerCss.includes('opacity:1!important'),
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
-assert(html.includes('minha-proxiti-dashboard.css?v=20261226-3')&&
- html.includes('minha-proxiti-navigation.js?v=20261226-3')&&
- html.includes('minha-proxiti.js?v=20261226-3')&&
+assert(html.includes('minha-proxiti-dashboard.css?v=20261226-25')&&
+ html.includes('minha-proxiti-navigation.js?v=20261226-25')&&
+ html.includes('minha-proxiti.js?v=20261226-25')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -255,10 +255,10 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
  js.includes('ticketFilter==="waiting"')&&
  js.includes("ticketFilter=\"open\""),
  "Novo chamado global, filtros de atendimentos, métricas clicáveis e equipamento no chamado precisam existir sem novo RPC");
-assert(html.includes('minha-proxiti-v5.css?v=20261226-3')&&
- html.includes('minha-proxiti-theme.js?v=20261226-3')&&
+assert(html.includes('minha-proxiti-v5.css?v=20261226-25')&&
+ html.includes('minha-proxiti-theme.js?v=20261226-25')&&
  html.includes('family=Fraunces')&&
- html.includes('/assets/css/proxiti-2026.css?v=20261226-3')&&
+ html.includes('/assets/css/proxiti-2026.css?v=20261226-25')&&
  !html.includes('conforto.css'),
  "O portal precisa carregar a identidade Continuidade 2026 por último, sem a camada antiga de conforto");
 const illustration=read("assets/illustrations/customer-portal-access.svg");
@@ -275,7 +275,7 @@ assert(home.includes('/assets/icons/favicon.svg')&&html.includes('/assets/icons/
  "O site, a Minha PROXITI e o atendimento devem compartilhar o logotipo oficial");
 assert(theme.includes("proxiti-theme-v5")&&
  html.includes('localStorage.getItem("proxiti-theme-v5")')&&
- html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.14">')&&
+ html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-26.23">')&&
  !html.includes('localStorage.getItem("proxiti-theme-v3")')&&
  redesign.includes('html[data-theme="dark"]'),
  "O tema claro precisa ser o padrão novo e acompanhar a preferência do site na mesma chave");
@@ -353,17 +353,17 @@ assert(!js.includes("signInWithOtp")&&!js.includes("customer-magic")&&
  js.includes("signInWithPassword"),
  "Magic link não pode voltar ao JS da entrada");
 console.log("PASS: login sem senha removido; senha, cadastro e recuperação mantidos.");
-assert(js.includes("Solicitar diagnóstico")&&js.includes("Solicitar organização")&&
+assert(js.includes('button("Solicitar "+(plan.name||plan.label)')&&
  js.includes("openPlanRequest")&&js.includes('value="diagnostico"')&&
  js.includes('value="organizacao"')&&!js.includes("Não assina aqui")&&
- js.includes("Ativar Essencial sem cobrança"),
+ !js.includes("Ativar Essencial sem cobrança"),
  "Planos oferecidos precisam ter ação real: diagnóstico, organização e Essencial");
 
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-26.13"')&&
- html.includes('minha-proxiti-auth-entry.css?v=20261226-11')&&
+assert(html.includes('data-release="2026-12-26.23"')&&
+ html.includes('minha-proxiti-auth-entry.css?v=20261226-25')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Seus atendimentos")&&html.includes("Sua conta")&&
  html.includes('data-password-toggle="customer-login-password"')&&
@@ -455,7 +455,7 @@ assert(js.includes('"A chave Pix é enviada pelo WhatsApp após o aceite')&&
  js.includes('if(PIX_CONFIG.key){')&&
  js.includes('"Chave Pix — copiar e colar no seu banco"')&&
  js.includes('"Pedir a chave Pix no WhatsApp (41) 8823-5598"')&&
- js.includes('"https://wa.me/554188235598?text="')&&
+ js.includes("proxitiWhatsappLink(text)")&&
  js.includes("aceitei a proposta #"),
  "Sem chave configurada: WhatsApp pré-preenchido citando proposta/valor; com chave: copia-e-cola");
 assert(js.includes('"Já paguei a primeira metade"')&&
@@ -468,7 +468,7 @@ assert(js.includes('"Já paguei a primeira metade"')&&
 assert(js.includes("Não há confirmação automática")&&
  js.includes("aguardando conferência")&&
  js.includes("Se o relatório atrasar, devolvemos o que foi pago")&&
- !/pagamento confirmado automaticamente|confirmamos (o )?seu pagamento|checkout|gateway/i.test(js),
+ !/pagamento confirmado automaticamente|confirmamos (o )?seu pagamento|gateway/i.test(js)&&js.includes("billing.automatic_enabled&&billing.checkout_url"),
  "Nada de confirmação automática, checkout ou gateway que não existe");
 assert(v5css.includes(".customer-payment{")&&
  v5css.includes(".customer-payment-parts")&&
@@ -514,7 +514,7 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    altura do painel e o conteúdo inteiro fica visível. */
 {
  const conforto=read("assets/css/proxiti-2026.css");
- assert(html.includes("/assets/css/proxiti-2026.css?v=20261226-3"),
+ assert(html.includes("/assets/css/proxiti-2026.css?v=20261226-25"),
   "Portal precisa carregar a camada Continuidade 2026");
  for(const required of [
    "#customer-auth .auth-panel{",
@@ -588,20 +588,17 @@ assert((html.match(/acompanhe o andamento por aqui/g)||[]).length===2&&
  js.includes("As respostas são publicadas no portal; acompanhe o andamento por aqui. Sua decisão fica registrada")&&
  js.includes("acompanhe o andamento por aqui. Depois de enviar"),
  "Aviso de e-mail desligado onde importa, não só no perfil");
-assert(html.includes("O link vale por 1 hora a partir do pedido e só funciona uma vez")&&
- html.includes("Não precisa ser o mesmo navegador nem o mesmo aparelho")&&
- html.includes("Se o link expirar ou já tiver sido usado, peça um novo aqui")&&
- js.includes("Ele vale por 1 hora a partir deste pedido (até cerca de ")&&
- js.includes("pode abrir em outro navegador ou aparelho")&&
- !html.includes("O link vale por pouco tempo"),
- "Link direto com validade exata, outro aparelho permitido e caminho se expirar");
+assert(html.includes("Esqueci minha senha")&&
+ js.includes("Este link expirou ou já foi usado. Entre com a sua senha ou toque em Esqueci minha senha.")&&
+ !js.includes("signInWithOtp"),
+ "Sem login sem senha; link expirado volta para senha/recuperação");
 assert(v5css.includes(".customer-ticket-state{")&&
  v5css.includes(".customer-journey{")&&
  v5css.includes(".customer-request-forecast{")&&
  v5css.includes(".customer-device-advanced{")&&
  v5css.includes("@media(max-width:420px)"),
  "Lote 3 com CSS próprio desktop/mobile, sem poluição");
-console.log("PASS: lote 3 cliente/painel — dono/data, aguardando, jornada, derivado, falta, tipo/previsão, equipamentos, avaliação, e-mail, link 1h.");
+console.log("PASS: lote 3 cliente/painel — dono/data, aguardando, jornada, derivado, falta, tipo/previsão, equipamentos, avaliação, e-mail, recuperação.");
 
 /* Item 7 reavaliação etapa 2 (2026-12-22): textos sem repetição — uma
    declaração por tela, dono "PROXITI", previsão datada
@@ -625,7 +622,7 @@ console.log("PASS: item 7 etapa 2 — textos enxutos, dono identificado, previs�
    primeiro, camada escopada e contratos funcionais preservados. */
 const portalCss=read("assets/css/minha-proxiti-portal-interno.css");
 assert(html.includes('id="auth-mobile-containment"')&&html.includes('width:calc(100vw - 20px)')&&!html.includes('rel="preload" as="style" href="/assets/css/')&&portalCss.includes("Entrada mobile contida 2026-12-26.3")&&portalCss.includes("grid-template-columns:minmax(0,1fr) minmax(0,1fr)"),"Entrada mobile precisa ficar contida 360–430px, CSS em ordem e sem vazamento à direita");
-assert(html.includes('minha-proxiti-portal-interno.css?v=20261226-3')&&
+assert(html.includes('minha-proxiti-portal-interno.css?v=20261226-25')&&
  html.indexOf('minha-proxiti-auth-entry.css')<html.indexOf('minha-proxiti-portal-interno.css')&&
  html.includes('Olá, <span id="customer-home-first-name">')&&
  html.includes('class="customer-hero-art customer-home-mesa"')&&
@@ -675,7 +672,7 @@ const operacaoJs=read("assets/js/minha-proxiti-operacao.js"),
  migracao=read("supabase/lote_operacional_v20.sql");
 assert(html.includes('id="customer-notifications"')&&
  html.includes('id="customer-credits"')&&
- html.includes('minha-proxiti-operacao.js?v=20261226-3')&&
+ html.includes('minha-proxiti-operacao.js?v=20261226-25')&&
  js.includes("renderOperation()")&&js.includes("acceptanceRecord")&&
  js.includes("deletionConfirmed"),
  "Lote operacional precisa de avisos, créditos, aceite e confirmação forte");
@@ -731,11 +728,11 @@ console.log("PASS: lote operacional Minha PROXITI (avisos, créditos, aceite, ex
  const v21=read("supabase/planos_creditos_v21.sql");
  assert(html.includes('id="customer-plans"')&&
   html.includes('id="customer-credit-statement"')&&
-  js.includes("Nenhuma assinatura ativa")&&
+  js.includes("Nenhum plano liberado ainda")&&
   js.includes("proxiti_customer_plan_state")&&
   js.includes("proxiti_customer_activate_essencial")&&
-  js.includes("Ativar Essencial sem cobrança"),
-  "Portal precisa de planos, saldo, extrato e ativação sem cobrança");
+  !js.includes("Ativar Essencial sem cobrança"),
+  "Portal precisa de planos, saldo, extrato e solicitação sem ativação automática");
  for(const obj of ["customer_subscriptions","proxiti_customer_plan_state",
   "proxiti_customer_activate_essencial","proxiti_customer_pause_essencial",
   "proxiti_customer_cancel_essencial","proxiti_customer_consume_credit",
@@ -782,10 +779,10 @@ assert(html.includes('id="customer-credit-balance"')&&
 console.log("PASS: layout vivo Minha PROXITI — mesa calma, créditos e planos.");
 
 assert(html.includes("Como ganha")&&html.includes("Como usa")&&
- html.includes("Quando expira")&&html.includes("Nenhuma assinatura ativa")&&js.includes("Sua assinatura atual · sem cobrança")&&js.includes("Ainda não está ativo")&&!js.includes("cancelamento já registrado")&&
+ html.includes("Quando expira")&&html.includes("Nenhuma assinatura ativa")&&js.includes("Conteúdo liberado")&&js.includes("Ele ainda não está ativo")&&!js.includes("cancelamento já registrado")&&
  html.includes("customer-boot-loader")&&html.includes("Carregando sua conta")&&
  html.includes("de 5 no máximo")&&html.includes("customer-credit-expiry-note")&&
- js.includes("Sua assinatura atual, sem cobrança por enquanto")&&
+ js.includes("Solicitado · aguardando confirmação")&&
  js.includes("COMECE SEM PAGAR")&&!js.includes("QUALIFICAÇÃO GRATUITA")&&
  portalCss.includes("white-space:nowrap")&&
  html.includes("o que precisa da sua atenção")&&
@@ -807,11 +804,11 @@ assert(js.includes('join(" · ")')&&js.includes("Ciclo até"),"ciclo junto ao sa
 assert(portalCss.includes(".sidebar-name strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis"),"nome lateral sem quebra");
 assert(!html.includes("Respostas ficam aqui; acompanhe o andamento por aqui"),"próximo passo curto");
 console.log("PASS: defeitos ao vivo pós-PR #134 corrigidos.");
-assert(html.includes("data-proxiti-css")&&html.includes("setTimeout(ready,1500)")&&html.includes("start()"),"CSS injetado sem bloquear loader/app");
+assert(html.includes("dataset.proxitiCss")&&html.includes("setTimeout(ready,1500)")&&html.includes("start()"),"CSS injetado sem bloquear loader/app");
 assert(js.includes("const hasEssencial=subActive||subPaused")&&js.includes("const showExpiry=hasEssencial&&safeBalance>0")&&html.includes("Créditos só existem com o Essencial liberado."),"sem plano: 0 créditos, sem expiração/aviso");
 assert(html.includes('aria-controls="customer-tools"')&&js.includes('showView("home",false)')&&js.includes("customer-tools-title"),"Ferramentas rola e foca seção real");
 
-assert(html.includes("scrollRestoration")&&js.includes("document.readyState")&&js.includes("is-highlighted")&&portalCss.includes(".customer-tools-card{display:block!important}")&&portalCss.includes(".customer-plan-price span{white-space:nowrap}"),"lote rolagem/loader/ferramentas/preço");
+assert(html.includes("scrollRestoration")&&js.includes("__proxitiHideBootLoader")&&js.includes("is-highlighted")&&portalCss.includes(".customer-tools-card{display:block!important}")&&portalCss.includes(".customer-plan-price span{white-space:nowrap}"),"lote rolagem/loader/ferramentas/preço");
 
 assert(portalCss.includes("Entrada mobile: login primeiro")&&portalCss.includes(".auth-panel{order:1!important")&&portalCss.includes("min-height:52px!important"),"entrada mobile login primeiro campos visíveis");
 
@@ -819,31 +816,31 @@ assert(portalCss.includes("Entrada sem grade/textura invasiva")&&portalCss.inclu
 
 assert((js.match(/https:\/\/proxiti\.com\.br\/minha-proxiti\//g)||[]).length>=3&&!js.includes("location.origin+\"/minha-proxiti/\""),"redirect Auth Minha PROXITI");
 
-assert(js.includes('button("Pausar"')&&js.includes('data-plan-action')||js.includes('dataset.planAction="pausar-essencial"')&&js.includes('button("Cancelar"')&&
- !js.includes('sub?.status==="ativa"&&!sub.cancel_at_period_end')&&
+assert(js.includes('button("Pausar"')&&js.includes('dataset.planAction="pausar-essencial"')&&
+ js.includes('button("Cancelar sem fidelidade"')&&js.includes('dataset.planAction="cancelar-essencial"')&&
  js.includes('proxiti_customer_pause_essencial')&&
- js.includes('proxiti_customer_cancel_essencial'),
- "Essencial ativo expõe Pausar e Cancelar mesmo com cancelamento agendado");
-assert(js.includes('requestOriginView="home"')&&js.includes('showView("home")')&&
+ js.includes('proxiti_customer_deactivate_essencial'),
+ "Essencial ativo expõe Pausar e Cancelar sem fidelidade");
+assert(js.includes('requestOriginView==="home"')&&js.includes('showView("home")')&&
  js.includes('el("customer-plans")?.scrollIntoView'),
  "Cancelar solicitação de plano volta para Minha página/planos");
-assert(html.includes('data-proxiti-css')&&html.includes('proxiti-css-ready')&&
+assert(html.includes('dataset.proxitiCss')&&html.includes('proxiti-css-ready')&&
  !js.includes('boot.hidden=false')&&js.includes('customer-boot-loader")?.remove()'),
  "loader nunca é reexibido nem depende de CSS para sair");
 
-assert(js.includes('dataset.planAction="pausar-essencial"')&&js.includes('dataset.planAction="cancelar-essencial"')&&js.includes('subActive')&&js.includes('cancelAtPeriodEnd'),"Pausar/Cancelar robustos no estado ativo");
+assert(js.includes('dataset.planAction="pausar-essencial"')&&js.includes('dataset.planAction="cancelar-essencial"')&&js.includes('legacyActive')&&js.includes('grant?.status==="ativa"'),"Pausar/Cancelar robustos no estado ativo");
 assert(!js.includes('700-performance.now()')&&!html.includes('},7000)'),"sem espera longa do loader");
-assert(js.includes("Etapa de pagamento")&&js.includes("Receber instruções e enviar comprovante no WhatsApp")&&js.includes("wa.me/554188235598"),"solicitado mostra etapa de pagamento com WhatsApp");
+assert(js.includes("Etapa de pagamento")&&js.includes("Receber instruções e enviar comprovante no WhatsApp")&&js.includes("proxitiWhatsappLink"),"solicitado mostra etapa de pagamento com WhatsApp");
 assert(js.includes("89900")&&js.includes("149900")&&js.includes("Escolha a faixa da Organização"),"Organização exige faixa escolhida");
 assert(js.includes("proxiti_customer_request_plan_amount")&&js.includes("data-plan-payment")||js.includes("dataset.planPayment"),"faixa persistida e etapa ao recarregar");
-assert(html.includes("v=20261226-24"),"cache-busting lote UX");
+assert(html.includes("v=20261226-25"),"cache-busting lote UX");
 
 assert(js.includes("SEU PRÓXIMO PASSO, EM ORDEM")&&js.includes("Pagamento pendente — ")&&js.includes("planGrantSummary"),"próximo passo único numerado reconhece pagamentos pendentes");
 assert(js.includes('summary.active.map(x=>x.name).join(", ")+" liberado"'),"selo reconhece plano liberado sem dizer nenhum ativo");
-assert(js.includes("Envie o material pedido pela PROXITI")&&js.includes('grant?.status==="ativa"?activeNext:source.next_step'),"guia liberado não manda solicitar de novo");
+assert(js.includes("Envie o material pedido pela PROXITI")&&js.includes('grant?.status==="ativa"?activeNext:grant?.status==="solicitada"?requestedNext:source.next_step'),"guia liberado não manda solicitar de novo");
 
 assert(js.includes('"1 pagamento pendente"')&&js.includes('" pagamentos pendentes"')&&!js.includes("pagamento(s) pendente(s)"),"plural pagamentos pendentes");
-assert(js.includes("activeHow")&&js.includes('grant?.status==="ativa"?activeHow:source.how_to_use')&&js.includes("Acompanhe aqui o guia"),"guia liberado Como usar sem redação pré-liberação");
+assert(js.includes("activeHow")&&js.includes('grant?.status==="ativa"?activeHow:grant?.status==="solicitada"?requestedHow:source.how_to_use')&&js.includes("Acompanhe aqui o guia"),"guia liberado Como usar sem redação pré-liberação");
 
 assert(js.includes("Seu Diagnóstico liberado")&&js.includes("Aguardando material")&&js.includes("Em análise")&&js.includes("Relatório pronto")&&js.includes("2 dias úteis")&&js.includes("abatidos da Organização")&&js.includes("Não libera organização feita"),"área liberada Diagnóstico completa");
 
@@ -907,3 +904,28 @@ assert(portalCss.includes("calc(100% - 42px)")&&portalCss.includes("padding:6px 
 assert(html.includes("(41) 8823-5598")&&html.includes("wa.me/554188235598"),
  "telefone correto inalterado no acabamento");
 console.log("PASS: acabamento Minha PROXITI 2026-12-26.22.");
+
+/* Camadas pós-reteste 2026-12-26.25 */
+assert(portalCss.includes("Camadas pós-reteste")&&
+ portalCss.includes(".customer-header{\n position:sticky!important;top:0!important;z-index:90!important")&&
+ portalCss.includes("top:calc(var(--customer-header-height) + 8px)!important;z-index:40!important")&&
+ portalCss.includes(".app-toolbar{position:relative;z-index:10}"),
+ "cabeçalho acima do menu, menu abaixo do cabeçalho, sem botão fantasma sob Tema");
+assert(portalCss.includes(".sidebar-support{\n  grid-column:1!important;grid-row:1!important")&&
+ portalCss.includes(".customer-sidebar-account{\n  grid-column:1!important;grid-row:2!important")&&
+ portalCss.includes(".sidebar-logout{\n  grid-column:1!important;grid-row:3!important"),
+ "Abrir chamado, conta e Sair em linhas próprias, sem sobreposição");
+assert(portalCss.includes('html[data-theme="dark"] body.px-app #customer-app .customer-plan-card.is-current .customer-plan-badge.is-static')&&
+ portalCss.includes("background:#fffaf0!important;border:1px dotted #0f3d42!important;color:#0f3d42!important"),
+ "selo Conteúdo liberado legível no fundo escuro");
+assert(portalCss.includes(".customer-diagnostico-steps li{")&&
+ portalCss.includes("border-radius:0!important;background:transparent!important")&&
+ portalCss.includes("pointer-events:none!important;transform:none!important"),
+ "Aguardando material como etapa de leitura, sem cara de botão");
+assert(portalCss.includes("--customer-scroll-offset:158px")&&
+ portalCss.includes("scroll-margin-top:var(--customer-scroll-offset)!important")&&
+ portalCss.includes("html{scroll-padding-top:var(--customer-scroll-offset,96px)}"),
+ "título de seção não fica sob cabeçalho/menu fixos");
+assert(html.includes("20261226-25")&&html.includes("(41) 8823-5598")&&html.includes("wa.me/554188235598")&&!html.includes("99771"),
+ "cache novo e telefone correto inalterado");
+console.log("PASS: camadas Minha PROXITI 2026-12-26.25.");
