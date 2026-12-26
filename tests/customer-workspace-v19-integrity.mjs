@@ -836,7 +836,7 @@ assert(!js.includes('700-performance.now()')&&!html.includes('},7000)'),"sem esp
 assert(js.includes("Etapa de pagamento")&&js.includes("Receber instruções e enviar comprovante no WhatsApp")&&js.includes("wa.me/554188235598"),"solicitado mostra etapa de pagamento com WhatsApp");
 assert(js.includes("89900")&&js.includes("149900")&&js.includes("Escolha a faixa da Organização"),"Organização exige faixa escolhida");
 assert(js.includes("proxiti_customer_request_plan_amount")&&js.includes("data-plan-payment")||js.includes("dataset.planPayment"),"faixa persistida e etapa ao recarregar");
-assert(html.includes("v=20261226-23"),"cache-busting lote UX");
+assert(html.includes("v=20261226-24"),"cache-busting lote UX");
 
 assert(js.includes("SEU PRÓXIMO PASSO, EM ORDEM")&&js.includes("Pagamento pendente — ")&&js.includes("planGrantSummary"),"próximo passo único numerado reconhece pagamentos pendentes");
 assert(js.includes('summary.active.map(x=>x.name).join(", ")+" liberado"'),"selo reconhece plano liberado sem dizer nenhum ativo");
@@ -877,3 +877,33 @@ const navJs=read("assets/js/minha-proxiti-navigation.js");
 assert(navJs.includes('label.textContent=open?"Fechar":"Menu"'),"Menu vira Fechar ao abrir");
 assert(html.includes("(41) 8823-5598")&&!html.includes("99771"),"telefone público inalterado");
 console.log("PASS: lote UX Minha PROXITI 2026-12-26.21.");
+
+/* Acabamento pós-reteste 2026-12-26.22 */
+assert(portalCss.includes("Acabamento pós-reteste")&&
+ portalCss.includes(".customer-header-actions{")&&
+ portalCss.includes("flex-wrap:nowrap!important")&&
+ portalCss.includes("gap:12px!important")&&
+ portalCss.includes("max-height:42px!important"),
+ "cabeçalho sem botão fantasma e Voltar/Tema sem colar");
+assert(js.includes("Além disso, nenhum outro aviso agora")&&
+ js.includes("Você tem \"+pendingText")&&
+ !js.includes('host.append(make("p","Nada precisa da sua atenção agora.","customer-empty"));return;'),
+ "Avisos não contradizem pagamentos/material pendentes");
+assert(html.includes("Os planos estão em ordem de preço: Diagnóstico, Essencial e depois Organização"),
+ "ordem Essencial antes da Organização explicada por preço");
+assert(js.includes("customer-next-step-line")&&portalCss.includes(".customer-next-step-line{display:block"),
+ "próximo passo um item por linha");
+assert(portalCss.includes("#customer-refresh{")&&portalCss.includes("height:40px!important")&&
+ portalCss.includes("#customer-new-ticket{flex:1 1 auto!important"),
+ "Atualizar compacto sem virar bloco gigante");
+assert(portalCss.includes(".sidebar-logout{")&&portalCss.includes("grid-column:1/-1!important")&&
+ portalCss.includes("overflow:visible!important"),
+ "Sair inteiro, afastado e sem borda cortada");
+assert(portalCss.includes("border:1px dotted")&&portalCss.includes("border-radius:6px!important")&&
+ portalCss.includes("pointer-events:none!important"),
+ "selos planos sem cara de botão");
+assert(portalCss.includes("calc(100% - 42px)")&&portalCss.includes("padding:6px 34px 6px 6px!important"),
+ "fade dos chips de filtro reforçado");
+assert(html.includes("(41) 8823-5598")&&html.includes("wa.me/554188235598"),
+ "telefone correto inalterado no acabamento");
+console.log("PASS: acabamento Minha PROXITI 2026-12-26.22.");
