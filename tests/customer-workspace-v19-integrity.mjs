@@ -362,8 +362,8 @@ assert(js.includes("Solicitar diagnóstico")&&js.includes("Solicitar organizaç�
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-26.9"')&&
- html.includes('minha-proxiti-auth-entry.css?v=20261226-9')&&
+assert(html.includes('data-release="2026-12-26.10"')&&
+ html.includes('minha-proxiti-auth-entry.css?v=20261226-10')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Seus atendimentos")&&html.includes("Sua conta")&&
  html.includes('data-password-toggle="customer-login-password"')&&
@@ -799,6 +799,7 @@ assert(!html.includes("Sua mesa,")&&!js.includes("A PROXITI É A DONA DO PRÓXIM
 
 assert(portalCss.includes("Lateral do print")&&portalCss.includes(".sidebar-name>span{display:none}"),"lateral legível sem e-mail truncado");
 
+assert(html.includes("__proxitiBootPaintedAt")&&html.includes('data-painted')&&js.includes("900-(performance.now()-painted)"),"loader mínimo contado da pintura");
 assert(html.indexOf("customer-boot-loader")>0&&html.indexOf("#customer-boot-loader{")<html.indexOf("fonts.googleapis")&&html.includes('rel="preload" as="style"'),"loader crítico antes de fontes/CSS bloqueantes");
 assert(portalCss.includes('html[data-theme="dark"] body.px-app #customer-app .customer-sidebar-bottom .sidebar-support')&&portalCss.includes("#fffaf0!important")&&!portalCss.includes('.sidebar-support{color:#29241f')&&!portalCss.includes('#customer-next-action{color:#29241f'),"contraste escuro Abrir chamado/Cadastrar equipamento");
 assert(operacaoJs.includes("R$ 899 até 5 pessoas · R$ 1.499 até 12"),"preço organização com critério");

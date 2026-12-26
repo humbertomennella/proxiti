@@ -524,12 +524,12 @@ function clearSessionRestoring(){
  const boot=el("customer-boot-loader");
  if(boot){boot.hidden=false;boot.removeAttribute("hidden");}
  const finish=()=>{
-  if(bootLoaderDone)return;bootLoaderDone=true;
+  if(bootLoaderDone)return;bootLoaderDone=true;window.__proxitiBootDone=true;
   document.documentElement.classList.remove("customer-session-restoring");
   const restoring=el("customer-session-restoring");if(restoring)restoring.hidden=true;
   if(boot)boot.hidden=true;
  };
- const paintThenFinish=()=>{const wait=Math.max(0,700-performance.now());setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(finish)),wait)};
+ const paintThenFinish=()=>{const painted=window.__proxitiBootPaintedAt;const wait=typeof painted==="number"?Math.max(0,900-(performance.now()-painted)):350;setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(finish)),Math.min(wait,1600))};
  if(window.__proxitiCssReady)paintThenFinish();
  else{
   addEventListener("proxiti-css-ready",paintThenFinish,{once:true});
@@ -769,7 +769,7 @@ function renderPlans(){
   if(plan.id==="essencial"){
    cardEl.append(make("p",op.subscriptionLabel(sub)+
     (sub?.current_period_end?" · ciclo até "+fmtDay(sub.current_period_end):"")+
-    (subActive?(cancelAtPeriodEnd?" · sem cobrança por enquanto; cancelamento já registrado para o ciclo seguinte, e você pode pausar":" · sem cobrança por enquanto; você pode pausar ou cancelar"):
+    (subActive?(cancelAtPeriodEnd?" · sem cobrança por enquanto; cancelamento já registrado para o ciclo seguinte. Você pode pausar até lá; os créditos valem até o fim do ciclo":" · sem cobrança por enquanto; você pode pausar ou cancelar"):
      subPaused?" · pausado, sem cobrança; retome quando quiser":
      " · ativar não cobra nada agora"),"customer-plan-status"));
    const actions=make("div",undefined,"record-actions");
