@@ -10,7 +10,7 @@ const allHtml = [...publicPages, ...appPages, "cartao/index.html", "simulador/in
 
 for (const page of [...publicPages, ...appPages]) {
   const html = read(page);
-  assert(html.includes(page==="minha-proxiti/index.html"?"/assets/css/proxiti-2026.css?v=20261226-2":page==="index.html"?"/assets/css/proxiti-2026.css?v=20261226-2":"/assets/css/proxiti-2026.css?v=20261225-9"), page + " sem camada 2026");
+  assert(html.includes(page==="minha-proxiti/index.html"?"/assets/css/proxiti-2026.css?v=20261226-3":page==="index.html"?"/assets/css/proxiti-2026.css?v=20261226-3":"/assets/css/proxiti-2026.css?v=20261225-9"), page + " sem camada 2026");
   assert(html.includes("family=Fraunces") && html.includes("IBM+Plex+Mono"), page + " sem tipografia nova");
   assert(html.includes("/assets/icons/favicon.svg"), page + " sem logo oficial");
   assert(!html.includes("futuro.js") && !html.includes("efeitos-ia") && !html.includes("agente-demo"), page + " ainda carrega demo/efeitos antigos");

@@ -104,8 +104,8 @@ assert(!html.includes('<p class="auth-foot">Precisa de suporte agora?')&&
  html.includes('id="customer-footer-chat"')&&
  html.includes('id="customer-support-popover"')&&
  html.includes('data-src="/atendimento/?chat=1&amp;embed=1"')&&
- html.includes('minha-proxiti-chat.js?v=20261226-2')&&
- html.includes('minha-proxiti-chat.css?v=20261226-2')&&
+ html.includes('minha-proxiti-chat.js?v=20261226-3')&&
+ html.includes('minha-proxiti-chat.css?v=20261226-3')&&
  html.includes('class="customer-chat-actions" role="group"')&&
  (html.match(/class="customer-chat-control"/g)||[]).length===2&&
  html.includes('id="customer-chat-overlay"')&&
@@ -165,9 +165,9 @@ assert(chat.includes('id="close-ticket"')&&
  composerCss.includes('border:2px solid #8aa5d1!important')&&
  composerCss.includes('opacity:1!important'),
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
-assert(html.includes('minha-proxiti-dashboard.css?v=20261226-2')&&
- html.includes('minha-proxiti-navigation.js?v=20261226-2')&&
- html.includes('minha-proxiti.js?v=20261226-2')&&
+assert(html.includes('minha-proxiti-dashboard.css?v=20261226-3')&&
+ html.includes('minha-proxiti-navigation.js?v=20261226-3')&&
+ html.includes('minha-proxiti.js?v=20261226-3')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -255,10 +255,10 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
  js.includes('ticketFilter==="waiting"')&&
  js.includes("ticketFilter=\"open\""),
  "Novo chamado global, filtros de atendimentos, métricas clicáveis e equipamento no chamado precisam existir sem novo RPC");
-assert(html.includes('minha-proxiti-v5.css?v=20261226-2')&&
- html.includes('minha-proxiti-theme.js?v=20261226-2')&&
+assert(html.includes('minha-proxiti-v5.css?v=20261226-3')&&
+ html.includes('minha-proxiti-theme.js?v=20261226-3')&&
  html.includes('family=Fraunces')&&
- html.includes('/assets/css/proxiti-2026.css?v=20261226-2')&&
+ html.includes('/assets/css/proxiti-2026.css?v=20261226-3')&&
  !html.includes('conforto.css'),
  "O portal precisa carregar a identidade Continuidade 2026 por último, sem a camada antiga de conforto");
 const illustration=read("assets/illustrations/customer-portal-access.svg");
@@ -379,7 +379,7 @@ console.log("PASS: etapa 5 — entrar sem senha, sem criar conta e sem vazar exi
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
 assert(html.includes('data-release="2026-12-25.14"')&&
- html.includes('minha-proxiti-auth-entry.css?v=20261226-2')&&
+ html.includes('minha-proxiti-auth-entry.css?v=20261226-3')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Seus atendimentos")&&html.includes("Sua conta")&&
  html.includes('data-password-toggle="customer-login-password"')&&
@@ -530,7 +530,7 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    altura do painel e o conteúdo inteiro fica visível. */
 {
  const conforto=read("assets/css/proxiti-2026.css");
- assert(html.includes("/assets/css/proxiti-2026.css?v=20261226-2"),
+ assert(html.includes("/assets/css/proxiti-2026.css?v=20261226-3"),
   "Portal precisa carregar a camada Continuidade 2026");
  for(const required of [
    "#customer-auth .auth-panel{",
@@ -640,7 +640,8 @@ console.log("PASS: item 7 etapa 2 — textos enxutos, dono identificado, previs�
 /* Portal interno Minha PROXITI 2026-12-25: mesa integrada, pendência
    primeiro, camada escopada e contratos funcionais preservados. */
 const portalCss=read("assets/css/minha-proxiti-portal-interno.css");
-assert(html.includes('minha-proxiti-portal-interno.css?v=20261226-2')&&
+assert(html.includes('id="auth-mobile-containment"')&&html.includes('width:calc(100vw - 20px)')&&!html.includes('rel="preload" as="style" href="/assets/css/')&&portalCss.includes("Entrada mobile contida 2026-12-26.3")&&portalCss.includes("grid-template-columns:minmax(0,1fr) minmax(0,1fr)"),"Entrada mobile precisa ficar contida 360–430px, CSS em ordem e sem vazamento à direita");
+assert(html.includes('minha-proxiti-portal-interno.css?v=20261226-3')&&
  html.indexOf('minha-proxiti-auth-entry.css')<html.indexOf('minha-proxiti-portal-interno.css')&&
  html.includes('Olá, <span id="customer-home-first-name">')&&
  html.includes('class="customer-hero-art customer-home-mesa"')&&
@@ -690,7 +691,7 @@ const operacaoJs=read("assets/js/minha-proxiti-operacao.js"),
  migracao=read("supabase/lote_operacional_v20.sql");
 assert(html.includes('id="customer-notifications"')&&
  html.includes('id="customer-credits"')&&
- html.includes('minha-proxiti-operacao.js?v=20261226-2')&&
+ html.includes('minha-proxiti-operacao.js?v=20261226-3')&&
  js.includes("renderOperation()")&&js.includes("acceptanceRecord")&&
  js.includes("deletionConfirmed"),
  "Lote operacional precisa de avisos, créditos, aceite e confirmação forte");
