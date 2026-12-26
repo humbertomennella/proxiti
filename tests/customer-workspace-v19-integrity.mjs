@@ -275,7 +275,7 @@ assert(home.includes('/assets/icons/favicon.svg')&&html.includes('/assets/icons/
  "O site, a Minha PROXITI e o atendimento devem compartilhar o logotipo oficial");
 assert(theme.includes("proxiti-theme-v5")&&
  html.includes('localStorage.getItem("proxiti-theme-v5")')&&
- html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.10">')&&
+ html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.11">')&&
  !html.includes('localStorage.getItem("proxiti-theme-v3")')&&
  redesign.includes('html[data-theme="dark"]'),
  "O tema claro precisa ser o padrão novo e acompanhar a preferência do site na mesma chave");
@@ -378,7 +378,7 @@ console.log("PASS: etapa 5 — entrar sem senha, sem criar conta e sem vazar exi
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-25.10"')&&
+assert(html.includes('data-release="2026-12-25.11"')&&
  html.includes('minha-proxiti-auth-entry.css?v=20261225-2')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Cada coisa tem dono")&&html.includes("A mesa da sua conta")&&
@@ -640,7 +640,7 @@ console.log("PASS: item 7 etapa 2 — textos enxutos, dono identificado, previs�
 /* Portal interno Minha PROXITI 2026-12-25: mesa integrada, pendência
    primeiro, camada escopada e contratos funcionais preservados. */
 const portalCss=read("assets/css/minha-proxiti-portal-interno.css");
-assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-10')&&
+assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-11')&&
  html.indexOf('minha-proxiti-auth-entry.css')<html.indexOf('minha-proxiti-portal-interno.css')&&
  html.includes('Sua mesa, <span id="customer-home-first-name">')&&
  html.includes('class="customer-hero-art customer-home-mesa"')&&
@@ -690,7 +690,7 @@ const operacaoJs=read("assets/js/minha-proxiti-operacao.js"),
  migracao=read("supabase/lote_operacional_v20.sql");
 assert(html.includes('id="customer-notifications"')&&
  html.includes('id="customer-credits"')&&
- html.includes('minha-proxiti-operacao.js?v=20261225-2')&&
+ html.includes('minha-proxiti-operacao.js?v=20261225-3')&&
  js.includes("renderOperation()")&&js.includes("acceptanceRecord")&&
  js.includes("deletionConfirmed"),
  "Lote operacional precisa de avisos, créditos, aceite e confirmação forte");
@@ -781,3 +781,25 @@ console.log("PASS: lote operacional Minha PROXITI (avisos, créditos, aceite, ex
   "V21 é aditiva: sem drop table/truncate/delete");
  console.log("PASS: planos e créditos V21 sem cobrança, idempotente, schema real.");
 }
+
+// Layout vivo Minha PROXITI 2026-12-25: hierarquia, número vivo e escolha clara.
+assert(html.includes('id="customer-credit-balance"')&&
+ html.includes('id="customer-credit-dots"')&&
+ html.includes('Créditos e planos')&&
+ portalCss.includes('[data-customer-panel="home"] .customer-operation-card{order:5}')&&
+ portalCss.includes('[data-customer-panel="home"] .customer-home-bottom{order:6}')&&
+ portalCss.includes('.customer-plan-card.is-featured')&&
+ portalCss.includes('.customer-credit-number strong')&&
+ js.includes('customer-credit-balance')&&
+ js.includes('is-filled')&&
+ !portalCss.includes('.customer-operation-card{margin:1rem 0}'),
+ "Home precisa de hierarquia calma, saldo vivo e planos sem cara crua");
+console.log("PASS: layout vivo Minha PROXITI — mesa calma, créditos e planos.");
+
+assert(html.includes("Como ganha")&&html.includes("Como usa")&&
+ html.includes("Quando expira")&&html.includes("Ativar não cobra nada agora")&&
+ html.includes("o que precisa da sua atenção")&&
+ operacaoJs.includes("Primeiro passo para saber o que está bagunçado")&&
+ operacaoJs.includes("A PROXITI arruma contas")&&
+ operacaoJs.includes("Para manter tudo em ordem depois"),
+ "Cada bloco precisa explicar em linguagem leiga o que é e o próximo passo");
