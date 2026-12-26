@@ -956,6 +956,68 @@ function essencialLiberado(grant,paused=false){
  return section;
 }
 
+const ORGANIZACAO_ITEMS=[
+ ["contas","Contas","lista as contas e sistemas da empresa e quem é dono de cada um","confirma quais contas são da empresa"],
+ ["acessos","Acessos","revisa quem entra em cada conta e ajusta o que for aprovado","aprova cada remoção ou mudança de acesso"],
+ ["arquivos","Arquivos","organiza onde cada arquivo importante mora","confirma o lugar certo de cada arquivo"],
+ ["backup","Backup","configura ou confere o backup e faz o teste de recuperação","aprova a janela do teste de backup"],
+ ["responsaveis","Responsáveis","registra um responsável por conta, arquivo e vencimento","indica quem responde por cada item"],
+ ["vencimentos","Vencimentos","lista renovações, datas e responsáveis","confirma datas e valores conhecidos"]];
+function organizacaoLiberada(grant,paused=false){
+ const section=make("section",undefined,"customer-organizacao-liberada customer-diagnostico-liberado");
+ section.dataset.organizacaoLiberada="true";
+ section.setAttribute("aria-label","Área liberada da Organização");
+ const labels={pendente:"Pendente",em_andamento:"Em andamento",conferido:"Conferido"};
+ const saved={};
+ for(const item of (Array.isArray(planState?.organizacao_items)?planState.organizacao_items:[]))
+  if(!grant?.id||item.grant_id===grant.id)saved[item.item_key]=item.status;
+ const done=ORGANIZACAO_ITEMS.filter(([key])=>saved[key]==="conferido").length;
+ section.append(make("strong",paused?"Sua Organização pausada":"Sua Organização liberada"),
+  make("p","Plano de execução em 14 dias corridos: a PROXITI organiza contas, acessos, arquivos, backup, responsáveis e vencimentos. Você aprova e confere em cerca de 1–2 horas distribuídas nos 14 dias."));
+ const statusBox=make("div",undefined,"customer-diagnostico-status");
+ statusBox.append(make("span","Andamento"),make("strong",done+" de "+ORGANIZACAO_ITEMS.length+" itens conferidos"));
+ const steps=make("ol",undefined,"customer-diagnostico-steps");
+ for(const label of ["Pré-requisitos prontos","Organização em andamento","Conferência final"]){
+  const item=make("li",label);
+  if((done===0&&label==="Pré-requisitos prontos")||(done>0&&done<ORGANIZACAO_ITEMS.length&&label==="Organização em andamento")||(done===ORGANIZACAO_ITEMS.length&&label==="Conferência final"))item.className="is-current";
+  steps.append(item);
+ }
+ statusBox.append(steps);section.append(statusBox);
+ section.append(make("p","O prazo de 14 dias só começa quando os pré-requisitos estiverem prontos: contrato assinado, responsável indicado, agenda combinada, lista inicial aprovada, acessos mínimos sem senha e janela de teste de backup combinada."));
+ section.append(make("strong","Checklist da organização"));
+ const list=make("ul",undefined,"customer-organizacao-checklist");
+ for(const [key,name,proxiti,cliente] of ORGANIZACAO_ITEMS){
+  const status=labels[saved[key]]?saved[key]:"pendente";
+  const row=make("li",undefined,"customer-organizacao-item is-"+status);
+  const head=make("div",undefined,"customer-organizacao-item-head");
+  head.append(make("strong",name),make("span",labels[status],"customer-organizacao-pill"));
+  row.append(head,make("p","A PROXITI faz: "+proxiti+". Você aprova: "+cliente+"."));
+  list.append(row);
+ }
+ section.append(list);
+ const finalCheck=String(grant?.organizacao_final_check||"").trim();
+ section.append(make("strong","Conferência final"));
+ if(finalCheck){
+  const box=make("div",undefined,"customer-diagnostico-report");
+  for(const line of finalCheck.split(/\n+/).filter(Boolean))box.append(make("p",line));
+  section.append(box);
+ }else section.append(make("p","No fim dos 14 dias, conferimos item por item com você. O resultado da conferência final aparece aqui."));
+ const nextCare=String(grant?.organizacao_next_care||"").trim();
+ section.append(make("strong","Próximos cuidados"));
+ if(nextCare){
+  const box=make("div",undefined,"customer-diagnostico-report");
+  for(const line of nextCare.split(/\n+/).filter(Boolean))box.append(make("p",line));
+  section.append(box);
+ }else section.append(make("p","Depois da conferência, registramos aqui os próximos cuidados para a organização não se perder de novo."));
+ section.append(make("p","Não libera Essencial, créditos, visita ilimitada, peça, licença ou trabalho fora do escopo aprovado. Isso só entra com contratação separada e preço aprovado antes.","customer-plan-lock"));
+ const text="Olá, PROXITI. Minha Organização está liberada na Minha PROXITI e quero aprovar a lista inicial para começar os 14 dias.";
+ const whatsapp=make("a","Aprovar lista inicial pelo WhatsApp","primary customer-plan-whatsapp");
+ whatsapp.href=proxitiWhatsappLink(text);
+ whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";
+ section.append(whatsapp);
+ return section;
+}
+
 function planGuide(plan,grant){
  const guide=make("details",undefined,"customer-plan-guide");
  guide.open=grant?.status==="ativa";
@@ -1019,6 +1081,7 @@ function renderPlans(){
   if(requested)cardEl.append(planPaymentStep(plan,grant));
   if(active&&plan.id==="diagnostico")cardEl.append(diagnosticoLiberado(grant));
   if((active||paused)&&plan.id==="essencial")cardEl.append(essencialLiberado(grant,paused));
+  if((active||paused)&&plan.id==="organizacao")cardEl.append(organizacaoLiberada(grant,paused));
   cardEl.append(planGuide(plan,grant));
   const actions=make("div",undefined,"record-actions");
   if(active&&plan.id==="essencial"){
