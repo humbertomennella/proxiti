@@ -353,12 +353,17 @@ assert(!js.includes("signInWithOtp")&&!js.includes("customer-magic")&&
  js.includes("signInWithPassword"),
  "Magic link não pode voltar ao JS da entrada");
 console.log("PASS: login sem senha removido; senha, cadastro e recuperação mantidos.");
+assert(js.includes("Solicitar diagnóstico")&&js.includes("Solicitar organização")&&
+ js.includes("openPlanRequest")&&js.includes('value="diagnostico"')&&
+ js.includes('value="organizacao"')&&!js.includes("Não assina aqui")&&
+ js.includes("Ativar Essencial sem cobrança"),
+ "Planos oferecidos precisam ter ação real: diagnóstico, organização e Essencial");
 
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-26.6"')&&
- html.includes('minha-proxiti-auth-entry.css?v=20261226-6')&&
+assert(html.includes('data-release="2026-12-26.7"')&&
+ html.includes('minha-proxiti-auth-entry.css?v=20261226-7')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Seus atendimentos")&&html.includes("Sua conta")&&
  html.includes('data-password-toggle="customer-login-password"')&&
