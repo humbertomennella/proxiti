@@ -748,96 +748,122 @@ async function planAction(rpcName,okMessage){
  try{planState=await read(db.rpc(rpcName));renderOperation();notify(okMessage);}
  catch(e){notify(err(e));}
 }
+async function requestPlan(planId){
+ try{
+  planState=await read(db.rpc("proxiti_customer_request_plan",{p_plan:planId}));
+  renderOperation();
+  notify("Solicitação registrada. Nada foi ativado nem cobrado: a PROXITI confirma antes de liberar o plano.");
+ }catch(e){
+  /* Antes da V22 no banco, mantém solicitação por chamado sem ativar nada. */
+  openPlanRequest(planId);
+ }
+}
+function planGuide(plan,grant){
+ const guide=make("details",undefined,"customer-plan-guide");
+ guide.open=grant?.status==="ativa";
+ guide.append(make("summary",grant?.status==="ativa"?"Conteúdo liberado do seu pacote":"Ver o guia completo do pacote"));
+ const source=grant?.status==="ativa"&&grant.package_snapshot?.included?grant.package_snapshot:plan;
+ const addList=(title,items)=>{
+  if(!Array.isArray(items)||!items.length)return;
+  guide.append(make("strong",title));
+  const list=make("ul");
+  for(const item of items)list.append(make("li",String(item)));
+  guide.append(list);
+ };
+ addList("O que vem neste pacote",source.included);
+ addList("O que não vem",source.excluded);
+ for(const [title,value] of [["Próximo passo",source.next_step],["Prazo",source.deadline],["Como usar",source.how_to_use]]){
+  if(!value)continue;
+  const p=make("p");p.append(make("strong",title+": "),document.createTextNode(String(value)));guide.append(p);
+ }
+ if(grant?.status!=="ativa")
+  guide.append(make("p","O conteúdo só é liberado depois da aprovação da PROXITI ou do pagamento confirmado. Solicitar não ativa nem cobra.","customer-plan-lock"));
+ return guide;
+}
 function renderPlans(){
  const host=el("customer-plans");if(!host||!window.PROXITI_OPERACAO)return;
  const op=window.PROXITI_OPERACAO,sub=planState?.subscription||null;
+ const packages=(Array.isArray(planState?.packages)&&planState.packages.length?planState.packages:op.PLANS)
+  .slice().sort((a,b)=>(a.sort_order||100)-(b.sort_order||100)||(a.price_cents||0)-(b.price_cents||0));
+ const grants=Array.isArray(planState?.grants)?planState.grants:[];
+ const grantFor=id=>grants.find(g=>g.plan_id===id&&["solicitada","ativa","pausada"].includes(g.status));
  const subStatus=String(sub?.status||"").trim().toLocaleLowerCase("pt-BR");
- const subActive=["ativa","ativo","active"].includes(subStatus);
- const subPaused=["pausada","pausado","paused"].includes(subStatus);
- const subCancelled=["cancelada","cancelado","cancelled","canceled"].includes(subStatus);
- const cancelAtPeriodEnd=sub?.cancel_at_period_end===true||sub?.cancel_at_period_end==="true";
+ const legacyActive=["ativa","ativo","active"].includes(subStatus);
+ const legacyPaused=["pausada","pausado","paused"].includes(subStatus);
  host.replaceChildren();
  const grid=make("div",undefined,"customer-plan-grid");
- for(const plan of op.PLANS){
-  const cardEl=make("article",undefined,"customer-plan-card"+
-   (plan.id==="essencial"&&subActive?" is-featured is-current":""));
-  const planKicker={diagnostico:"PARA ENTENDER",organizacao:"PARA ORGANIZAR",
-   essencial:"PARA MANTER EM ORDEM"}[plan.id]||"PLANO";
-  const planBadge=plan.id!=="essencial"?"Não contratado":
-   subActive?"Sua assinatura atual · sem cobrança":
-   subPaused?"Assinatura pausada · sem cobrança":"Sem assinatura ativa";
-  cardEl.append(make("span",planKicker,"customer-plan-kicker"),
-   make("span",planBadge,"customer-plan-badge"),
-   make("strong",plan.label),(()=>{const price=make("span","","customer-plan-price");for(const part of plan.price.split(" · "))price.append(make("span",part));return price})(),
-   make("p",plan.detail));
-  if(plan.id==="essencial"){
-   cardEl.append(make("p",
-    subActive?(cancelAtPeriodEnd?
-     "Sua assinatura atual, sem cobrança, vale até "+fmtDay(sub.current_period_end)+". Depois ela termina sozinha.":
-     "Sua assinatura atual, sem cobrança por enquanto"+(sub?.current_period_end?". Ciclo até "+fmtDay(sub.current_period_end)+".":".")):
-    subPaused?"Assinatura pausada, sem cobrança. Retome quando quiser.":
-    "Ainda não está ativo. Ativar aqui não cobra nada agora.","customer-plan-status"));
-   const actions=make("div",undefined,"record-actions");
-   if(!sub||subCancelled)
-    actions.append(button("Ativar Essencial sem cobrança",()=>
-     void planAction("proxiti_customer_activate_essencial",
-      "Essencial ativado. Entraram 4 créditos. Nada foi cobrado.")));
-   if(subPaused){
-    actions.append(button("Retomar Essencial",()=>
-     void planAction("proxiti_customer_activate_essencial","Essencial retomado.")));
-    actions.append(button("Cancelar",()=>
-     void planAction("proxiti_customer_cancel_essencial","Essencial cancelado. Sem fidelidade.")));
+ for(const plan of packages){
+  const grant=grantFor(plan.id);
+  const active=grant?.status==="ativa"||(plan.id==="essencial"&&legacyActive&&!grant);
+  const paused=grant?.status==="pausada"||(plan.id==="essencial"&&legacyPaused&&!grant);
+  const requested=grant?.status==="solicitada";
+  const cardEl=make("article",undefined,"customer-plan-card"+(active?" is-featured is-current":""));
+  const badge=active?"Conteúdo liberado":paused?"Pausado":requested?"Solicitado · aguardando confirmação":"Não contratado";
+  cardEl.append(make("span",plan.kicker||"PLANO","customer-plan-kicker"),
+   make("span",badge,"customer-plan-badge"),make("strong",plan.name||plan.label),
+   (()=>{const price=make("span","","customer-plan-price");
+    for(const part of String(plan.price_label||plan.price||"").split(" · "))price.append(make("span",part));
+    return price})(),
+   make("p",plan.summary||plan.detail||""));
+  cardEl.append(make("p",active?
+   "Este plano foi liberado para você. Todo o conteúdo contratado está no guia abaixo.":
+   paused?"Este plano está pausado. Retome quando quiser; nada novo é cobrado sem confirmação.":
+   requested?"Você solicitou este plano. Ele ainda não está ativo: a PROXITI confirma escopo e pagamento antes de liberar.":
+   "Não contratado. Solicitar não ativa nem cobra nada.","customer-plan-status"));
+  cardEl.append(planGuide(plan,grant));
+  const actions=make("div",undefined,"record-actions");
+  if(active&&plan.id==="essencial"){
+   const pauseButton=button("Pausar",()=>void planAction("proxiti_customer_pause_essencial","Essencial pausado."));
+   pauseButton.dataset.planAction="pausar-essencial";actions.append(pauseButton);
+   const cancelButton=button("Desativar agora",()=>{
+    if(window.confirm("Desativar o Essencial agora? O conteúdo e os créditos deste plano serão encerrados."))
+     void planAction("proxiti_customer_deactivate_essencial","Essencial desativado agora. Nenhum plano fica ativo sem nova solicitação e confirmação.");
+   });cancelButton.dataset.planAction="cancelar-essencial";actions.append(cancelButton);
+  }else if(paused&&plan.id==="essencial"){
+   actions.append(button("Retomar Essencial",()=>void planAction("proxiti_customer_activate_essencial","Essencial retomado.")));
+   actions.append(button("Desativar agora",()=>void planAction("proxiti_customer_deactivate_essencial","Essencial desativado agora.")));
+  }else if(!active&&!requested){
+   const billing=planState?.billing||{};
+   if(billing.automatic_enabled&&billing.checkout_url){
+    const checkout=button("Assinar e pagar",()=>{
+     const url=new URL(billing.checkout_url);
+     url.searchParams.set("plan_id",plan.id);
+     if(user?.id)url.searchParams.set("user_id",user.id);
+     location.href=url.toString();
+    });actions.append(checkout);
    }
-   if(subActive){
-    const pauseButton=button("Pausar",()=>void planAction("proxiti_customer_pause_essencial","Essencial pausado."));
-    pauseButton.dataset.planAction="pausar-essencial";actions.append(pauseButton);
-    const cancelButton=button("Cancelar",()=>{
-     if(cancelAtPeriodEnd){
-      notify("Cancelamento já registrado. Vale a partir do ciclo seguinte.");return;
-     }
-     void planAction("proxiti_customer_cancel_essencial",
-      "Cancelamento registrado. Vale a partir do ciclo seguinte.");
-    });cancelButton.dataset.planAction="cancelar-essencial";actions.append(cancelButton);
-   }
-   cardEl.append(actions);
-  }else{
-   cardEl.append(make("p","Não contratado. Solicitar não cobra nada: a PROXITI confirma escopo e preço antes de começar.","customer-plan-status"));
-   const actions=make("div",undefined,"record-actions");
-   actions.append(button(plan.id==="diagnostico"?"Solicitar diagnóstico":"Solicitar organização",
-    event=>openPlanRequest(plan.id,event)));
-   cardEl.append(actions);
+   actions.append(button("Solicitar "+(plan.name||plan.label),()=>void requestPlan(plan.id)));
   }
+  if(actions.children.length)cardEl.append(actions);
   grid.append(cardEl);
  }
  host.append(grid,make("p",
   "Sem plano, você paga só o atendimento avulso, com preço aprovado antes: remoto desde R$ 129 e visita em Curitiba desde R$ 199.",
   "customer-help"));
+ const essencialGrant=grantFor("essencial");
+ const subActive=essencialGrant?.status==="ativa"||legacyActive;
+ const subPaused=essencialGrant?.status==="pausada"||legacyPaused;
  const balance=Number(planState?.credit_balance);
  const safeBalance=Number.isFinite(balance)?Math.max(0,Math.min(5,balance)):0;
  const balanceEl=el("customer-credit-balance");
  if(balanceEl)balanceEl.textContent=String(safeBalance);
  const dots=el("customer-credit-dots");
- if(dots)[...dots.children].forEach((dot,index)=>
-  dot.classList.toggle("is-filled",index<safeBalance));
+ if(dots)[...dots.children].forEach((dot,index)=>dot.classList.toggle("is-filled",index<safeBalance));
  const pill=el("customer-billing-pill");
- if(pill)pill.textContent=subActive?
-  "Sua assinatura atual · sem cobrança":
-  subPaused?"Assinatura pausada · sem cobrança":
-  "Nenhuma assinatura ativa";
+ if(pill)pill.textContent=subActive?"Essencial liberado":subPaused?"Essencial pausado":"Nenhum plano ativo";
  el("customer-credits").textContent=
-  (subActive?"Na sua assinatura atual, você tem ":"Você ainda não tem assinatura ativa. Créditos atuais: ")+safeBalance+(safeBalance===1?" crédito":" créditos")+
-  ". Entram 4 por mês no Essencial; 1 pode acumular, por isso o máximo é 5. "+
+  (subActive?"No seu Essencial liberado, você tem ":"Você ainda não tem Essencial ativo. Créditos atuais: ")+safeBalance+
+  (safeBalance===1?" crédito":" créditos")+". Entram 4 por mês no Essencial; 1 pode acumular, por isso o máximo é 5. "+
   "Cada crédito paga 1 atendimento remoto simples de até 30 min."+
   (planState?.next_expiry?" Próximo crédito expira em "+fmtDay(planState.next_expiry)+".":
-   sub?.current_period_end?" Ciclo atual até "+fmtDay(sub.current_period_end)+".":"")+
-  (subActive?"":" Ativar o Essencial não cobra nada agora.");
+   sub?.current_period_end?" Ciclo atual até "+fmtDay(sub.current_period_end)+".":"");
  const cycle=el("customer-credit-cycle");
- if(cycle)cycle.textContent=[sub?.current_period_end?"Ciclo até "+fmtDay(sub.current_period_end):"",planState?.next_expiry?"expira em "+fmtDay(planState.next_expiry):""].filter(Boolean).join(" · ");
+ if(cycle)cycle.textContent=[sub?.current_period_end?"Ciclo até "+fmtDay(sub.current_period_end):"",
+  planState?.next_expiry?"expira em "+fmtDay(planState.next_expiry):""].filter(Boolean).join(" · ");
  const expiryNote=el("customer-credit-expiry-note");
  if(expiryNote)expiryNote.textContent=planState?.next_expiry?
   "Próximo crédito expira em "+fmtDay(planState.next_expiry)+". Avisamos 7 dias antes.":
-  sub?.current_period_end?
-  "Ciclo atual até "+fmtDay(sub.current_period_end)+". 1 crédito acumula para o mês seguinte.":
+  sub?.current_period_end?"Ciclo atual até "+fmtDay(sub.current_period_end)+". 1 crédito acumula para o mês seguinte.":
   "1 crédito acumula para o mês seguinte, até 5 no total. Avisamos 7 dias antes de expirar.";
  const statement=el("customer-credit-statement");statement.replaceChildren();
  const entries=Array.isArray(planState?.statement)?planState.statement:[];
@@ -845,8 +871,7 @@ function renderPlans(){
   statement.append(make("strong","Extrato de créditos"));
   for(const entry of entries.slice(0,10)){
    const line=op.statementLine(entry),row=make("div",undefined,"customer-statement-row");
-   row.append(make("span",line.label),make("span",fmtDay(line.createdAt)),
-    make("strong",line.sign));
+   row.append(make("span",line.label),make("span",fmtDay(line.createdAt)),make("strong",line.sign));
    statement.append(row);
   }
  }

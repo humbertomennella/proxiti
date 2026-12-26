@@ -33,7 +33,9 @@ assert.equal(op.deletionConfirmed("sim","conta"),false);
 assert.equal(op.deletionConfirmed("EXCLUIR","perfil"),false);
 // Planos em linguagem leiga e extrato simples.
 assert.equal(op.PLANS.length,3);
-assert.match(op.PLANS[0].price,/149/);assert.match(op.PLANS[2].price,/399/);
+assert.deepEqual(op.PLANS.map(p=>p.id),["diagnostico","essencial","organizacao"]);
+assert.match(op.PLANS[0].price,/149/);assert.match(op.PLANS[1].price,/399/);assert.match(op.PLANS[2].price,/899/);
+for(const plan of op.PLANS){assert.ok(plan.included.length);assert.ok(plan.excluded.length);assert.ok(plan.next_step);assert.ok(plan.deadline);assert.ok(plan.how_to_use);}
 assert.equal(op.subscriptionLabel(null),"Sem plano mensal ativo");
 assert.equal(op.subscriptionLabel({status:"ativa",cancel_at_period_end:true}),
  "Essencial ativo até o fim do ciclo");
