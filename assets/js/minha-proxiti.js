@@ -700,8 +700,11 @@ function renderHome(){
   nextDescription.textContent=devices?
    "Nada pendente agora. Se der problema, abra um chamado.":
    "Nada pendente agora. Se der problema, abra um chamado.";
-  nextAction.firstChild.textContent="Abrir chamado ";
-  nextAction.onclick=formRequest;
+  nextAction.firstChild.textContent=devices?"Ver equipamentos ":"Cadastrar equipamento ";
+  nextAction.onclick=()=>{
+   showView("equipment");
+   if(!devices){el("customer-device-create").open=true;el("customer-device-label").focus();}
+  };
  }
 }
 function render(){
