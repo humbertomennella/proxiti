@@ -529,7 +529,7 @@ function clearSessionRestoring(){
   const restoring=el("customer-session-restoring");if(restoring)restoring.hidden=true;
   if(boot)boot.hidden=true;
  };
- const paintThenFinish=()=>{const painted=window.__proxitiBootPaintedAt;const wait=typeof painted==="number"?Math.max(0,900-(performance.now()-painted)):350;setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(finish)),Math.min(wait,1600))};
+ const paintThenFinish=()=>{const painted=window.__proxitiBootPaintedAt;const wait=typeof painted==="number"?Math.max(0,1100-(performance.now()-painted)):1100;setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(finish)),Math.min(wait,1600))};
  if(window.__proxitiCssReady)paintThenFinish();
  else{
   addEventListener("proxiti-css-ready",paintThenFinish,{once:true});
@@ -844,7 +844,10 @@ function renderPlans(){
  const subActive=essencialGrant?.status==="ativa"||legacyActive;
  const subPaused=essencialGrant?.status==="pausada"||legacyPaused;
  const balance=Number(planState?.credit_balance);
- const safeBalance=Number.isFinite(balance)?Math.max(0,Math.min(5,balance)):0;
+ const hasEssencial=subActive||subPaused;
+ const safeBalance=hasEssencial&&Number.isFinite(balance)?Math.max(0,Math.min(5,balance)):0;
+ const showExpiry=hasEssencial&&safeBalance>0?planState?.next_expiry:null;
+ const showCycleEnd=hasEssencial?sub?.current_period_end:null;
  const balanceEl=el("customer-credit-balance");
  if(balanceEl)balanceEl.textContent=String(safeBalance);
  const dots=el("customer-credit-dots");
@@ -855,18 +858,18 @@ function renderPlans(){
   (subActive?"No seu Essencial liberado, você tem ":"Você ainda não tem Essencial ativo. Créditos atuais: ")+safeBalance+
   (safeBalance===1?" crédito":" créditos")+". Entram 4 por mês no Essencial; 1 pode acumular, por isso o máximo é 5. "+
   "Cada crédito paga 1 atendimento remoto simples de até 30 min."+
-  (planState?.next_expiry?" Próximo crédito expira em "+fmtDay(planState.next_expiry)+".":
-   sub?.current_period_end?" Ciclo atual até "+fmtDay(sub.current_period_end)+".":"");
+  (showExpiry?" Próximo crédito expira em "+fmtDay(showExpiry)+".":
+   showCycleEnd?" Ciclo atual até "+fmtDay(showCycleEnd)+".":"");
  const cycle=el("customer-credit-cycle");
- if(cycle)cycle.textContent=[sub?.current_period_end?"Ciclo até "+fmtDay(sub.current_period_end):"",
-  planState?.next_expiry?"expira em "+fmtDay(planState.next_expiry):""].filter(Boolean).join(" · ");
+ if(cycle)cycle.textContent=[showCycleEnd?"Ciclo até "+fmtDay(showCycleEnd):"",
+  showExpiry?"expira em "+fmtDay(showExpiry):""].filter(Boolean).join(" · ");
  const expiryNote=el("customer-credit-expiry-note");
- if(expiryNote)expiryNote.textContent=planState?.next_expiry?
-  "Próximo crédito expira em "+fmtDay(planState.next_expiry)+". Avisamos 7 dias antes.":
-  sub?.current_period_end?"Ciclo atual até "+fmtDay(sub.current_period_end)+". 1 crédito acumula para o mês seguinte.":
-  "1 crédito acumula para o mês seguinte, até 5 no total. Avisamos 7 dias antes de expirar.";
+ if(expiryNote)expiryNote.textContent=showExpiry?
+  "Próximo crédito expira em "+fmtDay(showExpiry)+". Avisamos 7 dias antes.":
+  hasEssencial?"1 crédito acumula para o mês seguinte, até 5 no total.":
+  "Créditos só existem com o Essencial liberado.";
  const statement=el("customer-credit-statement");statement.replaceChildren();
- const entries=Array.isArray(planState?.statement)?planState.statement:[];
+ const entries=hasEssencial&&Array.isArray(planState?.statement)?planState.statement:[];
  if(entries.length){
   statement.append(make("strong","Extrato de créditos"));
   for(const entry of entries.slice(0,10)){
@@ -1625,7 +1628,7 @@ for(const id of ["customer-logout","customer-verify-logout"])
  el(id).addEventListener("click",async()=>{await db?.auth.signOut();resetPrivate();formMode("login");});
 for(const button of document.querySelectorAll("[data-customer-view]"))
  button.addEventListener("click",()=>showView(button.dataset.customerView,true));
-el("customer-nav-tools")?.addEventListener("click",()=>{showView("home",true);requestAnimationFrame(()=>{const tools=el("customer-tools");if(!tools)return;tools.hidden=false;tools.classList.add("is-highlighted");tools.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>tools.classList.remove("is-highlighted"),1800)});});
+el("customer-nav-tools")?.addEventListener("click",()=>{showView("home",false);requestAnimationFrame(()=>requestAnimationFrame(()=>{const tools=el("customer-tools");if(!tools)return;tools.hidden=false;tools.classList.add("is-highlighted");tools.scrollIntoView({behavior:"smooth",block:"start"});el("customer-tools-title")?.focus({preventScroll:true});setTimeout(()=>tools.classList.remove("is-highlighted"),2400)}));});
 for(const button of document.querySelectorAll("[data-open-customer-request]"))
  button.addEventListener("click",formRequest);
 for(const button of document.querySelectorAll("[data-customer-shortcut]"))
