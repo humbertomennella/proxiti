@@ -547,9 +547,13 @@ function setLoginMethod(method){
 addEventListener("resize",()=>requestAnimationFrame(syncAuthViewportHeight));
 if(document.fonts?.ready)document.fonts.ready.then(()=>requestAnimationFrame(syncAuthViewportHeight));
 function clearSessionRestoring(){
- document.documentElement.classList.remove("customer-session-restoring");
- const restoring=el("customer-session-restoring");if(restoring)restoring.hidden=true;
- const boot=el("customer-boot-loader");if(boot)boot.hidden=true;
+ const finish=()=>{
+  document.documentElement.classList.remove("customer-session-restoring");
+  const restoring=el("customer-session-restoring");if(restoring)restoring.hidden=true;
+  const boot=el("customer-boot-loader");if(boot)boot.hidden=true;
+ };
+ if(document.readyState==="complete")finish();
+ else addEventListener("load",finish,{once:true});
 }
 function showArea(area){
  clearSessionRestoring();
@@ -758,7 +762,7 @@ function renderPlans(){
   const planKicker={diagnostico:"PARA ENTENDER",organizacao:"PARA ORGANIZAR",
    essencial:"PARA MANTER EM ORDEM"}[plan.id]||"PLANO";
   cardEl.append(make("span",planKicker,"customer-plan-kicker"),
-   make("strong",plan.label),make("span",plan.price,"customer-plan-price"),
+   make("strong",plan.label),(()=>{const price=make("span","","customer-plan-price");for(const part of plan.price.split(" · "))price.append(make("span",part));return price})(),
    make("p",plan.detail));
   if(plan.id==="essencial"){
    cardEl.append(make("p",op.subscriptionLabel(sub)+
@@ -1612,7 +1616,7 @@ for(const id of ["customer-logout","customer-verify-logout"])
  el(id).addEventListener("click",async()=>{await db?.auth.signOut();resetPrivate();formMode("login");});
 for(const button of document.querySelectorAll("[data-customer-view]"))
  button.addEventListener("click",()=>showView(button.dataset.customerView,true));
-el("customer-nav-tools")?.addEventListener("click",()=>{showView("home");requestAnimationFrame(()=>el("customer-tools")?.scrollIntoView({behavior:"smooth",block:"start"}));});
+el("customer-nav-tools")?.addEventListener("click",()=>{showView("home",true);requestAnimationFrame(()=>{const tools=el("customer-tools");if(!tools)return;tools.hidden=false;tools.classList.add("is-highlighted");tools.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>tools.classList.remove("is-highlighted"),1800)});});
 for(const button of document.querySelectorAll("[data-open-customer-request]"))
  button.addEventListener("click",formRequest);
 for(const button of document.querySelectorAll("[data-customer-shortcut]"))

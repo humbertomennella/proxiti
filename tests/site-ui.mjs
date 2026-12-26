@@ -10,7 +10,7 @@ const allHtml = [...publicPages, ...appPages, "cartao/index.html", "simulador/in
 
 for (const page of [...publicPages, ...appPages]) {
   const html = read(page);
-  assert(html.includes(page==="minha-proxiti/index.html"?"/assets/css/proxiti-2026.css?v=20261225-14":page==="index.html"?"/assets/css/proxiti-2026.css?v=20261226-1":"/assets/css/proxiti-2026.css?v=20261225-9"), page + " sem camada 2026");
+  assert(html.includes(page==="minha-proxiti/index.html"?"/assets/css/proxiti-2026.css?v=20261226-2":page==="index.html"?"/assets/css/proxiti-2026.css?v=20261226-2":"/assets/css/proxiti-2026.css?v=20261225-9"), page + " sem camada 2026");
   assert(html.includes("family=Fraunces") && html.includes("IBM+Plex+Mono"), page + " sem tipografia nova");
   assert(html.includes("/assets/icons/favicon.svg"), page + " sem logo oficial");
   assert(!html.includes("futuro.js") && !html.includes("efeitos-ia") && !html.includes("agente-demo"), page + " ainda carrega demo/efeitos antigos");
@@ -225,3 +225,5 @@ console.log("PASS: Duas portas, uma mesa; paleta/grafia, públicos, preços, for
 
 assert(read("assets/css/proxiti-2026.css").includes("Refinamento mobile real 360–430px") && read("assets/css/proxiti-2026.css").includes(".mesa-hero h1{max-width:11ch;font-size:2.38rem") && read("assets/css/proxiti-2026.css").includes(".mesa-door-copy b span{white-space:nowrap}") && home.includes("<span>desde R$ 129</span>"));
 assert(read("assets/css/proxiti-2026.css").includes(".header-actions{margin-left:auto;justify-content:flex-end") && read("assets/css/proxiti-2026.css").includes(".header-actions .icon-button{display:inline-grid"));
+
+assert(home.includes("scrollRestoration")&&home.includes("account-button")&&home.includes("<span>Minha PROXITI</span>"),"rolagem topo e conta com rótulo");
