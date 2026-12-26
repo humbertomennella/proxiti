@@ -1177,3 +1177,104 @@ body.px-app #customer-app .customer-plan-price{
 }
 body.px-app #customer-app .customer-next-copy p{font-size:1rem;line-height:1.6}
 #customer-boot-loader[hidden]{display:none!important}
+
+/* Imagens suaves + compacto elegante, menos agressivo — 25/12. */
+body.px-app{background:radial-gradient(circle at 92% -10%,rgb(199 91 38/.05),transparent 28rem),radial-gradient(circle at -12% 28%,rgb(15 61 66/.05),transparent 32rem),var(--paper)!important}
+body.px-app #customer-app{width:min(1320px,calc(100% - 32px));gap:16px;margin-bottom:28px}
+body.px-app #customer-app .customer-sidebar{padding:15px 12px;border-radius:20px 20px 20px 8px;box-shadow:0 14px 36px rgb(15 61 66/.12)}
+body.px-app #customer-app .customer-sidebar-head{padding-bottom:13px}
+body.px-app #customer-app .customer-sidebar-body{gap:12px;padding-top:13px}
+body.px-app #customer-app .customer-nav{gap:3px}
+body.px-app #customer-app .customer-nav button{min-height:44px;padding:9px 11px;border-radius:12px 12px 12px 5px;font-size:.9rem}
+body.px-app #customer-app .customer-sidebar-bottom{gap:6px;padding-top:13px}
+body.px-app #customer-app .customer-sidebar-bottom>button{min-height:44px;padding:9px 11px;border-radius:12px 12px 12px 5px}
+body.px-app #customer-app .customer-sidebar-bottom .sidebar-support{background:rgb(246 240 228/.08)!important;border:1px solid rgb(246 240 228/.34)!important;color:var(--portal-ivory)!important;box-shadow:none!important}
+body.px-app #customer-app .customer-sidebar-bottom .sidebar-support:hover{background:rgb(246 240 228/.15)!important}
+body.px-app #customer-app [data-customer-panel="home"]{display:grid;gap:14px}
+body.px-app #customer-app .customer-home-intro{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:4px 2px 0}
+body.px-app #customer-app .customer-home-intro h1{font-size:clamp(1.75rem,3vw,2.35rem);line-height:1.08;margin:4px 0}
+body.px-app #customer-app .customer-home-intro p{margin:0;color:var(--muted)}
+body.px-app #customer-app .customer-home-photo{width:min(240px,34%);flex:none;margin:0}
+body.px-app #customer-app .customer-home-photo img,.customer-soft-photo img{display:block;width:100%;height:112px;object-fit:cover;border-radius:16px 16px 16px 6px;filter:saturate(.88) contrast(.96)}
+body.px-app #customer-app .customer-card{padding:18px;border-radius:18px 18px 18px 7px;box-shadow:0 8px 24px rgb(41 36 31/.045)}
+body.px-app #customer-app .customer-next-steps{gap:14px;border-left:3px solid color-mix(in srgb,var(--orange) 62%,var(--line))!important;background:var(--surface)!important}
+body.px-app #customer-app .customer-next-icon{width:44px;height:44px;border-radius:13px 13px 13px 5px}
+body.px-app #customer-app .customer-next-copy{gap:4px}
+body.px-app #customer-app .customer-next-copy h2{font-size:1.45rem;margin:0}
+body.px-app #customer-app .customer-journey-line{padding:0;border:0;background:transparent!important;color:var(--muted)!important}
+body.px-app #customer-app #customer-next-action{background:var(--portal-petrol)!important;border-color:var(--portal-petrol)!important;color:var(--portal-ivory)!important;box-shadow:none}
+body.px-app #customer-app .welcome-hero{padding:22px 24px;border-radius:20px 20px 20px 8px;box-shadow:0 14px 36px rgb(15 61 66/.13);gap:24px}
+body.px-app #customer-app .welcome-hero h2{font-size:clamp(1.65rem,2.5vw,2.2rem)!important;margin:7px 0}
+body.px-app #customer-app .welcome-hero p{margin-bottom:14px;line-height:1.55}
+body.px-app #customer-app .customer-home-mesa{padding:13px;border-radius:16px 16px 16px 6px;gap:7px}
+body.px-app #customer-app .customer-home-mesa-row{padding:10px 12px;border-radius:12px}
+body.px-app #customer-app .customer-metrics{gap:12px}
+body.px-app #customer-app .customer-metrics article{min-height:104px;padding:16px;border-radius:16px 16px 16px 6px;box-shadow:none}
+body.px-app #customer-app .customer-metrics article strong{font-size:1.85rem}
+body.px-app #customer-app .customer-operation-card{gap:16px;padding:22px}
+body.px-app #customer-app .customer-operation-card::before{height:2px;opacity:.55}
+body.px-app #customer-app .customer-operation-layout{gap:14px}
+body.px-app #customer-app .customer-credit-hero{padding:22px;border-radius:18px 18px 18px 7px;box-shadow:0 14px 34px rgb(15 61 66/.14)}
+body.px-app #customer-app .customer-credit-number{align-items:center;flex-wrap:wrap}
+body.px-app #customer-app .customer-credit-number strong{font-family:var(--font-body);font-size:clamp(3.4rem,6vw,4.8rem);font-weight:750;line-height:1;letter-spacing:-.04em;padding-bottom:.04em}
+body.px-app #customer-app #customer-credit-cycle{width:100%;color:var(--portal-peach);font-size:.9rem;font-weight:700}
+body.px-app #customer-app .customer-credit-dots{margin:13px 0}
+body.px-app #customer-app .customer-credit-steps{gap:8px;margin-top:14px}
+body.px-app #customer-app .customer-credit-steps li{padding:11px;border-radius:13px 13px 13px 5px}
+body.px-app #customer-app .customer-notices{padding:16px;border-radius:18px 18px 18px 7px}
+.customer-soft-photo{margin:0 0 13px}
+.customer-soft-photo img{height:104px}
+body.px-app #customer-app .customer-plan-grid{gap:11px}
+body.px-app #customer-app .customer-plan-card{padding:18px;border-radius:17px 17px 17px 6px;box-shadow:none}
+body.px-app #customer-app .customer-plan-card:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgb(41 36 31/.07)}
+body.px-app #customer-app .customer-plan-card.is-featured{box-shadow:0 14px 34px rgb(15 61 66/.15)}
+.customer-tools-photo img{height:92px}
+@media(max-width:700px){
+ body.px-app #customer-app{width:calc(100% - 20px);gap:10px}
+ body.px-app #customer-app .customer-home-intro{align-items:start;gap:12px}
+ body.px-app #customer-app .customer-home-photo{width:104px}
+ body.px-app #customer-app .customer-home-photo img{height:76px;border-radius:13px 13px 13px 5px}
+ body.px-app #customer-app .customer-card{padding:15px}
+ body.px-app #customer-app .welcome-hero{padding:18px 16px}
+ body.px-app #customer-app .customer-operation-card{padding:17px 14px}
+ body.px-app #customer-app .customer-credit-hero{padding:18px 15px}
+ .customer-soft-photo img{height:88px}
+}
+/* Lateral do print: contraste calmo, e-mail sem truncamento feio. */
+body.px-app #customer-app .customer-sidebar{background:linear-gradient(165deg,#174a51,#103f46 58%,#0b3238)!important}
+body.px-app #customer-app .customer-nav button svg{width:19px;height:19px}
+body.px-app #customer-app .customer-sidebar-bottom .sidebar-support{background:rgb(246 240 228/.13)!important;border:1px solid rgb(246 240 228/.42)!important;color:#fffaf0!important}
+body.px-app #customer-app .customer-sidebar-bottom .sidebar-support svg{color:var(--portal-peach)!important;flex:none}
+body.px-app #customer-app .customer-sidebar-account{background:rgb(246 240 228/.94)!important;box-shadow:none}
+body.px-app #customer-app .sidebar-name>span{display:none}
+body.px-app #customer-app .sidebar-name strong{font-size:.92rem}
+body.px-app #customer-app .customer-sidebar-bottom .sidebar-logout{color:rgb(246 240 228/.78)!important}
+@media(max-width:960px){body.px-app #customer-app .customer-sidebar-bottom .sidebar-support{justify-content:flex-start}}
+body:has(#customer-app:not([hidden])) .customer-header{width:min(1320px,calc(100% - 32px));padding:12px 2px 8px}
+@media(max-width:700px){body:has(#customer-app:not([hidden])) .customer-header{width:calc(100% - 20px)}}
+body:has(#customer-app:not([hidden])) .customer-footer{width:min(1320px,calc(100% - 32px));margin-inline:auto}
+@media(max-width:700px){body:has(#customer-app:not([hidden])) .customer-footer{width:calc(100% - 20px)}}
+@media(max-height:700px) and (min-width:961px){
+ body.px-app #customer-app .customer-sidebar{height:auto;min-height:0;max-height:calc(100dvh - 24px)}
+ body.px-app #customer-app .customer-sidebar-body{gap:8px;padding-top:9px}
+ body.px-app #customer-app .customer-sidebar-bottom{margin-top:8px;padding-top:9px}
+}
+@media(max-height:620px) and (min-width:961px){
+ body.px-app #customer-app .customer-sidebar{top:8px;padding:10px}
+ body.px-app #customer-app .customer-sidebar-head{padding-bottom:7px}
+ body.px-app #customer-app .sidebar-brand .brand-mark,body.px-app #customer-app .sidebar-brand .brand-mark img{width:32px;height:32px}
+ body.px-app #customer-app .customer-sidebar-body{gap:5px;padding-top:7px}
+ body.px-app #customer-app .customer-nav{gap:2px}
+ body.px-app #customer-app .customer-nav button{min-height:36px;padding:6px 9px}
+ body.px-app #customer-app .customer-sidebar-bottom{gap:4px;margin-top:5px;padding-top:7px}
+ body.px-app #customer-app .customer-sidebar-bottom>button{min-height:36px;padding:6px 9px}
+ body.px-app #customer-app .customer-sidebar-account{min-height:38px!important}
+ body.px-app #customer-app .customer-sidebar-avatar{width:30px;height:30px}
+}
+@media(max-height:620px) and (min-width:961px){
+ body:has(#customer-app:not([hidden])) .customer-header{padding:4px 2px}
+ body.px-app #customer-app{margin-top:0}
+ body.px-app #customer-app .customer-nav button{min-height:32px;padding:4px 9px}
+ body.px-app #customer-app .customer-sidebar-bottom>button{min-height:32px;padding:4px 9px}
+ body.px-app #customer-app .customer-sidebar-account{height:36px;min-height:36px!important;padding-block:3px!important}
+}

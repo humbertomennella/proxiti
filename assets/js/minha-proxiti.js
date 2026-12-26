@@ -671,27 +671,23 @@ function renderHome(){
    "O atendimento aguarda você. ":"Seu acompanhamento continua. ";
   accent.textContent="Acompanhe cada etapa.";
   description.textContent=open.length===1?
-   "Você tem um atendimento em andamento, com dono e previsão no cartão abaixo.":
-   "Seus atendimentos estão organizados. O mais urgente aparece abaixo, com dono e previsão.";
+   "Você tem um atendimento em andamento. Veja abaixo o que acontece agora.":
+   "Seus atendimentos estão organizados. O mais urgente aparece abaixo.";
   heroAction.firstChild.textContent="Ver meus atendimentos ";
   heroAction.onclick=()=>showView("tickets");
-  nextStatus.textContent=state.waiting==="customer"?
-   "AGUARDANDO VOCÊ — SUA RESPOSTA É O PRÓXIMO PASSO":
-   "AGUARDANDO PROXITI — A PROXITI É A DONA DO PRÓXIMO PASSO";
+  nextStatus.textContent=state.waiting==="customer"?"AGUARDANDO VOCÊ":"AGUARDANDO A PROXITI";
   const reference=priority.reference?"Chamado #"+priority.reference:"Seu atendimento";
-  nextDescription.textContent=reference+" · "+state.label+" desde "+
-   fmt(state.since)+" ("+state.sinceBasis+"). Próximo passo: "+
-   state.nextAction+" — dono: "+state.owner+", "+state.dueLabel+".";
-  el("customer-next-journey").textContent="Etapa atual: "+state.stage.label+
-   " · "+state.stage.price+"."+
-   (state.missing.length?" O que falta: "+state.missing.join("; ")+".":"");
+  nextDescription.textContent=reference+" · "+state.label+". Próximo passo: "+
+   state.nextAction+" ("+state.dueLabel+").";
+  el("customer-next-journey").textContent="Etapa: "+state.stage.label+"."+
+   (state.missing.length?" Falta: "+state.missing.join("; ")+".":"");
   nextAction.firstChild.textContent=state.waiting==="customer"?
    "Responder ao atendimento ":"Ver atendimento ";
   nextAction.onclick=()=>void openTicket(priority.id);
  }else{
   title.firstChild.textContent="Precisou de ajuda? ";
   accent.textContent="IA orienta o simples. Humano assume o complexo.";
-  description.textContent="Descreva o caso, sem senha desnecessária, e acompanhe por aqui. Remoto e visita só com preço e horário aprovados antes.";
+  description.textContent="Conte o problema, sem senha. Você aprova preço e horário antes.";
   heroAction.firstChild.textContent="Abrir chamado ";
   heroAction.onclick=formRequest;
   nextStatus.textContent="COMECE SEM PAGAR";
@@ -818,6 +814,10 @@ function renderPlans(){
   (planState?.next_expiry?" Próximo crédito expira em "+fmtDay(planState.next_expiry)+".":
    sub?.current_period_end?" Ciclo atual até "+fmtDay(sub.current_period_end)+".":"")+
   (sub?.status==="ativa"?"":" Ativar agora não cobra nada.");
+ const cycle=el("customer-credit-cycle");
+ if(cycle)cycle.textContent=planState?.next_expiry?
+  "Expira em "+fmtDay(planState.next_expiry):
+  sub?.current_period_end?"Ciclo até "+fmtDay(sub.current_period_end):"";
  const expiryNote=el("customer-credit-expiry-note");
  if(expiryNote)expiryNote.textContent=planState?.next_expiry?
   "Próximo crédito expira em "+fmtDay(planState.next_expiry)+". Avisamos 7 dias antes.":

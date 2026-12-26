@@ -104,8 +104,8 @@ assert(!html.includes('<p class="auth-foot">Precisa de suporte agora?')&&
  html.includes('id="customer-footer-chat"')&&
  html.includes('id="customer-support-popover"')&&
  html.includes('data-src="/atendimento/?chat=1&amp;embed=1"')&&
- html.includes('minha-proxiti-chat.js?v=20260929-3')&&
- html.includes('minha-proxiti-chat.css?v=20260929-6')&&
+ html.includes('minha-proxiti-chat.js?v=20261225-13')&&
+ html.includes('minha-proxiti-chat.css?v=20261225-13')&&
  html.includes('class="customer-chat-actions" role="group"')&&
  (html.match(/class="customer-chat-control"/g)||[]).length===2&&
  html.includes('id="customer-chat-overlay"')&&
@@ -165,9 +165,9 @@ assert(chat.includes('id="close-ticket"')&&
  composerCss.includes('border:2px solid #8aa5d1!important')&&
  composerCss.includes('opacity:1!important'),
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
-assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
- html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261225-12')&&
+assert(html.includes('minha-proxiti-dashboard.css?v=20261225-13')&&
+ html.includes('minha-proxiti-navigation.js?v=20261225-13')&&
+ html.includes('minha-proxiti.js?v=20261225-13')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -255,10 +255,10 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
  js.includes('ticketFilter==="waiting"')&&
  js.includes("ticketFilter=\"open\""),
  "Novo chamado global, filtros de atendimentos, métricas clicáveis e equipamento no chamado precisam existir sem novo RPC");
-assert(html.includes('minha-proxiti-v5.css?v=20261222-4')&&
- html.includes('minha-proxiti-theme.js?v=20261225-1')&&
+assert(html.includes('minha-proxiti-v5.css?v=20261225-13')&&
+ html.includes('minha-proxiti-theme.js?v=20261225-13')&&
  html.includes('family=Fraunces')&&
- html.includes('/assets/css/proxiti-2026.css?v=20261225-9')&&
+ html.includes('/assets/css/proxiti-2026.css?v=20261225-13')&&
  !html.includes('conforto.css'),
  "O portal precisa carregar a identidade Continuidade 2026 por último, sem a camada antiga de conforto");
 const illustration=read("assets/illustrations/customer-portal-access.svg");
@@ -275,7 +275,7 @@ assert(home.includes('/assets/icons/favicon.svg')&&html.includes('/assets/icons/
  "O site, a Minha PROXITI e o atendimento devem compartilhar o logotipo oficial");
 assert(theme.includes("proxiti-theme-v5")&&
  html.includes('localStorage.getItem("proxiti-theme-v5")')&&
- html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.12">')&&
+ html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.13">')&&
  !html.includes('localStorage.getItem("proxiti-theme-v3")')&&
  redesign.includes('html[data-theme="dark"]'),
  "O tema claro precisa ser o padrão novo e acompanhar a preferência do site na mesma chave");
@@ -378,8 +378,8 @@ console.log("PASS: etapa 5 — entrar sem senha, sem criar conta e sem vazar exi
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-25.12"')&&
- html.includes('minha-proxiti-auth-entry.css?v=20261225-2')&&
+assert(html.includes('data-release="2026-12-25.13"')&&
+ html.includes('minha-proxiti-auth-entry.css?v=20261225-13')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Seus atendimentos")&&html.includes("Sua conta")&&
  html.includes('data-password-toggle="customer-login-password"')&&
@@ -530,7 +530,7 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    altura do painel e o conteúdo inteiro fica visível. */
 {
  const conforto=read("assets/css/proxiti-2026.css");
- assert(html.includes("/assets/css/proxiti-2026.css?v=20261225-9"),
+ assert(html.includes("/assets/css/proxiti-2026.css?v=20261225-13"),
   "Portal precisa carregar a camada Continuidade 2026");
  for(const required of [
    "#customer-auth .auth-panel{",
@@ -625,7 +625,7 @@ console.log("PASS: lote 3 cliente/painel — dono/data, aguardando, jornada, der
 assert(html.includes("O relatório do diagnóstico passa por revisão humana da PROXITI antes do envio")&&
  !html.includes("mini-mapa")&&!html.includes("R$ 249"),
  "Assinatura do relatório declarada e oferta antiga fora do portal");
-assert(js.includes("AGUARDANDO PROXITI — A PROXITI É A DONA DO PRÓXIMO PASSO")&&
+assert(js.includes("AGUARDANDO A PROXITI")&&
  js.includes("Dono do próximo passo depois do envio: PROXITI")&&
  js.includes('const assigned="PROXITI"')&&
  js.includes("Dono do próximo passo agora: PROXITI"),
@@ -640,7 +640,7 @@ console.log("PASS: item 7 etapa 2 — textos enxutos, dono identificado, previs�
 /* Portal interno Minha PROXITI 2026-12-25: mesa integrada, pendência
    primeiro, camada escopada e contratos funcionais preservados. */
 const portalCss=read("assets/css/minha-proxiti-portal-interno.css");
-assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-12')&&
+assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-13')&&
  html.indexOf('minha-proxiti-auth-entry.css')<html.indexOf('minha-proxiti-portal-interno.css')&&
  html.includes('Olá, <span id="customer-home-first-name">')&&
  html.includes('class="customer-hero-art customer-home-mesa"')&&
@@ -690,7 +690,7 @@ const operacaoJs=read("assets/js/minha-proxiti-operacao.js"),
  migracao=read("supabase/lote_operacional_v20.sql");
 assert(html.includes('id="customer-notifications"')&&
  html.includes('id="customer-credits"')&&
- html.includes('minha-proxiti-operacao.js?v=20261225-3')&&
+ html.includes('minha-proxiti-operacao.js?v=20261225-13')&&
  js.includes("renderOperation()")&&js.includes("acceptanceRecord")&&
  js.includes("deletionConfirmed"),
  "Lote operacional precisa de avisos, créditos, aceite e confirmação forte");
@@ -746,7 +746,7 @@ console.log("PASS: lote operacional Minha PROXITI (avisos, créditos, aceite, ex
  const v21=read("supabase/planos_creditos_v21.sql");
  assert(html.includes('id="customer-plans"')&&
   html.includes('id="customer-credit-statement"')&&
-  html.includes("Cobrança ainda não ativa")&&
+  js.includes("Cobrança ainda não ativa")&&
   js.includes("proxiti_customer_plan_state")&&
   js.includes("proxiti_customer_activate_essencial")&&
   js.includes("Ativar Essencial sem cobrança"),
@@ -797,7 +797,7 @@ assert(html.includes('id="customer-credit-balance"')&&
 console.log("PASS: layout vivo Minha PROXITI — mesa calma, créditos e planos.");
 
 assert(html.includes("Como ganha")&&html.includes("Como usa")&&
- html.includes("Quando expira")&&html.includes("Cobrança ainda não ativa — ativar não cobra nada")&&
+ html.includes("Quando expira")&&html.includes("Seu plano")&&js.includes("Cobrança ainda não ativa — ativar não cobra nada")&&
  html.includes("customer-boot-loader")&&html.includes("Carregando sua conta")&&
  html.includes("de 5 no máximo")&&html.includes("customer-credit-expiry-note")&&
  js.includes("Essencial ativo sem cobrança por enquanto")&&
@@ -808,3 +808,8 @@ assert(html.includes("Como ganha")&&html.includes("Como usa")&&
  operacaoJs.includes("A PROXITI arruma contas")&&
  operacaoJs.includes("Para manter tudo em ordem depois"),
  "Cada bloco precisa explicar em linguagem leiga o que é e o próximo passo");
+
+assert(html.includes('minha-proxiti-hero.webp?v=20261225-13')&&html.includes('06-acompanhamento-mensal.svg?v=20261225-13')&&html.includes('05-backup-restauracao.svg?v=20261225-13')&&html.includes('loading="lazy"')&&html.includes('id="customer-credit-cycle"'),"imagens suaves e ciclo junto ao saldo");
+assert(!html.includes("Sua mesa,")&&!js.includes("A PROXITI É A DONA DO PRÓXIMO PASSO")&&portalCss.includes("compacto elegante"),"linguagem simples e layout compacto");
+
+assert(portalCss.includes("Lateral do print")&&portalCss.includes(".sidebar-name>span{display:none}"),"lateral legível sem e-mail truncado");
