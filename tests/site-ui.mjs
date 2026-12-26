@@ -224,3 +224,4 @@ for (const required of ["alignHashTarget", "document.fonts?.ready", 'window.addE
 console.log("PASS: Duas portas, uma mesa; paleta/grafia, públicos, preços, formulário, Essencial, 24h com compensação e contingência.");
 
 assert(read("assets/css/proxiti-2026.css").includes("Refinamento mobile real 360–430px") && read("assets/css/proxiti-2026.css").includes(".mesa-hero h1{max-width:11ch;font-size:2.38rem") && read("assets/css/proxiti-2026.css").includes(".mesa-door-copy b span{white-space:nowrap}") && home.includes("<span>desde R$ 129</span>"));
+assert(read("assets/css/proxiti-2026.css").includes(".header-actions{margin-left:auto;justify-content:flex-end") && read("assets/css/proxiti-2026.css").includes(".header-actions .icon-button{display:inline-grid"));
