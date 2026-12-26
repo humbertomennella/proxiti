@@ -93,9 +93,10 @@ for (const id of ["support-start","start-submit","support-name","support-email",
 assert(!atendimento.includes("data-agente-demo"));
 assert(atendimento.includes("support-embed-theme"));
 const portal = read("minha-proxiti/index.html");
-for (const id of ["customer-login-form","customer-magic-form","customer-signup-form","customer-recovery-form","customer-reset-form","customer-activate-form","customer-link-ticket-form","customer-message-form","customer-device-form","customer-preference-form","customer-rating-form","customer-profile-form"])
+for (const id of ["customer-login-form","customer-signup-form","customer-recovery-form","customer-reset-form","customer-activate-form","customer-link-ticket-form","customer-message-form","customer-device-form","customer-preference-form","customer-rating-form","customer-profile-form"])
   assert(portal.includes(`id="${id}"`), "Portal sem #" + id);
 assert(!portal.includes("analytics.js"));
+assert(!portal.includes("customer-magic-form") && !portal.includes("Enviar link para entrar"), "Login sem senha voltou ao portal");
 
 const analytics = read("assets/js/analytics.js");
 assert(analytics.includes('"/atendimento/"') && analytics.includes('"/cartao/"'));

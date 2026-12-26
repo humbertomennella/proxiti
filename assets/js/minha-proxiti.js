@@ -422,7 +422,7 @@ const emailConfirmationPending=error=>error?.code==="email_not_confirmed"||
 let pendingConfirmationEmail="";
 function showEmailConfirmation(email,created=false){
  pendingConfirmationEmail=email||pendingConfirmationEmail;
- formMode("login");setLoginMethod("password");
+ formMode("login");
  if(pendingConfirmationEmail)el("customer-login-email").value=pendingConfirmationEmail;
  el("customer-resend-confirmation").hidden=false;
  notify((created?"Conta criada! Falta confirmar seu e-mail":"Seu e-mail ainda não foi confirmado")+
@@ -430,18 +430,7 @@ function showEmailConfirmation(email,created=false){
   ". Clique nele e depois entre aqui. Não achou? Veja spam ou lixo eletrônico.",
   false,"customer-auth-status");
 }
-/* Redirect Auth: https://proxiti.com.br/minha-proxiti/ precisa estar na allowlist do Supabase; sem isso o Supabase cai no Site URL (painel). Entrar sem senha (etapa 5): magic link por e-mail (signInWithOtp) só
-   para conta que já existe (shouldCreateUser:false) — e-mail desconhecido
-   NÃO cria conta e a resposta na tela é a mesma, para não vazar se a
-   conta existe. O retorno do link chega no hash (fluxo implícito, que
-   funciona mesmo abrindo o e-mail em outro aparelho) ou, se um dia o
-   fluxo mudar, com ?code=. Capturamos isso ANTES de criar o cliente do
-   Supabase: ele consome o hash sozinho (detectSessionInUrl) e dispara
-   SIGNED_IN; aqui guardamos o erro (link expirado/usado) e limpamos a
-   URL depois, para o token não ficar na barra de endereço/histórico.
-   Depende do e-mail chegar: enquanto o provedor transacional da etapa 4
-   não estiver ligado, o remetente é o e-mail embutido do Supabase, que
-   é de teste e limitado — por isso nenhum texto promete entrega. */
+/* Redirect Auth: https://proxiti.com.br/minha-proxiti/ precisa estar na allowlist do Supabase; sem isso o Supabase cai no Site URL (painel). Login sem senha removido por decisão de Humberto (26/12/2026): entrada só com senha. O retorno de confirmação/recuperação chega no hash ou ?code=; capturamos erro antes do cliente Supabase e limpamos a URL depois. */
 const authReturn=(()=>{
  const hash=new URLSearchParams(location.hash.replace(/^#/,""));
  const query=new URLSearchParams(location.search);
@@ -462,10 +451,9 @@ function cleanAuthUrl(){
   history.replaceState(null,"",url.pathname+url.search);
  }catch{history.replaceState(null,"",location.pathname);}
 }
-function showMagicLinkProblem(){
- formMode("login");setLoginMethod("magic");
- notify("Este link de acesso expirou (vale por 1 hora a partir do pedido) ou já foi usado — ele só funciona uma vez. Peça um link novo abaixo ou entre com a sua senha. O link novo pode ser aberto em outro navegador ou aparelho. Se o e-mail não chegar, veja spam ou lixo eletrônico — ou chame no WhatsApp (41) 8823-5598.",
-  true,"customer-auth-status");
+function showAuthLinkProblem(){
+ formMode("login");
+ notify("Este link expirou ou já foi usado. Entre com a sua senha ou toque em Esqueci minha senha. Se precisar, chame no WhatsApp (41) 8823-5598.",true,"customer-auth-status");
 }
 /* Oferta redesenhada (21/12/2026): não há sessão para agendar nem
    modalidade para escolher. O painel "schedule" virou prazos de resposta
@@ -476,7 +464,7 @@ const fmtSchedule=value=>value?new Date(value).toLocaleString("pt-BR",
  {dateStyle:"short",timeStyle:"short",timeZone:SCHEDULE_TZ}):"A confirmar";
 let profileBaseline="",profileDirty=false;
 let db=null,user=null,dashboard=null,partners=[],view="home",activeTicket=null,ticketFilter="all",
- refreshId=0,busy=false,recovery=false,loginMethod="password",quotesAt=new Map(),ticketPolling=null;
+ refreshId=0,busy=false,recovery=false,quotesAt=new Map(),ticketPolling=null;
 const authenticated=()=>!!user&&!!dashboard&&!!db;
 function notify(message,error=false,target="customer-app-status"){
  const n=el(target);n.textContent=message;n.className="status"+(error?" error":message.trim()?" success":"");
@@ -508,7 +496,6 @@ function formMode(mode,focus=false){
   pane.setAttribute("aria-hidden",String(key!==mode));
   if(key===mode)pane.scrollTop=0;
  }
- applyLoginMethod(sliding);
  el("customer-recovery-form").hidden=mode!=="forgot";
  el("customer-reset-form").hidden=mode!=="reset";
  for(const [key,id] of [["login","customer-show-login"],["signup","customer-show-signup"]]){
@@ -524,25 +511,6 @@ function formMode(mode,focus=false){
    document.querySelector(".customer-login-head h2");
   target?.focus({preventScroll:true});
  }
-}
-function applyLoginMethod(sliding){
- el("customer-login-form").hidden=!sliding||loginMethod!=="password";
- el("customer-magic-form").hidden=!sliding||loginMethod!=="magic";
- for(const [key,id] of [["password","customer-login-with-password"],
-  ["magic","customer-login-without-password"]]){
-  el(id).classList.toggle("active",key===loginMethod);
-  el(id).setAttribute("aria-pressed",String(key===loginMethod));
- }
-}
-function setLoginMethod(method){
- loginMethod=method==="magic"?"magic":"password";
- /* O e-mail digitado num modo aparece no outro: ninguém redigita. */
- const from=el(loginMethod==="magic"?"customer-login-email":"customer-magic-email");
- const to=el(loginMethod==="magic"?"customer-magic-email":"customer-login-email");
- if(from.value.trim()&&!to.value.trim())to.value=from.value.trim();
- const mode=el("customer-auth-panel").dataset.authMode;
- applyLoginMethod(mode==="login"||mode==="signup");
- requestAnimationFrame(syncAuthViewportHeight);
 }
 addEventListener("resize",()=>requestAnimationFrame(syncAuthViewportHeight));
 if(document.fonts?.ready)document.fonts.ready.then(()=>requestAnimationFrame(syncAuthViewportHeight));
@@ -1376,7 +1344,7 @@ async function useSession(event,session){
   /* Link expirado, já usado ou inválido: caminho claro para pedir outro
      ou entrar com senha, em vez de uma tela de login muda. */
   if(authReturn.error&&!authReturnHandled){
-   authReturnHandled=true;cleanAuthUrl();showMagicLinkProblem();
+   authReturnHandled=true;cleanAuthUrl();showAuthLinkProblem();
   }
  }
 }
@@ -1447,37 +1415,6 @@ el("customer-login-form").addEventListener("submit",async event=>{
  }
  finally{setBusy(false);}
 });
-el("customer-login-with-password").addEventListener("click",()=>{
- setLoginMethod("password");notify(" ",false,"customer-auth-status");});
-el("customer-login-without-password").addEventListener("click",()=>{
- setLoginMethod("magic");notify(" ",false,"customer-auth-status");});
-el("customer-magic-form").addEventListener("submit",async event=>{
- event.preventDefault();if(busy||!db||!event.currentTarget.reportValidity())return;
- const email=el("customer-magic-email").value.trim().toLowerCase();
- el("customer-login-email").value=email;
- setBusy(true,event.submitter);
- try{
-  const {error}=await db.auth.signInWithOtp({email,
-   options:{emailRedirectTo:"https://proxiti.com.br/minha-proxiti/",
-    shouldCreateUser:false}});
-  /* Com shouldCreateUser:false, e-mail sem conta volta como erro
-     otp_disabled ("Signups not allowed for otp"). A resposta na tela é
-     idêntica à de sucesso, para não vazar se a conta existe. */
-  if(error&&error.code!=="otp_disabled"&&
-     !/signups not allowed/i.test(error.message||""))throw error;
-  const expiresAt=new Date(Date.now()+60*60*1000);
-  notify("Se este e-mail tiver conta na PROXITI, enviamos um link para entrar. Ele vale por 1 hora a partir deste pedido (até cerca de "+
-   expiresAt.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+
-   ") e só funciona uma vez; pode abrir em outro navegador ou aparelho. O e-mail pode demorar alguns minutos — veja também spam ou lixo eletrônico. Se expirar, peça outro ou entre com a sua senha.",
-   false,"customer-auth-status");
- }catch(e){
-  const rate=e?.status===429||/rate|too many/i.test((e?.code||"")+" "+(e?.message||""));
-  notify(rate?
-   "Muitos pedidos em pouco tempo. Aguarde um minuto e tente de novo — ou entre com a sua senha.":
-   "Não foi possível pedir o link agora. Tente de novo em alguns minutos ou entre com a sua senha. Se precisar, chame no WhatsApp (41) 8823-5598.",
-   true,"customer-auth-status");
- }finally{setBusy(false);}
-});
 el("customer-resend-confirmation").addEventListener("click",async()=>{
  if(busy||!db)return;
  const email=(pendingConfirmationEmail||el("customer-login-email").value.trim()).toLowerCase();
@@ -1531,7 +1468,7 @@ el("customer-signup-form").addEventListener("submit",async event=>{
   if(response.status===409){
    el("customer-signup-password").value="";
    el("customer-signup-confirm").value="";
-   formMode("login");setLoginMethod("password");el("customer-login-email").value=email;
+   formMode("login");el("customer-login-email").value=email;
    notify("Este e-mail já pode estar cadastrado na PROXITI. Entre com a senha da conta existente e ative sua área de cliente. Se esqueceu a senha, use Recuperar acesso.",
     true,"customer-auth-status");
    return;
@@ -1550,7 +1487,7 @@ el("customer-signup-form").addEventListener("submit",async event=>{
    if(emailConfirmationPending(loginError)){
     form.reset();showEmailConfirmation(email,true);return;
    }
-   formMode("login");setLoginMethod("password");el("customer-login-email").value=email;
+   formMode("login");el("customer-login-email").value=email;
    notify("Conta criada. Entre com o e-mail e a senha que acabou de escolher.",
      false,"customer-auth-status");return;
   }
@@ -2007,7 +1944,7 @@ if(authReturn.code&&!authReturn.error){
    cleanAuthUrl();
   }catch{
    if(!authReturnHandled){
-    authReturnHandled=true;cleanAuthUrl();showMagicLinkProblem();
+    authReturnHandled=true;cleanAuthUrl();showAuthLinkProblem();
    }
   }
  })();
