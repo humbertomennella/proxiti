@@ -362,7 +362,7 @@ assert(js.includes("Solicitar diagnóstico")&&js.includes("Solicitar organizaç�
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-26.11"')&&
+assert(html.includes('data-release="2026-12-26.13"')&&
  html.includes('minha-proxiti-auth-entry.css?v=20261226-11')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Seus atendimentos")&&html.includes("Sua conta")&&
@@ -799,7 +799,7 @@ assert(!html.includes("Sua mesa,")&&!js.includes("A PROXITI É A DONA DO PRÓXIM
 
 assert(portalCss.includes("Lateral do print")&&portalCss.includes(".sidebar-name>span{display:none}"),"lateral legível sem e-mail truncado");
 
-assert(html.includes("__proxitiBootPaintedAt")&&html.includes('data-painted')&&js.includes("900-(performance.now()-painted)"),"loader mínimo contado da pintura");
+assert(html.includes("__proxitiBootPaintedAt")&&html.includes('data-painted')&&js.includes("1100-(performance.now()-painted)"),"loader mínimo contado da pintura");
 assert(html.indexOf("customer-boot-loader")>0&&html.indexOf("#customer-boot-loader{")<html.indexOf("fonts.googleapis")&&html.includes('rel="preload" as="style"'),"loader crítico antes de fontes/CSS bloqueantes");
 assert(portalCss.includes('html[data-theme="dark"] body.px-app #customer-app .customer-sidebar-bottom .sidebar-support')&&portalCss.includes("#fffaf0!important")&&!portalCss.includes('.sidebar-support{color:#29241f')&&!portalCss.includes('#customer-next-action{color:#29241f'),"contraste escuro Abrir chamado/Cadastrar equipamento");
 assert(operacaoJs.includes("R$ 899 até 5 pessoas · R$ 1.499 até 12"),"preço organização com critério");
@@ -807,6 +807,9 @@ assert(js.includes('join(" · ")')&&js.includes("Ciclo até"),"ciclo junto ao sa
 assert(portalCss.includes(".sidebar-name strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis"),"nome lateral sem quebra");
 assert(!html.includes("Respostas ficam aqui; acompanhe o andamento por aqui"),"próximo passo curto");
 console.log("PASS: defeitos ao vivo pós-PR #134 corrigidos.");
+assert((html.match(/media="print" data-proxiti-css/g)||[]).length>=10&&html.includes("Promise.all(links.map(wait))"),"CSS não bloqueia primeira pintura do loader");
+assert(js.includes("const hasEssencial=subActive||subPaused")&&js.includes("const showExpiry=hasEssencial&&safeBalance>0")&&html.includes("Créditos só existem com o Essencial liberado."),"sem plano: 0 créditos, sem expiração/aviso");
+assert(html.includes('aria-controls="customer-tools"')&&js.includes('showView("home",false)')&&js.includes("customer-tools-title"),"Ferramentas rola e foca seção real");
 
 assert(html.includes("scrollRestoration")&&js.includes("document.readyState")&&js.includes("is-highlighted")&&portalCss.includes(".customer-tools-card{display:block!important}")&&portalCss.includes(".customer-plan-price span{white-space:nowrap}"),"lote rolagem/loader/ferramentas/preço");
 
