@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261225-10')&&
+ html.includes('minha-proxiti.js?v=20261225-11')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -797,7 +797,7 @@ assert(html.includes('id="customer-credit-balance"')&&
 console.log("PASS: layout vivo Minha PROXITI — mesa calma, créditos e planos.");
 
 assert(html.includes("Como ganha")&&html.includes("Como usa")&&
- html.includes("Quando expira")&&html.includes("Ativar não cobra nada agora")&&
+ html.includes("Quando expira")&&html.includes("Cobrança ainda não ativa — ativar não cobra nada")&&
  html.includes("o que precisa da sua atenção")&&
  operacaoJs.includes("Primeiro passo para saber o que está bagunçado")&&
  operacaoJs.includes("A PROXITI arruma contas")&&
