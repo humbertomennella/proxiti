@@ -746,7 +746,7 @@ console.log("PASS: lote operacional Minha PROXITI (avisos, créditos, aceite, ex
  const v21=read("supabase/planos_creditos_v21.sql");
  assert(html.includes('id="customer-plans"')&&
   html.includes('id="customer-credit-statement"')&&
-  html.includes("Cobrança ainda não ativa")&&
+  js.includes("Cobrança ainda não ativa")&&
   js.includes("proxiti_customer_plan_state")&&
   js.includes("proxiti_customer_activate_essencial")&&
   js.includes("Ativar Essencial sem cobrança"),
