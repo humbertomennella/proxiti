@@ -10,7 +10,7 @@ const allHtml = [...publicPages, ...appPages, "cartao/index.html", "simulador/in
 
 for (const page of [...publicPages, ...appPages]) {
   const html = read(page);
-  assert(html.includes(page==="minha-proxiti/index.html"?"/assets/css/proxiti-2026.css?v=20261225-14":"/assets/css/proxiti-2026.css?v=20261225-9"), page + " sem camada 2026");
+  assert(html.includes(page==="minha-proxiti/index.html"?"/assets/css/proxiti-2026.css?v=20261225-14":page==="index.html"?"/assets/css/proxiti-2026.css?v=20261226-1":"/assets/css/proxiti-2026.css?v=20261225-9"), page + " sem camada 2026");
   assert(html.includes("family=Fraunces") && html.includes("IBM+Plex+Mono"), page + " sem tipografia nova");
   assert(html.includes("/assets/icons/favicon.svg"), page + " sem logo oficial");
   assert(!html.includes("futuro.js") && !html.includes("efeitos-ia") && !html.includes("agente-demo"), page + " ainda carrega demo/efeitos antigos");
@@ -222,3 +222,5 @@ for (const required of [".desktop-nav a{padding:9px 10px", "white-space:nowrap",
 for (const required of ["alignHashTarget", "document.fonts?.ready", 'window.addEventListener("hashchange"', "window.setTimeout(alignCurrentHash, 1000)"])
   assert(mainJs.includes(required), "Âncora robusta sem: " + required);
 console.log("PASS: Duas portas, uma mesa; paleta/grafia, públicos, preços, formulário, Essencial, 24h com compensação e contingência.");
+
+assert(read("assets/css/proxiti-2026.css").includes("Refinamento mobile real 360–430px") && read("assets/css/proxiti-2026.css").includes(".mesa-hero h1{max-width:11ch;font-size:2.38rem") && read("assets/css/proxiti-2026.css").includes(".mesa-door-copy b span{white-space:nowrap}") && home.includes("<span>desde R$ 129</span>"));
