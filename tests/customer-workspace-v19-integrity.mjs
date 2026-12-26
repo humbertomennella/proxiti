@@ -827,3 +827,5 @@ assert(html.includes("scrollRestoration")&&js.includes("document.readyState")&&j
 assert(portalCss.includes("Entrada mobile: login primeiro")&&portalCss.includes(".auth-panel{order:1!important")&&portalCss.includes("min-height:52px!important"),"entrada mobile login primeiro campos visíveis");
 
 assert(portalCss.includes("Entrada sem grade/textura invasiva")&&portalCss.includes("background-image:none!important"),"entrada sem grade de fundo");
+
+assert((js.match(/https:\/\/proxiti\.com\.br\/minha-proxiti\//g)||[]).length>=4&&!js.includes("location.origin+\"/minha-proxiti/\""),"magic link redirect Minha PROXITI");

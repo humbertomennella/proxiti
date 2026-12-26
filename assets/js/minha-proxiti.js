@@ -430,7 +430,7 @@ function showEmailConfirmation(email,created=false){
   ". Clique nele e depois entre aqui. Não achou? Veja spam ou lixo eletrônico.",
   false,"customer-auth-status");
 }
-/* Entrar sem senha (etapa 5): magic link por e-mail (signInWithOtp) só
+/* Redirect Auth: https://proxiti.com.br/minha-proxiti/ precisa estar na allowlist do Supabase; sem isso o Supabase cai no Site URL (painel). Entrar sem senha (etapa 5): magic link por e-mail (signInWithOtp) só
    para conta que já existe (shouldCreateUser:false) — e-mail desconhecido
    NÃO cria conta e a resposta na tela é a mesma, para não vazar se a
    conta existe. O retorno do link chega no hash (fluxo implícito, que
@@ -1485,7 +1485,7 @@ el("customer-resend-confirmation").addEventListener("click",async()=>{
  setBusy(true);
  try{
   const {error}=await db.auth.resend({type:"signup",email,
-   options:{emailRedirectTo:location.origin+"/minha-proxiti/"}});
+   options:{emailRedirectTo:"https://proxiti.com.br/minha-proxiti/"}});
   if(error)throw error;
   notify("Se a conta ainda aguarda confirmação, enviamos um novo link para "+email+
    ". Veja também spam ou lixo eletrônico.",false,"customer-auth-status");
@@ -1567,7 +1567,7 @@ el("customer-recovery-form").addEventListener("submit",async event=>{
  try{
   const {error}=await db.auth.resetPasswordForEmail(
    el("customer-recovery-email").value.trim(),
-   {redirectTo:location.origin+"/minha-proxiti/"});
+   {redirectTo:"https://proxiti.com.br/minha-proxiti/"});
   if(error)throw error;
   notify("Se houver uma conta para este e-mail, as instruções serão enviadas.",
    false,"customer-auth-status");
@@ -1734,7 +1734,7 @@ el("customer-profile-password").addEventListener("click",async()=>{
  if(!user?.email)return;
  try{
   const {error}=await db.auth.resetPasswordForEmail(user.email,
-   {redirectTo:location.origin+"/minha-proxiti/"});
+   {redirectTo:"https://proxiti.com.br/minha-proxiti/"});
   if(error)throw error;notify("Confira seu e-mail para alterar a senha.");
  }catch(e){notify("Não foi possível enviar o link de recuperação.",true);}
 });
