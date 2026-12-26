@@ -1054,7 +1054,7 @@ body.px-app #customer-app .customer-operation-head p{max-width:56ch;margin:8px 0
 body.px-app #customer-app .customer-billing-pill{
  flex:none;padding:8px 12px;border:1px solid color-mix(in srgb,var(--portal-orange) 42%,var(--line));
  border-radius:999px;background:color-mix(in srgb,var(--orange-soft) 34%,var(--surface));
- color:var(--orange-strong);font:700 .72rem/1.35 var(--font-mono);letter-spacing:.04em;text-transform:uppercase;
+ color:var(--orange-strong);font:700 .86rem/1.4 var(--font-body);letter-spacing:0;text-transform:none;
 }
 body.px-app #customer-app .customer-operation-layout{
  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:18px;align-items:stretch;

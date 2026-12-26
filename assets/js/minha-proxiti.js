@@ -794,7 +794,7 @@ function renderPlans(){
   grid.append(cardEl);
  }
  host.append(grid,make("p",
-  "Sem plano, o atendimento é avulso e o preço é aprovado antes: remoto desde R$ 129, visita em Curitiba desde R$ 199, urgência desde R$ 299/h mediante disponibilidade e confirmação prévia.",
+  "Sem plano, você paga só o atendimento avulso, com preço aprovado antes: remoto desde R$ 129 e visita em Curitiba desde R$ 199.",
   "customer-help"));
  const balance=Number(planState?.credit_balance);
  const safeBalance=Number.isFinite(balance)?Math.max(0,Math.min(5,balance)):0;
