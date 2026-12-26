@@ -1357,3 +1357,9 @@ body.px-app .auth-shell::before,body.px-app .auth-shell::after,body.px-app .auth
  body.px-app #customer-auth .customer-login-head p,body.px-app #customer-auth .customer-form p{overflow-wrap:break-word!important}
  body.px-app #customer-auth .customer-auth-mesa{display:none!important}
 }
+
+/* Planos para leigo 2026-12-26.11: estado antes do preço, sem impressão de ativação automática. */
+body.px-app #customer-app .customer-plan-badge{align-self:flex-start;padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--muted);font:700 .76rem/1.35 var(--font-body)}
+body.px-app #customer-app .is-current .customer-plan-badge{background:#FFFCF5;border-color:#FFFCF5;color:#0F3D42}
+body.px-app #customer-app .customer-operation-head p strong{color:var(--ink)}
+@media(max-width:560px){body.px-app #customer-app .customer-plan-card{padding:18px}body.px-app #customer-app .customer-billing-pill{white-space:normal}}
