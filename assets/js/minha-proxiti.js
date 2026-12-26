@@ -676,12 +676,12 @@ function renderHome(){
  const planSummary=planGrantSummary();
  if(planSummary.pending.length&&(!priority||ticketState(priority).waiting!=="customer")){
   const names=planSummary.pending.map(x=>x.name+(x.value?" ("+x.value+")":"")).join(", ");
-  title.firstChild.textContent="Pagamento pendente. ";
+  title.firstChild.textContent=planSummary.pending.length===1?"Pagamento pendente. ":"Pagamentos pendentes. ";
   accent.textContent="Confirme para liberar.";
   description.textContent="Você solicitou "+names+". O conteúdo só libera depois da confirmação do pagamento.";
   heroAction.firstChild.textContent="Ver etapa de pagamento ";
   heroAction.onclick=()=>goToPlanPayment(planSummary.pending[0].grant.plan_id);
-  nextStatus.textContent="PAGAMENTO PENDENTE";
+  nextStatus.textContent=planSummary.pending.length===1?"PAGAMENTO PENDENTE":"PAGAMENTOS PENDENTES";
   nextDescription.textContent="Solicitação registrada: "+names+". Receba as instruções, pague e envie o comprovante; a PROXITI confere e libera aqui.";
   el("customer-next-journey").textContent=planSummary.active.length?
    "Já liberado: "+planSummary.active.map(x=>x.name).join(", ")+".":"Nada foi cobrado automaticamente.";
@@ -858,7 +858,11 @@ function planGuide(plan,grant){
   essencial:"Use seus créditos e a revisão mensal pelo atendimento aqui na Minha PROXITI.",
   organizacao:"Aprove a lista inicial e acompanhe a organização em 14 dias por aqui."}[plan.id]||
   "Use o conteúdo liberado e acompanhe o andamento por aqui.";
- for(const [title,value] of [["Próximo passo",grant?.status==="ativa"?activeNext:source.next_step],["Prazo",source.deadline],["Como usar",source.how_to_use]]){
+ const activeHow={diagnostico:"Acompanhe aqui o guia, o próximo passo e o relatório quando estiver pronto. São cerca de 30–45 minutos do seu lado.",
+  essencial:"Abra um chamado simples e use 1 crédito por atendimento remoto de até 30 min. O saldo e o extrato ficam nesta página.",
+  organizacao:"Você aprova e confere em cerca de 1–2 horas distribuídas nos 14 dias. Acompanhe o andamento e o próximo passo nesta página."}[plan.id]||
+  "Use o conteúdo liberado e acompanhe o andamento por aqui.";
+ for(const [title,value] of [["Próximo passo",grant?.status==="ativa"?activeNext:source.next_step],["Prazo",source.deadline],["Como usar",grant?.status==="ativa"?activeHow:source.how_to_use]]){
   if(!value)continue;
   const p=make("p");p.append(make("strong",title+": "),document.createTextNode(String(value)));guide.append(p);
  }
@@ -962,9 +966,10 @@ function renderPlans(){
  if(dots)[...dots.children].forEach((dot,index)=>dot.classList.toggle("is-filled",index<safeBalance));
  const pill=el("customer-billing-pill");
  const summary=planGrantSummary();
+ const pendingLabel=summary.pending.length===1?"1 pagamento pendente":summary.pending.length+" pagamentos pendentes";
  if(pill)pill.textContent=summary.active.length?
-  summary.active.map(x=>x.name).join(", ")+" liberado"+(summary.pending.length?" · "+summary.pending.length+" pagamento(s) pendente(s)":""):
-  summary.pending.length?summary.pending.length+" pagamento(s) pendente(s)":
+  summary.active.map(x=>x.name).join(", ")+" liberado"+(summary.pending.length?" · "+pendingLabel:""):
+  summary.pending.length?pendingLabel:
   subPaused?"Essencial pausado":"Nenhum plano ativo";
  el("customer-credits").textContent=
   (subActive?"No seu Essencial liberado, você tem ":"Você ainda não tem Essencial ativo. Créditos atuais: ")+safeBalance+
