@@ -1389,3 +1389,10 @@ body.px-app #customer-app .customer-diagnostico-steps{display:flex;flex-wrap:wra
 body.px-app #customer-app .customer-diagnostico-steps li{padding:6px 10px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:999px}
 body.px-app #customer-app .customer-diagnostico-steps li.is-current{font-weight:800;border-color:currentColor}
 body.px-app #customer-app .customer-diagnostico-report{display:grid;gap:8px;padding:14px;border-radius:12px;background:color-mix(in srgb,currentColor 7%,transparent)}
+
+/* Menu lateral sem corte + WhatsApp público único 2026-12-26.20 */
+body.px-app #customer-app .customer-sidebar{overflow-y:auto!important;overflow-x:hidden!important}
+body.px-app #customer-app:not(.sidebar-collapsed) .customer-nav button{height:auto!important;min-height:44px;align-items:center}
+body.px-app #customer-app:not(.sidebar-collapsed) .customer-nav button span{flex:1 1 auto;min-width:0;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25;overflow-wrap:break-word}
+body.px-app #customer-app:not(.sidebar-collapsed) .customer-nav button svg{flex:none}
+@media(max-width:430px){body.px-app #customer-app .customer-nav button{min-height:52px}body.px-app #customer-app .customer-nav button span{font-size:.84rem}}

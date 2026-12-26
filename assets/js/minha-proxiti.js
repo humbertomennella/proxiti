@@ -48,6 +48,12 @@ const PRIVACY_POLICY_VERSION="2026-12-23";
    o portal diz que a chave é enviada pelo WhatsApp após o aceite.
    Nunca coloque aqui chave de exemplo/placeholder que pareça real. */
 const PIX_CONFIG=Object.freeze({key:"",receiver:""});
+/* WhatsApp público único da PROXITI: (41) 8823-5598. */
+const PROXITI_WHATSAPP="554188235598";
+const proxitiWhatsappLink=text=>"https://wa.me/"+PROXITI_WHATSAPP+(text?"?text="+encodeURIComponent(text):"");
+const normalizeWhatsappLinks=root=>{for(const a of (root||document).querySelectorAll?.('a[href*="wa.me/"]')||[]){try{const u=new URL(a.href);if(u.hostname==="wa.me"&&u.pathname!=="/"+PROXITI_WHATSAPP){u.pathname="/"+PROXITI_WHATSAPP;a.href=u.toString();}}catch{}}};
+normalizeWhatsappLinks(document);
+new MutationObserver(()=>normalizeWhatsappLinks(document)).observe(document.documentElement,{childList:true,subtree:true});
 const PAYMENT_MARKER=/\[pagamento-declarado:([A-Za-z0-9-]+):(\d+):(primeira|segunda|unica|mensalidade)\]/g;
 let conversationMessages=[],currentQuotes=null,planState=null;
 /* Lote 3 cliente/painel (2026-12-22): próximo passo com dono e data,
@@ -324,7 +330,7 @@ function paymentWhatsappLink(q,installment){
   (ticket?" do chamado #"+ticket.reference:"")+" na Minha PROXITI ("+
   installment.label.split(" — ")[0].toLowerCase()+": "+money(installment.cents)+
   "). Pode me enviar a chave Pix para pagar?";
- return "https://wa.me/554188235598?text="+encodeURIComponent(text);
+ return proxitiWhatsappLink(text);
 }
 async function declarePayment(q,installment){
  if(!authenticated()||!activeTicket||busy)return;
@@ -824,7 +830,7 @@ function planPaymentStep(plan,grant){
   (tier?" ("+tier.label+")":"")+". Valor: "+value+suffix+
   ". Quero as instruções de pagamento e envio o comprovante por aqui.";
  const whatsapp=make("a","Receber instruções e enviar comprovante no WhatsApp","primary customer-plan-whatsapp");
- whatsapp.href="https://wa.me/554188235598?text="+encodeURIComponent(text);
+ whatsapp.href=proxitiWhatsappLink(text);
  whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";
  step.append(whatsapp,
   make("p","Não pague para chave ou link enviado por outro número. Em caso de dúvida, confirme aqui antes.","customer-plan-payment-note"));
@@ -884,7 +890,7 @@ function diagnosticoLiberado(grant){
  section.append(make("p","Não libera organização feita, créditos do Essencial, visita, remoto ou correção dos problemas. Isso só entra com contratação separada.","customer-plan-lock"));
  const text="Olá, PROXITI. Meu Diagnóstico está liberado na Minha PROXITI e quero enviar o material para análise, sem senhas.";
  const whatsapp=make("a","Enviar material pelo WhatsApp","primary customer-plan-whatsapp");
- whatsapp.href="https://wa.me/554188235598?text="+encodeURIComponent(text);
+ whatsapp.href=proxitiWhatsappLink(text);
  whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";
  section.append(whatsapp);
  return section;
