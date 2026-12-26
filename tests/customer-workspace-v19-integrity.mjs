@@ -104,8 +104,8 @@ assert(!html.includes('<p class="auth-foot">Precisa de suporte agora?')&&
  html.includes('id="customer-footer-chat"')&&
  html.includes('id="customer-support-popover"')&&
  html.includes('data-src="/atendimento/?chat=1&amp;embed=1"')&&
- html.includes('minha-proxiti-chat.js?v=20261225-13')&&
- html.includes('minha-proxiti-chat.css?v=20261225-13')&&
+ html.includes('minha-proxiti-chat.js?v=20261225-14')&&
+ html.includes('minha-proxiti-chat.css?v=20261225-14')&&
  html.includes('class="customer-chat-actions" role="group"')&&
  (html.match(/class="customer-chat-control"/g)||[]).length===2&&
  html.includes('id="customer-chat-overlay"')&&
@@ -165,9 +165,9 @@ assert(chat.includes('id="close-ticket"')&&
  composerCss.includes('border:2px solid #8aa5d1!important')&&
  composerCss.includes('opacity:1!important'),
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
-assert(html.includes('minha-proxiti-dashboard.css?v=20261225-13')&&
- html.includes('minha-proxiti-navigation.js?v=20261225-13')&&
- html.includes('minha-proxiti.js?v=20261225-13')&&
+assert(html.includes('minha-proxiti-dashboard.css?v=20261225-14')&&
+ html.includes('minha-proxiti-navigation.js?v=20261225-14')&&
+ html.includes('minha-proxiti.js?v=20261225-14')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -255,10 +255,10 @@ assert(html.includes('id="customer-new-ticket" type="button" class="primary" dat
  js.includes('ticketFilter==="waiting"')&&
  js.includes("ticketFilter=\"open\""),
  "Novo chamado global, filtros de atendimentos, métricas clicáveis e equipamento no chamado precisam existir sem novo RPC");
-assert(html.includes('minha-proxiti-v5.css?v=20261225-13')&&
- html.includes('minha-proxiti-theme.js?v=20261225-13')&&
+assert(html.includes('minha-proxiti-v5.css?v=20261225-14')&&
+ html.includes('minha-proxiti-theme.js?v=20261225-14')&&
  html.includes('family=Fraunces')&&
- html.includes('/assets/css/proxiti-2026.css?v=20261225-13')&&
+ html.includes('/assets/css/proxiti-2026.css?v=20261225-14')&&
  !html.includes('conforto.css'),
  "O portal precisa carregar a identidade Continuidade 2026 por último, sem a camada antiga de conforto");
 const illustration=read("assets/illustrations/customer-portal-access.svg");
@@ -275,7 +275,7 @@ assert(home.includes('/assets/icons/favicon.svg')&&html.includes('/assets/icons/
  "O site, a Minha PROXITI e o atendimento devem compartilhar o logotipo oficial");
 assert(theme.includes("proxiti-theme-v5")&&
  html.includes('localStorage.getItem("proxiti-theme-v5")')&&
- html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.13">')&&
+ html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.14">')&&
  !html.includes('localStorage.getItem("proxiti-theme-v3")')&&
  redesign.includes('html[data-theme="dark"]'),
  "O tema claro precisa ser o padrão novo e acompanhar a preferência do site na mesma chave");
@@ -378,8 +378,8 @@ console.log("PASS: etapa 5 — entrar sem senha, sem criar conta e sem vazar exi
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-25.13"')&&
- html.includes('minha-proxiti-auth-entry.css?v=20261225-13')&&
+assert(html.includes('data-release="2026-12-25.14"')&&
+ html.includes('minha-proxiti-auth-entry.css?v=20261225-14')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Seus atendimentos")&&html.includes("Sua conta")&&
  html.includes('data-password-toggle="customer-login-password"')&&
@@ -530,7 +530,7 @@ console.log("PASS: etapa 8 — exportar dados no navegador e exclusão solicitad
    altura do painel e o conteúdo inteiro fica visível. */
 {
  const conforto=read("assets/css/proxiti-2026.css");
- assert(html.includes("/assets/css/proxiti-2026.css?v=20261225-13"),
+ assert(html.includes("/assets/css/proxiti-2026.css?v=20261225-14"),
   "Portal precisa carregar a camada Continuidade 2026");
  for(const required of [
    "#customer-auth .auth-panel{",
@@ -563,7 +563,7 @@ assert(js.includes("function ticketState(t)")&&
  !js.includes("se responder hoje"),
  "Previsão por nível; entrega datada só diagnóstico/organização, atraso declarado");
 assert(js.includes('raiox:{id:"raiox",label:"Diagnóstico de organização",price:"R$ 149"')&&
- js.includes('implantacao:{id:"implantacao",label:"Organização em 14 dias",price:"R$ 899 ou R$ 1.499"')&&
+ js.includes('implantacao:{id:"implantacao",label:"Organização em 14 dias",price:"R$ 899 até 5 pessoas · R$ 1.499 até 12"')&&
  js.includes('acompanhamento:{id:"acompanhamento",label:"Plano mensal Essencial",price:"R$ 399/mês"')&&
  js.includes('triagem:{id:"triagem",label:"Primeira conversa gratuita",price:"sem custo"')&&
  html.includes('id="customer-next-journey"')&&
@@ -600,7 +600,7 @@ assert(html.includes('id="customer-rating-empty"')&&
  js.includes('el("customer-rating-form").hidden=!eligible.length')&&
  js.includes("A avaliação só libera depois que o atendimento for resolvido ou encerrado."),
  "Avaliação só após resolução, nunca prematura");
-assert((html.match(/acompanhe o andamento por aqui/g)||[]).length===3&&
+assert((html.match(/acompanhe o andamento por aqui/g)||[]).length===2&&
  js.includes("As respostas são publicadas no portal; acompanhe o andamento por aqui. Sua decisão fica registrada")&&
  js.includes("acompanhe o andamento por aqui. Depois de enviar"),
  "Aviso de e-mail desligado onde importa, não só no perfil");
@@ -640,7 +640,7 @@ console.log("PASS: item 7 etapa 2 — textos enxutos, dono identificado, previs�
 /* Portal interno Minha PROXITI 2026-12-25: mesa integrada, pendência
    primeiro, camada escopada e contratos funcionais preservados. */
 const portalCss=read("assets/css/minha-proxiti-portal-interno.css");
-assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-13')&&
+assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-14')&&
  html.indexOf('minha-proxiti-auth-entry.css')<html.indexOf('minha-proxiti-portal-interno.css')&&
  html.includes('Olá, <span id="customer-home-first-name">')&&
  html.includes('class="customer-hero-art customer-home-mesa"')&&
@@ -690,7 +690,7 @@ const operacaoJs=read("assets/js/minha-proxiti-operacao.js"),
  migracao=read("supabase/lote_operacional_v20.sql");
 assert(html.includes('id="customer-notifications"')&&
  html.includes('id="customer-credits"')&&
- html.includes('minha-proxiti-operacao.js?v=20261225-13')&&
+ html.includes('minha-proxiti-operacao.js?v=20261225-14')&&
  js.includes("renderOperation()")&&js.includes("acceptanceRecord")&&
  js.includes("deletionConfirmed"),
  "Lote operacional precisa de avisos, créditos, aceite e confirmação forte");
@@ -809,7 +809,15 @@ assert(html.includes("Como ganha")&&html.includes("Como usa")&&
  operacaoJs.includes("Para manter tudo em ordem depois"),
  "Cada bloco precisa explicar em linguagem leiga o que é e o próximo passo");
 
-assert(html.includes('minha-proxiti-hero.webp?v=20261225-13')&&html.includes('06-acompanhamento-mensal.svg?v=20261225-13')&&html.includes('05-backup-restauracao.svg?v=20261225-13')&&html.includes('loading="lazy"')&&html.includes('id="customer-credit-cycle"'),"imagens suaves e ciclo junto ao saldo");
+assert(!html.includes("minha-proxiti-hero.webp")&&!html.includes("06-acompanhamento-mensal")&&!html.includes("05-backup-restauracao")&&html.includes("customer-home-map")&&html.includes("customer-review-strip")&&html.includes('id="customer-tools"')&&html.includes('id="customer-nav-tools"')&&html.includes('id="customer-credit-cycle"'),"visual funcional sem foto genérica e ciclo junto ao saldo");
 assert(!html.includes("Sua mesa,")&&!js.includes("A PROXITI É A DONA DO PRÓXIMO PASSO")&&portalCss.includes("compacto elegante"),"linguagem simples e layout compacto");
 
 assert(portalCss.includes("Lateral do print")&&portalCss.includes(".sidebar-name>span{display:none}"),"lateral legível sem e-mail truncado");
+
+assert(html.indexOf("customer-boot-loader")>0&&html.indexOf("#customer-boot-loader{")<html.indexOf("fonts.googleapis")&&html.includes('rel="preload" as="style"'),"loader crítico antes de fontes/CSS bloqueantes");
+assert(portalCss.includes('html[data-theme="dark"] body.px-app #customer-app .customer-sidebar-bottom .sidebar-support')&&portalCss.includes("#fffaf0!important")&&!portalCss.includes('.sidebar-support{color:#29241f')&&!portalCss.includes('#customer-next-action{color:#29241f'),"contraste escuro Abrir chamado/Cadastrar equipamento");
+assert(operacaoJs.includes("R$ 899 até 5 pessoas · R$ 1.499 até 12"),"preço organização com critério");
+assert(js.includes('join(" · ")')&&js.includes("Ciclo até"),"ciclo junto ao saldo");
+assert(portalCss.includes(".sidebar-name strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis"),"nome lateral sem quebra");
+assert(!html.includes("Respostas ficam aqui; acompanhe o andamento por aqui"),"próximo passo curto");
+console.log("PASS: defeitos ao vivo pós-PR #134 corrigidos.");

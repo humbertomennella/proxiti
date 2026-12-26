@@ -70,7 +70,7 @@ const STAGES={
   deliverable:"primeira resposta e verificação de encaixe"},
  raiox:{id:"raiox",label:"Diagnóstico de organização",price:"R$ 149",slaDays:2,
   deliverable:"relatório com os problemas em ordem de prioridade"},
- implantacao:{id:"implantacao",label:"Organização em 14 dias",price:"R$ 899 ou R$ 1.499",slaDays:10,
+ implantacao:{id:"implantacao",label:"Organização em 14 dias",price:"R$ 899 até 5 pessoas · R$ 1.499 até 12",slaDays:10,
   deliverable:"organização em 14 dias e relatório final"},
  acompanhamento:{id:"acompanhamento",label:"Plano mensal Essencial",price:"R$ 399/mês",slaDays:1,
   deliverable:"revisão mensal com relatório e atendimento 24h, todos os dias"},
@@ -679,8 +679,7 @@ function renderHome(){
   const reference=priority.reference?"Chamado #"+priority.reference:"Seu atendimento";
   nextDescription.textContent=reference+" · "+state.label+". Próximo passo: "+
    state.nextAction+" ("+state.dueLabel+").";
-  el("customer-next-journey").textContent="Etapa: "+state.stage.label+"."+
-   (state.missing.length?" Falta: "+state.missing.join("; ")+".":"");
+  el("customer-next-journey").textContent=state.missing.length?"Falta: "+state.missing.join("; ")+".":"";
   nextAction.firstChild.textContent=state.waiting==="customer"?
    "Responder ao atendimento ":"Ver atendimento ";
   nextAction.onclick=()=>void openTicket(priority.id);
@@ -691,8 +690,7 @@ function renderHome(){
   heroAction.firstChild.textContent="Abrir chamado ";
   heroAction.onclick=formRequest;
   nextStatus.textContent="COMECE SEM PAGAR";
-  el("customer-next-journey").textContent=
-   "Primeira conversa gratuita. Você só paga se aprovar a proposta.";
+  el("customer-next-journey").textContent="Primeira conversa gratuita.";
   nextDescription.textContent=devices?
    "Nada pendente agora. Se der problema, abra um chamado.":
    "Nada pendente agora. Se der problema, abra um chamado.";
@@ -815,9 +813,7 @@ function renderPlans(){
    sub?.current_period_end?" Ciclo atual até "+fmtDay(sub.current_period_end)+".":"")+
   (sub?.status==="ativa"?"":" Ativar agora não cobra nada.");
  const cycle=el("customer-credit-cycle");
- if(cycle)cycle.textContent=planState?.next_expiry?
-  "Expira em "+fmtDay(planState.next_expiry):
-  sub?.current_period_end?"Ciclo até "+fmtDay(sub.current_period_end):"";
+ if(cycle)cycle.textContent=[sub?.current_period_end?"Ciclo até "+fmtDay(sub.current_period_end):"",planState?.next_expiry?"expira em "+fmtDay(planState.next_expiry):""].filter(Boolean).join(" · ");
  const expiryNote=el("customer-credit-expiry-note");
  if(expiryNote)expiryNote.textContent=planState?.next_expiry?
   "Próximo crédito expira em "+fmtDay(planState.next_expiry)+". Avisamos 7 dias antes.":
@@ -1616,6 +1612,7 @@ for(const id of ["customer-logout","customer-verify-logout"])
  el(id).addEventListener("click",async()=>{await db?.auth.signOut();resetPrivate();formMode("login");});
 for(const button of document.querySelectorAll("[data-customer-view]"))
  button.addEventListener("click",()=>showView(button.dataset.customerView,true));
+el("customer-nav-tools")?.addEventListener("click",()=>{showView("home");requestAnimationFrame(()=>el("customer-tools")?.scrollIntoView({behavior:"smooth",block:"start"}));});
 for(const button of document.querySelectorAll("[data-open-customer-request]"))
  button.addEventListener("click",formRequest);
 for(const button of document.querySelectorAll("[data-customer-shortcut]"))
