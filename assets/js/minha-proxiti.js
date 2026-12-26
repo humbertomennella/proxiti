@@ -520,21 +520,13 @@ addEventListener("resize",()=>requestAnimationFrame(syncAuthViewportHeight));
 if(document.fonts?.ready)document.fonts.ready.then(()=>requestAnimationFrame(syncAuthViewportHeight));
 let bootLoaderDone=false;
 function clearSessionRestoring(){
- if(bootLoaderDone)return;
- const boot=el("customer-boot-loader");
- if(boot){boot.hidden=false;boot.removeAttribute("hidden");}
- const finish=()=>{
-  if(bootLoaderDone)return;bootLoaderDone=true;window.__proxitiBootDone=true;
-  document.documentElement.classList.remove("customer-session-restoring");
-  const restoring=el("customer-session-restoring");if(restoring)restoring.hidden=true;
-  if(boot)boot.hidden=true;
- };
- const paintThenFinish=()=>{const painted=window.__proxitiBootPaintedAt;const wait=typeof painted==="number"?Math.max(0,1400-(performance.now()-painted)):1400;setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(finish)),Math.min(wait,2200))};
- if(window.__proxitiCssReady)paintThenFinish();
- else{
-  addEventListener("proxiti-css-ready",paintThenFinish,{once:true});
-  setTimeout(paintThenFinish,4000);
- }
+ if(bootLoaderDone)return;bootLoaderDone=true;window.__proxitiBootDone=true;
+ document.documentElement.classList.remove("customer-session-restoring");
+ const restoring=el("customer-session-restoring");if(restoring)restoring.hidden=true;
+ /* Remove de verdade: hidden perde para o display:grid!important inline,
+    e esperar CSS/rAF pode travar o loader sobre o login. */
+ if(typeof window.__proxitiHideBootLoader==="function")window.__proxitiHideBootLoader();
+ else el("customer-boot-loader")?.remove();
 }
 function showArea(area){
  clearSessionRestoring();
@@ -2011,7 +2003,7 @@ void db.auth.getSession().then(({data})=>{
  if(data?.session?.user&&!user)void authorize(data.session);
  else if(!user)clearSessionRestoring();
 }).catch(()=>{if(!user)clearSessionRestoring();});
-setTimeout(()=>{if(!user)clearSessionRestoring();},8000);
+setTimeout(()=>{if(!user)clearSessionRestoring();},2500);
 if(authReturn.hasSession||authReturn.code)
  notify("Confirmando seu link de acesso…",false,"customer-auth-status");
 /* Retorno com ?code= (se o fluxo um dia mudar para PKCE): troca o código
