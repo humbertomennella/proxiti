@@ -1380,3 +1380,12 @@ body.px-app #customer-app .customer-plan-whatsapp{display:flex;align-items:cente
 body.px-app #customer-app .customer-plan-payment-note{font-size:.9rem}
 body.px-app #customer-app .customer-plan-tier{display:grid;gap:6px;font-weight:700;width:100%}
 body.px-app #customer-app .customer-plan-tier select{width:100%;padding:11px 12px;border-radius:10px}
+
+body.px-app #customer-app .customer-diagnostico-liberado{display:grid;gap:10px;padding:16px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:14px;background:color-mix(in srgb,var(--accent,#C75B26) 7%,transparent)}
+body.px-app #customer-app .customer-diagnostico-liberado>strong{font-size:1.05rem}
+body.px-app #customer-app .customer-diagnostico-liberado ul{margin:0;padding-left:1.15rem;display:grid;gap:6px;line-height:1.5}
+body.px-app #customer-app .customer-diagnostico-status{display:grid;gap:8px;padding:12px;border-radius:12px;background:color-mix(in srgb,currentColor 7%,transparent)}
+body.px-app #customer-app .customer-diagnostico-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+body.px-app #customer-app .customer-diagnostico-steps li{padding:6px 10px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:999px}
+body.px-app #customer-app .customer-diagnostico-steps li.is-current{font-weight:800;border-color:currentColor}
+body.px-app #customer-app .customer-diagnostico-report{display:grid;gap:8px;padding:14px;border-radius:12px;background:color-mix(in srgb,currentColor 7%,transparent)}
