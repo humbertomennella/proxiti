@@ -1331,3 +1331,10 @@ body.px-app{background:#f6f0e4!important;background-image:none!important}
 html[data-theme="dark"] body.px-app{background:#171512!important;background-image:none!important}
 body.px-app .auth-shell,body.px-app .auth-visual,body.px-app .customer-auth-hero,body.px-app .auth-panel{background-image:none!important}
 body.px-app .auth-shell::before,body.px-app .auth-shell::after,body.px-app .auth-visual::before,body.px-app .auth-visual::after,body.px-app .customer-auth-hero::before,body.px-app .customer-auth-hero::after{content:none!important;display:none!important;background:none!important}
+@media(max-width:700px){
+ body.px-app .auth-shell{box-sizing:border-box;padding-inline:2px}
+ body.px-app .auth-panel{box-sizing:border-box;overflow:hidden}
+ body.px-app .customer-form,body.px-app .customer-form label,body.px-app .customer-password-field{box-sizing:border-box;max-width:100%}
+ body.px-app .customer-form input:not([type="checkbox"]){box-sizing:border-box;margin:0}
+ body.px-app .customer-form input:focus{outline:2px solid rgb(199 91 38/.75);outline-offset:0;box-shadow:inset 0 0 0 1px rgb(199 91 38/.55)}
+}
