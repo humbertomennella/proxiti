@@ -1338,3 +1338,4 @@ body.px-app .auth-shell::before,body.px-app .auth-shell::after,body.px-app .auth
  body.px-app .customer-form input:not([type="checkbox"]){box-sizing:border-box;margin:0}
  body.px-app .customer-form input:focus{outline:2px solid rgb(199 91 38/.75);outline-offset:0;box-shadow:inset 0 0 0 1px rgb(199 91 38/.55)}
 }
+@media(max-width:700px){body.px-app #customer-nav-tools{display:none!important}}
