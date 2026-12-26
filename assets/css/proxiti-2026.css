@@ -306,7 +306,7 @@ html[data-theme="dark"] .button-dark{background:#DCE7E2;color:#0F3D42}
 .legal-section:first-child{padding-top:0}
 .legal-section h2{font-size:clamp(1.55rem,2.6vw,2.15rem)}
 .legal-section ul{padding-left:1.25rem;display:grid;gap:8px}
-.callout{padding:24px;border-left:4px solid var(--orange);background:var(--surface);border-radius:0 18px 18px 0;margin:26px 0}
+.callout{padding:24px;border-left:4px solid var(--orange);background:var(--surface);color:var(--text);border-radius:0 18px 18px 0;margin:26px 0}
 .callout strong{color:var(--ink)}
 
 /* Footer */
@@ -769,7 +769,8 @@ html{scroll-padding-top:92px}
 .diagnostic-findings dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px}
 .diagnostic-findings dt{color:var(--muted);font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .diagnostic-findings dd{margin:0;font-size:.94rem;line-height:1.55}
-.diagnostic-sample-note{margin:0;padding:19px 26px;border-left:4px solid var(--orange);background:var(--surface-2)}
+.diagnostic-sample-note{margin:0;padding:19px 26px;border-left:4px solid var(--orange);background:var(--surface-2);color:var(--text)}
+.diagnostic-sample-note strong{color:var(--ink)}
 .section{padding:clamp(52px,6.5vw,88px) 0}
 .section-head{margin-bottom:clamp(30px,4vw,48px)}
 @media(max-width:900px){
@@ -969,7 +970,8 @@ a.decision-card:hover{transform:translateY(-4px);border-color:var(--petrol-2);bo
 .support-choice article{padding:clamp(24px,3vw,36px);border:1px solid var(--line);border-radius:28px 28px 28px 10px;background:var(--surface)}
 .support-choice span{color:var(--orange-strong);font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
 .support-choice p{line-height:1.6}
-.support-note{margin:24px 0 0;padding:20px 22px;border-left:4px solid var(--orange);background:var(--surface);line-height:1.6}
+.support-note{margin:24px 0 0;padding:20px 22px;border-left:4px solid var(--orange);background:var(--surface);color:var(--text);line-height:1.6}
+.support-note strong{color:var(--ink)}
 .timeline-14{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin:34px 0;overflow:hidden;border:1px solid var(--line);border-radius:28px 28px 28px 10px;background:var(--line)}
 .timeline-14 article{padding:24px 20px;background:var(--surface)}
 .timeline-14 span{color:var(--orange-strong);font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
@@ -1064,7 +1066,8 @@ a.decision-card:hover{transform:translateY(-4px);border-color:var(--petrol-2);bo
 .campaign-entry-price span{color:var(--orange-strong);font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
 .campaign-entry-price strong{color:var(--ink);font-family:var(--font-display);font-size:clamp(1.45rem,2.4vw,2rem);line-height:1}
 .campaign-entry-price em{color:var(--muted);font-style:normal;line-height:1.45}
-.clock-callout{margin:18px 0;padding:18px 20px;border-left:4px solid var(--orange);border-radius:0 18px 18px 0;background:var(--petrol-soft);line-height:1.6}
+.clock-callout{margin:18px 0;padding:18px 20px;border-left:4px solid var(--orange);border-radius:0 18px 18px 0;background:var(--petrol-soft);color:var(--text);line-height:1.6}
+.clock-callout strong{color:var(--ink)}
 .clock-callout--wide{margin:30px 0 0}
 .essencial-proof{margin-top:26px;padding:clamp(24px,4vw,42px);border:1px solid var(--line-strong);border-radius:30px 30px 30px 10px;background:var(--surface)}
 .essencial-proof-head span{color:var(--orange-strong);font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
@@ -1072,7 +1075,8 @@ a.decision-card:hover{transform:translateY(-4px);border-color:var(--petrol-2);bo
 .pendency-cycle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:24px 0;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:22px 22px 22px 8px;background:var(--line);list-style:none}
 .pendency-cycle li{display:grid;gap:8px;padding:20px;background:var(--surface-2);line-height:1.55}
 .pendency-cycle b{color:var(--petrol-2)}
-.owner-decision{padding:18px 20px;border-left:4px solid var(--orange);background:var(--petrol-soft);line-height:1.6}
+.owner-decision{padding:18px 20px;border-left:4px solid var(--orange);background:var(--petrol-soft);color:var(--text);line-height:1.6}
+.owner-decision strong{color:var(--ink)}
 .with-without{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
 .with-without article{padding:22px;border:1px solid var(--line);border-radius:22px 22px 22px 8px}
 .with-without span{color:var(--muted);font-weight:700}
