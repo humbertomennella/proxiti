@@ -226,6 +226,6 @@ console.log("PASS: Duas portas, uma mesa; paleta/grafia, públicos, preços, for
 assert(read("assets/css/proxiti-2026.css").includes("Refinamento mobile real 360–430px") && read("assets/css/proxiti-2026.css").includes(".mesa-hero h1{max-width:11ch;font-size:2.38rem") && read("assets/css/proxiti-2026.css").includes(".mesa-door-copy b span{white-space:nowrap}") && home.includes("<span>desde R$ 129</span>"));
 assert(read("assets/css/proxiti-2026.css").includes(".header-actions{margin-left:auto;justify-content:flex-end") && read("assets/css/proxiti-2026.css").includes(".header-actions .icon-button{display:inline-grid"));
 
-assert(home.includes("scrollRestoration")&&home.includes("account-button")&&home.includes("<span>Minha PROXITI</span>"),"rolagem topo e conta com rótulo");
+assert(home.includes("scrollRestoration")&&home.includes("account-button")&&!home.includes("<span>Minha PROXITI</span>")&&home.includes('aria-label="Entrar na Minha PROXITI"'),"rolagem topo e conta só ícone");
 
-assert(visualCss.includes("Botão Minha PROXITI limpo 2026-12-26.4") && visualCss.includes(".header-actions .account-button{width:auto;height:44px") && visualCss.includes("border-radius:12px") && visualCss.includes("text-decoration:none;white-space:nowrap"), "Botão Minha PROXITI voltou oval/sublinhado");
+assert(visualCss.includes("Botão Minha PROXITI só ícone 2026-12-26.5") && visualCss.includes(".header-actions .account-button{width:44px;height:44px") && visualCss.includes("border-radius:50%") && visualCss.includes("text-decoration:none}"), "Botão Minha PROXITI voltou texto/oval/sublinhado");
