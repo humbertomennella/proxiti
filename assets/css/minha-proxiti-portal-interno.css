@@ -1363,3 +1363,11 @@ body.px-app #customer-app .customer-plan-badge{align-self:flex-start;padding:5px
 body.px-app #customer-app .is-current .customer-plan-badge{background:#FFFCF5;border-color:#FFFCF5;color:#0F3D42}
 body.px-app #customer-app .customer-operation-head p strong{color:var(--ink)}
 @media(max-width:560px){body.px-app #customer-app .customer-plan-card{padding:18px}body.px-app #customer-app .customer-billing-pill{white-space:normal}}
+
+/* Pacotes/guia 26/12: ordem por preço, conteúdo só liberado com concessão. */
+body.px-app #customer-app .customer-plan-guide{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-top:10px}
+body.px-app #customer-app .customer-plan-guide summary{cursor:pointer;font-weight:750}
+body.px-app #customer-app .customer-plan-guide ul{margin:6px 0 12px;padding-left:1.15rem}
+body.px-app #customer-app .customer-plan-guide li,body.px-app #customer-app .customer-plan-guide p{line-height:1.55}
+body.px-app #customer-app .customer-plan-lock{font-weight:700}
+@media(max-width:900px){body.px-app #customer-app .customer-plan-grid{grid-template-columns:1fr}}

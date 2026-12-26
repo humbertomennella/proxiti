@@ -75,12 +75,27 @@ function deletionConfirmed(typed,target){
   ["conta","chamado","equipamento"].includes(target);
 }
 const PLANS=Object.freeze([
- {id:"diagnostico",label:"Diagnóstico",price:"R$ 149",
-  detail:"Primeiro passo para saber o que está bagunçado. Você recebe a lista do que resolver primeiro. Ainda não organiza; o valor é abatido se contratar a organização em até 15 dias."},
- {id:"organizacao",label:"Organização em 14 dias",price:"R$ 899 até 5 pessoas · R$ 1.499 até 12",
-  detail:"A PROXITI arruma contas, arquivos, acessos e backup em 14 dias. Você só aprova e confere."},
- {id:"essencial",label:"Essencial",price:"R$ 399/mês",
-  detail:"Para manter tudo em ordem depois: revisão todo mês e 4 créditos para atendimentos remotos simples. Sem fidelidade."}]);
+ {id:"diagnostico",label:"Diagnóstico",name:"Diagnóstico",kicker:"PARA ENTENDER",price:"R$ 149",price_label:"R$ 149",price_cents:14900,sort_order:10,
+  detail:"Primeiro passo para saber o que está bagunçado e o que resolver primeiro.",
+  included:["Levantamento guiado de contas, acessos, arquivos, backup, responsáveis e vencimentos","Relatório com problemas em ordem de prioridade","Lista clara do que resolver primeiro","Valor abatido da Organização se contratar em até 15 dias"],
+  excluded:["Não executa a organização completa","Não inclui visita, peça, licença ou atendimento avulso fora do escopo confirmado"],
+  next_step:"Solicite o Diagnóstico. A PROXITI confirma escopo e pagamento antes de começar; depois você envia as informações pedidas, sem senhas.",
+  deadline:"Relatório em até 2 dias úteis após o material completo.",
+  how_to_use:"Depois da liberação, acompanhe aqui o guia, o próximo passo e o relatório quando estiver pronto. São cerca de 30–45 minutos do seu lado."},
+ {id:"essencial",label:"Essencial",name:"Essencial",kicker:"PARA MANTER EM ORDEM",price:"R$ 399/mês",price_label:"R$ 399/mês",price_cents:39900,sort_order:20,
+  detail:"Para manter tudo em ordem depois de organizado, com revisão mensal e atendimentos remotos simples incluídos.",
+  included:["Revisão mensal de 45–60 minutos","Relatório de 1 página em até 2 dias úteis","4 créditos mensais de atendimento remoto simples de até 30 min","1 crédito não usado acumula para o mês seguinte, teto de 5","Aviso 7 dias antes de crédito expirar","IA de primeira leitura e orientação simples a qualquer hora","Sem fidelidade"],
+  excluded:["Visita presencial não é crédito e é cobrada à parte","Peças, licenças e serviços além dos créditos exigem preço e teto aprovados antes"],
+  next_step:"Solicite o Essencial. Ele só fica ativo depois da confirmação da PROXITI ou do pagamento automático confirmado.",
+  deadline:"Ciclo mensal a partir da ativação confirmada.",
+  how_to_use:"Abra um chamado simples e use 1 crédito por atendimento remoto de até 30 min. O saldo e o extrato ficam nesta página."},
+ {id:"organizacao",label:"Organização em 14 dias",name:"Organização em 14 dias",kicker:"PARA ORGANIZAR",price:"R$ 899 até 5 pessoas · R$ 1.499 até 12",price_label:"R$ 899 até 5 pessoas · R$ 1.499 até 12",price_cents:89900,sort_order:30,
+  detail:"A PROXITI arruma contas, arquivos, acessos e backup. Você só aprova e confere.",
+  included:["Organização de contas, acessos, arquivos, backup, responsáveis e vencimentos","Execução dos itens técnicos aprovados","Acompanhamento e registro das decisões","Teste de backup combinado","Entrega organizada para manter depois"],
+  excluded:["Não inclui peça, licença ou serviço fora do escopo aprovado","Formatação com dados só com backup confirmado e autorização registrada"],
+  next_step:"Solicite a Organização. A PROXITI confirma tamanho da equipe, escopo, preço final e agenda antes de começar.",
+  deadline:"14 dias corridos depois que contrato, responsável, agenda, lista inicial, acessos mínimos sem senha e janela de teste de backup estiverem prontos.",
+  how_to_use:"Você aprova e confere em cerca de 1–2 horas distribuídas nos 14 dias. O conteúdo liberado e o próximo passo ficam nesta página."}]);
 function subscriptionLabel(sub){
  if(!sub)return "Sem plano mensal ativo";
  if(sub.status==="pausada")return "Essencial pausado";
