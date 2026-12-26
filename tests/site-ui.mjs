@@ -10,7 +10,7 @@ const allHtml = [...publicPages, ...appPages, "cartao/index.html", "simulador/in
 
 for (const page of [...publicPages, ...appPages]) {
   const html = read(page);
-  assert(html.includes("/assets/css/proxiti-2026.css?v=20261225-2"), page + " sem camada 2026");
+  assert(html.includes("/assets/css/proxiti-2026.css?v=20261225-9"), page + " sem camada 2026");
   assert(html.includes("family=Fraunces") && html.includes("IBM+Plex+Mono"), page + " sem tipografia nova");
   assert(html.includes("/assets/icons/favicon.svg"), page + " sem logo oficial");
   assert(!html.includes("futuro.js") && !html.includes("efeitos-ia") && !html.includes("agente-demo"), page + " ainda carrega demo/efeitos antigos");
@@ -19,6 +19,7 @@ assert(read("cartao/index.html").includes('style.css?v=20261225-2'));
 for (const token of ["--paper:#F6F0E4","--surface:#FFFCF5","--ink:#29241F","--petrol:#0F3D42","--orange:#A84314","--orange-signature:#C75B26"]) assert(read("assets/css/proxiti-2026.css").includes(token), "Paleta Araucária Editorial sem " + token);
 assert(read("assets/css/proxiti-2026.css").includes("prefers-reduced-motion"));
 assert(read("assets/css/proxiti-2026.css").includes("[hidden]{display:none!important}"));
+for (const noteRule of [".clock-callout{",".owner-decision{",".callout{",".support-note{",".diagnostic-sample-note{"]) { const css2026 = read("assets/css/proxiti-2026.css"); const rule = css2026.slice(css2026.indexOf(noteRule), css2026.indexOf("}", css2026.indexOf(noteRule))); assert(rule.includes("color:var(--text)"), noteRule + " sem cor de texto explícita (contraste em card escuro)"); }
 
 const home = read("index.html"), servicos = read("servicos/index.html"), duvidas = read("duvidas/index.html");
 const termos = read("termos/index.html"), privacidade = read("privacidade/index.html");
@@ -211,7 +212,7 @@ for (const required of ["crédito de R$ 100 registrado","R$ 934–1.819","R$ 1.3
 assert(duvidas.includes('id="faq-contingencia"') && duvidas.includes('id="faq-ferramentas"'));
 assert(termos.includes("crédito de R$ 100 registrado"));
 const visualCss = read("assets/css/proxiti-2026.css"), mainJs = read("assets/js/main.js");
-assert(home.includes('data-release="2026-12-25.2"') && home.includes("proxiti-2026.css?v=20261225-2"));
+assert(home.includes('data-release="2026-12-25.2"') && home.includes("proxiti-2026.css?v=20261225-9"));
 assert(!home.includes("campaign-orbit"), "Arco decorativo gigante voltou ao hero");
 assert(home.includes("mesa-hero") && home.includes("mesa-panel") && home.includes("simbolo-sobre-escuro.svg") && !home.includes("campaign-hero-visual") && !home.includes("01-hero-continuidade.svg") && !home.includes("08-atendimento-assincrono.svg"));
 assert((home.match(/class="mesa-door"/g) || []).length === 2 && home.includes("R$ 149 · abatido em 15 dias") && home.includes("desde R$ 129 · visita desde R$ 199"));
