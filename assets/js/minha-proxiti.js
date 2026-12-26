@@ -529,7 +529,7 @@ function clearSessionRestoring(){
   const restoring=el("customer-session-restoring");if(restoring)restoring.hidden=true;
   if(boot)boot.hidden=true;
  };
- const paintThenFinish=()=>requestAnimationFrame(()=>requestAnimationFrame(finish));
+ const paintThenFinish=()=>{const wait=Math.max(0,700-performance.now());setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(finish)),wait)};
  if(window.__proxitiCssReady)paintThenFinish();
  else{
   addEventListener("proxiti-css-ready",paintThenFinish,{once:true});
@@ -751,6 +751,11 @@ async function planAction(rpcName,okMessage){
 function renderPlans(){
  const host=el("customer-plans");if(!host||!window.PROXITI_OPERACAO)return;
  const op=window.PROXITI_OPERACAO,sub=planState?.subscription||null;
+ const subStatus=String(sub?.status||"").trim().toLocaleLowerCase("pt-BR");
+ const subActive=["ativa","ativo","active"].includes(subStatus);
+ const subPaused=["pausada","pausado","paused"].includes(subStatus);
+ const subCancelled=["cancelada","cancelado","cancelled","canceled"].includes(subStatus);
+ const cancelAtPeriodEnd=sub?.cancel_at_period_end===true||sub?.cancel_at_period_end==="true";
  host.replaceChildren();
  const grid=make("div",undefined,"customer-plan-grid");
  for(const plan of op.PLANS){
@@ -764,30 +769,30 @@ function renderPlans(){
   if(plan.id==="essencial"){
    cardEl.append(make("p",op.subscriptionLabel(sub)+
     (sub?.current_period_end?" · ciclo até "+fmtDay(sub.current_period_end):"")+
-    (sub?.status==="ativa"?(sub.cancel_at_period_end?" · sem cobrança por enquanto; cancelamento já registrado para o ciclo seguinte, e você pode pausar":" · sem cobrança por enquanto; você pode pausar ou cancelar"):
-     sub?.status==="pausada"?" · pausado, sem cobrança; retome quando quiser":
+    (subActive?(cancelAtPeriodEnd?" · sem cobrança por enquanto; cancelamento já registrado para o ciclo seguinte, e você pode pausar":" · sem cobrança por enquanto; você pode pausar ou cancelar"):
+     subPaused?" · pausado, sem cobrança; retome quando quiser":
      " · ativar não cobra nada agora"),"customer-plan-status"));
    const actions=make("div",undefined,"record-actions");
-   if(!sub||sub.status==="cancelada")
+   if(!sub||subCancelled)
     actions.append(button("Ativar Essencial sem cobrança",()=>
      void planAction("proxiti_customer_activate_essencial",
       "Essencial ativado. Entraram 4 créditos. Nada foi cobrado.")));
-   if(sub?.status==="pausada"){
+   if(subPaused){
     actions.append(button("Retomar Essencial",()=>
      void planAction("proxiti_customer_activate_essencial","Essencial retomado.")));
     actions.append(button("Cancelar",()=>
      void planAction("proxiti_customer_cancel_essencial","Essencial cancelado. Sem fidelidade.")));
    }
-   if(sub?.status==="ativa"){
-    actions.append(button("Pausar",()=>
-     void planAction("proxiti_customer_pause_essencial","Essencial pausado.")));
-    actions.append(button("Cancelar",()=>{
-     if(sub.cancel_at_period_end){
+   if(subActive){
+    const pauseButton=button("Pausar",()=>void planAction("proxiti_customer_pause_essencial","Essencial pausado."));
+    pauseButton.dataset.planAction="pausar-essencial";actions.append(pauseButton);
+    const cancelButton=button("Cancelar",()=>{
+     if(cancelAtPeriodEnd){
       notify("Cancelamento já registrado. Vale a partir do ciclo seguinte.");return;
      }
      void planAction("proxiti_customer_cancel_essencial",
       "Cancelamento registrado. Vale a partir do ciclo seguinte.");
-    }));
+    });cancelButton.dataset.planAction="cancelar-essencial";actions.append(cancelButton);
    }
    cardEl.append(actions);
   }else{
@@ -810,9 +815,9 @@ function renderPlans(){
  if(dots)[...dots.children].forEach((dot,index)=>
   dot.classList.toggle("is-filled",index<safeBalance));
  const pill=el("customer-billing-pill");
- if(pill)pill.textContent=sub?.status==="ativa"?
+ if(pill)pill.textContent=subActive?
   "Essencial ativo sem cobrança por enquanto":
-  sub?.status==="pausada"?"Essencial pausado — sem cobrança":
+  subPaused?"Essencial pausado — sem cobrança":
   "Cobrança ainda não ativa — ativar não cobra nada";
  el("customer-credits").textContent=
   "Você tem "+safeBalance+(safeBalance===1?" crédito":" créditos")+
@@ -820,7 +825,7 @@ function renderPlans(){
   "Cada crédito paga 1 atendimento remoto simples de até 30 min."+
   (planState?.next_expiry?" Próximo crédito expira em "+fmtDay(planState.next_expiry)+".":
    sub?.current_period_end?" Ciclo atual até "+fmtDay(sub.current_period_end)+".":"")+
-  (sub?.status==="ativa"?"":" Ativar agora não cobra nada.");
+  (subActive?"":" Ativar agora não cobra nada.");
  const cycle=el("customer-credit-cycle");
  if(cycle)cycle.textContent=[sub?.current_period_end?"Ciclo até "+fmtDay(sub.current_period_end):"",planState?.next_expiry?"expira em "+fmtDay(planState.next_expiry):""].filter(Boolean).join(" · ");
  const expiryNote=el("customer-credit-expiry-note");
@@ -1895,7 +1900,7 @@ el("customer-request-type").addEventListener("change",updateRequestForecast);
 el("customer-request-level").addEventListener("change",updateRequestForecast);
 updateRequestForecast();
 el("customer-request-cancel").addEventListener("click",()=>{
- const returnToPlans=requestOriginView==="home";
+ const returnToPlans=requestOriginView==="home"||["diagnostico","organizacao"].includes(el("customer-request-type").value);
  setRequestMode(false);requestForm.reset();requestEvidence.clear();updateRequestForecast();
  if(returnToPlans){
   showView("home");
@@ -1903,7 +1908,7 @@ el("customer-request-cancel").addEventListener("click",()=>{
  }else{
   el("customer-current-view").textContent="Meus atendimentos";
  }
- (requestOpener||el("customer-new-ticket")).focus({preventScroll:true});
+ (returnToPlans?el("customer-operation-title"):requestOpener||el("customer-new-ticket"))?.focus?.({preventScroll:true});
  requestOriginView="tickets";});
 requestForm.addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!authenticated()||!requestForm.reportValidity())return;

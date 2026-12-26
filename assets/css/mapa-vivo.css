@@ -258,3 +258,9 @@ html[data-theme="dark"] .px-map-cta{color:#24130c}
 .px-map-result-list{padding-left:1.45rem}
 .px-map-result-list li{margin:.65rem 0;line-height:1.55}
 .px-map-result-list li::marker{color:#EFC3A6;font-family:var(--font-mono);font-weight:700}
+
+/* Contraste CTA prioridades 2026-12-26.9 */
+.px-map-result .px-map-result-cta{background:#FFFCF5;color:#0F3D42}
+.px-map-result .px-map-result-cta:hover,.px-map-result .px-map-result-cta:focus-visible{background:#EFC3A6;color:#0F3D42}
+.px-map-qualification .text-link{color:#EFC3A6}
+.px-map-qualification .text-link:hover,.px-map-qualification .text-link:focus-visible{color:#FFFCF5}

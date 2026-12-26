@@ -1573,3 +1573,27 @@ html[data-theme="dark"] body.px-public .floating-chat>button{background:#F6F0E4;
 .header-actions .account-button .icon{width:19px;height:19px;flex:none}
 @media(max-width:700px){.header-actions .account-button{width:40px;height:40px;min-height:40px;min-width:40px}.header-actions .account-button .icon{width:18px;height:18px}.brand small{display:none}}
 @media(max-width:430px){.header-actions{gap:5px}.header-actions .account-button{width:38px;height:38px;min-height:38px;min-width:38px}.header-actions .account-button .icon{display:block;width:17px;height:17px}.header-actions .theme-toggle,.header-actions .menu-button{width:38px;height:38px;min-width:38px}.brand-word{font-size:1rem}}
+
+/* Contraste superfícies invertidas 2026-12-26.9: card claro nunca herda
+   texto claro da seção petróleo; strong/CTA sobre petróleo nunca fica escuro. */
+#implantacao .card,#implantacao .timeline-14 article,#implantacao .callout{background:#FFFCF5;color:#433C34}
+#implantacao .card h3,#implantacao .timeline-14 h3,#implantacao .callout strong{color:#29241F}
+#implantacao .card p,#implantacao .timeline-14 p,#implantacao .callout{color:#433C34}
+html[data-theme="dark"] #implantacao .card,html[data-theme="dark"] #implantacao .timeline-14 article,html[data-theme="dark"] #implantacao .callout{background:#123F45;color:#E7DCC8}
+html[data-theme="dark"] #implantacao .card h3,html[data-theme="dark"] #implantacao .timeline-14 h3,html[data-theme="dark"] #implantacao .callout strong{color:#FFFCF5}
+html[data-theme="dark"] #implantacao .card p,html[data-theme="dark"] #implantacao .timeline-14 p,html[data-theme="dark"] #implantacao .callout{color:#E7DCC8}
+.section-dark strong,.section-dark b,.section-dark .check-list strong,.section-dark .review-spec strong,.section-dark .lead strong{color:#FFFCF5}
+.section-dark .monthly-sample,.section-dark .essencial-proof--dark{background:#FFFCF5;color:#433C34}
+.section-dark .monthly-sample p,.section-dark .monthly-sample li,.section-dark .essencial-proof--dark p,.section-dark .essencial-proof--dark li,.section-dark .essencial-proof--dark dd{color:#433C34}
+.section-dark .monthly-sample h3,.section-dark .monthly-sample strong,.section-dark .monthly-sample b,.section-dark .essencial-proof--dark h3,.section-dark .essencial-proof--dark strong,.section-dark .essencial-proof--dark b{color:#29241F}
+.section-dark .essencial-proof--dark .pendency-cycle li{background:#F7F1E3;color:#433C34}
+.section-dark .essencial-proof--dark .pendency-cycle b{color:#0F3D42}
+.section-dark .essencial-proof--dark .owner-decision{background:#DCE7E2;color:#433C34}
+.section-dark .essencial-proof--dark .owner-decision strong{color:#29241F}
+.section-dark .essencial-proof--dark .with-without article{background:#FFFCF5;color:#433C34}
+.section-dark .essencial-proof--dark .with-without span{color:#5A5248}
+.price-card.featured strong,.price-card.featured b{color:#FFFCF5}
+.clock-callout,.owner-decision,.callout,.support-note,.diagnostic-sample-note{color:#433C34}
+.clock-callout strong,.owner-decision strong,.callout strong,.support-note strong,.diagnostic-sample-note strong{color:#29241F}
+html[data-theme="dark"] .clock-callout,html[data-theme="dark"] .owner-decision,html[data-theme="dark"] .callout,html[data-theme="dark"] .support-note,html[data-theme="dark"] .diagnostic-sample-note{background:#123F45;color:#E7DCC8}
+html[data-theme="dark"] .clock-callout strong,html[data-theme="dark"] .owner-decision strong,html[data-theme="dark"] .callout strong,html[data-theme="dark"] .support-note strong,html[data-theme="dark"] .diagnostic-sample-note strong{color:#FFFCF5}
