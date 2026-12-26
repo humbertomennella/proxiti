@@ -840,6 +840,55 @@ function planPaymentStep(plan,grant){
  }
  return step;
 }
+
+function diagnosticoLiberado(grant){
+ const section=make("section",undefined,"customer-diagnostico-liberado");
+ section.dataset.diagnosticoLiberado="true";
+ section.setAttribute("aria-label","Área liberada do Diagnóstico");
+ const status=grant?.delivery_status||"aguardando_material";
+ const labels={aguardando_material:"Aguardando material",em_analise:"Em análise",relatorio_pronto:"Relatório pronto"};
+ section.append(make("strong","Seu Diagnóstico liberado"),
+  make("p","Guia simples: envie o material abaixo, sem senhas. A PROXITI analisa e devolve o relatório com prioridades aqui nesta página."));
+ const statusBox=make("div",undefined,"customer-diagnostico-status");
+ statusBox.append(make("span","Status"),make("strong",labels[status]||labels.aguardando_material));
+ const steps=make("ol",undefined,"customer-diagnostico-steps");
+ for(const [key,label] of Object.entries(labels)){
+  const item=make("li",label);if(key===status)item.className="is-current";steps.append(item);
+ }
+ statusBox.append(steps);section.append(statusBox);
+ section.append(make("strong","O que enviar"));
+ const material=make("ul");
+ for(const item of [
+  "Quantas pessoas trabalham na empresa e quem cuida da tecnologia hoje.",
+  "Quais contas e sistemas a empresa usa, sem enviar senhas.",
+  "Onde ficam os arquivos importantes e quem precisa acessar.",
+  "Como o backup é feito hoje, se existir.",
+  "Acessos que preocupam: quem entra, quem saiu e o que ninguém sabe onde está.",
+  "Vencimentos e renovações importantes que você conhece.",
+  "O que está mais bagunçado ou travando o trabalho agora."])
+  material.append(make("li",item));
+ section.append(material,
+  make("p","Prazo: relatório em até 2 dias úteis depois que o material completo chegar."),
+  make("p","Abatimento: os R$ 149 deste Diagnóstico são abatidos da Organização se você contratar em até 15 dias."));
+ const report=String(grant?.delivery_report||"").trim();
+ section.append(make("strong","Relatório final com prioridades"));
+ if(status==="relatorio_pronto"&&report){
+  const box=make("div",undefined,"customer-diagnostico-report");
+  for(const line of report.split(/\n+/).filter(Boolean))box.append(make("p",line));
+  section.append(box);
+ }else{
+  section.append(make("p",status==="em_analise"?
+   "Seu material está em análise. O relatório final com prioridades aparece aqui quando estiver pronto.":
+   "O relatório final com prioridades aparece aqui depois da análise do material completo."));
+ }
+ section.append(make("p","Não libera organização feita, créditos do Essencial, visita, remoto ou correção dos problemas. Isso só entra com contratação separada.","customer-plan-lock"));
+ const text="Olá, PROXITI. Meu Diagnóstico está liberado na Minha PROXITI e quero enviar o material para análise, sem senhas.";
+ const whatsapp=make("a","Enviar material pelo WhatsApp","primary customer-plan-whatsapp");
+ whatsapp.href="https://wa.me/554188235598?text="+encodeURIComponent(text);
+ whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";
+ section.append(whatsapp);
+ return section;
+}
 function planGuide(plan,grant){
  const guide=make("details",undefined,"customer-plan-guide");
  guide.open=grant?.status==="ativa";
@@ -901,6 +950,7 @@ function renderPlans(){
    requested?"Você solicitou este plano. Ele ainda não está ativo: a PROXITI confirma escopo e pagamento antes de liberar.":
    "Não contratado. Solicitar não ativa nem cobra nada.","customer-plan-status"));
   if(requested)cardEl.append(planPaymentStep(plan,grant));
+  if(active&&plan.id==="diagnostico")cardEl.append(diagnosticoLiberado(grant));
   cardEl.append(planGuide(plan,grant));
   const actions=make("div",undefined,"record-actions");
   if(active&&plan.id==="essencial"){
