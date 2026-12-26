@@ -1534,3 +1534,77 @@ body.px-app #customer-app .customer-billing-pill:hover{transform:none!important;
  body.px-app #customer-app .customer-ticket-filters::-webkit-scrollbar{display:none!important}
  body.px-app #customer-app .customer-ticket-filters button{flex:0 0 auto!important}
 }
+
+/* Camadas pós-reteste 2026-12-26.25: cabeçalho, menu e conteúdo sem sobreposição. */
+body.px-app{--customer-header-height:64px;--customer-scroll-offset:96px}
+body.px-app .customer-header{
+ position:sticky!important;top:0!important;z-index:90!important;isolation:isolate;
+ min-height:var(--customer-header-height);box-sizing:border-box;
+}
+body.px-app .customer-header-actions{position:relative;z-index:1}
+body.px-app .customer-header .customer-explore,
+body.px-app .customer-theme-toggle{position:relative;z-index:1;transform:none!important}
+body.px-app .customer-theme-toggle .customer-theme-sun{display:none!important}
+html[data-theme="dark"] body.px-app .customer-theme-toggle .customer-theme-sun{display:block!important}
+html[data-theme="dark"] body.px-app .customer-theme-toggle .customer-theme-moon{display:none!important}
+body.px-app #customer-app{position:relative;z-index:0}
+body.px-app #customer-app .customer-sidebar{position:sticky;z-index:40;isolation:isolate}
+body.px-app #customer-app .customer-content{position:relative;z-index:0;min-width:0}
+body.px-app #customer-app .app-toolbar{position:relative;z-index:10}
+html{scroll-padding-top:var(--customer-scroll-offset,96px)}
+body.px-app #customer-app [data-customer-panel],
+body.px-app #customer-app .section-head,
+body.px-app #customer-app .section-head :is(h1,h2,h3),
+body.px-app #customer-app #customer-plans,
+body.px-app #customer-app #customer-tools,
+body.px-app #customer-app .customer-plan-payment,
+body.px-app #customer-app .customer-diagnostico-liberado,
+body.px-app #customer-app .customer-operation-card,
+body.px-app #customer-app .customer-tools-card,
+body.px-app #customer-app #customer-ticket-detail{
+ scroll-margin-top:var(--customer-scroll-offset)!important;
+}
+@media(max-width:960px){
+ body.px-app{--customer-header-height:64px;--customer-scroll-offset:158px}
+ body.px-app #customer-app .customer-sidebar,
+ body.px-app #customer-app.sidebar-collapsed .customer-sidebar{
+  top:calc(var(--customer-header-height) + 8px)!important;z-index:40!important;
+  max-height:calc(100dvh - var(--customer-header-height) - 16px)!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+ }
+ /* Grade explícita: Abrir chamado, conta e Sair nunca dividem célula. */
+ body.px-app #customer-app .customer-sidebar-bottom{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-rows:auto!important;gap:8px!important;align-items:stretch!important;
+ }
+ body.px-app #customer-app .customer-sidebar-bottom .sidebar-support{
+  grid-column:1!important;grid-row:1!important;order:1!important;
+  position:relative!important;z-index:auto!important;transform:none!important;margin:0!important;
+ }
+ body.px-app #customer-app .customer-sidebar-bottom .customer-sidebar-account{
+  grid-column:1!important;grid-row:2!important;order:2!important;
+  position:relative!important;z-index:auto!important;transform:none!important;margin:0!important;
+ }
+ body.px-app #customer-app .customer-sidebar-bottom .sidebar-logout{
+  grid-column:1!important;grid-row:3!important;order:3!important;
+  position:relative!important;z-index:auto!important;transform:none!important;margin:4px 0 2px!important;
+ }
+}
+/* Conteúdo liberado: texto escuro sobre marfim também no tema escuro. */
+body.px-app #customer-app .customer-plan-card.is-current .customer-plan-badge.is-static,
+html[data-theme="dark"] body.px-app #customer-app .customer-plan-card.is-current .customer-plan-badge.is-static{
+ background:#fffaf0!important;border:1px dotted #0f3d42!important;color:#0f3d42!important;
+}
+/* Aguardando material é etapa de leitura, não pílula clicável. */
+body.px-app #customer-app .customer-diagnostico-steps{
+ display:grid!important;gap:4px!important;
+}
+body.px-app #customer-app .customer-diagnostico-steps li{
+ padding:3px 0 3px 14px!important;border:0!important;border-left:2px solid color-mix(in srgb,currentColor 28%,transparent)!important;
+ border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ cursor:default!important;pointer-events:none!important;transform:none!important;
+}
+body.px-app #customer-app .customer-diagnostico-steps li.is-current{
+ border-left-color:currentColor!important;font-weight:800!important;text-decoration:underline;
+ text-decoration-thickness:1px;text-underline-offset:3px;
+}
