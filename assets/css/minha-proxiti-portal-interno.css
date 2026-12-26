@@ -1454,3 +1454,83 @@ body.px-app #customer-app .customer-operation-layout{margin-top:16px}
 }
 /* Sair afastado de Abrir chamado */
 body.px-app #customer-app .customer-sidebar-bottom .sidebar-logout{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+
+
+/* Acabamento pós-reteste 2026-12-26.22: sem fantasma, sem colados. */
+/* Cabeçalho: Voltar e Tema na mesma linha, mesma altura, respiro real.
+   Sem quebra que empilhe rótulo/ícone e crie botão fantasma sob o Tema. */
+body.px-app .customer-header{overflow:visible}
+body.px-app .customer-header-actions{
+ display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+ gap:12px!important;min-width:0}
+body.px-app .customer-header .customer-explore,
+body.px-app .customer-theme-toggle{
+ flex:0 0 auto!important;display:inline-flex!important;flex-direction:row!important;
+ align-items:center!important;justify-content:center!important;gap:7px!important;
+ height:42px!important;min-height:42px!important;max-height:42px!important;
+ margin:0!important;padding:8px 12px!important;white-space:nowrap!important;
+ line-height:1!important;box-sizing:border-box!important}
+body.px-app .customer-theme-toggle svg{flex:none!important;width:17px!important;height:17px!important}
+body.px-app .customer-theme-label,
+body.px-app .customer-explore-label{white-space:nowrap!important;line-height:1!important}
+@media(max-width:700px){
+ body.px-app .customer-header-actions{gap:10px!important}
+ body.px-app .customer-header .customer-explore,
+ body.px-app .customer-theme-toggle{padding-inline:10px!important}
+}
+/* Próximo passo: um item por linha, sem parede separada por ponto. */
+body.px-app #customer-app .customer-next-step-line{display:block;line-height:1.55}
+body.px-app #customer-app .customer-next-step-line+.customer-next-step-line{margin-top:4px}
+body.px-app #customer-app .customer-next-step-note{display:block;margin-top:8px;color:var(--muted)}
+body.px-app #customer-app .customer-plan-order-note{font-weight:700;color:var(--ink)}
+/* Atualizar compacto: não disputa com Novo chamado nem vira bloco gigante. */
+body.px-app #customer-app .app-toolbar-actions{align-items:center}
+body.px-app #customer-app #customer-refresh{
+ flex:0 0 auto!important;width:auto!important;min-width:0!important;
+ min-height:40px!important;height:40px!important;padding:7px 11px!important;
+ display:inline-flex!important;align-items:center!important;gap:6px!important;
+ font-size:.78rem!important;white-space:nowrap!important}
+body.px-app #customer-app #customer-refresh svg{width:15px!important;height:15px!important;flex:none}
+@media(max-width:700px){
+ body.px-app #customer-app .app-toolbar-actions{display:flex!important;flex-wrap:nowrap!important;gap:8px!important}
+ body.px-app #customer-app #customer-new-ticket{flex:1 1 auto!important;min-width:0}
+ body.px-app #customer-app #customer-refresh{flex:0 0 auto!important}
+}
+@media(max-width:360px){
+ body.px-app #customer-app .app-toolbar-actions button{flex-basis:auto!important}
+ body.px-app #customer-app #customer-refresh span{font-size:.74rem}
+}
+/* Sair inteiro, afastado e sem borda cortada pela grade/lateral. */
+body.px-app #customer-app .customer-sidebar-bottom{box-sizing:border-box;min-width:0}
+body.px-app #customer-app .customer-sidebar-bottom .sidebar-logout{
+ box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+ min-height:46px!important;margin:12px 0 2px!important;padding:10px 12px!important;
+ border:1px solid rgb(246 240 228/.28)!important;border-radius:12px 12px 12px 5px!important;
+ overflow:visible!important}
+@media(max-width:960px){
+ body.px-app #customer-app .customer-sidebar-bottom .sidebar-logout{
+  grid-column:1/-1!important;order:4;margin-top:10px!important}
+}
+/* Selos são estado, não botão: planos, sem sombra, sem cara clicável. */
+body.px-app #customer-app .customer-plan-badge.is-static,
+body.px-app #customer-app .status-pill,
+body.px-app #customer-app .customer-billing-pill,
+body.px-app #customer-app .customer-organizacao-pill{
+ cursor:default!important;pointer-events:none!important;box-shadow:none!important;
+ border:1px dotted color-mix(in srgb,currentColor 42%,transparent)!important;
+ border-radius:6px!important;background:color-mix(in srgb,currentColor 7%,transparent)!important;
+ font-weight:650!important;text-decoration:none!important;transform:none!important}
+body.px-app #customer-app .customer-plan-badge.is-static:hover,
+body.px-app #customer-app .status-pill:hover,
+body.px-app #customer-app .customer-billing-pill:hover{transform:none!important;box-shadow:none!important}
+/* Filtros: fade forte e rolagem lateral óbvia até 960px. */
+@media(max-width:960px){
+ body.px-app #customer-app .customer-ticket-filters{
+  flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+  max-width:100%;padding:6px 34px 6px 6px!important;scroll-padding-inline:6px 34px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 42px),transparent 100%)!important;
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 42px),transparent 100%)!important;
+  scrollbar-width:none!important}
+ body.px-app #customer-app .customer-ticket-filters::-webkit-scrollbar{display:none!important}
+ body.px-app #customer-app .customer-ticket-filters button{flex:0 0 auto!important}
+}

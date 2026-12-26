@@ -719,15 +719,18 @@ function renderHome(){
    label:"Pagamento pendente — "+item.name+(item.value?" ("+item.value+")":""),
    action:"Ver pagamento do "+item.name,
    run:()=>goToPlanPayment(item.grant.plan_id)});
-  const numbered=steps.map((step,i)=>(i+1)+". "+step.label).join("  ·  ");
+  const numbered=steps.map((step,i)=>(i+1)+". "+step.label);
+  const setStepLines=(node,suffix="")=>node.replaceChildren(
+   ...numbered.map(line=>make("span",line,"customer-next-step-line")),
+   ...(suffix?[make("span",suffix,"customer-next-step-note")]:[]));
   title.firstChild.textContent=aguardandoMaterial?"Seu Diagnóstico está liberado. ":
    pending.length===1?"Pagamento pendente. ":"Pagamentos pendentes. ";
   accent.textContent=aguardandoMaterial?"Envie o material para começar.":"Confirme para liberar.";
-  description.textContent=numbered+". Nada foi cobrado automaticamente.";
+  setStepLines(description,"Nada foi cobrado automaticamente.");
   heroAction.firstChild.textContent=steps[0].action+" ";
   heroAction.onclick=steps[0].run;
   nextStatus.textContent="SEU PRÓXIMO PASSO, EM ORDEM";
-  nextDescription.textContent=numbered+".";
+  setStepLines(nextDescription);
   el("customer-next-journey").textContent=planSummary.active.length?
    "Já liberado: "+planSummary.active.map(x=>x.name).join(", ")+".":"Nada foi cobrado automaticamente.";
   nextAction.firstChild.textContent=steps[0].action+" ";
@@ -1230,7 +1233,20 @@ function renderOperation(){
  host.replaceChildren();
  /* Pagamento pendente aparece uma vez só: no Próximo passo numerado e no
     card do plano. Avisos ficam para chamado/proposta/prazo. */
- if(!notes.length){host.append(make("p","Nada precisa da sua atenção agora.","customer-empty"));return;}
+ if(!notes.length){
+  const summary=planGrantSummary();
+  const diagnostico=summary.active.find(x=>x.grant.plan_id==="diagnostico");
+  const aguardandoMaterial=diagnostico&&
+   (diagnostico.grant.delivery_status||"aguardando_material")==="aguardando_material";
+  const pendingText=summary.pending.length===1?"1 pagamento pendente":
+   summary.pending.length+" pagamentos pendentes";
+  host.append(make("p",summary.pending.length?
+   "Você tem "+pendingText+" no Próximo passo acima. Além disso, nenhum outro aviso agora.":
+   aguardandoMaterial?
+   "Seu Diagnóstico liberado aguarda o material no Próximo passo acima. Além disso, nenhum outro aviso agora.":
+   "Nada precisa da sua atenção agora.","customer-empty"));
+  return;
+ }
  for(const n of notes.slice(0,5)){
   const row=make("div",undefined,"customer-notification");
   row.append(make("strong",n.title),make("p",n.body));
