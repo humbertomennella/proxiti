@@ -362,8 +362,8 @@ assert(js.includes("Solicitar diagnóstico")&&js.includes("Solicitar organizaç�
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-26.8"')&&
- html.includes('minha-proxiti-auth-entry.css?v=20261226-8')&&
+assert(html.includes('data-release="2026-12-26.9"')&&
+ html.includes('minha-proxiti-auth-entry.css?v=20261226-9')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Seus atendimentos")&&html.includes("Sua conta")&&
  html.includes('data-password-toggle="customer-login-password"')&&
@@ -815,7 +815,7 @@ assert(portalCss.includes("Entrada sem grade/textura invasiva")&&portalCss.inclu
 
 assert((js.match(/https:\/\/proxiti\.com\.br\/minha-proxiti\//g)||[]).length>=3&&!js.includes("location.origin+\"/minha-proxiti/\""),"redirect Auth Minha PROXITI");
 
-assert(js.includes('button("Pausar"')&&js.includes('button("Cancelar"')&&
+assert(js.includes('button("Pausar"')&&js.includes('data-plan-action')||js.includes('dataset.planAction="pausar-essencial"')&&js.includes('button("Cancelar"')&&
  !js.includes('sub?.status==="ativa"&&!sub.cancel_at_period_end')&&
  js.includes('proxiti_customer_pause_essencial')&&
  js.includes('proxiti_customer_cancel_essencial'),
@@ -826,3 +826,6 @@ assert(js.includes('requestOriginView="home"')&&js.includes('showView("home")')&
 assert(html.includes('data-proxiti-css')&&html.includes('proxiti-css-ready')&&
  js.includes('__proxitiCssReady')&&js.includes('boot.hidden=false'),
  "loader visível enquanto CSS/portal carregam, sem tela branca");
+
+assert(js.includes('dataset.planAction="pausar-essencial"')&&js.includes('dataset.planAction="cancelar-essencial"')&&js.includes('subActive')&&js.includes('cancelAtPeriodEnd'),"Pausar/Cancelar robustos no estado ativo");
+assert(js.includes('700-performance.now()'),"loader observável antes de sumir");
