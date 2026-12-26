@@ -49,7 +49,7 @@ const PRIVACY_POLICY_VERSION="2026-12-23";
    Nunca coloque aqui chave de exemplo/placeholder que pareça real. */
 const PIX_CONFIG=Object.freeze({key:"",receiver:""});
 const PAYMENT_MARKER=/\[pagamento-declarado:([A-Za-z0-9-]+):(\d+):(primeira|segunda|unica|mensalidade)\]/g;
-let conversationMessages=[],currentQuotes=null;
+let conversationMessages=[],currentQuotes=null,planState=null;
 /* Lote 3 cliente/painel (2026-12-22): próximo passo com dono e data,
    status "aguardando você / aguardando PROXITI" desde quando, etapa da
    jornada com preço, status derivado da conversa (chamado antigo ainda
@@ -748,8 +748,71 @@ function render(){
  renderDevices();renderSchedules();renderPartners();renderLinkChoices();populateRequestDevices();renderOperation();
 }
 
+async function planAction(rpcName,okMessage){
+ try{planState=await read(db.rpc(rpcName));renderOperation();notify(okMessage);}
+ catch(e){notify(err(e));}
+}
+function renderPlans(){
+ const host=el("customer-plans");if(!host||!window.PROXITI_OPERACAO)return;
+ const op=window.PROXITI_OPERACAO,sub=planState?.subscription||null;
+ host.replaceChildren();
+ const grid=make("div",undefined,"customer-plan-grid");
+ for(const plan of op.PLANS){
+  const cardEl=make("article",undefined,"customer-plan-card");
+  cardEl.append(make("strong",plan.label),make("span",plan.price,"customer-plan-price"),
+   make("p",plan.detail));
+  if(plan.id==="essencial"){
+   cardEl.append(make("p",op.subscriptionLabel(sub)+
+    (sub?.current_period_end?" · ciclo até "+fmtDay(sub.current_period_end):"")+
+    " · cobrança ainda não ativa","customer-plan-status"));
+   const actions=make("div",undefined,"record-actions");
+   if(!sub||sub.status==="cancelada")
+    actions.append(button("Ativar Essencial sem cobrança",()=>
+     void planAction("proxiti_customer_activate_essencial",
+      "Essencial ativado. Entraram 4 créditos. Nada foi cobrado.")));
+   if(sub?.status==="pausada"){
+    actions.append(button("Retomar Essencial",()=>
+     void planAction("proxiti_customer_activate_essencial","Essencial retomado.")));
+    actions.append(button("Cancelar Essencial",()=>
+     void planAction("proxiti_customer_cancel_essencial","Essencial cancelado. Sem fidelidade.")));
+   }
+   if(sub?.status==="ativa"&&!sub.cancel_at_period_end){
+    actions.append(button("Pausar",()=>
+     void planAction("proxiti_customer_pause_essencial","Essencial pausado.")));
+    actions.append(button("Cancelar no ciclo seguinte",()=>
+     void planAction("proxiti_customer_cancel_essencial",
+      "Cancelamento registrado. Vale a partir do ciclo seguinte.")));
+   }
+   cardEl.append(actions);
+  }else{
+   cardEl.append(make("p","Entra com proposta e contrato, sem cobrança automática.","customer-plan-status"));
+  }
+  grid.append(cardEl);
+ }
+ host.append(grid,make("p",
+  "Avulso, só como referência: remoto desde R$ 129, visita em Curitiba desde R$ 199, urgência desde R$ 299/h mediante disponibilidade e confirmação prévia.",
+  "customer-help"));
+ const balance=Number(planState?.credit_balance);
+ el("customer-credits").textContent=(Number.isFinite(balance)?
+  "Saldo atual: "+balance+" de 5 créditos. ":"")+
+  "Crédito é 1 atendimento remoto simples de até 30 min já incluído no Essencial: entram 4 por mês, 1 acumula para o ciclo seguinte, teto de 5 disponíveis, aviso 7 dias antes de expirar."+
+  (planState?.next_expiry?" Próxima expiração: "+fmtDay(planState.next_expiry)+".":"")+
+  " Cobrança ainda não ativa: ativar agora não cobra nada.";
+ const statement=el("customer-credit-statement");statement.replaceChildren();
+ const entries=Array.isArray(planState?.statement)?planState.statement:[];
+ if(entries.length){
+  statement.append(make("strong","Extrato de créditos"));
+  for(const entry of entries.slice(0,10)){
+   const line=op.statementLine(entry),row=make("div",undefined,"customer-statement-row");
+   row.append(make("span",line.label),make("span",fmtDay(line.createdAt)),
+    make("strong",line.sign));
+   statement.append(row);
+  }
+ }
+}
 function renderOperation(){
  const host=el("customer-notifications");if(!host||!window.PROXITI_OPERACAO)return;
+ renderPlans();
  const notes=window.PROXITI_OPERACAO.deriveNotifications(
   {tickets:tickets(),quotes:currentQuotes||[]});
  host.replaceChildren();
@@ -927,10 +990,11 @@ async function reload(message=""){
  if(!db||!user)return;const id=++refreshId,uid=user.id;
  notify("Atualizando seu espaço…");
  try{
-  const [a,b]=await Promise.all([read(db.rpc("proxiti_customer_dashboard")),
-   read(db.rpc("proxiti_customer_partner_directory"))]);
+  const [a,b,c]=await Promise.all([read(db.rpc("proxiti_customer_dashboard")),
+   read(db.rpc("proxiti_customer_partner_directory")),
+   read(db.rpc("proxiti_customer_plan_state")).catch(()=>null)]);
   if(id!==refreshId||uid!==user?.id)return;
-  dashboard=a;partners=Array.isArray(b)?b:[];render();
+  dashboard=a;partners=Array.isArray(b)?b:[];planState=c;render();
   notify(message);void enrichOpenTickets();
  }catch(e){
   if(id!==refreshId)return;

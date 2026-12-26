@@ -74,8 +74,31 @@ function deletionConfirmed(typed,target){
   typed.trim().toLocaleUpperCase("pt-BR")==="EXCLUIR"&&
   ["conta","chamado","equipamento"].includes(target);
 }
-const api={ESSENCIAL,creditBalance,nextCycleGrant,consumeCredit,
- deriveNotifications,acceptanceRecord,deletionConfirmed};
+const PLANS=Object.freeze([
+ {id:"diagnostico",label:"Diagnóstico",price:"R$ 149",
+  detail:"Relatório com os problemas em ordem de prioridade. Abatido da organização se contratar em até 15 dias."},
+ {id:"organizacao",label:"Organização em 14 dias",price:"R$ 899 ou R$ 1.499",
+  detail:"R$ 899 até 5 pessoas ou R$ 1.499 até 12. Contas, arquivos, acessos e backup organizados."},
+ {id:"essencial",label:"Essencial",price:"R$ 399/mês",
+  detail:"Revisão mensal e 4 créditos remotos simples de até 30 min. Sem fidelidade."}]);
+function subscriptionLabel(sub){
+ if(!sub)return "Sem plano mensal ativo";
+ if(sub.status==="pausada")return "Essencial pausado";
+ if(sub.status==="cancelada")return "Essencial cancelado";
+ if(sub.cancel_at_period_end)return "Essencial ativo até o fim do ciclo";
+ return "Essencial ativo";}
+const CREDIT_KINDS={"concessao-ciclo":"Créditos do ciclo",acumulo:"Crédito acumulado",
+ "uso-remoto-simples":"Remoto simples concluído",expiracao:"Crédito expirado",
+ "ajuste-registrado":"Ajuste registrado"};
+function statementLine(entry){
+ const qty=Number(entry&&entry.quantity)||0;
+ return{label:(entry&&entry.description)||CREDIT_KINDS[entry&&entry.kind]||"Lançamento de crédito",
+  quantity:qty,sign:qty>0?"+"+qty:String(qty),
+  createdAt:(entry&&entry.created_at)||null,
+  expiresAt:(entry&&entry.expires_at)||null};}
+const api={ESSENCIAL,PLANS,creditBalance,nextCycleGrant,consumeCredit,
+ deriveNotifications,acceptanceRecord,deletionConfirmed,
+ subscriptionLabel,statementLine};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
 global.PROXITI_OPERACAO=api;
 })(typeof window!=="undefined"?window:globalThis);
