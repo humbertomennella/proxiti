@@ -536,9 +536,23 @@ function clearSessionRestoring(){
 }
 function showArea(area){
  clearSessionRestoring();
- el("customer-auth").hidden=area!=="auth";
- el("customer-verify").hidden=area!=="verify";
- el("customer-app").hidden=area!=="app";
+ /* Logado, o login sai da tela de verdade: hidden + inert + aria-hidden.
+    Sem isso, camada mobile com display:flex!important mostrava o formulário
+    acima da área logada e parecia que a pessoa não tinha entrado. */
+ for(const [id,name] of [["customer-auth","auth"],["customer-verify","verify"],["customer-app","app"]]){
+  const node=el(id),off=area!==name;
+  node.hidden=off;
+  if(off)node.setAttribute("inert","");else node.removeAttribute("inert");
+  node.setAttribute("aria-hidden",String(off));
+ }
+ document.body.dataset.customerArea=area;
+}
+function scrollToAccountContent(){
+ const app=el("customer-app");if(!app||app.hidden)return;
+ const header=document.querySelector(".customer-header");
+ const offset=(header&&getComputedStyle(header).position==="fixed")?header.offsetHeight+10:10;
+ const top=app.getBoundingClientRect().top+scrollY-offset;
+ window.scrollTo({top:Math.max(0,top),behavior:"instant"});
 }
 function showAccess(title,message,canActivate=false){
  el("customer-verify-title").textContent=title;
@@ -581,7 +595,7 @@ function showView(next,focusHeading=false){
  }
  if(next!=="tickets")stopPolling();
  else if(activeTicket)startPolling();
- window.scrollTo({top:0,behavior:"instant"});
+ scrollToAccountContent();
  if(focusHeading){
   const heading=document.querySelector(`[data-customer-panel="${next}"] h1,[data-customer-panel="${next}"] h2`);
   heading?.focus({preventScroll:true});
@@ -622,7 +636,7 @@ function formRequest(event,originView="tickets"){
  populateRequestDevices();
  showView("tickets");setRequestMode(true);
  el("customer-current-view").textContent="Novo chamado";
- window.scrollTo({top:0,behavior:"instant"});
+ scrollToAccountContent();
  requestForm.querySelector("h2")?.focus({preventScroll:true});
 }
 function openPlanRequest(plan,event){
@@ -654,8 +668,13 @@ function planGrantSummary(){
 }
 function goToPlanPayment(planId){
  const step=document.querySelector('[data-plan-payment="'+planId+'"]')||el("customer-operation-title");
- step?.scrollIntoView({behavior:"smooth",block:"center"});
+ step?.scrollIntoView({behavior:"smooth",block:"start"});
  step?.querySelector?.("a,button")?.focus({preventScroll:true});
+}
+function goToPlanArea(planId){
+ const area=document.querySelector("[data-"+planId+"-liberado],[data-"+planId+"-liberada]")||el("customer-operation-title");
+ area?.scrollIntoView({behavior:"smooth",block:"start"});
+ area?.querySelector?.("a,button")?.focus({preventScroll:true});
 }
 function renderHome(){
  const account=dashboard.account||{},all=tickets(),open=openTickets(),devices=(dashboard.devices||[]).length;
@@ -678,23 +697,41 @@ function renderHome(){
  const sorted=[...all].sort((a,b)=>(Date.parse(b.created_at)||0)-(Date.parse(a.created_at)||0));
  for(const t of sorted.slice(0,3))recent.append(ticketCard(t,true));
  if(!all.length)empty(recent,"Quando abrir um chamado, seus atendimentos aparecerão aqui.");
+ const viewAll=el("customer-home-tickets-all");if(viewAll)viewAll.hidden=!all.length;
  const rank=t=>ticketState(t).waiting==="customer"?0:1;
  const priority=[...open].sort((a,b)=>rank(a)-rank(b)||
   ((Date.parse(b.created_at)||0)-(Date.parse(a.created_at)||0)))[0];
  const planSummary=planGrantSummary();
- if(planSummary.pending.length&&(!priority||ticketState(priority).waiting!=="customer")){
-  const names=planSummary.pending.map(x=>x.name+(x.value?" ("+x.value+")":"")).join(", ");
-  title.firstChild.textContent=planSummary.pending.length===1?"Pagamento pendente. ":"Pagamentos pendentes. ";
-  accent.textContent="Confirme para liberar.";
-  description.textContent="Você solicitou "+names+". O conteúdo só libera depois da confirmação do pagamento.";
-  heroAction.firstChild.textContent="Ver etapa de pagamento ";
-  heroAction.onclick=()=>goToPlanPayment(planSummary.pending[0].grant.plan_id);
-  nextStatus.textContent=planSummary.pending.length===1?"PAGAMENTO PENDENTE":"PAGAMENTOS PENDENTES";
-  nextDescription.textContent="Solicitação registrada: "+names+". Receba as instruções, pague e envie o comprovante; a PROXITI confere e libera aqui.";
+ const diagnosticoAtivo=planSummary.active.find(x=>x.grant.plan_id==="diagnostico");
+ const aguardandoMaterial=diagnosticoAtivo&&
+  (diagnosticoAtivo.grant.delivery_status||"aguardando_material")==="aguardando_material";
+ if((planSummary.pending.length||aguardandoMaterial)&&(!priority||ticketState(priority).waiting!=="customer")){
+  /* Um único próximo passo, numerado: material do Diagnóstico liberado vem
+     antes de pagar plano solicitado. Sem dois pedidos competindo. */
+  const order={diagnostico:0,essencial:1,organizacao:2};
+  const pending=[...planSummary.pending].sort((a,b)=>
+   (order[a.grant.plan_id]??9)-(order[b.grant.plan_id]??9));
+  const steps=[];
+  if(aguardandoMaterial)steps.push({label:"Enviar o material do Diagnóstico liberado, sem senhas",
+   action:"Enviar material do Diagnóstico",
+   run:()=>goToPlanArea("diagnostico")});
+  for(const item of pending)steps.push({
+   label:"Pagamento pendente — "+item.name+(item.value?" ("+item.value+")":""),
+   action:"Ver pagamento do "+item.name,
+   run:()=>goToPlanPayment(item.grant.plan_id)});
+  const numbered=steps.map((step,i)=>(i+1)+". "+step.label).join("  ·  ");
+  title.firstChild.textContent=aguardandoMaterial?"Seu Diagnóstico está liberado. ":
+   pending.length===1?"Pagamento pendente. ":"Pagamentos pendentes. ";
+  accent.textContent=aguardandoMaterial?"Envie o material para começar.":"Confirme para liberar.";
+  description.textContent=numbered+". Nada foi cobrado automaticamente.";
+  heroAction.firstChild.textContent=steps[0].action+" ";
+  heroAction.onclick=steps[0].run;
+  nextStatus.textContent="SEU PRÓXIMO PASSO, EM ORDEM";
+  nextDescription.textContent=numbered+".";
   el("customer-next-journey").textContent=planSummary.active.length?
    "Já liberado: "+planSummary.active.map(x=>x.name).join(", ")+".":"Nada foi cobrado automaticamente.";
-  nextAction.firstChild.textContent="Ver etapa de pagamento ";
-  nextAction.onclick=()=>goToPlanPayment(planSummary.pending[0].grant.plan_id);
+  nextAction.firstChild.textContent=steps[0].action+" ";
+  nextAction.onclick=steps[0].run;
  }else if(priority){
   const state=ticketState(priority);
   title.firstChild.textContent=state.waiting==="customer"?
@@ -767,9 +804,15 @@ function render(){
   renderTicketState(active);
  }
  const firstOpen=openTickets()[0];
+ const stageSummary=planGrantSummary();
  el("customer-schedule-stage").textContent=firstOpen?
   journeyLine(ticketState(firstOpen)):
-  "Sua etapa atual: primeira conversa gratuita. Abra um chamado; diagnóstico, organização e Essencial só entram com proposta e contrato.";
+  stageSummary.active.length||stageSummary.pending.length?
+   "Sua etapa atual: "+[
+    ...stageSummary.active.map(x=>x.name+" liberado"),
+    ...stageSummary.pending.map(x=>x.name+" solicitado, aguardando confirmação de pagamento")
+   ].join("; ")+".":
+   "Sua etapa atual: primeira conversa gratuita. Abra um chamado; Diagnóstico, Essencial e Organização só entram depois da sua solicitação e confirmação.";
  renderDevices();renderSchedules();renderPartners();renderLinkChoices();populateRequestDevices();renderOperation();
 }
 
@@ -1020,8 +1063,8 @@ function organizacaoLiberada(grant,paused=false){
 
 function planGuide(plan,grant){
  const guide=make("details",undefined,"customer-plan-guide");
- guide.open=grant?.status==="ativa";
- guide.append(make("summary",grant?.status==="ativa"?"Conteúdo liberado do seu pacote":"Ver o guia completo do pacote"));
+ guide.open=false;
+ const summary=make("summary");summary.append(document.createTextNode(grant?.status==="ativa"?"Conteúdo liberado do seu pacote":"Ver o guia completo do pacote"),make("span","›","customer-chevron"));guide.append(summary);
  const source=grant?.status==="ativa"&&grant.package_snapshot?.included?grant.package_snapshot:plan;
  const addList=(title,items)=>{
   if(!Array.isArray(items)||!items.length)return;
@@ -1040,7 +1083,9 @@ function planGuide(plan,grant){
   essencial:"Abra um chamado simples e use 1 crédito por atendimento remoto de até 30 min. O saldo e o extrato ficam nesta página.",
   organizacao:"Você aprova e confere em cerca de 1–2 horas distribuídas nos 14 dias. Acompanhe o andamento e o próximo passo nesta página."}[plan.id]||
   "Use o conteúdo liberado e acompanhe o andamento por aqui.";
- for(const [title,value] of [["Próximo passo",grant?.status==="ativa"?activeNext:source.next_step],["Prazo",source.deadline],["Como usar",grant?.status==="ativa"?activeHow:source.how_to_use]]){
+ const requestedNext="Você já solicitou. Siga a etapa de pagamento neste card: receba as instruções no WhatsApp, pague só por elas e envie o comprovante. O conteúdo libera depois da conferência da PROXITI.";
+ const requestedHow="Enquanto aguarda confirmação, nada fica ativo nem é cobrado. Depois da liberação, o conteúdo do pacote aparece neste card.";
+ for(const [title,value] of [["Próximo passo",grant?.status==="ativa"?activeNext:grant?.status==="solicitada"?requestedNext:source.next_step],["Prazo",source.deadline],["Como usar",grant?.status==="ativa"?activeHow:grant?.status==="solicitada"?requestedHow:source.how_to_use]]){
   if(!value)continue;
   const p=make("p");p.append(make("strong",title+": "),document.createTextNode(String(value)));guide.append(p);
  }
@@ -1068,7 +1113,7 @@ function renderPlans(){
   const cardEl=make("article",undefined,"customer-plan-card"+(active?" is-featured is-current":""));
   const badge=active?"Conteúdo liberado":paused?"Pausado":requested?"Solicitado · aguardando confirmação":"Não contratado";
   cardEl.append(make("span",plan.kicker||"PLANO","customer-plan-kicker"),
-   make("span",badge,"customer-plan-badge"),make("strong",plan.name||plan.label),
+   (()=>{const b=make("span",badge,"customer-plan-badge is-static");b.setAttribute("aria-label","Situação do plano: "+badge);return b})(),make("strong",plan.name||plan.label),
    (()=>{const price=make("span","","customer-plan-price");
     for(const part of String(plan.price_label||plan.price||"").split(" · "))price.append(make("span",part));
     return price})(),
@@ -1141,6 +1186,7 @@ function renderPlans(){
  const safeBalance=hasEssencial&&Number.isFinite(balance)?Math.max(0,Math.min(5,balance)):0;
  const showExpiry=hasEssencial&&safeBalance>0?planState?.next_expiry:null;
  const showCycleEnd=hasEssencial?sub?.current_period_end:null;
+ document.querySelector(".customer-credit-hero")?.classList.toggle("is-compact",!hasEssencial);
  const balanceEl=el("customer-credit-balance");
  if(balanceEl)balanceEl.textContent=String(safeBalance);
  const dots=el("customer-credit-dots");
@@ -1149,9 +1195,8 @@ function renderPlans(){
  const summary=planGrantSummary();
  const pendingLabel=summary.pending.length===1?"1 pagamento pendente":summary.pending.length+" pagamentos pendentes";
  if(pill)pill.textContent=summary.active.length?
-  summary.active.map(x=>x.name).join(", ")+" liberado"+(summary.pending.length?" · "+pendingLabel:""):
-  summary.pending.length?pendingLabel:
-  subPaused?"Essencial pausado":"Nenhum plano ativo";
+  summary.active.map(x=>x.name).join(", ")+" liberado":
+  subPaused?"Essencial pausado":"Nenhum plano liberado ainda";
  el("customer-credits").textContent=
   (subActive?"No seu Essencial liberado, você tem ":"Você ainda não tem Essencial ativo. Créditos atuais: ")+safeBalance+
   (safeBalance===1?" crédito":" créditos")+". Entram 4 por mês no Essencial; 1 pode acumular, por isso o máximo é 5. "+
@@ -1183,16 +1228,10 @@ function renderOperation(){
  const notes=window.PROXITI_OPERACAO.deriveNotifications(
   {tickets:tickets(),quotes:currentQuotes||[]});
  host.replaceChildren();
- const pending=planGrantSummary().pending;
- for(const item of pending){
-  const row=make("div",undefined,"customer-notification");
-  row.append(make("strong","Pagamento pendente — "+item.name),
-   make("p","Solicitação registrada"+(item.value?" de "+item.value:"")+". Receba as instruções, pague e envie o comprovante para a PROXITI liberar o conteúdo."));
-  row.append(button("Ver etapa de pagamento",()=>goToPlanPayment(item.grant.plan_id)));
-  host.append(row);
- }
- if(!notes.length&&!pending.length){host.append(make("p","Nada precisa da sua atenção agora.","customer-empty"));return;}
- for(const n of notes.slice(0,Math.max(0,5-pending.length))){
+ /* Pagamento pendente aparece uma vez só: no Próximo passo numerado e no
+    card do plano. Avisos ficam para chamado/proposta/prazo. */
+ if(!notes.length){host.append(make("p","Nada precisa da sua atenção agora.","customer-empty"));return;}
+ for(const n of notes.slice(0,5)){
   const row=make("div",undefined,"customer-notification");
   row.append(make("strong",n.title),make("p",n.body));
   if(n.ticketId)row.append(button("Abrir atendimento",()=>void openTicket(n.ticketId)));
@@ -1939,6 +1978,15 @@ for(const button of document.querySelectorAll("[data-open-customer-request]"))
  button.addEventListener("click",formRequest);
 for(const button of document.querySelectorAll("[data-customer-shortcut]"))
  button.addEventListener("click",()=>showView(button.dataset.customerShortcut,true));
+for(const button of document.querySelectorAll("[data-home-target]"))
+ button.addEventListener("click",()=>{
+  showView("home",false);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   const target=button.dataset.homeTarget==="tools"?el("customer-tools"):el("customer-operation-title");
+   target?.scrollIntoView({behavior:"smooth",block:"start"});
+   (button.dataset.homeTarget==="tools"?el("customer-tools-title"):target)?.focus({preventScroll:true});
+  }));
+ });
 for(const button of document.querySelectorAll("[data-ticket-filter]"))
  button.addEventListener("click",()=>{ticketFilter=button.dataset.ticketFilter;render();});
 for(const metric of document.querySelectorAll("[data-metric-view]")){

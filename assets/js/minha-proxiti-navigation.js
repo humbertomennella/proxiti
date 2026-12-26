@@ -15,10 +15,12 @@
   collapse.title=title;
   collapse.setAttribute("aria-expanded",String(!collapsed));
  };
+ const label=mobileToggle.querySelector("span");
  const closeMobile=()=>{
   app.classList.remove("sidebar-mobile-open");
   mobileToggle.setAttribute("aria-expanded","false");
   mobileToggle.setAttribute("aria-label","Abrir menu da conta");
+  if(label)label.textContent="Menu";
  };
  updateCollapse(read());
  collapse.addEventListener("click",()=>{
@@ -30,13 +32,14 @@
   app.classList.toggle("sidebar-mobile-open",open);
   mobileToggle.setAttribute("aria-expanded",String(open));
   mobileToggle.setAttribute("aria-label",open?"Fechar menu da conta":"Abrir menu da conta");
+  if(label)label.textContent=open?"Fechar":"Menu";
  });
  const account=document.getElementById("customer-sidebar-account");
  account?.addEventListener("click",()=>{
   document.querySelector('[data-customer-view="profile"]')?.click();
   closeMobile();
  });
- navigation.querySelectorAll("[data-customer-view],[data-open-customer-request],#customer-logout")
+ navigation.querySelectorAll("[data-customer-view],[data-home-target],[data-open-customer-request],#customer-logout")
   .forEach(control=>control.addEventListener("click",closeMobile));
  document.addEventListener("keydown",event=>{
   if(event.key==="Escape"&&app.classList.contains("sidebar-mobile-open")){
