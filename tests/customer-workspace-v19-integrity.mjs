@@ -644,7 +644,7 @@ assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-12')&&
  html.indexOf('minha-proxiti-auth-entry.css')<html.indexOf('minha-proxiti-portal-interno.css')&&
  html.includes('Olá, <span id="customer-home-first-name">')&&
  html.includes('class="customer-hero-art customer-home-mesa"')&&
- html.includes('A mesa da sua conta')&&html.includes('Agenda e prazos')&&
+ html.includes('Sua conta')&&html.includes('Agenda e prazos')&&
  !html.includes('class="auth-points"')&&!html.includes('SEU ESPAÇO')&&
  html.includes('consultoria e suporte técnico')&&
  portalCss.includes('body.px-app #customer-app')&&
