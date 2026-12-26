@@ -529,7 +529,7 @@ function clearSessionRestoring(){
   const restoring=el("customer-session-restoring");if(restoring)restoring.hidden=true;
   if(boot)boot.hidden=true;
  };
- const paintThenFinish=()=>{const painted=window.__proxitiBootPaintedAt;const wait=typeof painted==="number"?Math.max(0,1100-(performance.now()-painted)):1100;setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(finish)),Math.min(wait,1600))};
+ const paintThenFinish=()=>{const painted=window.__proxitiBootPaintedAt;const wait=typeof painted==="number"?Math.max(0,1400-(performance.now()-painted)):1400;setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(finish)),Math.min(wait,2200))};
  if(window.__proxitiCssReady)paintThenFinish();
  else{
   addEventListener("proxiti-css-ready",paintThenFinish,{once:true});

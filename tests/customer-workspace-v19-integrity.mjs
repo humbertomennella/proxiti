@@ -799,8 +799,8 @@ assert(!html.includes("Sua mesa,")&&!js.includes("A PROXITI É A DONA DO PRÓXIM
 
 assert(portalCss.includes("Lateral do print")&&portalCss.includes(".sidebar-name>span{display:none}"),"lateral legível sem e-mail truncado");
 
-assert(html.includes("__proxitiBootPaintedAt")&&html.includes('data-painted')&&js.includes("1100-(performance.now()-painted)"),"loader mínimo contado da pintura");
-assert(html.indexOf("customer-boot-loader")>0&&html.indexOf("#customer-boot-loader{")<html.indexOf("fonts.googleapis")&&html.includes('rel="preload" as="style"'),"loader crítico antes de fontes/CSS bloqueantes");
+assert(html.includes("__proxitiBootPaintedAt")&&html.includes('data-painted')&&js.includes("1400-(performance.now()-painted)"),"loader mínimo contado da pintura");
+assert(html.indexOf("customer-boot-loader")>0&&html.indexOf("Carregando sua conta…")<html.indexOf("fonts.googleapis.com")&&html.indexOf("Carregando sua conta…")<html.indexOf("cdn.jsdelivr.net")&&!html.includes('media="print"')&&html.includes("width:100vw!important")&&html.includes("height:100dvh!important"),"loader estático inline pinta antes de fontes/CSS/JS, sem media print");
 assert(portalCss.includes('html[data-theme="dark"] body.px-app #customer-app .customer-sidebar-bottom .sidebar-support')&&portalCss.includes("#fffaf0!important")&&!portalCss.includes('.sidebar-support{color:#29241f')&&!portalCss.includes('#customer-next-action{color:#29241f'),"contraste escuro Abrir chamado/Cadastrar equipamento");
 assert(operacaoJs.includes("R$ 899 até 5 pessoas · R$ 1.499 até 12"),"preço organização com critério");
 assert(js.includes('join(" · ")')&&js.includes("Ciclo até"),"ciclo junto ao saldo");
