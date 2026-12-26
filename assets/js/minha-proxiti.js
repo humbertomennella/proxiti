@@ -518,14 +518,23 @@ function formMode(mode,focus=false){
 }
 addEventListener("resize",()=>requestAnimationFrame(syncAuthViewportHeight));
 if(document.fonts?.ready)document.fonts.ready.then(()=>requestAnimationFrame(syncAuthViewportHeight));
+let bootLoaderDone=false;
 function clearSessionRestoring(){
+ if(bootLoaderDone)return;
+ const boot=el("customer-boot-loader");
+ if(boot){boot.hidden=false;boot.removeAttribute("hidden");}
  const finish=()=>{
+  if(bootLoaderDone)return;bootLoaderDone=true;
   document.documentElement.classList.remove("customer-session-restoring");
   const restoring=el("customer-session-restoring");if(restoring)restoring.hidden=true;
-  const boot=el("customer-boot-loader");if(boot)boot.hidden=true;
+  if(boot)boot.hidden=true;
  };
- if(document.readyState==="complete")finish();
- else addEventListener("load",finish,{once:true});
+ const paintThenFinish=()=>requestAnimationFrame(()=>requestAnimationFrame(finish));
+ if(window.__proxitiCssReady)paintThenFinish();
+ else{
+  addEventListener("proxiti-css-ready",paintThenFinish,{once:true});
+  setTimeout(paintThenFinish,4000);
+ }
 }
 function showArea(area){
  clearSessionRestoring();
@@ -602,14 +611,15 @@ function populateRequestDevices(){
  setOptions("customer-request-device",(dashboard?.devices||[]).filter(d=>!d.archived),
   "Nenhum equipamento específico",d=>d.id,d=>d.label);
 }
-let requestOpener=null;
+let requestOpener=null,requestOriginView="tickets";
 function setRequestMode(open){
  const panel=document.querySelector('[data-customer-panel="tickets"]');
  panel?.classList.toggle("request-open",open);
  el("customer-request-dialog").hidden=!open;
 }
-function formRequest(event){
+function formRequest(event,originView="tickets"){
  if(!authenticated())return;
+ requestOriginView=originView;
  requestOpener=event?.currentTarget||el("customer-new-ticket");
  populateRequestDevices();
  showView("tickets");setRequestMode(true);
@@ -617,8 +627,8 @@ function formRequest(event){
  window.scrollTo({top:0,behavior:"instant"});
  requestForm.querySelector("h2")?.focus({preventScroll:true});
 }
-function openPlanRequest(plan){
- formRequest();
+function openPlanRequest(plan,event){
+ formRequest(event,"home");
  const presets={
   diagnostico:{type:"diagnostico",subject:"Quero solicitar o Diagnóstico (R$ 149)",
    description:"Quero o Diagnóstico de organização. Contem quantas pessoas trabalham na empresa e o que está mais bagunçado hoje: contas, arquivos, acessos ou backup."},
@@ -754,7 +764,7 @@ function renderPlans(){
   if(plan.id==="essencial"){
    cardEl.append(make("p",op.subscriptionLabel(sub)+
     (sub?.current_period_end?" · ciclo até "+fmtDay(sub.current_period_end):"")+
-    (sub?.status==="ativa"?" · sem cobrança por enquanto; você pode pausar ou cancelar":
+    (sub?.status==="ativa"?(sub.cancel_at_period_end?" · sem cobrança por enquanto; cancelamento já registrado para o ciclo seguinte, e você pode pausar":" · sem cobrança por enquanto; você pode pausar ou cancelar"):
      sub?.status==="pausada"?" · pausado, sem cobrança; retome quando quiser":
      " · ativar não cobra nada agora"),"customer-plan-status"));
    const actions=make("div",undefined,"record-actions");
@@ -765,22 +775,26 @@ function renderPlans(){
    if(sub?.status==="pausada"){
     actions.append(button("Retomar Essencial",()=>
      void planAction("proxiti_customer_activate_essencial","Essencial retomado.")));
-    actions.append(button("Cancelar Essencial",()=>
+    actions.append(button("Cancelar",()=>
      void planAction("proxiti_customer_cancel_essencial","Essencial cancelado. Sem fidelidade.")));
    }
-   if(sub?.status==="ativa"&&!sub.cancel_at_period_end){
+   if(sub?.status==="ativa"){
     actions.append(button("Pausar",()=>
      void planAction("proxiti_customer_pause_essencial","Essencial pausado.")));
-    actions.append(button("Cancelar no ciclo seguinte",()=>
+    actions.append(button("Cancelar",()=>{
+     if(sub.cancel_at_period_end){
+      notify("Cancelamento já registrado. Vale a partir do ciclo seguinte.");return;
+     }
      void planAction("proxiti_customer_cancel_essencial",
-      "Cancelamento registrado. Vale a partir do ciclo seguinte.")));
+      "Cancelamento registrado. Vale a partir do ciclo seguinte.");
+    }));
    }
    cardEl.append(actions);
   }else{
    cardEl.append(make("p","Solicite aqui. Nada é cobrado agora: a PROXITI confirma escopo e preço antes de começar.","customer-plan-status"));
    const actions=make("div",undefined,"record-actions");
    actions.append(button(plan.id==="diagnostico"?"Solicitar diagnóstico":"Solicitar organização",
-    ()=>openPlanRequest(plan.id)));
+    event=>openPlanRequest(plan.id,event)));
    cardEl.append(actions);
   }
   grid.append(cardEl);
@@ -1881,9 +1895,16 @@ el("customer-request-type").addEventListener("change",updateRequestForecast);
 el("customer-request-level").addEventListener("change",updateRequestForecast);
 updateRequestForecast();
 el("customer-request-cancel").addEventListener("click",()=>{
+ const returnToPlans=requestOriginView==="home";
  setRequestMode(false);requestForm.reset();requestEvidence.clear();updateRequestForecast();
- el("customer-current-view").textContent="Meus atendimentos";
- (requestOpener||el("customer-new-ticket")).focus({preventScroll:true});});
+ if(returnToPlans){
+  showView("home");
+  el("customer-plans")?.scrollIntoView({behavior:"instant",block:"start"});
+ }else{
+  el("customer-current-view").textContent="Meus atendimentos";
+ }
+ (requestOpener||el("customer-new-ticket")).focus({preventScroll:true});
+ requestOriginView="tickets";});
 requestForm.addEventListener("submit",async event=>{
  event.preventDefault();if(busy||!authenticated()||!requestForm.reportValidity())return;
  setBusy(true);
