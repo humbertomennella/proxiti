@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261225-9')&&
+ html.includes('minha-proxiti.js?v=20261225-10')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -275,7 +275,7 @@ assert(home.includes('/assets/icons/favicon.svg')&&html.includes('/assets/icons/
  "O site, a Minha PROXITI e o atendimento devem compartilhar o logotipo oficial");
 assert(theme.includes("proxiti-theme-v5")&&
  html.includes('localStorage.getItem("proxiti-theme-v5")')&&
- html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.9">')&&
+ html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.10">')&&
  !html.includes('localStorage.getItem("proxiti-theme-v3")')&&
  redesign.includes('html[data-theme="dark"]'),
  "O tema claro precisa ser o padrão novo e acompanhar a preferência do site na mesma chave");
@@ -378,7 +378,7 @@ console.log("PASS: etapa 5 — entrar sem senha, sem criar conta e sem vazar exi
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-25.9"')&&
+assert(html.includes('data-release="2026-12-25.10"')&&
  html.includes('minha-proxiti-auth-entry.css?v=20261225-2')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Cada coisa tem dono")&&html.includes("A mesa da sua conta")&&
@@ -640,7 +640,7 @@ console.log("PASS: item 7 etapa 2 — textos enxutos, dono identificado, previs�
 /* Portal interno Minha PROXITI 2026-12-25: mesa integrada, pendência
    primeiro, camada escopada e contratos funcionais preservados. */
 const portalCss=read("assets/css/minha-proxiti-portal-interno.css");
-assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-9')&&
+assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-10')&&
  html.indexOf('minha-proxiti-auth-entry.css')<html.indexOf('minha-proxiti-portal-interno.css')&&
  html.includes('Sua mesa, <span id="customer-home-first-name">')&&
  html.includes('class="customer-hero-art customer-home-mesa"')&&
@@ -690,7 +690,7 @@ const operacaoJs=read("assets/js/minha-proxiti-operacao.js"),
  migracao=read("supabase/lote_operacional_v20.sql");
 assert(html.includes('id="customer-notifications"')&&
  html.includes('id="customer-credits"')&&
- html.includes('minha-proxiti-operacao.js?v=20261225-1')&&
+ html.includes('minha-proxiti-operacao.js?v=20261225-2')&&
  js.includes("renderOperation()")&&js.includes("acceptanceRecord")&&
  js.includes("deletionConfirmed"),
  "Lote operacional precisa de avisos, créditos, aceite e confirmação forte");
@@ -739,4 +739,45 @@ console.log("PASS: lote operacional Minha PROXITI (avisos, créditos, aceite, ex
   assert(sql.includes(`create table if not exists public.${t}`),
    `V20 precisa criar (se ausente) public.${t}`);
  console.log("PASS: V20 idempotente, só objetos criados antes ou provados (regressão 42P01).");
+}
+
+// Planos e créditos completos sem cobrança (2026-12-25): V21 + portal.
+{
+ const v21=read("supabase/planos_creditos_v21.sql");
+ assert(html.includes('id="customer-plans"')&&
+  html.includes('id="customer-credit-statement"')&&
+  html.includes("Cobrança ainda não ativa")&&
+  js.includes("proxiti_customer_plan_state")&&
+  js.includes("proxiti_customer_activate_essencial")&&
+  js.includes("Ativar Essencial sem cobrança"),
+  "Portal precisa de planos, saldo, extrato e ativação sem cobrança");
+ for(const obj of ["customer_subscriptions","proxiti_customer_plan_state",
+  "proxiti_customer_activate_essencial","proxiti_customer_pause_essencial",
+  "proxiti_customer_cancel_essencial","proxiti_customer_consume_credit",
+  "cancel_at_period_end","billing_active"])
+  assert(v21.includes(obj),`V21 precisa de ${obj}`);
+ assert(!/create or replace function public\.proxiti_is_admin|create or replace function public\.proxiti_mfa_ready/.test(v21),
+  "V21 não redefine admin/MFA");
+ const sql=v21.replace(/--.*$/gm,"")
+  .replace(/to_reg(?:class|procedure)\('[^']*'\)/g,"");
+ const proven=new Set(["customer_accounts","customer_credit_entries",
+  "customer_notifications","customer_audit_log","customer_ticket_links",
+  "support_tickets","proxiti_is_admin","proxiti_mfa_ready",
+  "proxiti_customer_verified"]);
+ const created=new Set();
+ for(const m of sql.matchAll(
+  /create table if not exists public\.(\w+)|create or replace function public\.(\w+)|public\.(\w+)/g)){
+  if(m[1]||m[2]){created.add(m[1]||m[2]);continue;}
+  assert(created.has(m[3])||proven.has(m[3]),
+   `V21 referencia public.${m[3]} sem criar antes nem provar existência`);
+ }
+ for(const wrong of ["proxiti_customers","proxiti_proposal_acceptances",
+  "auth_user_id","accepted_by_name","accepted_ip_hash"])
+  assert(!sql.includes(wrong),`V21 não pode usar nome inexistente: ${wrong}`);
+ for(const m of sql.matchAll(/create policy (\w+) on public\.(\w+)/g))
+  assert(sql.includes(`drop policy if exists ${m[1]} on public.${m[2]}`),
+   `Policy ${m[1]} precisa de drop if exists (idempotência)`);
+ assert(!/drop table|truncate|delete from/i.test(sql),
+  "V21 é aditiva: sem drop table/truncate/delete");
+ console.log("PASS: planos e créditos V21 sem cobrança, idempotente, schema real.");
 }

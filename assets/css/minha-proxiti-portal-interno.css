@@ -1042,3 +1042,11 @@ body.px-app #customer-app .customer-delete-button{min-height:44px;padding:9px 14
 .customer-notification:first-child{border-top:0}
 .customer-notification p{margin:.25rem 0 .5rem}
 .customer-acceptance-record{font-weight:600}
+
+/* Planos e créditos completos 2026-12-25: linguagem leiga, sem cobrança. */
+.customer-plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin:.75rem 0}
+.customer-plan-card{border:1px solid var(--border,#ddd);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.35rem}
+.customer-plan-price{font-weight:700}
+.customer-plan-card p{margin:0}
+.customer-plan-status{font-size:.9em;opacity:.85}
+.customer-statement-row{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-top:1px solid var(--border,#ddd)}

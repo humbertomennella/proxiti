@@ -31,4 +31,14 @@ assert.equal(op.deletionConfirmed("EXCLUIR","conta"),true);
 assert.equal(op.deletionConfirmed("excluir","chamado"),true);
 assert.equal(op.deletionConfirmed("sim","conta"),false);
 assert.equal(op.deletionConfirmed("EXCLUIR","perfil"),false);
+// Planos em linguagem leiga e extrato simples.
+assert.equal(op.PLANS.length,3);
+assert.match(op.PLANS[0].price,/149/);assert.match(op.PLANS[2].price,/399/);
+assert.equal(op.subscriptionLabel(null),"Sem plano mensal ativo");
+assert.equal(op.subscriptionLabel({status:"ativa",cancel_at_period_end:true}),
+ "Essencial ativo até o fim do ciclo");
+assert.equal(op.subscriptionLabel({status:"pausada"}),"Essencial pausado");
+const line=op.statementLine({kind:"uso-remoto-simples",quantity:-1,
+ created_at:now,description:"1 crédito usado"});
+assert.equal(line.sign,"-1");assert.match(line.label,/crédito usado/);
 console.log("minha-proxiti-operacao: ok");
