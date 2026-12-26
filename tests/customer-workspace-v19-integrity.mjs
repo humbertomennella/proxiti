@@ -811,3 +811,5 @@ assert(html.includes("Como ganha")&&html.includes("Como usa")&&
 
 assert(html.includes('minha-proxiti-hero.webp?v=20261225-13')&&html.includes('06-acompanhamento-mensal.svg?v=20261225-13')&&html.includes('05-backup-restauracao.svg?v=20261225-13')&&html.includes('loading="lazy"')&&html.includes('id="customer-credit-cycle"'),"imagens suaves e ciclo junto ao saldo");
 assert(!html.includes("Sua mesa,")&&!js.includes("A PROXITI É A DONA DO PRÓXIMO PASSO")&&portalCss.includes("compacto elegante"),"linguagem simples e layout compacto");
+
+assert(portalCss.includes("Lateral do print")&&portalCss.includes(".sidebar-name>span{display:none}"),"lateral legível sem e-mail truncado");

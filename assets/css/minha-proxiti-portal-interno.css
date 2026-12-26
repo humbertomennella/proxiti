@@ -1240,3 +1240,13 @@ body.px-app #customer-app .customer-plan-card.is-featured{box-shadow:0 14px 34px
  body.px-app #customer-app .customer-credit-hero{padding:18px 15px}
  .customer-soft-photo img{height:88px}
 }
+/* Lateral do print: contraste calmo, e-mail sem truncamento feio. */
+body.px-app #customer-app .customer-sidebar{background:linear-gradient(165deg,#174a51,#103f46 58%,#0b3238)!important}
+body.px-app #customer-app .customer-nav button svg{width:19px;height:19px}
+body.px-app #customer-app .customer-sidebar-bottom .sidebar-support{background:rgb(246 240 228/.13)!important;border:1px solid rgb(246 240 228/.42)!important;color:#fffaf0!important}
+body.px-app #customer-app .customer-sidebar-bottom .sidebar-support svg{color:var(--portal-peach)!important;flex:none}
+body.px-app #customer-app .customer-sidebar-account{background:rgb(246 240 228/.94)!important;box-shadow:none}
+body.px-app #customer-app .sidebar-name>span{display:none}
+body.px-app #customer-app .sidebar-name strong{font-size:.92rem}
+body.px-app #customer-app .customer-sidebar-bottom .sidebar-logout{color:rgb(246 240 228/.78)!important}
+@media(max-width:960px){body.px-app #customer-app .customer-sidebar-bottom .sidebar-support{justify-content:flex-start}}
