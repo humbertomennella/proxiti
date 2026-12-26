@@ -362,8 +362,8 @@ assert(js.includes("Solicitar diagnóstico")&&js.includes("Solicitar organizaç�
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-26.10"')&&
- html.includes('minha-proxiti-auth-entry.css?v=20261226-10')&&
+assert(html.includes('data-release="2026-12-26.11"')&&
+ html.includes('minha-proxiti-auth-entry.css?v=20261226-11')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Seus atendimentos")&&html.includes("Sua conta")&&
  html.includes('data-password-toggle="customer-login-password"')&&
@@ -731,7 +731,7 @@ console.log("PASS: lote operacional Minha PROXITI (avisos, créditos, aceite, ex
  const v21=read("supabase/planos_creditos_v21.sql");
  assert(html.includes('id="customer-plans"')&&
   html.includes('id="customer-credit-statement"')&&
-  js.includes("Cobrança ainda não ativa")&&
+  js.includes("Nenhuma assinatura ativa")&&
   js.includes("proxiti_customer_plan_state")&&
   js.includes("proxiti_customer_activate_essencial")&&
   js.includes("Ativar Essencial sem cobrança"),
@@ -770,7 +770,7 @@ console.log("PASS: lote operacional Minha PROXITI (avisos, créditos, aceite, ex
 // Layout vivo Minha PROXITI 2026-12-25: hierarquia, número vivo e escolha clara.
 assert(html.includes('id="customer-credit-balance"')&&
  html.includes('id="customer-credit-dots"')&&
- html.includes('Créditos e planos')&&
+ html.includes('Planos da PROXITI')&&html.includes('Nenhum plano é ativado ou cobrado automaticamente')&&
  portalCss.includes('[data-customer-panel="home"] .customer-operation-card{order:5}')&&
  portalCss.includes('[data-customer-panel="home"] .customer-home-bottom{order:6}')&&
  portalCss.includes('.customer-plan-card.is-featured')&&
@@ -782,10 +782,10 @@ assert(html.includes('id="customer-credit-balance"')&&
 console.log("PASS: layout vivo Minha PROXITI — mesa calma, créditos e planos.");
 
 assert(html.includes("Como ganha")&&html.includes("Como usa")&&
- html.includes("Quando expira")&&html.includes("Seu plano")&&js.includes("Cobrança ainda não ativa — ativar não cobra nada")&&
+ html.includes("Quando expira")&&html.includes("Nenhuma assinatura ativa")&&js.includes("Sua assinatura atual · sem cobrança")&&js.includes("Ainda não está ativo")&&!js.includes("cancelamento já registrado")&&
  html.includes("customer-boot-loader")&&html.includes("Carregando sua conta")&&
  html.includes("de 5 no máximo")&&html.includes("customer-credit-expiry-note")&&
- js.includes("Essencial ativo sem cobrança por enquanto")&&
+ js.includes("Sua assinatura atual, sem cobrança por enquanto")&&
  js.includes("COMECE SEM PAGAR")&&!js.includes("QUALIFICAÇÃO GRATUITA")&&
  portalCss.includes("white-space:nowrap")&&
  html.includes("o que precisa da sua atenção")&&

@@ -760,18 +760,23 @@ function renderPlans(){
  const grid=make("div",undefined,"customer-plan-grid");
  for(const plan of op.PLANS){
   const cardEl=make("article",undefined,"customer-plan-card"+
-   (plan.id==="essencial"?" is-featured":""));
+   (plan.id==="essencial"&&subActive?" is-featured is-current":""));
   const planKicker={diagnostico:"PARA ENTENDER",organizacao:"PARA ORGANIZAR",
    essencial:"PARA MANTER EM ORDEM"}[plan.id]||"PLANO";
+  const planBadge=plan.id!=="essencial"?"Não contratado":
+   subActive?"Sua assinatura atual · sem cobrança":
+   subPaused?"Assinatura pausada · sem cobrança":"Sem assinatura ativa";
   cardEl.append(make("span",planKicker,"customer-plan-kicker"),
+   make("span",planBadge,"customer-plan-badge"),
    make("strong",plan.label),(()=>{const price=make("span","","customer-plan-price");for(const part of plan.price.split(" · "))price.append(make("span",part));return price})(),
    make("p",plan.detail));
   if(plan.id==="essencial"){
-   cardEl.append(make("p",op.subscriptionLabel(sub)+
-    (sub?.current_period_end?" · ciclo até "+fmtDay(sub.current_period_end):"")+
-    (subActive?(cancelAtPeriodEnd?" · sem cobrança por enquanto; cancelamento já registrado para o ciclo seguinte. Você pode pausar até lá; os créditos valem até o fim do ciclo":" · sem cobrança por enquanto; você pode pausar ou cancelar"):
-     subPaused?" · pausado, sem cobrança; retome quando quiser":
-     " · ativar não cobra nada agora"),"customer-plan-status"));
+   cardEl.append(make("p",
+    subActive?(cancelAtPeriodEnd?
+     "Sua assinatura atual, sem cobrança, vale até "+fmtDay(sub.current_period_end)+". Depois ela termina sozinha.":
+     "Sua assinatura atual, sem cobrança por enquanto"+(sub?.current_period_end?". Ciclo até "+fmtDay(sub.current_period_end)+".":".")):
+    subPaused?"Assinatura pausada, sem cobrança. Retome quando quiser.":
+    "Ainda não está ativo. Ativar aqui não cobra nada agora.","customer-plan-status"));
    const actions=make("div",undefined,"record-actions");
    if(!sub||subCancelled)
     actions.append(button("Ativar Essencial sem cobrança",()=>
@@ -796,7 +801,7 @@ function renderPlans(){
    }
    cardEl.append(actions);
   }else{
-   cardEl.append(make("p","Solicite aqui. Nada é cobrado agora: a PROXITI confirma escopo e preço antes de começar.","customer-plan-status"));
+   cardEl.append(make("p","Não contratado. Solicitar não cobra nada: a PROXITI confirma escopo e preço antes de começar.","customer-plan-status"));
    const actions=make("div",undefined,"record-actions");
    actions.append(button(plan.id==="diagnostico"?"Solicitar diagnóstico":"Solicitar organização",
     event=>openPlanRequest(plan.id,event)));
@@ -816,16 +821,16 @@ function renderPlans(){
   dot.classList.toggle("is-filled",index<safeBalance));
  const pill=el("customer-billing-pill");
  if(pill)pill.textContent=subActive?
-  "Essencial ativo sem cobrança por enquanto":
-  subPaused?"Essencial pausado — sem cobrança":
-  "Cobrança ainda não ativa — ativar não cobra nada";
+  "Sua assinatura atual · sem cobrança":
+  subPaused?"Assinatura pausada · sem cobrança":
+  "Nenhuma assinatura ativa";
  el("customer-credits").textContent=
-  "Você tem "+safeBalance+(safeBalance===1?" crédito":" créditos")+
+  (subActive?"Na sua assinatura atual, você tem ":"Você ainda não tem assinatura ativa. Créditos atuais: ")+safeBalance+(safeBalance===1?" crédito":" créditos")+
   ". Entram 4 por mês no Essencial; 1 pode acumular, por isso o máximo é 5. "+
   "Cada crédito paga 1 atendimento remoto simples de até 30 min."+
   (planState?.next_expiry?" Próximo crédito expira em "+fmtDay(planState.next_expiry)+".":
    sub?.current_period_end?" Ciclo atual até "+fmtDay(sub.current_period_end)+".":"")+
-  (subActive?"":" Ativar agora não cobra nada.");
+  (subActive?"":" Ativar o Essencial não cobra nada agora.");
  const cycle=el("customer-credit-cycle");
  if(cycle)cycle.textContent=[sub?.current_period_end?"Ciclo até "+fmtDay(sub.current_period_end):"",planState?.next_expiry?"expira em "+fmtDay(planState.next_expiry):""].filter(Boolean).join(" · ");
  const expiryNote=el("customer-credit-expiry-note");
