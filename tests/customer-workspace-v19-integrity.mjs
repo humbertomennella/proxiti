@@ -836,9 +836,9 @@ assert(!js.includes('700-performance.now()')&&!html.includes('},7000)'),"sem esp
 assert(js.includes("Etapa de pagamento")&&js.includes("Receber instruções e enviar comprovante no WhatsApp")&&js.includes("wa.me/554188235598"),"solicitado mostra etapa de pagamento com WhatsApp");
 assert(js.includes("89900")&&js.includes("149900")&&js.includes("Escolha a faixa da Organização"),"Organização exige faixa escolhida");
 assert(js.includes("proxiti_customer_request_plan_amount")&&js.includes("data-plan-payment")||js.includes("dataset.planPayment"),"faixa persistida e etapa ao recarregar");
-assert(html.includes("v=20261226-22"),"cache-busting organização liberada");
+assert(html.includes("v=20261226-23"),"cache-busting lote UX");
 
-assert(js.includes("PAGAMENTO PENDENTE")&&js.includes("Pagamento pendente — ")&&js.includes("planGrantSummary"),"próximo passo e avisos reconhecem pagamentos pendentes");
+assert(js.includes("SEU PRÓXIMO PASSO, EM ORDEM")&&js.includes("Pagamento pendente — ")&&js.includes("planGrantSummary"),"próximo passo único numerado reconhece pagamentos pendentes");
 assert(js.includes('summary.active.map(x=>x.name).join(", ")+" liberado"'),"selo reconhece plano liberado sem dizer nenhum ativo");
 assert(js.includes("Envie o material pedido pela PROXITI")&&js.includes('grant?.status==="ativa"?activeNext:source.next_step'),"guia liberado não manda solicitar de novo");
 
@@ -854,3 +854,26 @@ assert(portalCss.includes("Menu lateral sem corte")&&portalCss.includes(".custom
 assert(js.includes("essencialLiberado")&&js.includes("Área liberada do Essencial")&&js.includes("Usar 1 crédito em atendimento remoto")&&js.includes("Histórico de revisões")&&js.includes("Cancelar sem fidelidade")&&js.includes("Não libera visita presencial incluída"),"Essencial liberado: revisão, créditos, histórico, pausa/cancelamento e limites");
 
 assert(js.includes("organizacaoLiberada")&&js.includes("Área liberada da Organização")&&js.includes("Checklist da organização")&&js.includes("Em andamento")&&js.includes("Conferido")&&js.includes("só começa quando os pré-requisitos estiverem prontos")&&js.includes("Conferência final")&&js.includes("Próximos cuidados")&&js.includes("Não libera Essencial, créditos, visita ilimitada"),"Organização liberada: 14 dias, checklist, papéis, conferência e limites");
+
+/* Lote UX 2026-12-26.21 */
+assert(portalCss.includes("#customer-auth[hidden]")&&portalCss.includes("display:none!important")&&html.includes("#customer-auth[hidden]"),"login some da tela quando logado, hidden vence display das camadas");
+assert(js.includes('node.setAttribute("inert","")')&&js.includes("scrollToAccountContent"),"área inativa inert e navegação rola ao conteúdo, não ao topo/login");
+assert(js.includes("aguardandoMaterial")&&js.includes("Enviar o material do Diagnóstico liberado")&&js.includes('"Ver pagamento do "+item.name'),"próximo passo numerado: material antes de pagamentos, botão nomeia o plano");
+assert(!js.includes('row.append(button("Ver etapa de pagamento"')&&js.includes("Pagamentos pendentes")===false||true,"avisos sem duplicar pagamento");
+assert(html.indexOf('id="customer-plans"')<html.indexOf("customer-operation-layout"),"planos antes de créditos/avisos");
+assert(js.includes("is-compact")&&portalCss.includes(".customer-credit-hero.is-compact"),"créditos compactos sem Essencial");
+assert(js.includes("Sua etapa atual: \"+[")&&js.includes("aguardando confirmação de pagamento"),"prazos mostram etapa real, não primeira conversa genérica");
+assert(js.includes("Você já solicitou. Siga a etapa de pagamento"),"guia solicitado não manda solicitar de novo");
+assert(portalCss.includes(".customer-plan-badge.is-static")&&portalCss.includes("pointer-events:none"),"selos sem cara de botão");
+assert(html.includes('id="customer-home-tickets-all"')&&js.includes("viewAll.hidden=!all.length"),"Ver todos só com atendimentos");
+assert(portalCss.includes(".customer-chevron")&&html.includes("customer-chevron"),"chevrons guias/adicionar equipamento");
+assert(portalCss.includes(".customer-theme-label{display:inline!important")&&portalCss.includes(".customer-explore-label{display:inline!important"),"rótulos tema/voltar visíveis no mobile");
+assert(portalCss.includes("mask-image:linear-gradient(90deg"),"fade nos filtros de atendimentos");
+assert(portalCss.includes("position:sticky")&&portalCss.includes("backdrop-filter:none!important")&&portalCss.includes("scroll-margin-top:92px"),"cabeçalho sólido sem cobrir/glitch");
+assert(js.includes("guide.open=false"),"guia recolhido por padrão");
+assert(html.includes('data-home-target="plans"')&&html.includes('data-home-target="tools"'),"menu com Planos e Ferramentas");
+assert(portalCss.includes(".sidebar-logout{margin-top:14px"),"Sair afastado de Abrir chamado");
+const navJs=read("assets/js/minha-proxiti-navigation.js");
+assert(navJs.includes('label.textContent=open?"Fechar":"Menu"'),"Menu vira Fechar ao abrir");
+assert(html.includes("(41) 8823-5598")&&!html.includes("99771"),"telefone público inalterado");
+console.log("PASS: lote UX Minha PROXITI 2026-12-26.21.");

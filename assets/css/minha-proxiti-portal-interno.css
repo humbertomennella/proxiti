@@ -1404,3 +1404,53 @@ body.px-app #customer-app .customer-organizacao-item p{margin:0;line-height:1.5}
 body.px-app #customer-app .customer-organizacao-item-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 body.px-app #customer-app .customer-organizacao-pill{padding:4px 10px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:999px;font-size:.85rem;font-weight:700}
 body.px-app #customer-app .customer-organizacao-item.is-conferido .customer-organizacao-pill{font-weight:800;border-color:currentColor}
+
+/* Lote UX 2026-12-26.21: login fora da tela logado, ordem e affordance. */
+/* hidden vence qualquer display das camadas (causa do login visível logado) */
+body.px-app #customer-auth[hidden],body.px-app #customer-verify[hidden],
+body.px-app #customer-app[hidden],body.px-app [data-customer-panel][hidden]{display:none!important}
+/* cabeçalho não cobre conteúdo: sticky com fundo sólido, sem glitch de bordas */
+body.px-app .customer-header{position:sticky;top:0;z-index:60;background:#f6f0e4!important;backdrop-filter:none!important}
+html[data-theme="dark"] body.px-app .customer-header{background:#171512!important}
+body.px-app #customer-app [data-customer-panel],
+body.px-app #customer-app .customer-plan-payment,
+body.px-app #customer-app .customer-diagnostico-liberado,
+body.px-app #customer-app .customer-operation-card,
+body.px-app #customer-app .customer-tools-card{scroll-margin-top:92px}
+html{scroll-padding-top:92px}
+/* selos de estado não são botões */
+body.px-app #customer-app .customer-plan-badge.is-static,
+body.px-app #customer-app .status-pill,
+body.px-app #customer-app .customer-billing-pill,
+body.px-app #customer-app .customer-organizacao-pill{cursor:default;box-shadow:none;pointer-events:none}
+body.px-app #customer-app .customer-plan-badge.is-static{border-style:dashed}
+/* chevrons de expandir */
+body.px-app #customer-app .customer-chevron{display:inline-block;margin-left:auto;padding-left:10px;font-size:1.25rem;line-height:1;color:var(--muted);transition:transform .18s ease}
+body.px-app #customer-app details[open]>summary .customer-chevron{transform:rotate(90deg)}
+body.px-app #customer-app .customer-plan-guide summary,
+body.px-app #customer-app .customer-device-create>summary,
+body.px-app #customer-app .customer-device-advanced>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+body.px-app #customer-app .customer-plan-guide summary::-webkit-details-marker,
+body.px-app #customer-app .customer-device-create>summary::-webkit-details-marker,
+body.px-app #customer-app .customer-device-advanced>summary::-webkit-details-marker{display:none}
+/* créditos sem Essencial: compacto, sem número gigante assustando */
+body.px-app #customer-app .customer-credit-hero.is-compact{padding:18px 20px}
+body.px-app #customer-app .customer-credit-hero.is-compact .customer-credit-number strong{font-size:2.2rem}
+body.px-app #customer-app .customer-credit-hero.is-compact .customer-credit-dots{margin:10px 0}
+body.px-app #customer-app .customer-operation-layout{margin-top:16px}
+/* filtros: fade indicando rolagem lateral */
+@media(max-width:700px){
+ body.px-app #customer-app .customer-ticket-filters{
+  -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);
+  mask-image:linear-gradient(90deg,#000 88%,transparent);
+  scrollbar-width:none}
+ body.px-app #customer-app .customer-ticket-filters::-webkit-scrollbar{display:none}
+ /* rótulos tema/voltar visíveis, caption cede espaço */
+ body.px-app .customer-theme-label{display:inline!important;font-size:.72rem}
+ body.px-app .customer-explore-label{display:inline!important;font-size:.72rem}
+ body.px-app .customer-header .customer-explore{width:auto!important;min-width:0;padding:7px 9px}
+ body.px-app .customer-header-caption{display:none}
+ body.px-app .customer-theme-toggle{width:auto;padding:7px 9px;gap:6px;display:inline-flex;align-items:center}
+}
+/* Sair afastado de Abrir chamado */
+body.px-app #customer-app .customer-sidebar-bottom .sidebar-logout{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
