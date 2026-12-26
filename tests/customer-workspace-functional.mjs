@@ -404,7 +404,7 @@ try{
  assert.equal(await page.locator("#customer-metric-tickets").innerText(),"0");
  assert.equal(await page.locator("#customer-metric-open").innerText(),"0");
  assert.equal(await page.locator("#customer-metric-equipment").innerText(),"0");
- assert.equal(await page.locator("#customer-next-status").innerText(),"COMECE PELA QUALIFICAÇÃO GRATUITA");
+ assert.equal(await page.locator("#customer-next-status").innerText(),"COMECE SEM PAGAR");
  assert((await page.locator("#customer-next-action").innerText()).includes("Cadastrar equipamento"));
  await page.click("#customer-next-action");
  assert.equal(await page.locator('[data-customer-panel="equipment"]').isVisible(),true);

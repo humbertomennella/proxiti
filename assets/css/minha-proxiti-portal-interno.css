@@ -1165,3 +1165,15 @@ body.px-app #customer-app .customer-credit-steps li{
 body.px-app #customer-app .customer-credit-steps strong{color:var(--portal-peach);font-size:.86rem}
 body.px-app #customer-app .customer-credit-steps span{color:var(--portal-ivory-muted);font-size:.88rem;line-height:1.55}
 @media(max-width:700px){body.px-app #customer-app .customer-credit-steps{grid-template-columns:1fr}}
+
+/* Correções prova como pessoa nova 25/12: competição, preço e leitura. */
+body.px-app #customer-app .customer-sidebar-bottom .sidebar-support,
+body.px-app #customer-app #customer-new-ticket{
+ background:transparent!important;border:1px solid var(--line)!important;
+ color:var(--ink)!important;box-shadow:none!important;font-weight:650!important;
+}
+body.px-app #customer-app .customer-plan-price{
+ white-space:nowrap;font-size:clamp(1.02rem,1.6vw,1.28rem);
+}
+body.px-app #customer-app .customer-next-copy p{font-size:1rem;line-height:1.6}
+#customer-boot-loader[hidden]{display:none!important}

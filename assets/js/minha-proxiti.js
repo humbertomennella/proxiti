@@ -549,6 +549,7 @@ if(document.fonts?.ready)document.fonts.ready.then(()=>requestAnimationFrame(syn
 function clearSessionRestoring(){
  document.documentElement.classList.remove("customer-session-restoring");
  const restoring=el("customer-session-restoring");if(restoring)restoring.hidden=true;
+ const boot=el("customer-boot-loader");if(boot)boot.hidden=true;
 }
 function showArea(area){
  clearSessionRestoring();
@@ -693,12 +694,12 @@ function renderHome(){
   description.textContent="Descreva o caso, sem senha desnecessária, e acompanhe por aqui. Remoto e visita só com preço e horário aprovados antes.";
   heroAction.firstChild.textContent="Abrir chamado ";
   heroAction.onclick=formRequest;
-  nextStatus.textContent="COMECE PELA QUALIFICAÇÃO GRATUITA";
+  nextStatus.textContent="COMECE SEM PAGAR";
   el("customer-next-journey").textContent=
-   "Primeira conversa gratuita. Diagnóstico, organização, Essencial e suporte técnico só entram com proposta e contrato; preços completos ficam em Prazos de resposta.";
+   "Primeira conversa gratuita. Você só paga se aprovar a proposta.";
   nextDescription.textContent=devices?
-   "Seus equipamentos estão organizados. Consulte-os antes de abrir um chamado, se ajudar.":
-   "Cadastre um equipamento para reunir os detalhes que ajudam no próximo atendimento.";
+   "Nada pendente agora. Se der problema, abra um chamado.":
+   "Nada pendente agora. Se der problema, abra um chamado.";
   nextAction.firstChild.textContent=devices?"Ver equipamentos ":"Cadastrar equipamento ";
   nextAction.onclick=()=>{
    showView("equipment");
@@ -768,7 +769,9 @@ function renderPlans(){
   if(plan.id==="essencial"){
    cardEl.append(make("p",op.subscriptionLabel(sub)+
     (sub?.current_period_end?" · ciclo até "+fmtDay(sub.current_period_end):"")+
-    " · ativar não cobra nada agora; você pode pausar ou cancelar","customer-plan-status"));
+    (sub?.status==="ativa"?" · sem cobrança por enquanto; você pode pausar ou cancelar":
+     sub?.status==="pausada"?" · pausado, sem cobrança; retome quando quiser":
+     " · ativar não cobra nada agora"),"customer-plan-status"));
    const actions=make("div",undefined,"record-actions");
    if(!sub||sub.status==="cancelada")
     actions.append(button("Ativar Essencial sem cobrança",()=>
@@ -803,10 +806,24 @@ function renderPlans(){
  const dots=el("customer-credit-dots");
  if(dots)[...dots.children].forEach((dot,index)=>
   dot.classList.toggle("is-filled",index<safeBalance));
+ const pill=el("customer-billing-pill");
+ if(pill)pill.textContent=sub?.status==="ativa"?
+  "Essencial ativo sem cobrança por enquanto":
+  sub?.status==="pausada"?"Essencial pausado — sem cobrança":
+  "Cobrança ainda não ativa — ativar não cobra nada";
  el("customer-credits").textContent=
-  "Saldo atual: "+safeBalance+" de 5 créditos. Cada crédito paga 1 atendimento remoto simples de até 30 min, já incluído no Essencial."+
-  (planState?.next_expiry?" Próxima expiração: "+fmtDay(planState.next_expiry)+".":"")+
-  " Ativar agora não cobra nada.";
+  "Você tem "+safeBalance+(safeBalance===1?" crédito":" créditos")+
+  ". Entram 4 por mês no Essencial; 1 pode acumular, por isso o máximo é 5. "+
+  "Cada crédito paga 1 atendimento remoto simples de até 30 min."+
+  (planState?.next_expiry?" Próximo crédito expira em "+fmtDay(planState.next_expiry)+".":
+   sub?.current_period_end?" Ciclo atual até "+fmtDay(sub.current_period_end)+".":"")+
+  (sub?.status==="ativa"?"":" Ativar agora não cobra nada.");
+ const expiryNote=el("customer-credit-expiry-note");
+ if(expiryNote)expiryNote.textContent=planState?.next_expiry?
+  "Próximo crédito expira em "+fmtDay(planState.next_expiry)+". Avisamos 7 dias antes.":
+  sub?.current_period_end?
+  "Ciclo atual até "+fmtDay(sub.current_period_end)+". 1 crédito acumula para o mês seguinte.":
+  "1 crédito acumula para o mês seguinte, até 5 no total. Avisamos 7 dias antes de expirar.";
  const statement=el("customer-credit-statement");statement.replaceChildren();
  const entries=Array.isArray(planState?.statement)?planState.statement:[];
  if(entries.length){
