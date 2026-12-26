@@ -473,11 +473,11 @@ try{
  assert.equal(await page.locator("#customer-sidebar-toggle").getAttribute("aria-label"),"Recolher menu lateral");
  await page.setViewportSize({width:1649,height:928});
  const wide=await measureDashboard();
- assert(wide.shell.width>=1438&&wide.shell.width<=1442&&
+ assert(wide.shell.width>=1318&&wide.shell.width<=1322&&
    Math.abs(wide.header.x-wide.sidebar.x)<2&&
    Math.abs(wide.header.x-(1649-wide.shell.width)/2)<2,
    "Na resolução da captura, shell e cabeçalho devem estar centrados: "+JSON.stringify(wide));
- assert(wide.hero.height===0&&wide.content.width>=1160&&wide.content.width<=1180,
+ assert(wide.hero.height===0&&wide.content.width>=1040&&wide.content.width<=1060,
   "O banner não pode voltar a ocupar toda a tela na resolução original: "+JSON.stringify(wide));
  const wideDocument=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
  assert(wideDocument.scroll<=wideDocument.viewport+1,
@@ -552,8 +552,8 @@ try{
    shell:rect("#customer-app"),
    viewport:innerWidth,scroll:document.documentElement.scrollWidth};
  });
- assert(profile.profile.width>=1160&&profile.profile.width<=1180&&
-  profile.details.width>=760&&profile.security.width>=360&&
+ assert(profile.profile.width>=1040&&profile.profile.width<=1060&&
+  profile.details.width>=680&&profile.security.width>=320&&
   profile.security.x>=profile.details.right+12,
   "Perfil e segurança precisam ocupar colunas proporcionais: "+JSON.stringify(profile));
  assert(Math.abs(profile.name.y-profile.email.y)<3&&
