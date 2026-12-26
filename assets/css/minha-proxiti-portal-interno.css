@@ -108,7 +108,7 @@ body.px-app #customer-app .customer-sidebar-bottom .sidebar-support{
  border:1px solid var(--portal-orange)!important;background:var(--portal-orange)!important;
  color:#fffaf0!important;box-shadow:0 12px 26px rgb(168 67 20 / .24);
 }
-html[data-theme="dark"] body.px-app #customer-app .customer-sidebar-bottom .sidebar-support{color:#29241f!important}
+html[data-theme="dark"] body.px-app #customer-app .customer-sidebar-bottom .sidebar-support{color:#fffaf0!important}
 body.px-app #customer-app .customer-sidebar-account{
  border:1px solid rgb(246 240 228 / .22)!important;
  background:rgb(246 240 228 / .94)!important;color:#29241f!important;
@@ -308,7 +308,7 @@ body.px-app #customer-app #customer-next-action{
  display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;
  background:var(--orange)!important;border-color:var(--orange)!important;color:#fffaf0!important;
 }
-html[data-theme="dark"] body.px-app #customer-app #customer-next-action{color:#29241f!important}
+html[data-theme="dark"] body.px-app #customer-app #customer-next-action{color:#fffaf0!important}
 body.px-app #customer-app #customer-next-action svg{width:17px;height:17px}
 body.px-app #customer-app .welcome-hero{
  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:clamp(24px,3vw,42px);
@@ -1278,3 +1278,22 @@ body:has(#customer-app:not([hidden])) .customer-footer{width:min(1320px,calc(100
  body.px-app #customer-app .customer-sidebar-bottom>button{min-height:32px;padding:4px 9px}
  body.px-app #customer-app .customer-sidebar-account{height:36px;min-height:36px!important;padding-block:3px!important}
 }
+
+/* Defeitos ao vivo pós-PR #134: contraste escuro, nome, visual funcional. */
+html[data-theme="dark"] body.px-app #customer-app .customer-sidebar-bottom .sidebar-support,
+html[data-theme="dark"] body.px-app #customer-app #customer-next-action{color:#fffaf0!important}
+html[data-theme="dark"] body.px-app #customer-app .customer-sidebar-bottom .sidebar-support svg{color:#f2c9a8!important}
+body.px-app #customer-app .sidebar-name strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;font-size:.88rem}
+body.px-app #customer-app .customer-home-map{width:min(300px,40%);flex:none;margin:0;padding:14px;border:1px solid var(--line);border-radius:16px 16px 16px 6px;background:linear-gradient(150deg,rgb(15 61 66/.06),transparent 60%),var(--surface)}
+body.px-app #customer-app .customer-home-map-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+body.px-app #customer-app .customer-home-map-head strong{font-size:.92rem}
+body.px-app #customer-app .customer-home-map-head small{color:var(--muted);font-size:.72rem}
+body.px-app #customer-app .customer-home-map-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+body.px-app #customer-app .customer-home-map-grid span{padding:9px 10px;border-radius:11px 11px 11px 5px;background:rgb(15 61 66/.07);border:1px solid rgb(15 61 66/.12);font-size:.84rem;font-weight:650;text-align:center}
+html[data-theme="dark"] body.px-app #customer-app .customer-home-map-grid span{background:rgb(246 240 228/.08);border-color:rgb(246 240 228/.16)}
+body.px-app #customer-app .customer-review-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px;padding:11px 13px;border-radius:13px 13px 13px 5px;background:rgb(15 61 66/.07);border:1px solid rgb(15 61 66/.12)}
+body.px-app #customer-app .customer-review-strip strong{font-size:.9rem}
+body.px-app #customer-app .customer-review-strip span{color:var(--muted);font-size:.8rem;text-align:right}
+html[data-theme="dark"] body.px-app #customer-app .customer-review-strip{background:rgb(246 240 228/.07);border-color:rgb(246 240 228/.15)}
+body.px-app #customer-app .customer-plan-price{white-space:normal;line-height:1.35}
+@media(max-width:700px){body.px-app #customer-app .customer-home-map{width:150px;padding:10px}body.px-app #customer-app .customer-home-map-head small{display:none}body.px-app #customer-app .customer-home-map-grid span{padding:7px 4px;font-size:.76rem}}
