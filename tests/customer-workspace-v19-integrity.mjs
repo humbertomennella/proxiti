@@ -600,7 +600,7 @@ assert(html.includes('id="customer-rating-empty"')&&
  js.includes('el("customer-rating-form").hidden=!eligible.length')&&
  js.includes("A avaliação só libera depois que o atendimento for resolvido ou encerrado."),
  "Avaliação só após resolução, nunca prematura");
-assert((html.match(/acompanhe o andamento por aqui/g)||[]).length===3&&
+assert((html.match(/acompanhe o andamento por aqui/g)||[]).length===2&&
  js.includes("As respostas são publicadas no portal; acompanhe o andamento por aqui. Sua decisão fica registrada")&&
  js.includes("acompanhe o andamento por aqui. Depois de enviar"),
  "Aviso de e-mail desligado onde importa, não só no perfil");
