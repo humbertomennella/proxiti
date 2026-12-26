@@ -87,6 +87,10 @@ const REQUEST_TYPES={
   forecast:"IA 24h na primeira leitura; confirmação humana pelo nível escolhido acima"},
  duvida:{label:"Suporte técnico",stage:"duvida",
   forecast:"IA 24h na primeira leitura; confirmação humana pelo nível escolhido acima"},
+ diagnostico:{label:"Diagnóstico de organização (R$ 149)",stage:"raiox",
+  forecast:"solicitação registrada na hora; a PROXITI confirma escopo e próximo passo antes de qualquer cobrança"},
+ organizacao:{label:"Organização em 14 dias (R$ 899 até 5 pessoas · R$ 1.499 até 12)",stage:"implantacao",
+  forecast:"solicitação registrada na hora; a PROXITI confirma pessoas, escopo e próximo passo antes de qualquer cobrança"},
  acompanhamento:{label:"Essencial mensal contratado (R$ 399/mês)",stage:"acompanhamento",
   forecast:"IA 24h na primeira leitura; confirmação humana pelo nível escolhido acima"},
  outro:{label:"Outro",stage:"outro",
@@ -613,6 +617,21 @@ function formRequest(event){
  window.scrollTo({top:0,behavior:"instant"});
  requestForm.querySelector("h2")?.focus({preventScroll:true});
 }
+function openPlanRequest(plan){
+ formRequest();
+ const presets={
+  diagnostico:{type:"diagnostico",subject:"Quero solicitar o Diagnóstico (R$ 149)",
+   description:"Quero o Diagnóstico de organização. Contem quantas pessoas trabalham na empresa e o que está mais bagunçado hoje: contas, arquivos, acessos ou backup."},
+  organizacao:{type:"organizacao",subject:"Quero solicitar a Organização em 14 dias",
+   description:"Quero a Organização em 14 dias. Contem quantas pessoas trabalham na empresa (até 5: R$ 899; até 12: R$ 1.499) e o que precisa ser arrumado primeiro."}};
+ const preset=presets[plan];if(!preset)return;
+ el("customer-request-type").value=preset.type;
+ el("customer-request-level").value="pode_esperar";
+ el("customer-request-subject").value=preset.subject;
+ el("customer-request-description").value=preset.description;
+ updateRequestForecast();
+ el("customer-request-description").focus({preventScroll:true});
+}
 function renderHome(){
  const account=dashboard.account||{},all=tickets(),open=openTickets(),devices=(dashboard.devices||[]).length;
  document.querySelector('[data-customer-panel="home"]')?.classList.toggle("is-empty",!all.length);
@@ -758,7 +777,11 @@ function renderPlans(){
    }
    cardEl.append(actions);
   }else{
-   cardEl.append(make("p","Não assina aqui. Começa só depois de proposta aprovada por você.","customer-plan-status"));
+   cardEl.append(make("p","Solicite aqui. Nada é cobrado agora: a PROXITI confirma escopo e preço antes de começar.","customer-plan-status"));
+   const actions=make("div",undefined,"record-actions");
+   actions.append(button(plan.id==="diagnostico"?"Solicitar diagnóstico":"Solicitar organização",
+    ()=>openPlanRequest(plan.id)));
+   cardEl.append(actions);
   }
   grid.append(cardEl);
  }
@@ -1833,7 +1856,7 @@ requestForm.id="customer-request-form";requestForm.className="customer-form";
 /* Sem escolha de modalidade: o formato é guiado e assíncrono. O campo
    modality continua no payload com o valor já existente ("remote") porque
    o servidor o espera; ele não significa sessão nem acesso à máquina. */
-requestForm.innerHTML='<h2 tabindex="-1">Vamos registrar o próximo passo.</h2><p>Suporte para cliente cadastrado, 24h, todos os dias: a IA orienta o simples na hora; o humano confirma pelo nível do caso, decide e executa com horário e teto aprovados. Não envie senha ou código sem necessidade; Remoto desde R$ 129, visita em Curitiba desde R$ 199 e urgência desde R$ 299/h mediante disponibilidade e confirmação prévia; execução só com horário e teto aprovados.</p><label for="customer-request-type">Tipo do chamado<select id="customer-request-type" required><option value="triagem">Primeira conversa gratuita — registro na hora</option><option value="duvida">Suporte técnico — confirmação humana pelo nível do caso</option><option value="acompanhamento">Essencial mensal contratado (R$ 399/mês)</option><option value="outro">Outro — primeira resposta e verificação de encaixe</option></select></label><label for="customer-request-level">Nível do caso<select id="customer-request-level" required><option value="agora">Agora — empresa parada, conta sob ataque ou acesso essencial perdido</option><option value="hoje">Hoje — pessoa ou área impedida, cliente esperando ou prazo vencendo</option><option value="pode_esperar" selected>Pode esperar — dúvida, melhoria ou instalação planejada</option></select></label><p id="customer-request-forecast" class="customer-request-forecast" aria-live="polite"></p><label for="customer-request-subject">Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Wi-Fi caindo ou acessos de quem saiu"></label><label for="customer-request-device">Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label for="customer-request-description">Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="Conte o problema, equipamento e o que já tentou. Sem senha, código ou dado sensível desnecessário."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é conferida pela PROXITI. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o envio de anexo não estiver disponível para sua conta, o chamado é aberto normalmente e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><p class="customer-email-note">As respostas são publicadas no portal; acompanhe o andamento por aqui. Depois de enviar, acompanhe a resposta aqui no portal (o chamado mostra dono e previsão). Contato direto pelo WhatsApp (41) 8823-5598.</p><label class="check" for="customer-request-privacy"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
+requestForm.innerHTML='<h2 tabindex="-1">Vamos registrar o próximo passo.</h2><p>Suporte para cliente cadastrado, 24h, todos os dias: a IA orienta o simples na hora; o humano confirma pelo nível do caso, decide e executa com horário e teto aprovados. Não envie senha ou código sem necessidade; Remoto desde R$ 129, visita em Curitiba desde R$ 199 e urgência desde R$ 299/h mediante disponibilidade e confirmação prévia; execução só com horário e teto aprovados.</p><label for="customer-request-type">Tipo do chamado<select id="customer-request-type" required><option value="triagem">Primeira conversa gratuita — registro na hora</option><option value="duvida">Suporte técnico — confirmação humana pelo nível do caso</option><option value="diagnostico">Diagnóstico de organização (R$ 149)</option><option value="organizacao">Organização em 14 dias (R$ 899 até 5 pessoas · R$ 1.499 até 12)</option><option value="acompanhamento">Essencial mensal contratado (R$ 399/mês)</option><option value="outro">Outro — primeira resposta e verificação de encaixe</option></select></label><label for="customer-request-level">Nível do caso<select id="customer-request-level" required><option value="agora">Agora — empresa parada, conta sob ataque ou acesso essencial perdido</option><option value="hoje">Hoje — pessoa ou área impedida, cliente esperando ou prazo vencendo</option><option value="pode_esperar" selected>Pode esperar — dúvida, melhoria ou instalação planejada</option></select></label><p id="customer-request-forecast" class="customer-request-forecast" aria-live="polite"></p><label for="customer-request-subject">Como podemos ajudar?<input id="customer-request-subject" minlength="4" maxlength="160" required placeholder="Ex.: Wi-Fi caindo ou acessos de quem saiu"></label><label for="customer-request-device">Equipamento (opcional)<select id="customer-request-device"><option value="">Nenhum equipamento específico</option></select></label><label for="customer-request-description">Conte o caso<textarea id="customer-request-description" minlength="8" maxlength="2000" rows="5" required placeholder="Conte o problema, equipamento e o que já tentou. Sem senha, código ou dado sensível desnecessário."></textarea></label><div class="customer-attach"><input id="customer-request-attach-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="customer-request-attach-button" class="secondary customer-attach-button">Anexar print ou foto (opcional)</button><p class="customer-attach-help">A evidência é conferida pela PROXITI. Não envie senha, código ou documento; oculte dados pessoais no print. JPG, PNG ou WebP — foto grande é reduzida aqui mesmo, sem a localização. Se o envio de anexo não estiver disponível para sua conta, o chamado é aberto normalmente e você envia a imagem pelo WhatsApp (41) 8823-5598.</p><div id="customer-request-attach-preview" class="customer-attach-preview" hidden><img id="customer-request-attach-img" alt="Prévia da imagem que será anexada"><span id="customer-request-attach-name"></span><button type="button" id="customer-request-attach-remove" class="text-button">Remover</button></div><p id="customer-request-attach-status" class="status" aria-live="polite"></p></div><p class="customer-email-note">As respostas são publicadas no portal; acompanhe o andamento por aqui. Depois de enviar, acompanhe a resposta aqui no portal (o chamado mostra dono e previsão). Contato direto pelo WhatsApp (41) 8823-5598.</p><label class="check" for="customer-request-privacy"><input id="customer-request-privacy" type="checkbox" required><span>Li a Política de Privacidade e autorizo o uso dos dados para este chamado.</span></label><div class="record-actions"><button class="primary" type="submit">Enviar chamado</button><button class="secondary" id="customer-request-cancel" type="button">Cancelar</button></div>';
 const requestSection=make("section",undefined,"customer-card");requestSection.id="customer-request-dialog";
 requestSection.hidden=true;requestSection.append(requestForm);
 el("customer-ticket-list").before(requestSection);
