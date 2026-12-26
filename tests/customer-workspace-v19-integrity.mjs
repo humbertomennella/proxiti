@@ -836,7 +836,7 @@ assert(!js.includes('700-performance.now()')&&!html.includes('},7000)'),"sem esp
 assert(js.includes("Etapa de pagamento")&&js.includes("Receber instruções e enviar comprovante no WhatsApp")&&js.includes("wa.me/554188235598"),"solicitado mostra etapa de pagamento com WhatsApp");
 assert(js.includes("89900")&&js.includes("149900")&&js.includes("Escolha a faixa da Organização"),"Organização exige faixa escolhida");
 assert(js.includes("proxiti_customer_request_plan_amount")&&js.includes("data-plan-payment")||js.includes("dataset.planPayment"),"faixa persistida e etapa ao recarregar");
-assert(html.includes("v=20261226-20"),"cache-busting etapa pagamento");
+assert(html.includes("v=20261226-21"),"cache-busting etapa pagamento");
 
 assert(js.includes("PAGAMENTO PENDENTE")&&js.includes("Pagamento pendente — ")&&js.includes("planGrantSummary"),"próximo passo e avisos reconhecem pagamentos pendentes");
 assert(js.includes('summary.active.map(x=>x.name).join(", ")+" liberado"'),"selo reconhece plano liberado sem dizer nenhum ativo");
@@ -850,3 +850,5 @@ assert(js.includes("Seu Diagnóstico liberado")&&js.includes("Aguardando materia
 assert(js.includes('const PROXITI_WHATSAPP="554188235598"')&&js.includes('normalizeWhatsappLinks')&&!js.includes("5541997719144")&&!html.includes("5541997719144"),"WhatsApp Minha PROXITI só no número público (41) 8823-5598");
 assert((html.match(/wa\.me\/(\d+)/g)||[]).every(x=>x==="wa.me/554188235598"),"links WhatsApp da Minha PROXITI auditados");
 assert(portalCss.includes("Menu lateral sem corte")&&portalCss.includes(".customer-nav button span{flex:1 1 auto;min-width:0;white-space:normal!important;overflow:visible!important"),"Atendimento e avaliação sem corte no menu lateral");
+
+assert(js.includes("essencialLiberado")&&js.includes("Área liberada do Essencial")&&js.includes("Usar 1 crédito em atendimento remoto")&&js.includes("Histórico de revisões")&&js.includes("Cancelar sem fidelidade")&&js.includes("Não libera visita presencial incluída"),"Essencial liberado: revisão, créditos, histórico, pausa/cancelamento e limites");

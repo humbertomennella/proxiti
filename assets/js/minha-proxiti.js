@@ -631,7 +631,9 @@ function openPlanRequest(plan,event){
   diagnostico:{type:"diagnostico",subject:"Quero solicitar o Diagnóstico (R$ 149)",
    description:"Quero o Diagnóstico de organização. Contem quantas pessoas trabalham na empresa e o que está mais bagunçado hoje: contas, arquivos, acessos ou backup."},
   organizacao:{type:"organizacao",subject:"Quero solicitar a Organização em 14 dias",
-   description:"Quero a Organização em 14 dias. Contem quantas pessoas trabalham na empresa (até 5: R$ 899; até 12: R$ 1.499) e o que precisa ser arrumado primeiro."}};
+   description:"Quero a Organização em 14 dias. Contem quantas pessoas trabalham na empresa (até 5: R$ 899; até 12: R$ 1.499) e o que precisa ser arrumado primeiro."},
+  essencial:{type:"acompanhamento",subject:"Usar 1 crédito do Essencial — atendimento remoto simples",
+   description:"Quero usar 1 crédito do Essencial em um atendimento remoto simples de até 30 minutos. O problema é: "}};
  const preset=presets[plan];if(!preset)return;
  el("customer-request-type").value=preset.type;
  el("customer-request-level").value="pode_esperar";
@@ -895,6 +897,65 @@ function diagnosticoLiberado(grant){
  section.append(whatsapp);
  return section;
 }
+function essencialLiberado(grant,paused=false){
+ const section=make("section",undefined,"customer-essencial-liberado customer-diagnostico-liberado");
+ section.dataset.essencialLiberado="true";
+ section.setAttribute("aria-label","Área liberada do Essencial");
+ const balance=Math.max(0,Math.min(5,Number(planState?.credit_balance)||0));
+ const expiry=balance>0?planState?.next_expiry:null;
+ const cycleEnd=planState?.subscription?.current_period_end;
+ const reviews=(Array.isArray(planState?.essencial_reviews)?planState.essencial_reviews:[])
+  .filter(r=>!grant?.id||r.grant_id===grant.id);
+ const labels={agendada:"Revisão agendada",em_revisao:"Em revisão",relatorio_pronto:"Relatório pronto"};
+ const current=reviews[0]||null;
+ section.append(make("strong",paused?"Seu Essencial pausado":"Seu Essencial liberado"),
+  make("p","Revisão mensal, créditos remotos e histórico ficam aqui. Sem fidelidade: você pode pausar ou cancelar quando quiser."));
+ const statusBox=make("div",undefined,"customer-diagnostico-status");
+ statusBox.append(make("span","Revisão mensal"),
+  make("strong",current?labels[current.status]||labels.agendada:"Revisão agendada"));
+ const steps=make("ol",undefined,"customer-diagnostico-steps");
+ for(const [key,label] of Object.entries(labels)){
+  const item=make("li",label);if(key===(current?.status||"agendada"))item.className="is-current";steps.append(item);
+ }
+ statusBox.append(steps);section.append(statusBox);
+ if(current?.status==="relatorio_pronto"&&String(current.report||"").trim()){
+  const box=make("div",undefined,"customer-diagnostico-report");
+  box.append(make("strong","Relatório da revisão mensal"));
+  for(const line of String(current.report).split(/\n+/).filter(Boolean))box.append(make("p",line));
+  section.append(box);
+ }else section.append(make("p","O relatório da revisão mensal aparece aqui quando estiver pronto."));
+ section.append(make("strong","Créditos remotos"),
+  make("p","Saldo: "+balance+(balance===1?" crédito":" créditos")+" de 5 no máximo. Entram 4 por mês; 1 pode acumular. Cada crédito paga 1 atendimento remoto simples de até 30 min."+
+   (cycleEnd?" Ciclo atual até "+fmtDay(cycleEnd)+".":"")));
+ if(expiry)section.append(make("p","Aviso de expiração: próximo crédito expira em "+fmtDay(expiry)+". Avisamos 7 dias antes.","customer-plan-lock"));
+ const useCredit=button(balance>0?"Usar 1 crédito em atendimento remoto":"Sem crédito disponível agora",event=>{
+  if(balance>0&&!paused)openPlanRequest("essencial",event);
+ });
+ useCredit.className="primary customer-plan-whatsapp";useCredit.disabled=balance<=0||paused;
+ useCredit.dataset.essencialUseCredit="true";section.append(useCredit);
+ const entries=Array.isArray(planState?.statement)?planState.statement:[];
+ section.append(make("strong","Extrato de créditos"));
+ if(entries.length&&window.PROXITI_OPERACAO){
+  for(const entry of entries.slice(0,10)){
+   const line=window.PROXITI_OPERACAO.statementLine(entry),row=make("div",undefined,"customer-statement-row");
+   row.append(make("span",line.label),make("span",fmtDay(line.createdAt)),make("strong",line.sign));
+   section.append(row);
+  }
+ }else section.append(make("p","Nenhum lançamento de crédito ainda."));
+ section.append(make("strong","Histórico de revisões"));
+ if(reviews.length){
+  const list=make("ul");
+  for(const review of reviews.slice(0,12)){
+   const when=review.reviewed_at||review.updated_at||review.created_at;
+   list.append(make("li",(labels[review.status]||review.status)+(when?" · "+fmtDay(when):"")+
+    (review.status==="relatorio_pronto"&&review.report?" · relatório disponível acima":"")));
+  }
+  section.append(list);
+ }else section.append(make("p","Nenhuma revisão registrada ainda. A primeira revisão mensal será registrada aqui."));
+ section.append(make("p","Não libera visita presencial incluída, organização completa, peça, licença ou remoto ilimitado. Isso só entra com contratação separada e preço aprovado antes.","customer-plan-lock"));
+ return section;
+}
+
 function planGuide(plan,grant){
  const guide=make("details",undefined,"customer-plan-guide");
  guide.open=grant?.status==="ativa";
@@ -957,18 +1018,19 @@ function renderPlans(){
    "Não contratado. Solicitar não ativa nem cobra nada.","customer-plan-status"));
   if(requested)cardEl.append(planPaymentStep(plan,grant));
   if(active&&plan.id==="diagnostico")cardEl.append(diagnosticoLiberado(grant));
+  if((active||paused)&&plan.id==="essencial")cardEl.append(essencialLiberado(grant,paused));
   cardEl.append(planGuide(plan,grant));
   const actions=make("div",undefined,"record-actions");
   if(active&&plan.id==="essencial"){
    const pauseButton=button("Pausar",()=>void planAction("proxiti_customer_pause_essencial","Essencial pausado."));
    pauseButton.dataset.planAction="pausar-essencial";actions.append(pauseButton);
-   const cancelButton=button("Desativar agora",()=>{
-    if(window.confirm("Desativar o Essencial agora? O conteúdo e os créditos deste plano serão encerrados."))
+   const cancelButton=button("Cancelar sem fidelidade",()=>{
+    if(window.confirm("Cancelar o Essencial agora, sem fidelidade? O conteúdo e os créditos deste plano serão encerrados."))
      void planAction("proxiti_customer_deactivate_essencial","Essencial desativado agora. Nenhum plano fica ativo sem nova solicitação e confirmação.");
    });cancelButton.dataset.planAction="cancelar-essencial";actions.append(cancelButton);
   }else if(paused&&plan.id==="essencial"){
    actions.append(button("Retomar Essencial",()=>void planAction("proxiti_customer_activate_essencial","Essencial retomado.")));
-   actions.append(button("Desativar agora",()=>void planAction("proxiti_customer_deactivate_essencial","Essencial desativado agora.")));
+   actions.append(button("Cancelar sem fidelidade",()=>void planAction("proxiti_customer_deactivate_essencial","Essencial cancelado agora, sem fidelidade.")));
   }else if(!active&&!requested){
    const billing=planState?.billing||{};
    if(billing.automatic_enabled&&billing.checkout_url){
