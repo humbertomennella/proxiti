@@ -167,7 +167,7 @@ assert(chat.includes('id="close-ticket"')&&
  "Encerrar precisa ser real, manter o histórico e melhorar a leitura da mensagem no tema claro");
 assert(html.includes('minha-proxiti-dashboard.css?v=20260929-4')&&
  html.includes('minha-proxiti-navigation.js?v=20260929-2')&&
- html.includes('minha-proxiti.js?v=20261225-8')&&
+ html.includes('minha-proxiti.js?v=20261225-9')&&
  html.includes('id="customer-sidebar-toggle"')&&
  html.includes('id="customer-mobile-menu"')&&
  html.includes('id="customer-account-navigation"')&&
@@ -275,7 +275,7 @@ assert(home.includes('/assets/icons/favicon.svg')&&html.includes('/assets/icons/
  "O site, a Minha PROXITI e o atendimento devem compartilhar o logotipo oficial");
 assert(theme.includes("proxiti-theme-v5")&&
  html.includes('localStorage.getItem("proxiti-theme-v5")')&&
- html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.8">')&&
+ html.includes('<html lang="pt-BR" class="no-js" data-theme="light" data-release="2026-12-25.9">')&&
  !html.includes('localStorage.getItem("proxiti-theme-v3")')&&
  redesign.includes('html[data-theme="dark"]'),
  "O tema claro precisa ser o padrão novo e acompanhar a preferência do site na mesma chave");
@@ -378,7 +378,7 @@ console.log("PASS: etapa 5 — entrar sem senha, sem criar conta e sem vazar exi
 /* Entrada Minha PROXITI 2026-12-25: mesa diagramática, camada escopada,
    mostrar/ocultar senha, foco/erro acessíveis e contratos de auth intactos. */
 const authEntryCss=read("assets/css/minha-proxiti-auth-entry.css");
-assert(html.includes('data-release="2026-12-25.8"')&&
+assert(html.includes('data-release="2026-12-25.9"')&&
  html.includes('minha-proxiti-auth-entry.css?v=20261225-2')&&
  html.includes('class="customer-portal-art customer-auth-mesa"')&&
  html.includes("Cada coisa tem dono")&&html.includes("A mesa da sua conta")&&
@@ -640,7 +640,7 @@ console.log("PASS: item 7 etapa 2 — textos enxutos, dono identificado, previs�
 /* Portal interno Minha PROXITI 2026-12-25: mesa integrada, pendência
    primeiro, camada escopada e contratos funcionais preservados. */
 const portalCss=read("assets/css/minha-proxiti-portal-interno.css");
-assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-8')&&
+assert(html.includes('minha-proxiti-portal-interno.css?v=20261225-9')&&
  html.indexOf('minha-proxiti-auth-entry.css')<html.indexOf('minha-proxiti-portal-interno.css')&&
  html.includes('Sua mesa, <span id="customer-home-first-name">')&&
  html.includes('class="customer-hero-art customer-home-mesa"')&&
@@ -682,3 +682,29 @@ assert(portalCss.includes('[data-customer-panel="home"].is-empty .welcome-hero')
  html.indexOf('id="customer-device-list"')<html.indexOf('id="customer-device-create"'),
  "Início zerado, menu baixo, CTA único e equipamentos vazio primeiro");
 console.log("PASS: revisão logada — menu baixo, início enxuto, prazos por nível, perfil e flash.");
+
+// Lote operacional 2026-12-25: avisos/créditos, aceite registrado,
+// exclusão com confirmação forte, catálogo e migração V20.
+const operacaoJs=read("assets/js/minha-proxiti-operacao.js"),
+ catalogo=read("docs/catalogo-agentes-proxiti.json"),
+ migracao=read("supabase/lote_operacional_v20.sql");
+assert(html.includes('id="customer-notifications"')&&
+ html.includes('id="customer-credits"')&&
+ html.includes('minha-proxiti-operacao.js?v=20261225-1')&&
+ js.includes("renderOperation()")&&js.includes("acceptanceRecord")&&
+ js.includes("deletionConfirmed"),
+ "Lote operacional precisa de avisos, créditos, aceite e confirmação forte");
+assert(operacaoJs.includes("monthlyCredits:4")&&operacaoJs.includes("cap:5")&&
+ operacaoJs.includes("warnDaysBeforeExpiry:7"),
+ "Regra Essencial: 4/mês, teto 5, aviso 7 dias antes");
+assert(catalogo.includes('"preco_cents":14900')&&catalogo.includes('"preco_cents":39900')&&
+ !catalogo.includes(":9900"),
+ "Catálogo dos agentes na oferta atual, sem preço antigo");
+assert(migracao.includes("customer_credit_entries")&&
+ migracao.includes("customer_notifications")&&
+ migracao.includes("customer_quote_acceptances")&&
+ migracao.includes("customer_deletion_requests")&&
+ migracao.includes("customer_audit_log")&&
+ !/create or replace function public\.proxiti_is_admin|create or replace function public\.proxiti_mfa_ready/.test(migracao),
+ "Migração V20 completa sem redefinir admin/MFA");
+console.log("PASS: lote operacional Minha PROXITI (avisos, créditos, aceite, exclusão, catálogo, V20).");

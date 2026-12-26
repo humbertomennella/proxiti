@@ -1035,3 +1035,10 @@ body.px-app #customer-app .customer-delete-button{min-height:44px;padding:9px 14
  body.px-app #customer-app.sidebar-collapsed .customer-sidebar-bottom>button{height:32px;min-height:32px}
  body.px-app #customer-app.sidebar-collapsed .customer-sidebar-account{height:32px!important;min-height:32px!important}
 }
+
+/* Lote operacional 2026-12-25: avisos, créditos e aceite registrado. */
+.customer-operation-card{margin:1rem 0}
+.customer-notification{padding:.75rem 0;border-top:1px solid var(--border,#ddd)}
+.customer-notification:first-child{border-top:0}
+.customer-notification p{margin:.25rem 0 .5rem}
+.customer-acceptance-record{font-weight:600}

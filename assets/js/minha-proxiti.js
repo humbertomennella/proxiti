@@ -745,7 +745,21 @@ function render(){
  el("customer-schedule-stage").textContent=firstOpen?
   journeyLine(ticketState(firstOpen)):
   "Sua etapa atual: primeira conversa gratuita. Abra um chamado; diagnóstico, organização e Essencial só entram com proposta e contrato.";
- renderDevices();renderSchedules();renderPartners();renderLinkChoices();populateRequestDevices();
+ renderDevices();renderSchedules();renderPartners();renderLinkChoices();populateRequestDevices();renderOperation();
+}
+
+function renderOperation(){
+ const host=el("customer-notifications");if(!host||!window.PROXITI_OPERACAO)return;
+ const notes=window.PROXITI_OPERACAO.deriveNotifications(
+  {tickets:tickets(),quotes:currentQuotes||[]});
+ host.replaceChildren();
+ if(!notes.length){host.append(make("p","Nenhum aviso novo. Mudança de chamado, proposta e prazo próximo aparecem aqui.","customer-empty"));return;}
+ for(const n of notes.slice(0,5)){
+  const row=make("div",undefined,"customer-notification");
+  row.append(make("strong",n.title),make("p",n.body));
+  if(n.ticketId)row.append(button("Abrir atendimento",()=>void openTicket(n.ticketId)));
+  host.append(row);
+ }
 }
 function ticketCard(t,compact=false){
  const item=card("#"+t.reference+" · "+t.subject,"Aberto em "+fmt(t.created_at));
@@ -1235,6 +1249,12 @@ function renderQuotes(quotes){
     "As respostas são publicadas no portal; acompanhe o andamento por aqui. Sua decisão fica registrada neste chamado e o próximo passo aparece aqui. Dúvida antes de decidir? Responda na conversa acima ou chame no WhatsApp (41) 8823-5598.",
     "customer-email-note"));
   }
+  if(q.status==="accepted"){
+   const rec=window.PROXITI_OPERACAO?.acceptanceRecord(q,dashboard?.account);
+   if(rec)item.append(make("p","Aceite registrado: "+money(rec.totalCents)+
+    (rec.acceptedAt?" em "+fmt(rec.acceptedAt):"")+" · responsável: "+
+    rec.responsible+". Registro imutável e auditável.","customer-acceptance-record"));
+  }
   if(q.status==="accepted")item.append(paymentPanel(q));
   host.append(item);
  }
@@ -1714,6 +1734,9 @@ el("customer-delete-request").addEventListener("click",async()=>{
    "salvo o que a lei obriga a guardar.",false,"customer-data-status");
   showView("tickets");void openTicket(existing.id);return;
  }
+ const typed=window.prompt("Confirmação forte: digite EXCLUIR para solicitar a exclusão da conta. Nada é apagado agora; a PROXITI confirma com você antes.");
+ if(!window.PROXITI_OPERACAO?.deletionConfirmed(typed,"conta")){
+  notify("Pedido não registrado: a confirmação forte não foi digitada.",true,"customer-data-status");return;}
  if(!window.confirm("Solicitar a exclusão da sua conta e dos seus dados?\n\n"+
   "A exclusão não é imediata: o pedido fica registrado num chamado, a PROXITI confirma "+
   "com você e apaga a conta e os dados em até 15 dias, salvo o que a lei obriga a guardar "+
