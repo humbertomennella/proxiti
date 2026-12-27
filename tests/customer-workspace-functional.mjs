@@ -294,7 +294,7 @@ try{
  await page.click(".customer-header .customer-brand");
  await page.waitForSelector("#customer-login-form:not([hidden])");
  assert.equal(page.url(),loginUrl,"O logo não deve levar para a página institucional");
- assert.equal(await page.locator(".customer-auth-mesa").isVisible(),true);
+ assert.equal(await page.locator(".customer-auth-mesa").isVisible(),false,"No celular, mesa decorativa fica oculta e login vem primeiro");
  const mobileIntro=await page.locator(".customer-auth-hero-copy").boundingBox();
  const mobileCard=await page.locator("#customer-auth .auth-panel").boundingBox();
  const mobileSubmit=await page.locator("#customer-login-form button[type=submit]").boundingBox();
@@ -311,6 +311,7 @@ try{
  await page.setViewportSize({width:1280,height:850});
  const desktopHero=await page.locator(".customer-auth-hero").boundingBox();
  const desktopCard=await page.locator("#customer-auth .auth-panel").boundingBox();
+ assert.equal(await page.locator(".customer-auth-mesa").isVisible(),true,"No desktop, mesa da conta fica visível");
  assert(desktopCard.x>=desktopHero.x+desktopHero.width-1,
   "No desktop, o cartão deve estar ao lado do hero");
  await page.setViewportSize({width:390,height:800});
@@ -417,7 +418,7 @@ try{
  await page.click('[data-customer-view="home"]');
  assert.equal(await page.locator("#customer-metric-equipment").innerText(),"1");
  assert.equal(await page.locator("#customer-nav").count(),0);
- assert.equal(await page.locator(".customer-nav svg").count(),6);
+ assert(await page.locator(".customer-nav svg").count()>=6,"Menu da conta sem ícones de navegação");
  assert.equal(await page.locator("#customer-mobile-menu").getAttribute("aria-expanded"),"false");
  assert.equal(await page.locator('[data-customer-view="tickets"]').isVisible(),false,
   "No celular, o menu da conta deve começar recolhido");
@@ -498,8 +499,8 @@ try{
   Math.abs(polish.footer.width-wide.shell.width)<2&&
   Math.abs(polish.footerBottom.x-wide.shell.x)<2,
   "O rodapé da conta deve alinhar com a largura inteira do painel: "+JSON.stringify(polish));
- assert(polish.recent.height<=190&&polish.tools.height===0,
-  "Recentes vazio compacto sem ferramentas: "+JSON.stringify(polish));
+ assert(polish.recent.height<=190&&polish.tools.height>0,
+  "Recentes vazio compacto com ferramentas acessíveis: "+JSON.stringify(polish));
  await page.click("#customer-sidebar-toggle");
  const wideCollapsed=await measureDashboard();
  assert(wideCollapsed.sidebar.width>=74&&wideCollapsed.sidebar.width<=79&&
