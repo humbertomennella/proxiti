@@ -8,9 +8,13 @@ const publicPages = ["index.html","servicos/index.html","duvidas/index.html","pr
 const appPages = ["atendimento/index.html","minha-proxiti/index.html"];
 const allHtml = [...publicPages, ...appPages, "cartao/index.html", "simulador/index.html"];
 
+const cssVersion = (html) => html.match(/\/assets\/css\/proxiti-2026\.css\?v=([^"]+)/)?.[1];
+const publicCssVersions = new Set([...publicPages, "atendimento/index.html"].map((page) => cssVersion(read(page))));
+assert(publicCssVersions.size === 1 && !publicCssVersions.has(undefined), "Versões de cache CSS misturadas entre páginas públicas: " + [...publicCssVersions].join(", "));
 for (const page of [...publicPages, ...appPages]) {
   const html = read(page);
-  assert(html.includes(page==="minha-proxiti/index.html"?"/assets/css/proxiti-2026.css?v=20261226-3":page==="index.html"?"/assets/css/proxiti-2026.css?v=20261226-4":"/assets/css/proxiti-2026.css?v=20261225-9"), page + " sem camada 2026");
+  assert(cssVersion(html), page + " sem camada 2026");
+  if (page === "minha-proxiti/index.html") assert(cssVersion(html) === "20261226-25", page + " fora do pacote Minha PROXITI");
   assert(html.includes("family=Fraunces") && html.includes("IBM+Plex+Mono"), page + " sem tipografia nova");
   assert(html.includes("/assets/icons/favicon.svg"), page + " sem logo oficial");
   assert(!html.includes("futuro.js") && !html.includes("efeitos-ia") && !html.includes("agente-demo"), page + " ainda carrega demo/efeitos antigos");
@@ -213,7 +217,7 @@ for (const required of ["crédito de R$ 100 registrado","R$ 934–1.819","R$ 1.3
 assert(duvidas.includes('id="faq-contingencia"') && duvidas.includes('id="faq-ferramentas"'));
 assert(termos.includes("crédito de R$ 100 registrado"));
 const visualCss = read("assets/css/proxiti-2026.css"), mainJs = read("assets/js/main.js");
-assert(home.includes('data-release="2026-12-26.4"') && home.includes("proxiti-2026.css?v=20261226-4"));
+assert(home.includes('data-release="2026-12-27.1"') && cssVersion(home) === [...publicCssVersions][0]);
 assert(!home.includes("campaign-orbit"), "Arco decorativo gigante voltou ao hero");
 assert(home.includes("mesa-hero") && home.includes("mesa-panel") && home.includes("simbolo-sobre-escuro.svg") && !home.includes("campaign-hero-visual") && !home.includes("01-hero-continuidade.svg") && !home.includes("08-atendimento-assincrono.svg"));
 assert((home.match(/class="mesa-door"/g) || []).length === 2 && home.includes("<span>R$ 149</span> · abatido em 15 dias") && home.includes("<span>desde R$ 129</span> · <span>visita desde R$ 199</span>"));
