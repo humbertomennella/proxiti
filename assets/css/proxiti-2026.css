@@ -1597,3 +1597,17 @@ html[data-theme="dark"] #implantacao .card p,html[data-theme="dark"] #implantaca
 .clock-callout strong,.owner-decision strong,.callout strong,.support-note strong,.diagnostic-sample-note strong{color:#29241F}
 html[data-theme="dark"] .clock-callout,html[data-theme="dark"] .owner-decision,html[data-theme="dark"] .callout,html[data-theme="dark"] .support-note,html[data-theme="dark"] .diagnostic-sample-note{background:#123F45;color:#E7DCC8}
 html[data-theme="dark"] .clock-callout strong,html[data-theme="dark"] .owner-decision strong,html[data-theme="dark"] .callout strong,html[data-theme="dark"] .support-note strong,html[data-theme="dark"] .diagnostic-sample-note strong{color:#FFFCF5}
+
+/* Chat mobile: folha quase cheia, sem página vazando nem rodapé
+   sobre o iframe; iframe encolhe, cabeçalho/rodapé fixos no fluxo. */
+.support-widget header,.support-widget footer{flex:none}
+.support-widget iframe{min-height:0}
+@media (max-width:650px){
+  .support-widget{
+    left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));
+    top:max(8px,env(safe-area-inset-top));bottom:max(8px,env(safe-area-inset-bottom));
+    width:auto;height:auto;max-height:none;border-radius:22px;
+  }
+  .support-widget header{padding:12px 14px}
+  .support-widget footer{padding:9px 14px calc(9px + env(safe-area-inset-bottom));font-size:.84rem}
+}
