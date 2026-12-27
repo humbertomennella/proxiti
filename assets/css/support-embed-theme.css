@@ -117,3 +117,12 @@ html.embedded a{color:var(--blue)}
  html.embedded .chat-actions{justify-content:flex-start}
  html.embedded .conversation-head{gap:6px}
 }
+
+/* Embed mobile: só a conversa. Chips/detalhes da página completa
+   espremiam o cartão e cortavam ações/rodapé (print 27/12). */
+html.embedded .support-sla-chips,html.embedded .support-details{display:none!important}
+html.embedded .customer-messages{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.embedded .conversation-head{flex-wrap:wrap}
+html.embedded .chat-actions{flex-wrap:wrap;max-width:100%}
+html.embedded .support-plain{white-space:normal;text-align:center}
+html.embedded #support-conversation{min-height:0}
